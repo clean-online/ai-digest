@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-11-29</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-11-29</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">10</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">22</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-11-27T06:27:35.385Z (Pacific 2026-11-27 22:27:35). All 22 tweets are rendered: 10 builders, none dropped. The podcast slot is 1 and new to the series; the blogs array is empty. All 22 posts fall on Pacific 11-27. Thariq&rsquo;s RPG stat sheet post leads all three engagement measures; Ryo Lu&rsquo;s essay on the AI race is second on likes and reposts. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-11-27T06:27:35.385Z（太平洋 2026-11-27 22:27:35）。22 条推文全部渲染：10 位 builder，一条没删。播客这一格是 1，对本系列是新的一集；blogs 数组为空。22 条全落在太平洋 11-27。Thariq 的 RPG 属性表推文三项互动第一，Ryo Lu 关于 AI 竞赛的长文赞数和转发第二。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">10 Builders &middot; 22 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times, all bare or quote links. The first is a bare quote post with a single t.co link and one reply (0 likes, 0 reposts, 1 reply). The second is a quote post saying there is a worthwhile talk on what is going on with the neolab reinventions, with two links (114 likes, 5 reposts, 14 replies). The third is a bare @michellechen mention with one link (1 like). The feed gives no text for any of the linked or quoted items.</p>
+<p class="summary-zh zh">Swyx 发了三条，都是纯链接或引用推文。第一条是纯引用推文，只有一条 t.co 链接和 1 条回复（0 赞、0 转发、1 回复）。第二条是引用推文，说有一场关于 neolab reinventions 发生了什么的值得一听的谈话，附两条链接（114 赞、5 转发、14 回复）。第三条是纯 @michellechen 提及，附一条链接（1 赞）。feed 没给任何被链接或被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2126522235334832346" target="_blank">https://x.com/swyx/status/2126522235334832346</a>
+<a href="https://x.com/swyx/status/2126528882262348003" target="_blank">https://x.com/swyx/status/2126528882262348003</a>
+<a href="https://x.com/swyx/status/2126528949073453544" target="_blank">https://x.com/swyx/status/2126528949073453544</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The first says he still has a few Claude Max codes worth 100 dollars left for his newsletter&rsquo;s annual subscription, plus over 600 dollars in codes for other AI tools such as Granola and Lovable, and asks people to subscribe to support his writing (6 likes). The second is a GTA 6 opinion: Lucia is a much better character than Jason, who is boring and feels like he was meant to be a player avatar (62 likes, 1 repost, 22 replies). The third confesses that instead of turkey they had wagyu hotpot for Thanksgiving, that it was delicious, and that he is eating the leftovers now (45 likes, 11 replies).</p>
+<p class="summary-zh zh">Peter Yang 发了三条。第一条说他还有一些价值 100 美元的 Claude Max 兑换码留给 newsletter 年度订阅者，另有超过 600 美元的其他 AI 工具兑换码，比如 Granola 和 Lovable，并请大家订阅以支持他的写作（6 赞）。第二条是 GTA 6 的看法：Lucia 这个角色比 Jason 好得多，Jason 无聊透了，感觉像是被设计成玩家化身（62 赞、1 转发、22 回复）。第三条承认感恩节他们没吃火鸡而是吃了和牛火锅，很好吃，现在正在吃剩菜（45 赞、11 回复）。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2126355734720135215" target="_blank">https://x.com/petergyang/status/2126355734720135215</a>
+<a href="https://x.com/petergyang/status/2126483723759882600" target="_blank">https://x.com/petergyang/status/2126483723759882600</a>
+<a href="https://x.com/petergyang/status/2126494096793760032" target="_blank">https://x.com/petergyang/status/2126494096793760032</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu posts three times, all short. The first is a quote post with the line you met me at a very chinese time in my life and one link (51 likes, 1 repost, 3 replies). The second is a bare quote post with two t.co links and no text (3 likes). The third is a one-liner, I wish the larping would stop (33 likes, 1 repost, 5 replies). The feed gives no text for the linked or quoted items, and the target of the very chinese time line is not named in the feed.</p>
+<p class="summary-zh zh">Nan Yu 发了三条，都很短。第一条是引用推文，配文 you met me at a very chinese time in my life，附一条链接（51 赞、1 转发、3 回复）。第二条是纯引用推文，只有两条 t.co 链接、没有正文（3 赞）。第三条是一句话，I wish the larping would stop（33 赞、1 转发、5 回复）。feed 没给被链接或被引用内容的正文，那句 very chinese time 指向什么，feed 里也没有说明。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2126404412604334391" target="_blank">https://x.com/thenanyu/status/2126404412604334391</a>
+<a href="https://x.com/thenanyu/status/2126406463803592972" target="_blank">https://x.com/thenanyu/status/2126406463803592972</a>
+<a href="https://x.com/thenanyu/status/2126468550437261706" target="_blank">https://x.com/thenanyu/status/2126468550437261706</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; formerly Claude Code at Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts three times within one second, and this is the most engaged account in the feed. The first says models should be scored more like an RPG stat sheet than a leaderboard, with one link; it takes first on likes (4,791), first on reposts (196) and first on replies (254). The second is a one-liner, this is also a call for evals (252 likes, 3 reposts, 17 replies). The third says he asked both Claude (left) and Codex (right) to generate images for the tweet; Claude&rsquo;s looks better and thought about the problem more (plus creativity, plus endurance), while Codex sticks more to the spirit of what he wanted (plus wisdom, plus alignment), with one link (482 likes, 7 reposts, 60 replies). The stat sheet and eval framing are his wording; the feed gives no text for the linked item.</p>
+<p class="summary-zh zh">Thariq 在一秒之内发了三条，是本期互动最高的账号。第一条说模型应该更像 RPG 属性表那样评分，而不是排行榜，附一条链接；它拿到赞数第一 4,791、转发第一 196、回复第一 254。第二条是一句话，this is also a call for evals（252 赞、3 转发、17 回复）。第三条说他让 Claude（左）和 Codex（右）都为这条推文生成图片；Claude 的更好看、对问题想得更多（加创造力、加耐力），而 Codex 更贴合他想要的精神（加智慧、加对齐），附一条链接（482 赞、7 转发、60 回复）。属性表和 eval 的说法都是他的原话；feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2126386932989210714" target="_blank">https://x.com/trq212/status/2126386932989210714</a>
+<a href="https://x.com/trq212/status/2126386936579600522" target="_blank">https://x.com/trq212/status/2126386936579600522</a>
+<a href="https://x.com/trq212/status/2126386934918651919" target="_blank">https://x.com/trq212/status/2126386934918651919</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times. The first says he loves asking agents to investigate and describe the never-seen-before simulated universe they are in, with one link (140 likes, 3 reposts, 5 replies). The second is a quote post calling @floraai incredible and saying so this is high praise, with one link (95 likes, 3 reposts, 20 replies). The third is a one-liner, Everyday is breakthrough day, which is the most liked of his three (259 likes, 15 reposts, 20 replies). The feed gives no text for the linked or quoted items.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条。第一条说他喜欢让 agent 去调查并描述它们所处的、从未见过的模拟宇宙，附一条链接（140 赞、3 转发、5 回复）。第二条是引用推文，称 @floraai 不可思议、说这是很高的评价，附一条链接（95 赞、3 转发、20 回复）。第三条是一句话，Everyday is breakthrough day，是他三条里赞数最高的（259 赞、15 转发、20 回复）。feed 没给被链接或被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2126416639344472142" target="_blank">https://x.com/rauchg/status/2126416639344472142</a>
+<a href="https://x.com/rauchg/status/2126434620816384451" target="_blank">https://x.com/rauchg/status/2126434620816384451</a>
+<a href="https://x.com/rauchg/status/2126503317786530105" target="_blank">https://x.com/rauchg/status/2126503317786530105</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie posts once, a quote post on what he calls the diffusion challenge and opportunity in a nutshell. He says most people will probably get stuck with the use cases that first wowed them with AI and have little incentive to move to the next thing that unlocks another level of productivity. Even large organizations can get stuck by being satisfied with AI gains well before having full blown agents that work in the background or agent swarms that take on complex, ambiguous problems. Much of this comes down to the technical complexity of implementing the architectures: despite efforts to simplify the UX, there is still system work, data pipelines, MCPs and security to work through, and even when that is done the workflow or process itself has to be redesigned to get the full benefit. He says this is why there is so much opportunity to figure it out early, and why there are massive services and FDE opportunities right now since most companies cannot do it alone (232 likes, 16 reposts, 92 replies, second on replies). The feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">Aaron Levie 发了一条，是引用推文，讲他所说的 diffusion challenge and opportunity 的缩影。他说大多数人大概会卡在最初让他们惊艳于 AI 的那几个用例上，几乎没动力转向下一件能解锁又一层生产力的东西。即便是大机构，也可能在拥有能在后台干活的完整 agent 或能处理复杂模糊问题的 agent 集群之前，就因为满足于已有的 AI 收益而停住。这很大程度归结为实现架构的技术复杂度：尽管大家努力简化用户体验，仍有系统工作、数据管线、MCP 和安全问题要处理；即便这些都做完，还得重新设计工作流或流程本身，才能拿到 agent 的全部收益。他说这正是早早搞明白这件事机会巨大的原因，也是当下服务和 FDE 机会巨大的原因，因为多数公司自己做不了（232 赞、16 转发、92 回复，回复第二）。feed 没给被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2126389098227376238" target="_blank">https://x.com/levie/status/2126389098227376238</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Ryo Lu</span>
+<span class="builder-role">Design, Cursor / Notion / Stripe</span>
+</div>
+<p class="summary-en">Ryo Lu posts twice. The first is the longest post in this feed at 3,990 characters, an essay arguing that the race is not inevitable; it is second on likes (1,744), second on reposts (188) and third on replies (90). He says last year the models were not good enough yet so he had to care about every detail and drove the tool, while now the roles have flipped and we describe and watch things come back finished, watching instead of driving. He names recursive self improvement, intelligence building more intelligence until we no longer understand what is happening, and says the same system that cures a disease could design a virus or find every hole in the internet at once, with only a selected few able to act. He argues each step toward an outcome nobody wants is a decision someone makes, from budget approval to choosing a model that helps build the next one, and that we practice living inside the race long before it reaches civilization scale: sleep becomes recovery for work, friendship becomes a network, curiosity has to become a project. He quotes the Zhuangzi line about great knowledge being wide and unhurried while small knowledge is busy and always measuring, says he moved to Taipei to slow down and that the unplanned hours in cafes, a shisha bar and a 24 hour tea house would never show up in a report. He retells the story of the useless oak that survives precisely by being useless, and the cook whose knife slows down at a hard knot, calling the people building these systems the best cooks alive at the hardest knot anyone has reached. He closes by saying we cloned a sheep thirty years ago and still do not clone people, that a probability can help think about a risk but cannot decide what we have the right to risk on behalf of everyone else, that there are no stands in this race, and that the tea house is open all night. The second is a bare t.co link with no text (59 likes, 4 reposts).</p>
+<p class="summary-zh zh">Ryo Lu 发了两条。第一条是本期最长的一条，3,990 字符，是一篇论证 the race is not inevitable 的长文；它拿到赞数第二 1,744、转发第二 188、回复第三 90。他说去年模型还不够好，他必须在意每个细节、由他来驱动工具，而现在角色反过来了：我们描述需求，看着东西成品一样回来，从驾驶变成旁观。他点名 recursive self improvement，即智能构建智能、直到我们不再理解正在发生什么；他说同一个能治病的系统也可能设计病毒或一次找出互联网所有漏洞，而能出手的只有少数人。他认为通往这个没人想要的结果的每一步都是某些人做的决定，从批准预算到决定让某个模型去帮着造下一个模型；而且早在它达到文明规模之前，我们就在练习活在竞赛里：睡眠变成工作的恢复，友谊变成人脉，好奇心得先变成项目才被允许花时间。他引用庄子「大知閑閑，小知閒閒」，说大的智慧宽广从容、小的智慧忙碌权衡，并说自己搬到台北就是为了慢下来；那些在咖啡馆、水烟吧和 24 小时茶馆里没被计划的小时，永远不会出现在报告里。他讲了那棵正因为无用才长成参天大树的橡树（转写里叫 giant oak），以及厨子的刀在关节间隙游刃、遇到硬结就慢下来的故事，称建造这些系统的人是活着的最好的厨子，正站在任何人遇到过的最难的结前。他最后说，我们三十年前就克隆了羊，至今没有克隆人；概率可以帮我们想风险，但不能决定我们有什么权利替所有人去冒险；这场竞赛没有看台；茶馆整夜开着。第二条是纯 t.co 链接、没有正文（59 赞、4 转发）。</p>
+<div class="urls">
+<a href="https://x.com/ryolu_/status/2126382660780167304" target="_blank">https://x.com/ryolu_/status/2126382660780167304</a>
+<a href="https://x.com/ryolu_/status/2126382726400123137" target="_blank">https://x.com/ryolu_/status/2126382726400123137</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital</span>
+</div>
+<p class="summary-en">Matt Turck posts once, a Thanksgiving joke on why agents will accelerate the economy. He contrasts Thanksgiving without agents, food coma, Netflix, some work and too tired, with Thanksgiving with agents, all of that plus emailing a bunch of electricians for a long overdue home project plus Black Friday shopping, plus, plus, plus. He says multiplying by millions of others doing the same makes the economic impact gigantic (35 likes, 3 reposts, 15 replies).</p>
+<p class="summary-zh zh">Matt Turck 发了一条，是个关于 agent 为什么会加速经济的感恩节玩笑。他对比没有 agent 的感恩节：吃撑、看 Netflix、干点活、太累了；和有 agent 的感恩节：以上全部，再加上给一群电工发邮件推进拖了很久的家装项目，再加上黑五购物，加加加。他说乘以几百万做同样事的人，经济影响是巨大的（35 赞、3 转发、15 回复）。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2126477464947892367" target="_blank">https://x.com/mattturck/status/2126477464947892367</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice. The first, the opening post of the window, says the greatest tragedy in Silicon Valley that no one wants to talk about is startups reselling compute and calling it revenue, not inference but straight up selling compute to other companies, while their primary business is not selling compute. He says in an era where everyone wants to show high annualized run rate growth because that is the story that gets marked up, companies are getting more creative about lumping revenue into a month; it started with low margin GMV-like revenue, then inference at negative gross margins, and now straight up reselling compute, all lumped into a tidy ARR. He says naive investors will lap it up because it lets them pass deals through committee and seed investors will celebrate their markups, but this ends badly (711 likes, 50 reposts, 73 replies, third on likes and reposts). The second says if he were a journalist posting revenue numbers from hot startups this would be the number one question he would ask, but then he would not have a job since no one is incentivized to give it to him or would ever talk to him again, and adds that his DMs are on fire regardless (17 likes, 1 repost).</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条。第一条是本窗口最早的一条，说硅谷没人愿意谈的最大悲剧是一些创业公司在转售算力并把它算作收入，不是推理，而是直接把算力卖给其他公司，而它们的主业并不是卖算力。他说在这个人人都想展示高年化经常性收入增长的时代，因为那才是能拿到抬估值的故事，公司把收入塞进一个月的花样越来越多：起初是低毛利的类 GMV 收入，然后是负毛利的推理，现在直接转售算力，全部打包成一个整齐的 ARR。他说天真的投资人会照单全收，因为这让他们能把交易过投委会，种子投资人则会庆祝自己的估值上调，但这事不会有好下场（711 赞、50 转发、73 回复，赞数和转发都是第三）。第二条说如果他是发布热门创业公司营收数字的记者，这会是他要问的头号问题，但那样他就没工作了，因为没人有动力给他这个数、也没人再愿意跟他说话；他补说自己的私信已经炸了（17 赞、1 转发）。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2126326428522442812" target="_blank">https://x.com/nikunj/status/2126326428522442812</a>
+<a href="https://x.com/nikunj/status/2126422715905311210" target="_blank">https://x.com/nikunj/status/2126422715905311210</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Dan Shipper posts once. He says that if like him you have looked at the exponential increase in AI capabilities shown in graphs with awe, fear and foreboding, he has written about why these graphs are an effective way to measure AI capabilities in a lab, and why they are nonsense when used to predict the future of human work, with one link (114 likes, 15 reposts, 34 replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">Dan Shipper 发了一条。他说如果你也像他一样，带着敬畏、恐惧和不祥之感看过图表里 AI 能力的指数增长，他写了一篇文章讲为什么这些图在实验室里是衡量 AI 能力的有效方式，以及为什么用它们来预测人类工作的未来则是无稽之谈，附一条链接（114 赞、15 转发、34 回复）。feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2126397711033438535" target="_blank">https://x.com/danshipper/status/2126397711033438535</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">Latent Space</div><div class="podcast-title">Inside the AI Training Data Market — Gabe Greenberg, G2i</div>
+<p class="summary-en">The Takeaway: G2I&rsquo;s CEO Gabe Greenberg describes a human data market with five or six frontier lab buyers, no competitive RFP, and a shift from raw volume toward partnership, behavior and taste. He says G2I did 15 million last year and expects about 100 million this year with no VC backing, and that data&rsquo;s share of a lab&rsquo;s compute budget is moving from 2 to 3 percent toward 4 to 6 percent. He argues better data wastes less compute, while a lab he spoke with balances that against compute sitting idle and takes good, better or best as the moment requires.</p>
+<p class="summary-en">This is Latent Space at AIE Code, which the host calls the first conference AIE has co organized with an external partner. He introduces Gabe Greenberg as CEO of G2I and says he has known him for about ten years; G2I runs React Miami and AIE Miami and is now co running AIE Code. Greenberg says G2I does human data and computer use, building infrastructure for labs to train models, with some coding to computer use and expansion into 3D models, STEM and mechanical engineering. Names, figures and spellings follow the transcript, and the claims in this interview are the speakers&rsquo;.</p>
+<p class="summary-en">On scale he says last year they did 15 million and this year will be about 100 million, with no VC backing and a profitable company, and that they could easily triple next year. The buyers are frontier labs, about five or six customers, though non frontier labs are starting to come to the table with smaller amounts. He says only one lab has a very mature in house human data operation in terms of infrastructure and people, and that there is movement toward partnership because the benchmarks are getting harder and everything from instructions down has to be iterated to get the data right.</p>
+<p class="summary-en">He describes how human data has changed. In 2023 and 2024 projects had 6,000 mid level engineers who were not paid exceptionally well, closer to gig work; last year and this year it is staff level engineers doing complex dataset building with taste involved. He calls SWE bench, the top industry benchmark for over a year, an undergrad project with massive holes in the instructions, great for its time but in need of validation. On RL environments he lists verifiers, tasks and seed data, and says a task made too hard becomes an eval while one made too easy is worthless; it has to sit a few steps beyond what the model can do today so it is efficiently trainable. He says they are training some of the best engineers in the world to do this, like teaching someone to play four or five poker games at once instead of one.</p>
+<p class="summary-en">On hiring, for the RL environment side they look for people who are agentically pilled, since without that they cannot build fast enough. He says the interview test has changed and that three months ago he was already outdated on what it looks like; they rely heavily on referrals and pay 200 to 500 dollars as a thank you. For data work they run large trainings and only pay when a person creates a task that meets their quality bar. In the RL environment interview they ask a candidate to design a feature and share the systems design; if they cannot work out the rework between a production app and an RL environment in 30 minutes it is not a fit. He says almost everyone on the engineering team, including the VP of engineering, came from initial work in the last year or two.</p>
+<p class="summary-en">On the buyer side he says there is no competitive RFP, the opposite of enterprise, where procurement at a Fortune 100 or 50 takes six to twelve months if lucky and often longer. Labs have short processes and can allocate a few million dollars almost as pocket change for a pilot; he says a researcher can spend 10 million dollars in 60 seconds. A year and a half ago labs wanted volume and raw correctness; now they want partners, behavior and taste, gap analysis. He puts the total accessible market at 10 to 15 plus billion dollars and says only two or three companies are above a billion, with quality now mattering more than a 20 percent price saving. On security he notes that a 500 person project still touches 6,000 people in the funnel, with concerns about North Korean workers, supply chain issues, leaked instructions and competitors.</p>
+<p class="summary-en">Asked why labs do not build data operations in house, he says the reason is not financial overhead but leverage and complexity: dealing with 6,000 people a month, times twelve, times a hundred over two years, plus IP and headcount issues. He says post training used to be a thin layer and is now thick, sometimes taking more flops than pre training. Pricing is by units, a task or annotation, using average handling time: a staff engineer paid 250 dollars an hour for ten hours prices a long horizon task, and even work that is 80 or 90 percent good goes back for the remaining iteration. On raw company data he says the bar rose over the last few months from anything to at least a few terabytes and more than ten headcount, and what labs want is cohesion of the same project across GitHub, Linear, Slack and email.</p>
+<p class="summary-en">For next year he names robotics and 3D world models as hot, where a six month contract is still normal, and sees room in legal, finance and computer use as well as non software engineering such as CAD, mechanical engineering, chips and analog chips. He says they are looking at an investment challenging inference, aiming to cut inference by 50 percent with only a 1 percent data loss. Their multi agent orchestration platform Orc at orch.ai is built in Rust and hostable anywhere; he calls it an opinionated framework for multiplayer, adversarial governance and inter agent comms rather than a router, used for a software development factory and for security, military, government and oil and gas. His call to action is G2I.ai, with orch.ai for the platform.</p>
+<p class="summary-zh zh">核心结论：G2I 的 CEO Gabe Greenberg 描述的是一个只有五六个前沿实验室买家、没有竞争性招标、并且从 raw volume 转向伙伴关系、行为与品味的人力数据市场。他说 G2I 去年做了 1,500 万、今年预计约 1 亿，没有 VC 支持；数据占实验室算力预算的份额正从 2% 到 3% 走向 4% 到 6%。他认为更好的数据能少浪费算力，但他采访的一家实验室则要权衡算力闲着也在烧钱，于是按当下需要接受 good、better 或 best。</p>
+<p class="summary-zh zh">这是 AIE Code 上的一期 Latent Space，主持人说这是 AIE 第一次和外部伙伴共同主办的会议。他介绍嘉宾 Gabe Greenberg 是 G2I 的 CEO，说两人认识大概十年；G2I 办了 React Miami 和 AIE Miami，现在和 AIE 共同主办 AIE Code。Greenberg 说 G2I 做人力数据和 computer use，为实验室建训练模型的基础设施，有从编码到 computer use 的业务，并扩展到 3D 模型、STEM 和机械工程。人名、数字和拼写按转写原样照录，访谈中的说法都属于说话人本人。</p>
+<p class="summary-zh zh">关于规模，他说去年做了 1,500 万、今年约 1 亿，没有 VC 支持、公司盈利，明年很容易再翻三倍。买家是前沿实验室，大约五六个客户，不过非前沿实验室也开始带着较小的预算来到桌前。他说只有一家实验室在基础设施和人员上有非常成熟的内部人力数据团队，现在出现转向伙伴关系的动向，因为基准越来越难，从指令往下每一层都得迭代才能把数据做对。</p>
+<p class="summary-zh zh">他讲了人力数据怎么变。2023、2024 年项目上有 6,000 名中级工程师，薪酬并不特别高，更接近零工；去年和今年则是 staff level 工程师在做复杂的数据集构建，里面有 taste 的活。他称 SWE bench 这个做了一年多的顶级行业基准是个本科项目，指令里有巨大漏洞，当年很棒但需要验证。关于 RL 环境，他列了 verifier、task、seed data，说任务做得太难就变成 eval、太容易就没用，必须刚好比模型今天能做的难几步，才能高效训练。他说他们在教世界上一些最好的工程师做这件事，就像教人同时打四五局扑克，而不是只打一局。</p>
+<p class="summary-zh zh">关于招人，RL 环境这一侧他们找的是 agentically pilled 的人，因为没有这个就建得不够快。他说面试测试一直在变，三个月前他就已经跟不上现在的做法；他们大量靠推荐，给 200 到 500 美元作为答谢。数据这一侧他们做大规模培训，只有当一个人做出达到质量标准的任务才付钱。RL 环境面试会让候选人设计一个功能并在电话里讲系统设计；如果 30 分钟内想不出生产应用和 RL 环境之间要返工的地方，就不合适。他说工程团队里几乎每个人，包括工程 VP，都来自过去一两年最初的一批工作。</p>
+<p class="summary-zh zh">关于买家，他说没有竞争性招标，和企业完全不同：财富 100 或 50 强的采购顺利也要六到十二个月，往往更久。实验室流程短，可能拿几百万美元当零花钱做试点；他说研究员 60 秒就能花掉 1,000 万美元。一年半前实验室要的是量和原始正确率，现在要的是伙伴、行为与品味、差距分析。他把总可及市场估在 100 亿到 150 亿美元以上，说只有两三家超过 10 亿美元，现在质量比省 20% 价格更重要。安全上他提到一个 500 人的项目，漏斗里仍会碰到 6,000 人，担心朝鲜工人、供应链问题、指令泄露和竞争对手。</p>
+<p class="summary-zh zh">被问到实验室为什么不自建数据团队，他说原因不是财务开销，而是杠杆和复杂度：一个月要和 6,000 人打交道，乘以十二、两年再乘以一百，还有知识产权和人员编制问题。他说后训练过去是薄薄一层，现在很厚，有时花的 flops 比预训练还多。计价按 unit，也就是一个 task 或一条标注，用平均处理时间算：一个时薪 250 美元的资深工程师干十小时，就是一个长程任务的价；即便做到 80%、90% 好，也要退回补完剩下的迭代。关于公司的原始数据，他说过去几个月门槛从什么都收变成至少几个 TB、超过十人的规模，实验室想要的是同一个项目在 GitHub、Linear、Slack 和邮件之间的连贯性。</p>
+<p class="summary-zh zh">关于明年，他点名 robotics 和 3D 世界模型是热点，那里签六个月合同仍属正常；法律、金融、computer use，以及 CAD、机械工程、芯片和模拟芯片这类非软件工程也还有空间。他说他们正在看一个挑战推理的投资，目标是把推理砍掉 50% 而数据只损失 1%。他们的多智能体编排平台 Orc（orch.ai）用 Rust 写、可部署在任何地方；他称它是一个关于多人协作、对抗式治理和 agent 间通信的有主张的框架，而不是一个路由器，用于软件开发工厂以及安全、军事、政府和油气行业。他的行动号召是 G2I.ai，平台是 orch.ai。</p>
+<div class="urls">
+<a href="https://www.youtube.com/@LatentSpacePod" target="_blank">https://www.youtube.com/@LatentSpacePod</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-11-29</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p>Thariq&rsquo;s RPG stat sheet post leads all three engagement measures: first on likes (4,791), first on reposts (196) and first on replies (254). Ryo Lu&rsquo;s long essay on the AI race is second on likes (1,744), second on reposts (188) and third on replies (90). Nikunj Kothari&rsquo;s post on startups reselling compute as revenue is third on likes (711) and third on reposts (50), while Aaron Levie&rsquo;s post on agent diffusion is second on replies (92). Across 22 posts the totals are 9,246 likes, 512 reposts and 736 replies; two clear 1,000 likes, none clears 10,000, two clear 100 reposts and one clears 100 replies.</p>
+<p>Two threads run through the posts. One questions the AI race itself: Ryo Lu argues the race is made of decisions and defends the unplanned and the useless, quoting Zhuangzi; Nikunj Kothari calls reselling compute and calling it revenue the Silicon Valley tragedy nobody discusses; Dan Shipper says exponential capability graphs work in a lab but are nonsense for predicting human work. The other is what agents change in practice: Aaron Levie on the services and FDE opportunity once architectures and workflows are rebuilt, Matt Turck on agents multiplying a holiday&rsquo;s to do list, and Guillermo Rauch on asking agents to describe the simulated universe they are in.</p>
+<p>The podcast is new to the series and falls inside the window. Latent Space published Inside the AI Training Data Market — Gabe Greenberg, G2i at 2026-11-27T22:19:18.000Z (Pacific 2026-11-27 14:19:18), 7h34m18s after the first post, 6h09m33s before the last and 9h51m43s before the snapshot, on the same Pacific day as every post, so it is fresh. Its full title, the publishedAt timestamp, Gabe Greenberg and G2i return zero hits across the 140 published pages. The feed gives only the channel page https://www.youtube.com/@LatentSpacePod, which has appeared on earlier issues, so it is neither a dedup anchor nor a zero hit claim; no specific video URL is supplied this issue.</p>
+<p>Quote structure and coverage: 6 of the 22 posts are quote posts pointing at 6 distinct IDs, all outside the feed, with no self quote and no shared target; the feed gives the text of none of them. All 22 tweet IDs return zero hits against the 140 published pages. The window runs from Pacific 2026-11-27 06:45:00 (Nikunj Kothari) to 20:09:45 (Swyx), a 13h24m45s span closing 2h17m50s before the snapshot; all 22 posts fall on Pacific 11-27. The first post is 8h15m45s after the previous issue&rsquo;s close (Pacific 11-26 22:29:15), the previous snapshot was 23h57m05s earlier, and there is no gap. Pacific 10-29 and 10-30 remain missing from the series.</p>
+<p>10 accounts posted: 5 are on the 24 name tracking list (Swyx, Peter Yang, Guillermo Rauch, Matt Turck, Nikunj Kothari) and 5 are not (Nan Yu, Thariq, Aaron Levie, Ryo Lu, Dan Shipper). 7 posts are thin: three are bare links with no text (one each from Ryo Lu, Nan Yu and Swyx) and four are one liners, namely this is also a call for evals, I wish the larping would stop, Everyday is breakthrough day and Swyx&rsquo;s @michellechen mention. Their links are kept and no subject is added. The longest post is Ryo Lu&rsquo;s essay at 3,990 characters. The blogs array is empty again, the same cause as an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p>Thariq 的 RPG 属性表推文在三项互动上都是第一：赞数第一 4,791、转发第一 196、回复第一 254。Ryo Lu 关于 AI 竞赛的长文是赞数第二 1,744、转发第二 188、回复第三 90。Nikunj Kothari 关于创业公司把转售算力算作收入的推文是赞数第三 711、转发第三 50；Aaron Levie 关于 agent 扩散的推文是回复第二 92。22 条合计 9,246 赞、512 转发、736 回复；2 条过千赞、0 条过万，2 条转发过百、1 条回复过百。</p>
+<p>推文里有两条线。一条是在质疑这场竞赛本身：Ryo Lu 说竞赛是由一个个决定组成的，并为那些没计划、看不出用的东西辩护，还引了庄子；Nikunj Kothari 把转售算力却叫收入称作硅谷没人愿意谈的悲剧；Dan Shipper 说指数能力图在实验室里有效，用来预测人类工作则是无稽之谈。另一条是 agent 究竟改变了什么：Aaron Levie 谈架构和工作流重建之后的服务与 FDE 机会，Matt Turck 谈 agent 把一个假期的待办成倍放大，Guillermo Rauch 谈让 agent 描述它所在的模拟宇宙。</p>
+<p>播客是一集新内容，时间落在窗口内。Latent Space 的《Inside the AI Training Data Market — Gabe Greenberg, G2i》发布于 2026-11-27T22:19:18.000Z（太平洋 2026-11-27 14:19:18），比首条推文晚 7 小时 34 分 18 秒、比末条早 6 小时 9 分 33 秒、比快照早 9 小时 51 分 43 秒；和所有推文同一太平洋日，所以是新鲜的。完整标题、publishedAt 时间戳、Gabe Greenberg 和 G2i 对 140 个已发布页面全部零命中。feed 只给了频道页 https://www.youtube.com/@LatentSpacePod，它在往期出现过，所以既不作为判重锚点，也不作为零命中声明；本期没有给具体视频地址。</p>
+<p>引用结构与覆盖：22 条里 6 条是引用推文，指向 6 个不同 ID，全部在 feed 外，没有自引、没有两条指向同一目标；feed 没给其中任何一条的正文。22 个推文 ID 对 140 个已发布页面零命中。窗口从太平洋 2026-11-27 06:45:00（Nikunj Kothari）到 20:09:45（Swyx），跨度 13 小时 24 分 45 秒，在快照前 2 小时 17 分 50 秒收口；22 条全落在太平洋 11-27。首条距上一期收口（太平洋 11-26 22:29:15）8 小时 15 分 45 秒，上一份快照相隔 23 小时 57 分 5 秒，覆盖没有缺口。太平洋 10-29、10-30 在本系列仍缺失。</p>
+<p>有内容的账号 10 个：5 位在 24 位追踪名单内（Swyx、Peter Yang、Guillermo Rauch、Matt Turck、Nikunj Kothari），5 位不在（Nan Yu、Thariq、Aaron Levie、Ryo Lu、Dan Shipper）。7 条属于薄内容：3 条是纯链接、没有正文（Ryo Lu、Nan Yu、Swyx 各一条），4 条是一句话，分别是 this is also a call for evals、I wish the larping would stop、Everyday is breakthrough day，以及 Swyx 的 @michellechen 提及。链接都保留，不补主语。最长一条是 Ryo Lu 的长文，3,990 字符。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">22 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 22 tweet IDs have zero hits across the 140 published digest pages. 6 of the 22 are quote posts pointing at 6 distinct IDs, all outside the feed, with no in feed target, no self quote and no two posts sharing a target. The feed gives the text of none of the quoted posts. All 22 tweet URLs are unique.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The slot is 1 and it is new, not a dedup. Latent Space published Inside the AI Training Data Market — Gabe Greenberg, G2i at 2026-11-27T22:19:18.000Z (Pacific 2026-11-27 14:19:18), 7h34m18s after the first post, 6h09m33s before the last and 9h51m43s before the snapshot, on the same Pacific day as every post. The full title, the publishedAt timestamp, Gabe Greenberg and G2i return zero hits across the 140 pages. The channel page URL https://www.youtube.com/@LatentSpacePod hits six earlier issues, so it is neither a dedup anchor nor a zero hit anchor this issue; the feed supplies no specific video URL.</p>
+<p style="margin-top:12px"><strong>Blog</strong> The slot is 0 because the blogs array is empty. This zero has the same cause as an empty array rather than a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage and thin posts</strong> Three timestamps: snapshot 2026-11-27T06:27:35.385Z (Pacific 11-27 22:27:35), first post Pacific 11-27 06:45:00 (Nikunj Kothari), last post Pacific 11-27 20:09:45 (Swyx). Window 13h24m45s, closing 2h17m50s before the snapshot; 8h15m45s after the previous issue's close (Pacific 11-26 22:29:15); previous snapshot 23h57m05s earlier. All 22 posts fall on Pacific 11-27. Pacific 10-29 and 10-30 remain missing. 7 of the 22 posts are thin: three bare links with no text (Ryo Lu, Nan Yu, Swyx) and four one liners (this is also a call for evals, I wish the larping would stop, Everyday is breakthrough day, Swyx's @michellechen). Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 22 posts: 9,246 likes, 512 reposts and 736 replies. Thariq's RPG stat sheet post is first on all three (4,791 / 196 / 254). Ryo Lu's essay is second on likes and reposts (1,744 / 188) and third on replies (90). Nikunj Kothari's reselling compute post is third on likes and reposts (711 / 50); Aaron Levie's diffusion post is second on replies (92). Two posts clear 1,000 likes, none clears 10,000; two clear 100 reposts and one clears 100 replies. The longest post is Ryo Lu's at 3,990 characters. Of the 10 accounts, 5 are on the tracked 24 builder list and 5 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the t.co links in Swyx's three posts point to, and what the neolab reinventions talk is; what the Claude Max and tool codes subscription link in Peter Yang's post shows; what the link in Nan Yu's very chinese time quote post is, and the two links in her bare quote post; what the link in Thariq's stat sheet post shows; what Guillermo's simulated universe and flora.ai links are; what Aaron Levie's quoted item is; what Dan Shipper's article says; the remaining t.co links in the thin posts; and standing items carried from earlier issues (Day 29 / 3/x, dot and dots, jev, Particle-1, HackerTube, Grok Bot, Legora, the data market figure, Claude Whiteboards, Box interop, interactive connectors, the AIE keynote, MCP tool counts, Opal and the 11-27 book date).</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 22 个推文 ID 对 140 个已发布页面全部零命中。22 条里 6 条是引用推文，指向 6 个不同 ID，全部在 feed 外，没有 feed 内目标、没有自引，也没有两条指向同一目标。feed 没给任何一条被引用推文的正文。22 条推文 URL 全部唯一。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录，不是判重。Latent Space 的《Inside the AI Training Data Market — Gabe Greenberg, G2i》发布于 2026-11-27T22:19:18.000Z（太平洋 2026-11-27 14:19:18），比首条推文晚 7 小时 34 分 18 秒、比末条早 6 小时 9 分 33 秒、比快照早 9 小时 51 分 43 秒；和所有推文同一太平洋日。完整标题、publishedAt 时间戳、Gabe Greenberg 和 G2i 对 140 个页面全部零命中。频道页 URL https://www.youtube.com/@LatentSpacePod 在 6 个往期页面出现过，所以本期既不作为判重锚点，也不作为零命中锚点；feed 没有给具体视频地址。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-11-27T06:27:35.385Z（太平洋 11-27 22:27:35），首条太平洋 11-27 06:45:00（Nikunj Kothari），末条太平洋 11-27 20:09:45（Swyx）。窗口 13 小时 24 分 45 秒，在快照前 2 小时 17 分 50 秒收口；距上一期收口（太平洋 11-26 22:29:15）8 小时 15 分 45 秒；上一份快照相隔 23 小时 57 分 5 秒。22 条全落在太平洋 11-27。太平洋 10-29、10-30 仍永久缺失。22 条里 7 条属于薄内容：3 条纯链接无正文（Ryo Lu、Nan Yu、Swyx），4 条一句话（this is also a call for evals、I wish the larping would stop、Everyday is breakthrough day、Swyx 的 @michellechen）。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 22 条合计 9,246 赞、512 转发、736 回复。Thariq 的 RPG 属性表推文三项第一（4,791 / 196 / 254）。Ryo Lu 的长文赞数和转发第二（1,744 / 188）、回复第三（90）。Nikunj Kothari 的转售算力推文赞数和转发第三（711 / 50）；Aaron Levie 的扩散推文回复第二（92）。2 条赞数过千，0 条过万；2 条转发过百，1 条回复过百。最长一条是 Ryo Lu 的 3,990 字符。10 个账号里 5 位在追踪的 24 人名单内、5 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> Swyx 三条推文里的 t.co 链接指向什么、neolab reinventions 那场谈话是什么；Peter Yang 帖里 Claude Max 与工具兑换码的订阅链接展示了什么；Nan Yu 那条 very chinese time 引用推的链接是什么、她纯引用推里的两条链接是什么；Thariq 属性表推文里的链接展示了什么；Guillermo 的模拟宇宙和 flora.ai 链接是什么；Aaron Levie 引用的内容是什么；Dan Shipper 那篇文章讲了什么；薄内容推文里其余的 t.co 链接；以及往期长期项（Day 29 / 3/x、dot 与 dots、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数、Opal 和 11-27 新书日期）。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
