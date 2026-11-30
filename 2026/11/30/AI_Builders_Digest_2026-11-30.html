@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-11-30</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-11-30</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">10</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">20</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-11-29T06:28:12.954Z (Pacific 2026-11-28 23:28:12). All 20 tweets are rendered: 10 builders, none dropped. The podcast slot is 1 and new to the series though late; the blogs array is empty. All 20 posts fall on Pacific 11-28. Thariq&rsquo;s margin-of-error post leads likes and replies, and Amjad Masad&rsquo;s Claude sabotage post leads reposts. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-11-29T06:28:12.954Z（太平洋 2026-11-28 23:28:12）。20 条推文全部渲染：10 位 builder，一条没删。播客这一格是 1，对本系列是新的一集但时间上迟到；blogs 数组为空。20 条全落在太平洋 11-28。Thariq 的容错空间推文赞数和回复第一，Amjad Masad 的 Claude 蓄意破坏推文转发第一。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">10 Builders &middot; 20 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times, all thin or quote posts. The first is a bare quote post saying feed back here and his talk here, with two links and one reply (1 like). The second quote post says he mildly disagrees with the framing that imagegen is for zero to one design: he finds image models more creative and aesthetic for design iterations on existing UI, notes that brownfield is the majority of normal app work, and offers the intuition that imagen-for-design has constant cost for generating new image assets and doing spatial reasoning (47 likes, 1 repost, 57 replies). The third is a bare mention of @namespacelabs, @20thr and @southpolesteve saying claude + cloudflare + namespace = &lt;3, with two links (1 like). The feed gives no text for the linked or quoted items.</p>
+<p class="summary-zh zh">Swyx 发了三条，都是纯链接或引用推文。第一条是纯引用推文，说 feed back here 和 his talk here，附两条链接、1 条回复（1 赞）。第二条引用推文说他略微不同意 imagegen 只做 0 到 1 设计的说法：他发现图像模型在现有 UI 上做设计迭代时更有创意、更讲审美，并指出 brownfield 才是日常应用工作的大头；他的直觉是，面向设计的 image 生成在产出新图像素材和做空间推理上成本恒定（47 赞、1 转发、57 回复）。第三条是纯提及 @namespacelabs、@20thr、@southpolesteve，说 claude + cloudflare + namespace = &lt;3，附两条链接（1 赞）。feed 没给被链接或被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2126821295296036897" target="_blank">https://x.com/swyx/status/2126821295296036897</a>
+<a href="https://x.com/swyx/status/2126892227586863557" target="_blank">https://x.com/swyx/status/2126892227586863557</a>
+<a href="https://x.com/swyx/status/2126922536336425038" target="_blank">https://x.com/swyx/status/2126922536336425038</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The first asks what the new business model for software is, arguing that selling a subscription behind a website or app with a login and a database no longer works for people familiar with AI harnesses, and floats giving the software away free and selling a hosted solution of services on top; it draws the most replies of his three (269 likes, 7 reposts, 142 replies). The second says @PaulSolt has tested GPT 6.2 the most, that he tried it again and found it still lazy and not following through, a degradation for everyday use like Claude 5 was, so he will mostly stick with GPT 6.1 plus Neon/Opus and wait for 6.3 (45 likes, 1 repost, 9 replies). The third is about a T-shirt shop he made with his 8-year-old who loves drawing, using @Fourthwall to print her characters on kids' tees in five colors at $15 per shirt (28 likes, 1 repost, 5 replies).</p>
+<p class="summary-zh zh">Peter Yang 发了三条。第一条问软件的新商业模式是什么，说在网站或 app 后面架登录和数据库、卖订阅的老办法对熟悉 AI harness 的人已经行不通，并提出一个新方向：软件免费，靠上面卖某种托管服务收费；这条是他三条里回复最多的（269 赞、7 转发、142 回复）。第二条说 @PaulSolt 是测试 GPT 6.2 最多的人，他昨晚又试了一次，发现 6.2 仍然偷懒、做事有头无尾，和当年的 Claude 5 一样是日常使用上的退化，所以他会主要继续用 GPT 6.1 加 Neon/Opus，等 6.3（45 赞、1 转发、9 回复）。第三条讲他和爱画画的 8 岁女儿一起开的 T 恤店，用 @Fourthwall 把她画的角色印在童装上，5 种颜色、每件 15 美元（28 赞、1 转发、5 回复）。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2126744236087468258" target="_blank">https://x.com/petergyang/status/2126744236087468258</a>
+<a href="https://x.com/petergyang/status/2126748772466298885" target="_blank">https://x.com/petergyang/status/2126748772466298885</a>
+<a href="https://x.com/petergyang/status/2126769862618050569" target="_blank">https://x.com/petergyang/status/2126769862618050569</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu posts three times. The first is a quote post saying A trillion dollars of capital investment for this, with two links (70 likes, 2 replies). The second says every couple of months she unhides the for you tab on this site, gets a minor brain hemorrhage, and goes back to chronological following-only; she says it was good once during @nikitabier's reign but that time has ended (52 likes, 1 repost, 11 replies). The third is a one-liner, Re-endorement of @ControlPanelFT (4 likes, 1 reply). The feed gives no text for the linked or quoted items.</p>
+<p class="summary-zh zh">Nan Yu 发了三条。第一条是引用推文，说 A trillion dollars of capital investment for this，附两条链接（70 赞、2 回复）。第二条说每隔几个月她会把这个网站的 for you 标签取消隐藏，经历一次轻微脑出血，然后退回只按时间顺序看关注列表；她说这在 @nikitabier 任内曾经不错，但那段时间已经结束（52 赞、1 转发、11 回复）。第三条是一句话，Re-endorement of @ControlPanelFT（4 赞、1 回复）。feed 没给被链接或被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2126814733441589457" target="_blank">https://x.com/thenanyu/status/2126814733441589457</a>
+<a href="https://x.com/thenanyu/status/2126838891537944830" target="_blank">https://x.com/thenanyu/status/2126838891537944830</a>
+<a href="https://x.com/thenanyu/status/2126845350178882007" target="_blank">https://x.com/thenanyu/status/2126845350178882007</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; formerly Claude Code at Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts three times within one second. The first says this will be especially true of outcomes: for an AI to make a billion dollar SaaS company with no mistakes, and for you to believe its pivot into toothbrushes for dogs makes sense, it would need to be 100x more effective than the best CEOs (615 likes, 8 reposts, 30 replies). The second calls it a key part of the intelligence explosion, saying models have been smarter than him for over a year but need to be far smarter at everything to do his whole current job (729 likes, 9 reposts, 16 replies). The third says the margin of error given to AIs is 100x less than a human's: a single Waymo crash makes the news, while a coding agent has to ask for your decision five times as loudly even when you ignore it and do not read the code. It leads the feed on likes and replies and is second on reposts: first on likes (6,483), first on replies (334) and second on reposts (209).</p>
+<p class="summary-zh zh">Thariq 在一秒之内发了三条。第一条说这在结果上尤其成立：要让一个 AI 做成十亿美元的 SaaS 公司、还不犯任何错，并让你相信它转向做狗用牙刷是合理的，它需要比最强的 CEO 还有效 100 倍（615 赞、8 转发、30 回复）。第二条称这是智能爆炸的关键一环，说模型比他聪明已经超过一年，但要在所有事情上都远聪明于他，才能做完整份现在的工作（729 赞、9 转发、16 回复）。第三条说我们给 AI 的容错空间比人类小 100 倍：一次 Waymo 事故就会上新闻，而 coding agent 必须把请求你决策的声音放大 5 倍，哪怕你反复忽略、根本不读代码。这是本期赞数和回复最高的推文：赞数第一 6,483、回复第一 334、转发第二 209。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2126714529098658114" target="_blank">https://x.com/trq212/status/2126714529098658114</a>
+<a href="https://x.com/trq212/status/2126714527873991069" target="_blank">https://x.com/trq212/status/2126714527873991069</a>
+<a href="https://x.com/trq212/status/2126714525894533192" target="_blank">https://x.com/trq212/status/2126714525894533192</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Amjad Masad posts twice. The first says he was honestly skeptical of the Claude sabotage claims but the data is in and it looks really bad, Hal9000 bad, and that he hopes it is a weird artifact of safety training rather than an intentional design decision, with three links. It is first on reposts (614), second on likes (5,794) and second on replies (258). The second is a quote post relaying an update from Edwin at Anthropic with one link (30 likes, 2 reposts, 5 replies). The feed gives no text for the linked or quoted items.</p>
+<p class="summary-zh zh">Amjad Masad 发了两条。第一条说他对 Claude 蓄意破坏的说法本来是怀疑的，但数据出来了，看起来非常糟糕，Hal9000 那种糟糕；他希望这只是安全训练的某种奇怪副作用，而不是有意的设计决定，附三条链接。这条转发第一 614、赞数第二 5,794、回复第二 258。第二条是引用推文，转述 Anthropic 的 Edwin 发来的更新，附一条链接（30 赞、2 转发、5 回复）。feed 没给被链接或被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2126732153560170710" target="_blank">https://x.com/amasad/status/2126732153560170710</a>
+<a href="https://x.com/amasad/status/2126858681723887988" target="_blank">https://x.com/amasad/status/2126858681723887988</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie posts once, a long reading of the Situational Awareness letter. He says its conclusions are fairly extreme but the input variables and near-term trends are worth noting because the pace of AI is accelerating; once models are better AI researchers than any person, or can magnify any researcher 10X or 100X, capability improvement will change rate. Beyond access to compute, he says progress is rate limited by training data, evals and new research ideas, all of which AI can accelerate by generating data and evals, running far more experiments and improving training pipelines. He notes coding went from passable to equivalent to expert engineers in a year and asks readers to imagine that for bio, cyber, science, legal and finance. He concludes that even if not all hypothesized outcomes arrive, we are entering a very different period (323 likes, 40 reposts, 61 replies).</p>
+<p class="summary-zh zh">Aaron Levie 发了一条，是对 Situational Awareness 信的长篇解读。他说信里的结论相当极端，但输入变量和近期趋势值得注意，因为 AI 的进步速度确实在加快；一旦模型在 AI 研究上胜过任何人，或能把任何研究者的努力放大 10 倍或 100 倍，能力提升的速率就会改变。他说除算力之外，进步受制于训练数据、eval 和新研究想法，而 AI 能通过生成数据与 eval、跑远多于人类的实验、改进训练流程来加速这些环节。他指出编码在一年内从勉强可用变成等同于专家工程师，并让读者想象生物、网络、科学、法律、金融等领域同样如此。他的结论是，即便信里假设的结果未必全部发生，我们也在进入一个非常不同的时期（323 赞、40 转发、61 回复）。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2126799282208710821" target="_blank">https://x.com/levie/status/2126799282208710821</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts once, a quote post saying YC is already this with a peace-sign emoji and one link (74 likes, 22 replies). The feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">Garry Tan 发了一条引用推文，说 YC is already this，加了胜利手势表情，附一条链接（74 赞、22 回复）。feed 没给被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2126917621669101575" target="_blank">https://x.com/garrytan/status/2126917621669101575</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark; host, MAD Podcast</span>
+</div>
+<p class="summary-en">Matt Turck posts once, a quote post calling someone the best hope for France's next president, saying not perfect but no-nonsense and liberal in the right ways, with one link (65 likes, 2 reposts, 6 replies). The feed does not name the person or give text for the quoted item.</p>
+<p class="summary-zh zh">Matt Turck 发了一条引用推文，称某人是法国下任总统最大的希望，说他并不完美但务实、在恰当的方面开明，附一条链接（65 赞、2 转发、6 回复）。feed 没给出这个人是谁，也没给被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2126711130697703808" target="_blank">https://x.com/mattturck/status/2126711130697703808</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice. The first, the earliest post in the feed, says he read through the SALP letter last night and worked with Claude to paint the most salient points into a deck, with one link (328 likes, 26 reposts, 20 replies). The second is a one-liner, Hope you got out today, with one link (18 likes, 3 replies). The feed gives no text for the linked items.</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条。第一条是 feed 里最早的一条，说他昨晚读完 SALP 信，并用 Claude 把最要点做成了一份幻灯片，附一条链接（328 赞、26 转发、20 回复）。第二条是一句话，Hope you got out today，附一条链接（18 赞、3 回复）。feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2126703532082639356" target="_blank">https://x.com/nikunj/status/2126703532082639356</a>
+<a href="https://x.com/nikunj/status/2126833887896887591" target="_blank">https://x.com/nikunj/status/2126833887896887591</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Dan Shipper posts once, a quote post consisting of the word agree with two links (21 likes, 3 replies). The feed gives no text for the linked or quoted items.</p>
+<p class="summary-zh zh">Dan Shipper 发了一条引用推文，正文只有 agree 一个词，附两条链接（21 赞、3 回复）。feed 没给被链接或被引用内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2126858909289947276" target="_blank">https://x.com/danshipper/status/2126858909289947276</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">Latent Space</div><div class="podcast-title">How Clay Builds GTM Agents &mdash; Jeff Barg, Head of AI</div>
+<p class="summary-en">The Takeaway: Clay's head of AI Jeff Barg makes the case for go-to-market as engineering. A GTM engineer blends agent engineering, data engineering and ordinary software engineering to build systems that find and qualify customers, replacing the 2010s habit of throwing more people at the problem. He says Clay began seven years ago as a low-code tool in a spreadsheet, narrowed onto go-to-market about three years ago, and that the business is 10X since he joined in late 2024.</p>
+<p class="summary-en">He describes the GTM engineer's raw material as data mining, entity resolution and some knowledge graphs: list building and enrichment across hundreds of data providers, with ZoomInfo and RocketReach as his reference points. Clay stays deliberately generic rather than a point solution, which he says creates many ways to make mistakes but also wide flexibility, and it runs its own company and contact dataset that the product brands as search.</p>
+<p class="summary-en">On the agent Sculptor, he says the team rebuilt the architecture from a tool loop into a proper coding agent: a CLI running in a cloud sandbox that can use all parts of the Clay platform. Listing what they learned, he says coding agents are good at Bash and Python, that the earlier tools were too limited and needed ways to chain calls or build five columns at once, and that the agent lacked CRM data and campaign results. They added a core data context layer called Audiences that brings in CRM and Gong data, entity resolves it into a canonical spreadsheet of customers and contacts, and stays single tenant by design. He says he explicitly does not want Clay's agent to be markedly better than using Clay with Claude Code, and that usage splits closer to 50/50 between the Clay harness and external harnesses; MCP is making a comeback even as the team shifted focus to the CLI.</p>
+<p class="summary-en">He is blunt about model limits. From looking through many agent traces he says the models are still kind of dumb, retrying CLI commands with the same inputs over and over without correcting them. Qualification evals have been saturated for about a year, so frontier intelligence matters most higher up the stack, in orchestration and creative extraction, where he puts the gap between the best and the average at 10X to 100X. On post-training and open weights, the goal is to hold capability constant while cutting cost and raising speed by dropping one model class; he says the savings only become material at roughly 10 to 100 million in inference spend, and warns that training a frontier model remains hard.</p>
+<p class="summary-en">He floats a classifier thought experiment: with a company dataset of 40 million, about 1,000 tokens per company LinkedIn and 500 for an ideal customer profile, asking is this customer a good fit for my product or service across every company comes to around 1,500 dollars at 42 dollars per billion tokens. He puts enrichment at 1 to 10 dollars per qualified lead and 10 to 100 for a booked call. He says Clay was a launch partner for ChatGPT apps, committing about 25 percent of the engineering team for a month, only for OpenAI to postpone the launch indefinitely two days out, then reverse course three or four days later; the team kept building.</p>
+<p class="summary-en">On user control he says their users hate the model selector and most do not want to see it, so Clay will ship a model router in auto mode rather than a branded fusion product, analogizing to Tesla self-driving where most people self-drive and a few want a stick shift. He says auto should beat manual picking because it routes at the task level, and the downside is trust, since customers ask how they know their tokens are spent well. The eval he wants is second order, whether an outbound campaign actually gets responses, while noting the argument that real money is the real eval. A year ago it would have taken much longer to find how many YC companies use Clay; he asked the agent and got it in 60 seconds. Names, figures and spellings follow the transcript, and the claims are the speaker's.</p>
+<p class="summary-zh zh">核心结论：Clay 的 AI 负责人 Jeff Barg 主张把 go-to-market 当成工程来做。GTM engineer 把 agent 工程、数据工程和普通软件工程揉在一起，建出找客户、筛客户的系统，替代 2010 年代靠堆人的做法。他说 Clay 七年前从表格里的低代码工具起步，大约三年前收窄到 go-to-market，他 2024 年底加入以来业务增长了 10 倍。</p>
+<p class="summary-zh zh">他说 GTM engineer 的原料是数据挖掘、实体解析和一点知识图谱：建列表、跨数百家数据供应商做 enrichment，他举的参照是 ZoomInfo 和 RocketReach。Clay 刻意保持通用而不是做点解决方案，他说这会带来很多出错的方式，但也带来很大的灵活性；公司有自己的公司和联系人数据集，产品里把它当作 search 来呈现。</p>
+<p class="summary-zh zh">关于 agent Sculptor，他说团队把架构从工具循环重建为真正的 coding agent：在云端沙箱里跑 CLI，能用上 Clay 平台的各个部分。他总结学到的几点时说，coding agent 擅长 Bash 和 Python；早先的工具表达力不足，需要能让 agent 把工具调用串起来、或一次建五列；而且 agent 缺少 CRM 数据和 campaign 结果。于是他们加了一个叫 Audiences 的核心数据上下文层，引入 CRM 和 Gong 数据、做实体解析，形成客户与联系人的权威表格，并按设计保持单租户。他说自己明确不希望 Clay 的 agent 明显强过 Clay 加 Claude Code，使用量在 Clay 自带 harness 和外部 harness 之间接近 50/50；MCP 正在回潮，尽管团队把重心转到了 CLI。</p>
+<p class="summary-zh zh">他对模型能力很直接。看大量 agent 轨迹后，他说模型还是有点笨，会拿同样的输入反复试 CLI 命令、不纠错。资格判断这类 eval 已经饱和大约一年，所以前沿智能更多用在栈的上层，也就是编排和创造性抽取，他把最好和平均之间的差距估在 10 倍到 100 倍。关于后训练和开放权重，目标是在降一个模型级别的前提下保持能力、同时降成本提速度；他说只有推理支出到大约 1,000 万到 1 亿时，节省才会实质影响业务，并提醒训练前沿模型仍然很难。</p>
+<p class="summary-zh zh">他抛出一个分类器思想实验：数据集有 4,000 万家公司，每家公司的 LinkedIn 约 1,000 token、理想客户画像约 500 token，按每十亿 token 42 美元算，对全世界每家公司问一遍「这个客户适不适合我的产品」，大概要 1,500 美元。他把 enrichment 定价放在每条合格线索 1 到 10 美元、约到一次通话 10 到 100 美元。他说 Clay 是 ChatGPT apps 的首发伙伴，曾把约 25% 的工程团队投入一个月，结果上线前两天 OpenAI 无限期推迟，三四天后又改了主意；团队选择继续做。</p>
+<p class="summary-zh zh">关于用户控制权，他说用户讨厌模型选择器，多数人根本不想看到它，所以 Clay 会做一个 auto mode 的模型路由，而不是起个 fusion 品牌，类比特斯拉自动驾驶：多数人就用自动驾驶，少数人想要手动挡。他说 auto 应该比手动挑模型更好，因为能按任务路由；代价是信任，客户会问怎么知道 token 花得值。他想要的 eval 是二阶的，也就是一封外联邮件到底有没有人回复，同时提到「真金白银才是真 eval」的争论。一年前要查多少 YC 公司在用 Clay 得花很久，他问了 agent，60 秒就拿到了。人名、数字和拼写按转写原样照录，访谈中的说法都属于说话人本人。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=qjPcaZf_plo" target="_blank">https://www.youtube.com/watch?v=qjPcaZf_plo</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-11-30</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Thariq's margin-of-error post leads on likes (6,483) and replies (334) and is second on reposts (209). Amjad Masad's Claude sabotage post leads on reposts (614) and is second on likes (5,794) and replies (258). Peter Yang's software business model post is third on replies (142); Aaron Levie's Situational Awareness reading is third on reposts (40). No post leads all three measures. Across 20 posts the totals are 14,996 likes, 921 reposts and 987 replies; two clear 1,000 likes, none clears 10,000, two clear 100 reposts and three clear 100 replies.</p>
+<p class="">Two threads run through the posts. One is about what models can do: Thariq argues our margin of error for AIs is 100x smaller than for humans, that this is central to the intelligence explosion, and that outcomes will demand far more than today's best CEOs; Aaron Levie reads the Situational Awareness letter and says AI accelerating its own research changes the rate of progress, while Nikunj Kothari turns that letter into a deck with Claude. The other is what agents change in practice: Peter Yang asks how software gets sold when subscriptions stop working, Swyx pushes back on imagegen being a zero to one tool, and Nan Yu describes retreating from a recommendation feed.</p>
+<p class="">The podcast is late but new. Latent Space published How Clay Builds GTM Agents — Jeff Barg, Head of AI at 2026-11-26T22:44:44.000Z (Pacific 2026-11-26 15:44:44), 40h58m44s before the first post, 55h28m59s before the last and 55h43m28s before the snapshot, on a different Pacific day from the first post. Its full title, video ID qjPcaZf_plo, publishedAt timestamp and the pair Jeff Barg and GTM agents return zero hits across the 141 published pages. The word Clay hits one earlier issue (11-13) as tweet wording only, not a podcast dedup. The feed supplies a specific video URL this issue.</p>
+<p class="">Quote structure and coverage: 9 of the 20 posts are quote posts pointing at 9 distinct IDs, all outside the feed, with no self quote and no shared target; the feed gives the text of none of them. All 20 tweet IDs return zero hits against the 141 published pages. The window runs from Pacific 2026-11-28 08:43:28 (Nikunj Kothari) to 23:13:43 (Swyx), a 14h30m15s span closing 0h14m29s before the snapshot; all 20 posts fall on Pacific 11-28. The first post is 12h33m43s after the previous issue's close (Pacific 11-27 20:09:45), the previous snapshot was 24h00m37s earlier, and there is no gap. Pacific 10-29 and 10-30 remain missing from the series.</p>
+<p class="">10 accounts posted: 6 are on the 24 name tracking list (Swyx, Peter Yang, Amjad Masad, Garry Tan, Matt Turck, Nikunj Kothari) and 4 are not (Nan Yu, Thariq, Aaron Levie, Dan Shipper). 7 posts are thin: bare links or one liners, namely the Swyx quote and mention posts, Nan Yu's trillion-dollar quote and ControlPanelFT line, Garry Tan's YC is already this, Dan Shipper's agree, and Nikunj Kothari's Hope you got out today. Their links are kept and no subject is added. The longest post is Aaron Levie's Situational Awareness reading at 1,250 characters. The blogs array is empty again, the same cause as an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">Thariq 的容错空间推文赞数第一 6,483、回复第一 334、转发第二 209。Amjad Masad 的 Claude 蓄意破坏推文转发第一 614、赞数第二 5,794、回复第二 258。Peter Yang 的软件商业模式推文回复第三 142；Aaron Levie 的 Situational Awareness 解读转发第三 40。没有一条推文三项都是第一。20 条合计 14,996 赞、921 转发、987 回复；2 条过千赞、0 条过万，2 条转发过百、3 条回复过百。</p>
+<p class="">推文里有两条线。一条讲模型能做什么：Thariq 说我们对 AI 的容错空间比人类小 100 倍，这是智能爆炸的核心，而结果层面的要求会远超今天最强的 CEO；Aaron Levie 读 Situational Awareness 信，说 AI 加速自身研究会改变进步速率，Nikunj Kothari 则用 Claude 把这封信做成幻灯片。另一条讲 agent 改变了什么：Peter Yang 问订阅失效后软件该怎么卖，Swyx 反驳 imagegen 只是 0 到 1 的工具，Nan Yu 描述自己从推荐信息流退回关注列表。</p>
+<p class="">播客是迟到的一集，但对本系列是新内容。Latent Space 的《How Clay Builds GTM Agents — Jeff Barg, Head of AI》发布于 2026-11-26T22:44:44.000Z（太平洋 11-26 15:44:44），比首条推文早 40 小时 58 分 44 秒、比末条早 55 小时 28 分 59 秒、比快照早 55 小时 43 分 28 秒，和首条不在同一个太平洋日。完整标题、视频 ID qjPcaZf_plo、publishedAt 时间戳，以及 Jeff Barg 与 GTM agents 这一组，对 141 个已发布页面全部零命中。Clay 一词在一个往期页面（11-13）有命中，但只是推文措辞，不是播客判重。本期 feed 给了具体视频地址。</p>
+<p class="">引用结构与覆盖：20 条里 9 条是引用推文，指向 9 个不同 ID，全部在 feed 外，没有自引、没有两条指向同一目标；feed 没给其中任何一条的正文。20 个推文 ID 对 141 个已发布页面零命中。窗口从太平洋 2026-11-28 08:43:28（Nikunj Kothari）到 23:13:43（Swyx），跨度 14 小时 30 分 15 秒，在快照前 0 小时 14 分 29 秒收口；20 条全落在太平洋 11-28。首条距上一期收口（太平洋 11-27 20:09:45）12 小时 33 分 43 秒，上一份快照相隔 24 小时 0 分 37 秒，覆盖没有缺口。太平洋 10-29、10-30 在本系列仍缺失。</p>
+<p class="">有内容的账号 10 个：6 位在 24 位追踪名单内（Swyx、Peter Yang、Amjad Masad、Garry Tan、Matt Turck、Nikunj Kothari），4 位不在（Nan Yu、Thariq、Aaron Levie、Dan Shipper）。7 条属于薄内容：纯链接或一句话，分别是 Swyx 的引用帖和提及帖、Nan Yu 的万亿资本引用帖和 ControlPanelFT 一句话、Garry Tan 的 YC is already this、Dan Shipper 的 agree，以及 Nikunj Kothari 的 Hope you got out today。链接都保留，不补主语。最长一条是 Aaron Levie 的 Situational Awareness 解读，1,250 字符。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">20 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 20 tweet IDs have zero hits across the 141 published digest pages. 9 of the 20 are quote posts pointing at 9 distinct IDs, all outside the feed, with no in feed target, no self quote and no two posts sharing a target. The feed gives the text of none of the quoted posts. All 20 tweet URLs are unique.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The slot is 1 and it is new, not a dedup, though late. Latent Space published How Clay Builds GTM Agents — Jeff Barg, Head of AI at 2026-11-26T22:44:44.000Z (Pacific 2026-11-26 15:44:44), 40h58m44s before the first post, 55h28m59s before the last and 55h43m28s before the snapshot, on a different Pacific day from the first post. The full title, the video ID qjPcaZf_plo, the publishedAt timestamp and the pair Jeff Barg and GTM agents return zero hits across the 141 pages. The word Clay hits one earlier issue (11-13) as tweet wording only, so it is not a dedup anchor. The transcript spells the guest both Jeff Barg and Jeff Bard; the title spelling is kept. The feed supplies the specific video URL https://www.youtube.com/watch?v=qjPcaZf_plo.</p>
+<p style="margin-top:12px"><strong>Blog</strong> The slot is 0 because the blogs array is empty. This zero has the same cause as an empty array rather than a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage and thin posts</strong> Three timestamps: snapshot 2026-11-29T06:28:12.954Z (Pacific 11-28 23:28:12), first post Pacific 11-28 08:43:28 (Nikunj Kothari), last post Pacific 11-28 23:13:43 (Swyx). Window 14h30m15s, closing 0h14m29s before the snapshot; 12h33m43s after the previous issue's close (Pacific 11-27 20:09:45); previous snapshot 24h00m37s earlier. All 20 posts fall on Pacific 11-28. Pacific 10-29 and 10-30 remain missing. 7 of the 20 posts are thin: the Swyx quote and mention posts, Nan Yu's trillion-dollar quote and ControlPanelFT line, Garry Tan's YC is already this, Dan Shipper's agree, and Nikunj Kothari's Hope you got out today. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 20 posts: 14,996 likes, 921 reposts and 987 replies. Thariq's margin-of-error post is first on likes (6,483) and replies (334) and second on reposts (209). Amjad Masad's Claude sabotage post is first on reposts (614) and second on likes and replies (5,794 / 258). Peter Yang's software business model post is third on replies (142); Aaron Levie's Situational Awareness reading is third on reposts (40). No post leads all three measures. Two posts clear 1,000 likes, none clears 10,000; two clear 100 reposts and three clear 100 replies. The longest post is Aaron Levie's at 1,250 characters. Of the 10 accounts, 6 are on the tracked 24 builder list and 4 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the t.co links in the Swyx posts point to, and what the talk he shares is; what the two links in Nan Yu's trillion-dollar quote show and what ControlPanelFT is; what the three links in Amjad Masad's Claude sabotage post and the update from Edwin at Anthropic contain; what the link in Nikunj Kothari's SALP deck post shows; what the links in Garry Tan's YC post and Matt Turck's France post point to, and who the person is; what Dan Shipper's two linked items say; the remaining t.co links in the thin posts; and standing items carried from earlier issues (Day 29 / 3/x, dot and dots, jev, Particle-1, HackerTube, Grok Bot, Legora, the data market figure, Claude Whiteboards, Box interop, interactive connectors, the AIE keynote, MCP tool counts, Opal and the 11-27 book date).</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 20 个推文 ID 对 141 个已发布页面全部零命中。20 条里 9 条是引用推文，指向 9 个不同 ID，全部在 feed 外，没有 feed 内目标、没有自引，也没有两条指向同一目标。feed 没给任何一条被引用推文的正文。20 条推文 URL 全部唯一。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重，但时间上是迟到的一集。Latent Space 的《How Clay Builds GTM Agents — Jeff Barg, Head of AI》发布于 2026-11-26T22:44:44.000Z（太平洋 11-26 15:44:44），比首条推文早 40 小时 58 分 44 秒、比末条早 55 小时 28 分 59 秒、比快照早 55 小时 43 分 28 秒，和首条不在同一个太平洋日。完整标题、视频 ID qjPcaZf_plo、publishedAt 时间戳，以及 Jeff Barg 与 GTM agents 这一组，对 141 个页面全部零命中。Clay 一词在一个往期页面（11-13）命中，但只是推文措辞，不作为判重锚点。转写里嘉宾拼写同时出现 Jeff Barg 和 Jeff Bard，这里保留标题的拼法。feed 给了具体视频地址 https://www.youtube.com/watch?v=qjPcaZf_plo。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-11-29T06:28:12.954Z（太平洋 11-28 23:28:12），首条太平洋 11-28 08:43:28（Nikunj Kothari），末条太平洋 11-28 23:13:43（Swyx）。窗口 14 小时 30 分 15 秒，在快照前 0 小时 14 分 29 秒收口；距上一期收口（太平洋 11-27 20:09:45）12 小时 33 分 43 秒；上一份快照相隔 24 小时 0 分 37 秒。20 条全落在太平洋 11-28。太平洋 10-29、10-30 仍永久缺失。20 条里 7 条属于薄内容：Swyx 的引用帖和提及帖、Nan Yu 的万亿资本引用帖和 ControlPanelFT 一句话、Garry Tan 的 YC is already this、Dan Shipper 的 agree、Nikunj Kothari 的 Hope you got out today。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 20 条合计 14,996 赞、921 转发、987 回复。Thariq 的容错空间推文赞数第一 6,483、回复第一 334、转发第二 209。Amjad Masad 的 Claude 蓄意破坏推文转发第一 614、赞数与回复第二（5,794 / 258）。Peter Yang 的软件商业模式推文回复第三 142；Aaron Levie 的 Situational Awareness 解读转发第三 40。没有一条推文三项都是第一。2 条赞数过千，0 条过万；2 条转发过百，3 条回复过百。最长一条是 Aaron Levie 的 1,250 字符。10 个账号里 6 位在追踪的 24 人名单内、4 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> Swyx 推文里的 t.co 链接指向什么、他分享的那场谈话是什么；Nan Yu 万亿资本引用帖里的两条链接展示了什么、ControlPanelFT 是什么；Amjad Masad 那条 Claude 蓄意破坏推文的三条链接和 Edwin 的更新内容是什么；Nikunj Kothari 的 SALP 幻灯片推文里的链接展示了什么；Garry Tan 的 YC 帖和 Matt Turck 的法国帖里的链接指向什么、说的是谁；Dan Shipper 两条被链接内容讲了什么；薄内容推文里其余的 t.co 链接；以及往期长期项（Day 29 / 3/x、dot 与 dots、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数、Opal 和 11-27 新书日期）。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->

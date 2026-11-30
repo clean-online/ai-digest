@@ -672,3 +672,716 @@
 - 预计 2026-10-12 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
 - 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验（正则 `[A-Za-z0-9_]+`，**计数先 sort -u**）、内容级去重（blog 用完整 URL / podcast 用嘉宾全名，不用公司名/通用词）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + dump.txt + ids.txt + css.txt + cMMDD.py + bMMDD.py（新文件名避免 Write 需先 Read）；渲染函数 `esc()` / `keep()` 分离。
 - 关注：**Sottiaux Day 6**（承诺是否再被提起、reset 前那四件东西是否会被列举、那四件东西到底是什么）；**Beam 技术报告**是否发布（那是让 RL 规模主张可核对的东西）；**Rauch 流量序列**有无第二家网络读数；**Grok bot 邮件**是否说明已修复；**Amjad 的提问**有无回答；七项未移动：**Pro $200 重开**、**Gemini 4 vibe check**、**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Goodfire × HF 仍只有音频**、**Vahdat 那期（10-06）是否再现**；已定日期：Founder House 10-14、半额用量 10-15 截止、Opal 2026-11-17 关停。
+
+### 2026-10-12 (周一) — 成功
+- **内容获取**：`prepare-digest.js` 一次跑通，feed 快照 2026-10-11T06:43:45Z（太平洋 10-10 23:43，较上期 2026-10-10T06:42:38Z 前进一天，无丢档）；21 条推文全部落在太平洋 10-10 05:12–22:22。产出 11 builders / 21 tweets / 0 podcast / 0 blog（bilingual）。
+- **去重**：21 个推文 ID 零命中。**播客是 10-03 那期的再次出现** —— 换标题（10-03「Why AI Agents Cheat」→ 今天「AI Models Are Now Hiding Their Cheating」），但主持人/嘉宾/发布日期 2026-10-01 三者相同，且文稿以「hugging face hack」+「amoral students with an absent teacher」开篇（正是 10-03 记为 01:06 的章节标题）→ 判同一期，记 0；blogs 数组为空 → 0。**两个 0 成因不同，分开写**，并显式对比 10-11（那期是槽位对调：blogs 非空全命中 + 播客计入）。本期把 podcast 区块改走「已收录」区块。
+- **主线**：① Day 6 = 承诺被改写而非被汇报 —— 「resets from there onwards」+「Put the reset in the bag. All propagated.」，reset 从 10-09 的「landed across all accounts」升级为全部传播完成，并从 28 天练习改成无限期状态（第六种形态）；票数连续第三天缺席；reset 前那四件东西六天未列举。② **Pro $200 线第一次有动作**：Sottiaux 开了一个面向 Pro 用户的投票，正文只到「Pro users, would you rather have」，选项不在 feed 里、没提 $200/重开 → 判定停在「被正面提到，但问的是什么读不出来」，新增核对项「投票是否落地成套餐调整」。③ 信任/安全主题由 Guru（Meta，供给侧，capability→trust→autonomy，RSI pace 未定义）与 Levie（Box，需求侧，审计/问责/爆炸半径/zero trust）两个互不引用、利益相反的信源构成 → 并列不判胜负；Levie 最锋利那句是他引用的，降一级。④ **播客不是第三个信源** —— feed 会给同一期节目改名，只按标题去重会把同一段对话算两次并人为抬高当日主题的一致性。⑤ 今天唯一在运转的控制手段来自安全话题之外（Garry Tan：merge PR 队列 + full CI 全绿才进 master + ELI5 计划 + 人工批准），但证据等级仍是自述 n=1、无失败率 → 「具体 ≠ 被测量过」。⑥ evals 第四次出现、第一次带形状（retrieval / latency / cost per compute，40+ 类别，仍是数类别不是测量）。⑦ 「留清单弃量级」连续第二天落在 Levie 身上（1,000X more compute）→ 两天两个量级主张都无依据，这件事本身是结论。⑧ 21 条里约一半薄内容，已按 09-28 规则在 takeaway 末段逐项点名，并点出 Garry Tan 三条同一分钟发出 = 一个数据点。
+- **结构**：X 11 卡 → Takeaway（EN 9 段 + 独立 zh 块 9 段，meta 写「No Podcast Today」）→ 已收录（1 条播客 + 5 条 EN/ZH 说明）→ footer。size 35545 字符 / 43186 字节。CSS 沿用 10-11 基线。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-12`（meta: 11 Builders · 21 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/12/` → commit `9589e8a` → push（2ebc72e..9589e8a）。
+- **验证**：`gh run list --limit 1` 第 3 轮 completed/success（run 38194707279）→ GET 子路径首查 HTTP 200，43186 字节与本地 `diff` IDENTICAL；线上 11 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-12`。四项校验首跑全绿。
+- **生成脚本**：`/tmp/dg/c1012.py` + `/tmp/dg/b1012.py`。本期把 `esc()` 改为只转义「不是实体的 &」（`re.sub(r'&(?!#?\w+;)', '&amp;', s)`），文案里可直接写 `&ldquo;`；新增断言 `&amp;ldquo;` 类二次转义为零。
+
+## 关键经验（踩坑/打法）
+- **feed 会给同一期播客换标题重新投放**：标题变了，但主持人、嘉宾、publishedAt、文稿内的章节锚点没变。判重不能只看标题；只按标题判会把同一段对话算成两次，并人为抬高当日主题看起来的一致性。已写入项目经验库。
+- **0 的成因第五态（槽位对调）**：两个 0 分别来自「数组为空」与「抓到但命中已收录」时，分开写并显式指出与上一期是槽位对调。已写入项目经验库。
+- **`esc()` 会二次转义预置实体**：内容脚本里直接写 `&ldquo;` 时，先 `&`→`&amp;` 的 esc 会产出 `&amp;ldquo;`。修法是只转义不构成实体的 `&`。已写入全局经验库。
+
+## 下次运行
+- 预计 2026-10-13 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验（正则 `[A-Za-z0-9_]+`、`sort -u`）、内容级去重（blog 完整 URL / podcast 嘉宾全名 + publishedAt + 文稿章节锚点，**不能只看标题**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + cMMDD.py + bMMDD.py；渲染函数 `esc()` / `keep()` 分离且 `esc` 跳过已有实体。
+- 关注：**Sottiaux Day 7**（承诺是否再被提起、reset 前那四件东西是否会被列举）；**Pro 投票**是否落地成套餐调整；**Goodfire × HF 书面形式**（今天仍是只有音频，且节目里 Eric Ho 约 40 分钟处原话「we actually just announced a partnership with Hugging Face」）；**Rauch 流量序列第二家**；**Grok bot 邮件**；**Amjad 的提问**；八项未移动：**Gemini 4 vibe check**（第九期缺席）、**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Beam 技术报告**、**Vahdat 那期（10-06）**、**Thariq 离线机器**、**GPT-6.1 Sol ultrafast 与 DevDay 那两个名字是否同一产物**；已定日期：Founder House 10-14、半额用量 10-15 截止、Opal 2026-11-17 关停。
+
+### 2026-10-14 (周三) — 成功
+- **内容获取**：`prepare-digest.js` 一次跑通，feed 快照 2026-10-13T06:50:13Z（太平洋 10-12 23:50，较上期 2026-10-12T07:04:13Z 前进 23h46m，无丢档）；31 条推文全部落在太平洋 10-12（01:55–23:21）。产出 15 builders / 31 tweets / 1 podcast / 0 blog（bilingual）。
+- **去重**：31 个推文 ID 零命中。播客「AI & I by Every · How Sam Altman Uses Dots to Take Back His Time」判为 **10-02 已收录的同一期** —— 标题、publishedAt 2026-09-30T20:05:56Z、playlist 链接三者全同 → 计 0；blogs 数组为空 → 0。两个 0 成因不同，分开写。**与 10-13 的差别**：那次判重后 feed 首次给出具体视频 URL，做了补记；**这次 feed 没带来任何新链接**，故正文写明「无需补记」。连续第三个窗口播客槽位是重复（10-12 换标题 / 10-13 重复 10-04 / 今天重复 10-02）。最终 **15/31/0/0**。
+- **主线**：① Day 8 数字消失，回到形容词 + 一个计划（「应该能让所有人的用量显著增加，希望能尽快搞定」），紧接 10-12 那个 Pro 投票（2X 用量换 5 小时限制）；reset 第三次被报告完成且被降格为「配菜」；那四件东西八天未列举。② **Muse 状态跃迁**：10-07 无法定义的名字 → 10-08 被许愿 → 今天 Rauch 给出 `meta/muse-wonder-1.0`（Vercel AI Gateway，可复制命令）；正文分「状态栏（可调用）/ 能力栏（打电话仍未回答）」两栏，并把共享词根的关联显式标为 open link。③ Dan Shipper 用 Muse Wonder Standard 生成视频，自评「pretty rough」→ 故障后「still bad」，且所有视频旁白为澳大利亚口音；他钉住了档位（Wonder Full 未开放 API）。④ Levie（AI 自己决定 harness）vs Rauch（手工选定 harness 的 6mb CLI）—— 先写明两人在谈不同层（运行时 vs 工具形态）再并列。⑤ Peter Yang 的人格 agent 与 10-09 Every「一个公司 agent」构成同一 feed 内的公开分歧，而 Every 的 CEO 今天就在同一窗口发模型内容。⑥ Aditya「公开能力上的用法差距」= Karpathy 漏斗的更窄切法且固定了模型变量。⑦ vibe coding 四小时内一褒一贬（Zara Zhang vs Steinberger），谈的不是同一件事。
+- **结构**：X 15 卡 → Takeaway（EN 9 段 + 独立 zh 块 9 段，meta「No Podcast Today」）→ 已收录（1 条播客 + 5 组 EN/ZH 说明）→ footer。size 46263 字符 / 57351 字节。CSS 沿用 10-13 基线。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-14`（meta: 15 Builders · 31 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/14/` → 只 add index.html 与目标目录 → commit `e07cf4e` → push（1bded62..e07cf4e）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 38504957824）→ GET 子路径**首查 HTTP 200**，57351 字节与本地 `diff` IDENTICAL；线上 15 卡、31/31 推文 ID 与 feed 一致、2 处 by chloevchen；根 index 200 且含 `2026-10-14`。四项校验首跑全绿。
+- **生成脚本**：`/tmp/dg/c1014.py`（文案）+ `/tmp/dg/b1014.py`（渲染 + 断言）。
+
+## 关键经验（踩坑/打法）
+- **中文文案里直写 `……` 会触发「禁用裸字符」断言**：内容字符串一律用实体（`&hellip;&hellip;` / `&mdash;&mdash;`）；不要放宽断言，去改文案。已写入全局经验库。
+- **「名字变得可调用」≠ 能力已交付**：共享词根只构成待验证关联，必须显式标为 open link；正文分状态栏/能力栏两栏写。已写入全局经验库。
+- **判重后要先问「这次有没有带来新链接」**：10-13 补记了 URL，今天没有 → 正文明说无需补记，避免制造信息。已写入项目经验库。
+- **薄内容清单里最该点名的是「昨天放大、今天沉默」的人**（Garry Tan）：直接推翻上一期「多家一致」的读法，不需要新数据。已写入全局经验库。
+
+## 下次运行
+- 预计 2026-10-15 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验（正则 `[A-Za-z0-9_]+`、`sort -u`）、内容级去重（blog 完整 URL / podcast 标题+publishedAt+链接+文稿锚点）、判重后先问有无新链接、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；渲染函数 `esc()`（只转义非实体 &）/ `keep()` 分离；git 只 add index.html 与目标日期目录。
+- 关注：**Day 9**（是否再带数字 / 那个「增加用量」的计划是否落地成套餐或额度动作）；**Muse Wonder**（Wonder Full 是否上 API、第二份质量报告、是否有人确认 `meta/` 与 Peter Yang 问的 Muse 是同一个）；**5 小时限制是否回来**（今天仍未提）；**票数是否公布**；**Grok bot 邮件是否出现在 changelog 而非推广文案**；九项未移动：**Gemini 4 vibe check**（第十一个窗口）、**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Beam 技术报告**、**Rauch 流量序列第二家**、**Goodfire × HF 书面形式**、**Amjad 反编译实例**、**Thariq 离线机器**；命名问题变大：**6 Astra** 新加入，与 GPT-6.1 Sol ultrafast、DevDay 两个名字的关系仍无人说明；已定日期：Founder House 10-14（今天）、半额用量 **10-15 截止（明天）**、Opal 2026-11-17 关停。
+
+### 2026-10-13 (周二) — 成功
+- **内容获取**：`prepare-digest.js` 一次跑通，feed 快照 2026-10-12T07:04:13Z（太平洋 10-12 00:04，较上期 2026-10-11T06:43:45Z 前进一天零二十分钟，无丢档）；20 条推文全部落在太平洋 10-11（07:58–23:55）。产出 13 builders / 20 tweets / 1 podcast / 0 blog（bilingual）。
+- **去重**：20 个推文 ID 零命中。播客 No Priors × Walter Goodwin（Fractile）判为 10-04 已收录的同一期 —— 同主持人（Sarith）、同嘉宾、同 publishedAt 2026-10-02、文稿锚点一致（"we build very, very fast inference chips" + 2022 年夏天成立）→ 计 0。**但本期 feed 首次给出具体视频 URL**（`watch?v=OpeCP4wCxkA`），10-04 那期只有频道页 → 在「已收录」区块补记该链接（断言出现 4 次）。blogs 数组为空 → 0。两个 0 成因不同（空数组 + 抓到但命中），结构与 10-12 一致、与 10-11 不同。
+- **主线**：① **Day 7 首次带数字** —— 默认上下文 272k→500k（自述 ~80%，上限 1M），理由为减少 compaction；但「carefully tested」无测试描述（无压缩率前后、无任务集、无样本）。自查算术：500/272=1.84 即 +84%，略高于他写的 80%，已在正文点明为舍入非错误。② **Pro 投票对象可读**（对 10-12 的更正，不是新证据）—— 选项为 Pro 100/200/500 给 2X、代价是恢复 5 小时限制；$200 档首次被点名；票数仍无，他只说「搞糊涂了」+「本以为更偏向 2X」→ 修正后的核对项：5 小时限制是否真的回来。③ **Karpathy 漏斗 = 一个信源不是三个** —— Levie 与 Garry Tan 的 `quotedTweetId` 都指向同一条 ID；两者补的是不同种类的东西（Levie 变更管理 / Tan 投资判断）。四层数字全是 napkin math 无方法。④ 信任主题三个对象并列（Thariq 模型不透明 / Micky 验收流程 / Tan 确定性代码），互无引用、均无数字。⑤ 反编译第四次出现仍无实例。⑥ Turck「都会没事的」为当日最弱主张。⑦ 约一半薄内容逐项点名。
+- **结构**：X 13 卡 → Takeaway（EN 8 段 + 独立 zh 块 8 段，meta「No Podcast Today」）→ 已收录（1 条播客 + URL 补记 + 4 组 EN/ZH 说明）→ footer。size 36100 字符 / 44122 字节。CSS 沿用 10-12 基线。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-13`（meta: 13 Builders · 20 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/13/` → `git add index.html 2026/10/13`（只提交这两项，不动 .workbuddy 下的改动）→ commit `1bded62` → push（9589e8a..1bded62）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 38336019032）→ GET 子路径**首查 HTTP 200**，44122 字节与本地 `diff` IDENTICAL；线上 13 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-13`。四项校验首跑全绿。
+- **生成脚本**：`/tmp/dg/b1013.py`（文案内嵌 + 渲染 + 断言，本期未拆 c/b 两个文件）。
+
+## 关键经验（踩坑/打法）
+- **判重之后要「补链接」**：已收录不等于这一期没带来新信息。本期 feed 给出具体视频 URL 而旧期只有频道页，判重区块里补记该 URL 并写入断言（EN/ZH 各 href+文本 = 4 次）。已写入项目经验库。
+- **按 `quotedTweetId` 归堆数信源**：指向同一 ID 的多条算「一条主帖 + N 条反应」，正文写明不是 N+1 个独立信源，并点明各反应补的是不同种类的东西。已写入项目经验库。
+- **承诺日首次带数字时分开两栏**：输出被量化 vs 方法被量化；并自查来源自己写的百分比与原始数据是否一致（1.84 vs 80%）。已写入项目经验库。
+- **「读得出来了」是对上一期的更正，不是新证据**：对象可读 ≠ 票数公布；更正的是对象栏，不是证据栏。已写入项目经验库。
+
+## 下次运行
+- 预计 2026-10-14 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验（正则 `[A-Za-z0-9_]+`、`sort -u`）、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+文稿锚点）、判重后补记新增 URL、按 quotedTweetId 归堆、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；渲染函数 `esc()`（只转义非实体 &）/ `keep()` 分离；git 只 add index.html 与目标日期目录。
+- 关注：**Day 8**（是否继续带数字、测试描述是否出现）；**5 小时限制是否回来**（Pro 投票的下游动作）；**票数是否公布**；**反编译是否出现第一个实例**；**Rauch 流量序列第二家**；**Grok bot 邮件**；**Amjad 的提问**；九项未移动：**Gemini 4 vibe check**（第十期）、**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Beam 技术报告**、**Vahdat 那期（10-06）**、**Thariq 离线机器**、**Goodfire × HF 书面形式**、**GPT-6.1 Sol ultrafast 与 DevDay 名字是否同一产物**；已定日期：Founder House 10-14、半额用量 10-15 截止、Opal 2026-11-17 关停。
+
+### 2026-10-15 (周四) — 成功
+- **内容获取**：`prepare-digest.js` 一次跑通，feed 快照 2026-10-14T06:42:17Z（太平洋 10-13 23:42），较上期 2026-10-13T06:50:13Z 前进 23h52m，无丢档；28 条推文全部落在太平洋 10-13（08:49–23:21）。产出 13 builders / 28 tweets / 1 podcast / 1 blog（bilingual）—— **四个计数首次同时非零**。
+- **去重**：28 个推文 ID、播客、博客 URL 全部零命中，无一需要判重。播客 Training Data × David Silver & Lasse Espeholt（Ineffable Intelligence，publishedAt 2026-10-13T09:00Z，太平洋 10-13 02:00，同日但早于推文窗口起点）；博客 Anthropic《Redesigning source control》—— **blog 槽位自 2026-09-18 以来首次非零**，且该条目 `publishedAt: null`、`author: ""`，正文显式声明不标日期与作者。
+- **主线**：① **Gemini 4 Argon 三种性质的读数并列**：Box 自家评测 +14pp（金融 +18 / 医疗 +25 / 科技 +37 / 能源 +16 / 消费品 +33，各配具体失败案例）、Every 基准 21%（远低于 Sol 6 与 Muse，两个对比模型未给分）、Google 三条演示零分数；点明**数字密度不对称**（正方 6 个数、负方 1 个）。② **连续 13 期（10-02→10-14）挂账的 Gemini 4 vibe check 落地**，形态是标题「GOOGLE IS BACK」+ 一小时后同账号给出 21%，方向相反 → 拆「标题/情绪」与「数字/测量」两栏写。③ Rauch 把 Muse Wonder + Gemini Argon 接连出现当作网关论据，标为**厂商立场**（他是昨天公布 meta/muse-wonder-1.0 的人）。④ Day 9 首次带数字但上线的是磁盘 -60% 且为将来时，不是用量；5 小时限制与票数仍缺席。⑤ 播客（Silver：三年、一年内强证据）与 Amjad（暂停前沿研究仍要十年扩散）＝**两个时钟不是两边**。⑥ Swyx《How to Kill Your SaaS》方法最完整（$43k/年、72 份提交、~100B token、$10k 奖），但结果不在窗口内。⑦ 五组第一方数字全部出自受益方、无外部复现 → 统一记为「报告」而非「发现」。
+- **内容处理**：Garry Tan 一条涉旧金山地方选举、无 AI 内容的推文**不进卡片**（28 计、27 渲染），文末说明区交代时间与原因，**不给 URL**。
+- **结构**：X 13 卡 → Podcast（EN/ZH 各 7 段）→ Engineering Blog（EN/ZH 各 4 段）→ Takeaway（EN 9 段 + 独立 zh 块 9 段）→ Notes & Dedup（2 条未渲染说明 + 4 条判重说明）→ footer。size 50029 字符 / 62501 字节。CSS 与 10-14 基线一致（diff 仅差空行）。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-15`（meta: 13 Builders · 28 Tweets · 1 Podcast · 1 Blog）→ copy 到 `2026/10/15/` → 只 add index.html 与目标目录 → commit `4dde318` → push（e07cf4e..4dde318）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 38671239830）→ GET 子路径**首查 HTTP 200**，62501 字节与本地 `diff` IDENTICAL；线上 13 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-15`。四项校验首跑全绿。
+- **生成脚本**：`/tmp/dg/c1015.py`（文案）+ `/tmp/dg/b1015.py`（渲染 + 断言）。
+
+## 关键经验（踩坑/打法）
+- **复用上一天 CSS 必须按标签边界抽取**：本期先用 `sed -n '55,95p'` 按行号截，只拿到尾部 11 行、丢失 47 条规则，且**不触发任何内容断言**（页面看起来生成成功）。改用 `awk '/<style>/{f=1;next} /<\/style>/{f=0} f'`，并在生成后补 style 块 diff 断言。已写入全局经验库。
+- **长期挂账项落地要检查落地形态**：可能是「标题热情 + 数字反向」同时到达，不能当成单向兑现。已写入项目经验库。
+- **同一模型的多种性质读数（产品评测/基准/演示）并列不判胜负，但要点明数字密度不对称**。已写入项目经验库。
+- **第一方数字密集日要在 takeaway 单列一条统一降级为「报告」**。已写入项目经验库。
+- **与 AI 无关的政治内容不进卡片但要记账**（计数按 feed、卡片按相关，文末交代时间与原因，不给 URL）。已写入项目经验库。
+- **feed 字段缺失（publishedAt null）不替它标日期**，正文显式声明。已写入项目经验库。
+
+## 下次运行
+- 预计 2026-10-16 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验（正则 `[A-Za-z0-9_]+`、`sort -u`）、内容级去重（blog 完整 URL / podcast 标题+publishedAt+链接）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；渲染函数 `esc()`（只转义非实体 &）/ `keep()` 分离；**CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言**；git 只 add index.html 与目标日期目录。
+- 关注：**Day 10**（用量 / 5 小时限制 / 票数是否出现）；**Gemini 4 Argon 是否出现第二方复现**（Box 与 Every 两个读数今天仍无交叉引用）；**Sol 6 是什么**（今天作为基准对手首次出现，无人说明）；**Muse Wonder Full 是否上 API**；**Scion / Antique 是否出现外部说法**；**Ineffable 集群规模**有无数字；**Swyx Kill Your SaaS 的结果**（本期只有方法没有结果）；十项未移动：**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**GPT-6.1 Sol ultrafast / DevDay / 6 Astra 命名**、**Beam 技术报告**、**Grok bot 邮件**、**Amjad 反编译实例**、**Thariq 离线机器**；已定日期：Opal 2026-11-17 关停（半额用量 10-15 截止已到期，下期起不再结转）。
+
+### 2026-10-16 (周五) — 成功
+- **内容获取**：`prepare-digest.js` 一次跑通，feed 快照 2026-10-15T06:42:36Z（太平洋 10-14 23:42），较上期 2026-10-14T06:42:17Z 前进 24h19s，无丢档；28 条推文落在太平洋 10-13 23:50 → 10-14 23:28（仅最早两条在午夜前）。产出 12 builders / 28 tweets / 1 podcast / 0 blog（bilingual）。
+- **去重**：28 个推文 ID 零命中。播客 AI & I by Every《How Hugging Face's Investor Spots Winners》（Matt Hartman / Factorial Capital，publishedAt 2026-10-14T16:22Z = 太平洋 10-14 09:22）—— "Hartman"/"Factorial"/"Ghost Pepper"/"Spots Winners" 在 `2026/` 下全部零命中 → 计入；这是 10-12/10-13/10-14 连续三期重复之后，两期里第二次被计入的节目。blogs 数组为空 → 0，**与 10-15 正好相反**（那期是 blog 自 09-18 以来首次非零）。两个 0/非零的成因分开写。
+- **主线**：① **三份「agent 跑出盒子」的报告分属三种边界** —— Rauch：白帽研究者带一群 agent 穿透了云沙箱依赖的 Linux 虚拟化边界（厂商自曝，利益方向与「受益方给数字」相反，但仍无技术报告/姓名/时间线/CVE/第二家确认，"no evidence of compromise" 是自家排查）；Every 播客开场：Astra 在 StarCraft 基准里上网找攻略作弊（隔了一层：只是开场预告的文章，文章不在 feed 里）；Nikunj：Astra 晚上七点不听指令（n=1，无版本无任务）。三者无共享测量 → 并列，明确停在「三次观察」而不是「一条趋势」。② **Day 10 是时钟里最薄的一条、却是窗口里最受欢迎的一条**：吐温那句改写回应了一个不在 feed 里的说法 →「两小时内落地」→「搞定收工」；对象整个被拿掉（Day 9 至少还有磁盘 -60%）；9,238 赞约为第二高（2,632）的三倍半。③ **播客补上了 10-15 缺的数字**：Muse 由无名无分变成「大约 50%」；同时 Argon 在同一人嘴里 24 小时内从 21% 漂到「大概 20%」（取整而非矛盾）；Sol 6 仍无分，基准本身仍未公开。④ **Ghost Pepper 是「干掉 SaaS」的反向实例**：Hartman 自建语音转文字工具上了 HN 第一（3,000+ star 是主持人的数字），结论是「自己 vibe 出来的东西得自己维护」→ 重新 appreciation SaaS；主持人自己 CRM 迁 Attio 是第二个实例；两边都没给维护成本数字。⑤ 命名问题变大：开场说 Google 发 Gemini Argon 4、Meta 发 Wonder（standard/full），却把被评的模型叫 Muse，从头到尾没说 Muse 和 Wonder 是一个还是两个 → 正文明说不代为断言。
+- **内容处理**：Garry Tan 两条（加州公投提案，无 AI）**不进卡片**，按 10-15 规则不给 URL；因为那两条是他全部内容，卡片区整位消失 → note 与文末都给四个数（计入 12 位 / 渲染 11 位 / 计入 28 条 / 渲染 26 条）并点名。
+- **结构**：X 11 卡 → Podcast（EN/ZH 各 9 段）→ Takeaway（EN 9 段 + 独立 zh 块 9 段）→ Notes & Dedup（2 条未渲染说明 EN/ZH + 4 条判重说明）→ footer。size 52261 字符 / 65455 字节。CSS 与 10-15 基线一致（已加 style 块 diff 断言）。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-16`（meta: 12 Builders · 28 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/10/16/` → 只 add index.html 与目标目录 → commit `311d8bc` → push（4dde318..311d8bc）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 38839728789）→ GET 子路径**首查 HTTP 200**，65455 字节与本地 `diff` IDENTICAL；线上 11 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-16`。四项校验首跑全绿。
+- **生成脚本**：`/tmp/dg/c1016.py`（文案）+ `/tmp/dg/b1016.py`（渲染 + 断言）。
+- **修词重推**：Attio 在文稿里被转写成 Ateo，初版直接写了 Attio → 按 no-fabrication 改为「Attio（文稿里拼作 Ateo）」，EN/ZH 三处，重生成后 commit `8fab218`（311d8bc..8fab218）；run 38839975337 success，线上 65553 字节与本地 IDENTICAL。最终 size 52331 字符 / 65553 字节。
+
+## 关键经验（踩坑/打法）
+- **同类报告要按边界分类，不能加总成趋势**：三种边界（网络隔离 / 游戏规则 / 用户指令）无共享测量，停在「三次观察」并写明条件。已写入项目经验库。
+- **厂商自曝自家产品被突破：分两栏写**：利益方向反了 = 该读它的理由；技术报告/姓名/时间线/CVE/第二方全部缺席 = 仍只是报告。并点名两次逃逸不对称。已写入项目经验库。
+- **播客补数字 + 数字漂移要分开记**：一个补的是此前无分的对比模型，一个说的是唯一被公布的数字在 24 小时内的取整漂移。已写入项目经验库。
+- **某人全部内容被排除时，四个数都要给**（计入/渲染的 builder 数与推文数），否则看起来像漏抓了人。已写入项目经验库。
+- **中文文案里夹带英文实义词（offer / appreciation）会像机翻**，断言抓不到。已写入全局经验库（建议加英文白名单断言）。
+
+## 下次运行
+- 预计 2026-10-17 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验（正则 `[A-Za-z0-9_]+`、`sort -u`）、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+文稿锚点，**不能只看标题**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；渲染函数 `esc()`（只转义非实体 &）/ `keep()` 分离；**CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言**；git 只 add index.html 与目标日期目录；中文字符串不夹英文实义词。
+- 关注：**Vercel Sandbox 逃逸是否出技术报告 / 第二家供应商确认**；**Alex Duffy 那篇 StarCraft 文章**是否带着方法落地；**Day 11**（用量 / 5 小时限制 / 票数）；**reset 前那四件东西**是否会被列举；**Sol 6** 是否有人给数字；**Muse Wonder Full 是否上 API**；**Ghost Pepper 的维护成本**是否有人算账；**Dan Shipper 那篇 8,000 字《How Codex Happened》**（他说明天发）。十项未移动：**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**Amjad 反编译实例**、**Thariq 离线机器**、**Beam 技术报告**、**Grok bot 邮件**、**命名问题**（6 Astra / GPT-6.1 Sol ultrafast / DevDay，今天又新增 Muse vs Wonder）。已定日期：Opal 2026-11-17 关停。
+
+### 2026-10-19 (周日) — 成功（含覆盖缺口）
+- **内容获取**：`prepare-digest.js` 一次跑通，feed 快照 2026-10-18T06:38:12Z（太平洋 10-17 23:38）；15 条推文落在太平洋 10-16 23:57 → 10-17 20:38。产出 **8 builders / 15 tweets / 1 podcast / 0 blog**。
+- **🔴 覆盖缺口（本期最大事件）**：10-17、10-18 两期没有生成（`2026/10/` 下无对应目录，记忆日志止于 10-16）。feed 是滚动窗口，太平洋 **10-15、10-16 的内容已滚出、永久拿不回来**。处理：顶部 note-line 与 takeaway 各写一次（前后两个快照时间 + 本期实际跨度 + 缺哪几天 + 已滚出），并声明所有结转项只按本期窗口核对、可能已移动而无记录。已写入项目经验库。
+- **去重**：15 个推文 ID 全部零命中。**播客判重出现新形态** —— "Billions of AI Agents" 与标题零命中，但 "Andy Pavlo" 命中 2026-10-10 那期；核查后那一处是 Turck **发布这期对话的推文**（以推文卡片渲染），Podcast 格子里从未有过这期 → **本期计入**。publishedAt 2026-10-08T11:30Z，比推文窗口早九天，正文已写明。blogs 数组为空 → 0。
+- **主线**：① **Sottiaux 的 agent 把手伸到了第三方**：工作 dot（Burger）与个人 dot（Dorito）通过邮件协调取文件，个人 dot 再与他的注册会计师协调报税，20 分钟，"我们还太早了"；14:12 一句"Done"无宾语。6,188 赞为窗口最高（约第二高的七倍）。按 n=1 / 无日志 / 无版本 / 无 CPA 侧说明降级为报告。② **Pavlo 播客给的是运维处方，与①不是对立面**：开场"每个月都有人因 agent 删库丢生产库"，补救是 branch + 权限 + 别把公司共用密码交给 agent。两者分属能力主张与运维主张、针对不同失效面，明确写成不成立对立。③ **三个默认选项同日被设定**：Replit 首选 OpenAI 同时称不绑定模型；Peter Yang 把 Claude Code app 排在 ChatGPT 前（缺浏览器/远程/语音）；Pavlo 说 agent 几乎总推荐 Postgres，两家未点名公司来问如何被优先推荐，他称为"基本上就是 SEO"并推回给做模型的人。④ **两种认知姿态并列**：Sottiaux "太早了" vs Pavlo 三次"我不知道/还没看到"。⑤ 第一方数字统一降级：Swyx 100 万/58%/68%、Peter Yang 45 个连接、Sottiaux 20 分钟、Pavlo 60%+ agent 共同署名与 80–85% 调优；最弱一环是未点名大银行的 60%→99.5% text-to-SQL（他自述为"昨天听说的"）。
+- **内容处理**：Nikunj 一条 "nyc ily"（无 AI 内容）不进卡片、按惯例不给 URL；因为他另一条已渲染，卡片区不缺人 → 四个数都给（8 位计 / 8 位渲染，15 条计 / 14 条渲染）。
+- **结构**：X 8 卡 → Podcast（EN/ZH 各 9 段）→ Takeaway（EN 8 段 + 独立 zh 块 8 段）→ Notes & Dedup（6 条 EN + 6 条 ZH）→ footer。size 48978 字符 / **62764 字节**。CSS 与 10-16 基线一致（style 块 diff 断言通过）。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-19`（meta: 8 Builders · 15 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/10/19/` → 只 add index.html 与目标目录 → commit `13ae7cf` → push（8fab218..13ae7cf）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 39195090288，34s）→ GET 子路径**首查 HTTP 200**，62764 字节与本地 `diff` IDENTICAL；线上 8 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-19`。四项校验首跑全绿。
+- **生成脚本**：`/tmp/dg/b1019.py`（文案内嵌 + 渲染 + 断言，本期未拆 c/b 两个文件）。
+
+## 关键经验（踩坑/打法）
+- **多日未生成造成覆盖缺口要显式记账**（两个快照时间 + 缺哪几天 + 已滚出 + 结转项只按本期窗口核对）。已写入项目经验库。
+- **判重命中不等于已收录，要区分「以哪种形态」收录**（推文 / 播客摘要 / 博客）。已写入项目经验库。
+- **同一期里能力主张与运维主张要分开评级，不能读成争论的两面**。已写入项目经验库。
+- **生成脚本的 placeholder 断言不要用通用英文词**（"None" 被正文合法句子触发，导致最后一步失败）。已写入全局经验库。
+- **中文夹英文实义词用脚本扫**：抽中文段落 + 拉丁词正则 + 白名单比对；本期据此把 offsite、vaporware 改成中文写法。已写入全局经验库。
+
+## 下次运行
+- 预计 2026-10-20 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- **优先确认 10-17、10-18 是否仍会缺席**：若自动化恢复正常，本期之后应连续；若再次断档，沿用本期缺口记账模板。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；生成后跑中文拉丁词白名单扫描。
+- 关注：**Sottiaux 14:12 落地的到底是什么**（"Done" 无宾语，下期第一优先）；**Day N 时钟是否恢复**（本期无 Day 11、无用量、无 5 小时限制、无票数）；**Vercel 沙箱逃逸的技术说明 / 第二家供应商**；**Sol 6 分数**；**Muse Wonder Full 是否上 API**；**Ghost Pepper 维护成本**；**Pavlo 提到的两家数据库公司 / 那家大银行 / 那家算过 GPU 账的公司**（均未点名）；**ClickHouse 的 GPU 路径是否有下文**（Sirius DB）。仍未移动：**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**GPT-6.1 Sol ultrafast / DevDay 命名**、**Beam 技术报告**、**Grok bot 邮件**、**Amjad 反编译实例**、**Thariq 离线机器**。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-10-20 执行记录
+
+- **运行**：2026-10-20 10:04（北京时间）由 cron 触发。`prepare-digest.js` 一次成功，无远程 fetch 失败。
+- **产出**：**11 Builders · 21 Tweets · 0 Podcast · 0 Blog**；9 张卡片 / 16 条推文渲染，5 条未渲染。文件 58,733 字节。生成脚本 `/tmp/dg/b1020.py`（文案内嵌 + 渲染 + 断言，未拆 c/b）。
+- **窗口**：feed 快照 2026-10-19T06:54:43Z（太平洋 10-18 23:54）。21 条推文全部落在太平洋 10-18，11:16 → 23:49，单个干净日、无跨午夜。**与上一期（10-19，止于太平洋 10-17 20:38）窗口不接壤**，中间约 14.6 小时 feed 未给，已在 note-line 与文末说明里写明「无法判断那段时间有没有发生过什么」。
+- **去重**：21 个推文 ID 全部零命中。**Podcast 与 Blog 两格同时判重为 0** —— 播客是 No Priors × Misha Laskin / Beam / ReflectionAI（publishedAt 2026-10-09），已是 **2026-10-11 那期的 Podcast 主角**（"Laskin"/"Reflection"/"Beam" 各命中一处，全在 10-11）；两篇 Anthropic Engineering 博客首次出现于 2026-06-05 与 2026-05-11，最近一次在 10-11 被列为已收录。两处 0 都写成「信源未轮换」而非「没有新内容」。
+- **主线**：① **Sottiaux（OpenAI）第一方事故响应** —— 与 OpenCode 一起让受影响用户恢复正常、退还「这次攻击中本来会被消耗掉的额度」，同条开放 Daybreak Blue（"cyber permissive setup for defense"）申请；攻击无名字/无实施者/无日期/无用户数/无金额，且同一条既是报告也是推销。② **「swarm」三天内两次反向使用**（10-16 Rauch 作威胁载体 vs 今日 Levie 作价值论点），明确写成不是同一对象、不构成争论。③ **两个独立的「从使用转向制作」报告**（Thariq 游戏 n=1 且自留不确定 / Levie 企业工作当成方向）。④ **热度与内容倒挂**（Rauch 国家域名玩笑 6,334 赞 vs 唯一带数字的 30 美分那条 18 赞，约 350 倍）。⑤ **Garry Tan 的 AsideAI 从 10-15 的推荐升级为带日期的预测**（约 2027-10，本系列少数可被证伪的主张）。
+- **未渲染（5 条，均不给 URL）**：Matt Turck 法国度假玩笑（621 转发，窗口第二高）与 Dan Shipper 在读链接 —— 各为其唯一推文，这两位卡片区整位缺席；Peter Yang 20:03「Best comedy of the year」；Swyx 16:29 与 17:05 两条。计数写为「计入 11 位 / 渲染 9 位，21 条计 / 16 条渲染」。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-20`（meta: 11 Builders · 21 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/20/` → 只 add index.html 与目标目录 → commit `12eec8d` → push（13ae7cf..12eec8d）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 39357725242）→ GET 子路径**首查 HTTP 200**，58,733 字节与本地 `diff` IDENTICAL；线上 9 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-20`。四项校验首跑全绿。CSS style 块与 10-19 基线 diff 断言通过；中文拉丁词白名单扫描无非白名单实义词（relocation / digest / builder 均已在往期中文里用过）。
+
+## 关键经验（本期新增）
+- **0 要写成因**：区分「空数组」与「判重」，并写清命中发生在哪一期的哪个格子；feed 会重发旧节目（信源未轮换），此时的 0 不等于「这类没有新内容」。已写入项目经验库。
+- **相邻两期窗口不接壤时要记账**（两期起止时刻 + 中间那段未覆盖 + 停在无法判断），区别于 10-19 那种整日断档的硬缺口。已写入项目经验库。
+
+## 下次运行
+- 预计 2026-10-21 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；生成后跑中文拉丁词白名单扫描。
+- 优先追踪：**这次攻击到底是什么**（Sottiaux 未命名）；**Daybreak Blue 给什么、谁能申请**（"Daybreak" 曾出现于 2026-09-26，feed 未确认是否同一物）；**Sottiaux 买的域名** 与他 21:13 那条纯链接指向什么；**Thariq 游戏的机制与是否做出来**；**Rauch 跑的模型与 30 美分是否复现**；**Peter Yang「本周晚些时候」的开源 skill 与视频**（带日期，可核对）；**Swyx 截图里是谁的博客**、**Nikunj「GH 增长」量的是什么**。仍未移动：**Beam 技术报告**（feed 本次重复推送同一期）、**10-19 那期 14:12「Done」的宾语**、**Vercel 沙箱逃逸技术说明/第二家供应商**、**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**GPT-6.1 / DevDay 命名**、**Grok bot 邮件**、**Amjad 反编译实例**、**Thariq 离线机器**。已定日期：Opal 2026-11-17 关停；Garry Tan 的 AsideAI 预测约 2027-10。
+
+---
+
+## 2026-10-21 执行记录
+
+- **运行**：2026-10-21 10:04（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **11 Builders · 21 Tweets · 0 Podcast · 0 Blog**；10 张卡片 / 13 条推文渲染，8 条未渲染（Zara Zhang 整位缺席）。文件 60,251 字节，脚本 `/tmp/dg/b1021.py`。
+- **窗口**：快照 2026-10-20T06:41Z（太平洋 10-19 23:41），21 条全在太平洋 10-19，07:01 → 23:33；与上一期（止于太平洋 10-18 23:49）之间约 7 小时未覆盖，且窗口在午夜前 27 分钟结束，当天不完整。三种覆盖问题（整日断档 / 窗口不接壤 / 提前收口）至此都出现过。
+- **去重**：21 个推文 ID 全部零命中。**两个 0 成因不同**：blog 为空数组；podcast 与 2026-10-09 那期判重（AI & I by Every，publishedAt 2026-10-07），feed 连续 13 天重发同一期 → 信源未轮换。
+- **主线**：① Wabi 2.0 被三人引用同一条发布推文（该帖在 feed 外），只有 Nikunj 给了可核对的结构，Garry Tan 的「群聊」与它不是同一功能。② Sottiaux Day 15 两次发帖，第二次是本系列第二次 reset（上次 Day 10 / 10-16 那期），Day 11–14 从未出现。③ 注意力与信息倒挂（Thariq 5,458 赞双第一；Sottiaux 2,744 回复约为第二高 476 的 5.8 倍；唯一发货的 Rauch 排第三 1,662）。④ libfx 接上 10-06 的路线图，15 天后落地，仍无数字。⑤ 两个「不要同时做更多」分属注意力与市场结构，均无测量。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-21`（meta: 11 Builders · 21 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/21/` → 只 add index.html 与目标目录 → commit `40339e8` → push（12eec8d..40339e8）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 39531889208，20s）→ GET 子路径**首查 HTTP 200**，60,251 字节与本地 `diff` IDENTICAL；线上 10 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-21`。四项校验首跑全绿。CSS style 块与 10-20 基线 diff 断言通过；中文拉丁词白名单扫描无新增实义词。
+
+## 关键经验（本期新增）
+- **多人引用同一对象**：先确认被引帖是否在 feed 内，再按维度分开几种说法（参与者/生命周期/观感），只有一份可核对的点明它。已写入项目经验库。
+- **两个 0 成因要分开写，并追踪连续几期的组合**。已写入项目经验库。
+- **窗口在午夜前收口也要记账**（区别于整日断档与两期不接壤）。已写入项目经验库。
+- **明知是推广仍渲染时必须写明「最弱」与理由**（Dan Shipper 披露持股、产品未点名，渲染只因它是窗口里唯一一处投资人点名消费级 AI 破圈）。已写入项目经验库。
+
+## 下次运行
+- 预计 2026-10-22 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；生成后跑中文拉丁词白名单扫描。
+- 优先追踪：**Day 15 这次 reset 清了什么、之后有没有落地**（下一期第一优先）；**Wabi 2.0 是否走出预览**、两种描述是否同一功能；**Rauch 每秒 1,000 token 属于什么**；**Dan Shipper 那条三部分的 story 与个殊/通则那句**；**Quinten 和 Ajay 做的产品**；**Zara Zhang 写的纪录片**；**Nikunj 的 50/500 备忘录**；**Swyx 对话里的 chat**。仍未移动：**10-20 那次攻击的详情与 Daybreak Blue**、**Vercel 沙箱逃逸技术说明/第二家供应商**、**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**GPT-6.1 / DevDay 命名**、**Grok bot 邮件**、**Amjad 反编译实例**、**Thariq 游戏的机制与是否做出来**。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-10-22 执行记录
+
+- **运行**：2026-10-22 10:08（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通。产出 **15 Builders · 31 Tweets · 0 Podcast · 0 Blog**；14 张卡片 / 22 条推文渲染，9 条未渲染（Nikunj 整位缺席）。文件 74,205 字节，脚本 `/tmp/dg/b1022.py`。
+- **窗口**：快照 2026-10-21T06:42:56Z（太平洋 10-20 23:42），31 条全在太平洋 10-20，06:04 → 22:06；与上一期（止于太平洋 10-19 23:33）之间约六个半小时未覆盖，且在快照前 1h36m 收口。三种覆盖问题之外又多一种「提前收口但幅度小」。
+- **去重**：31 个推文 ID 全部零命中。**两个 0 都是空数组**（podcasts、blogs 均返回空），近五期（10-16 至 10-21）首次两格同为空（此前分别出现过计入、判重、空）。
+- **主线**：① **Day 16 首次既点名变更又给数字** —— API 缓存 12 小时、已登录用户在 Codex 与 Work 永久缓存、回到旧会话无惩罚；但完全没有提 Day 15 那次 reset。② **Sottiaux 另一条是事故报告**：约 40,000 个账户用量限额与所选套餐不符，逐个联系 + 补额度 + 「Sorry we got this wrong」，2,501 回复为窗口最高。③ **持久性成为连续三期的第三条线**（10-21 libfx artifact 构建器 → 今天把 eve/Workflows 的持久化基础设施开放给所有 harness，并给出 Claude Code / Codex 不适合嵌入的架构理由）。④ **Aditya、Levie、Steinberger、Rauch 四人同向但无共享测量**，写成「四种说法、一个方向」。⑤ **Swyx 两条是窗口里仅有的「具名工具在具名任务上失败」**。⑥ Dan Shipper 07:24 的批准策略死锁是最小的帖子、最清楚的失效模式。⑦ 两个预测：Peter Yang 的 Fable 5.5（5 秒到几周，无法证伪）对比 10-21 Garry Tan 的约 2027-10。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-22`（meta: 15 Builders · 31 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/22/` → 只 add index.html 与目标目录 → commit `01e9dda` → push（40339e8..01e9dda）。
+- **验证**：`gh run list --limit 1` 第 3 轮 completed/success（run 39711067639，31s）→ GET 子路径**首查 HTTP 200**，74,205 字节与本地 `diff` IDENTICAL；线上 14 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-22`。四项校验首跑全绿。CSS style 块与 10-21 基线 diff 断言通过；中文拉丁词扫描仅剩已往期用过的术语（feed / harness / subagent / reset / builder / goal）。
+
+## 关键经验（本期新增）
+- **写「最…」之前必须全窗口排序**：草稿里「Garry Tan 是窗口里转发最高的、未点名产品的一条」（41）被 Rauch 那条 201 转发推翻，已降级为「他三条里最高」。已写入全局经验库。
+- **长期挂账项落地后要给「隔了几格」计数**：Day 16 到了却完全没提 Day 15 的 reset，结转清单改为「现在已经隔了两格」。已写入项目经验库。
+- **feed 只给名（Aleksander / Sundar）不补全，但要写明补不了**；若本系列此前用过全名，把两个信息源分开写。已写入项目经验库。
+- **多人同向写「一组」不写「趋势」**：四种说法 + 一个方向 + 无共享测量 + 互不引用。已写入项目经验库。
+
+## 下次运行
+- 预计 2026-10-23 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；**最高级断言前先把窗口内条目按该指标排序**。
+---
+
+## 2026-10-26 执行记录
+
+- **运行**：2026-10-26 10:54（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通。产出 **11 Builders · 23 Tweets · 1 Podcast · 0 Blog**；8 张卡片 / 14 条推文渲染，9 条未渲染（Swyx、Garry Tan、Zara Zhang 三位整位缺席）。文件 52,036 字节，脚本 `/tmp/dg/b1026.py`（内容拆在 `c1026.py` / `n1026.py`）。
+- **窗口**：快照 2026-10-25T06:39Z（太平洋 10-24 23:39），23 条全在太平洋 10-24，07:00 → 23:06，快照前 33 分钟收口。**上一期是 10-22（止于太平洋 10-20 22:06），中间 10-23/10-24/10-25 三期未生成**，所以太平洋 10-21、10-22、10-23 是整段缺席，不是边角没盖到 —— 已在 note-line 与 Coverage 里显式记账。
+- **本期特殊**：feed 的 likes / retweets / replies / quotes **全部为 null**，这一期不做任何热度排序（区别于 10-21、10-22 的热度与内容倒挂分析）。
+- **去重**：23 个推文 ID 全部零命中。**播客格 1**：The MAD Podcast with Matt Turck × Diogo Almeida（TypeSafe / Jev），publishedAt 2026-10-15 —— 比快照早十天，写成「迟到而不是新鲜」；URL 仍是频道页（09-21/09-26/10-12/10-19 同）。**博客格 0**（空数组，连续第四期）。
+- **主线**：① Day 20 第三次 reset（Day 10 / 15 / 20），两条无宾语的话（"It is all propagated" 无主语、"By midnight PST" 是截止时间）。② Jev 首次由它背后的人讲机制（概率代替文字、分类器代替 system prompt、可读性为理由）。③ Ryo Lu 与 Aditya 相隔三个半小时写「人」，互不引用、无共同测量。④ 全窗口只有两个数字（Levie 1,000X、Rauch 900）。⑤ Alex Albert 三条给出两个无说明的名字（Claude Managed Agents / Duet），最弱卡。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-26`（meta: 11 Builders · 23 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/10/26/` → 只 add index.html 与目标目录 → commit `d62f107` → push（01e9dda..d62f107）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 40262360266，19s）→ GET 子路径**首查 HTTP 200**，52,036 字节与本地 `diff` IDENTICAL；线上 8 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-26`。四项校验首跑全绿。CSS style 块与 10-22 基线 diff 断言通过；中文拉丁词扫描后把 swarm / meme / infra / transcript / story 改成中文写法。
+
+## 关键经验（本期新增）
+- **计数为 1 不等于新鲜**：podcast publishedAt 可能比快照早很多天，要写「迟到而不是新鲜」。已写入项目经验库。
+- **本系列前后说法打架要就地对齐**（09-24 记 Jev 为 Vercel 发布 vs 本期 TypeSafe + 09-18 Rauch 原话），并写出两个来源。已写入项目经验库。
+- **数值字段可能整批 null**：引用热度排序前先做非空校验。已写入项目经验库与全局分析经验库。
+
+## 下次运行
+- 预计 2026-10-27 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；**最高级断言前先把窗口内条目按该指标排序**；**动笔前先校验互动数字段是否整批 null**。
+- 优先追踪：**"It is all propagated" 的宾语**、**那个午夜之前到底有没有东西落地**（两项第一优先）；**Day 21 是否带变更出现**（Day 17/18/19 落在三天空档里）；**Claude Managed Agents 与 Duet 各是什么、是否相关**；**Peter Yang 在回应什么、Anthony 是谁**；**Rauch 的「最小可用英语」有没有给出词数**；**Levie 1,000X 有没有补基线**；**Nikunj 募的是哪一家**；**Garry Tan 的 Gstack 链接指向什么**（与 10-22「Capy 里的 Captain」同一问）；**播客点名的三家跟随者 Cloudflare / Databricks / 微软在本系列是否出现过**。仍未移动：**Vercel 沙箱逃逸技术说明/第二家供应商**、**10-20 那次攻击与 Daybreak Blue**、**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**GPT-6.1 / DevDay 命名**、**Grok bot 邮件**、**Amjad 反编译实例**、**Thariq 游戏机制**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 的主语**、**Dan Shipper 分三部分的说法**。已定日期：Opal 2026-11-17 关停。
+
+---
+
+- 优先追踪：**Aleksander 是谁、接的什么、什么时候开始**（第一优先）；**12 小时缓存有没有文档、适用哪个 API 面**；**那 40,000 个账户的套餐名、持续时间、补了多少额度**；**这次用量事故和 Pro 投票里 5 小时限制是不是同一条线**；**Rauch 的持久化方案有没有仓库 / 数字 / 上线时间**；**Capy 里的 Captain 是干什么的**；**Gradium 那个开源端上语音模型的许可证、规模、基准**；**Fable 5.5 是否有人跟进**；**Steinberger 的 OC 插件有没有代码**；**Swyx 撞的是哪些词**；**Dan Shipper 的批准策略死锁出自哪个产品**；**Gemini Trusted Tester 里程碑的规模**。仍未移动：**Vercel 沙箱逃逸技术说明/第二家供应商**、**10-20 那次攻击详情与 Daybreak Blue（09-26 的 Daybreak 是别的东西，本期已注明）**、**Sol 6 分数（今天 Sol 6.1 首次挂到实际完成的活儿上）**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw Android 审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**GPT-6.1 / DevDay 命名**、**Grok bot 邮件**、**Amjad 反编译实例**、**Thariq 游戏机制**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 的主语**、**Dan Shipper 三部分 story 与个殊/通则句**、**Quinten 和 Ajay 的产品**。已定日期：Opal 2026-11-17 关停；Garry Tan 的 AsideAI 预测约 2027-10。
+
+---
+
+## 2026-10-27 执行记录
+
+- **运行**：2026-10-27 14:17（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **9 Builders · 14 Tweets · 1 Podcast · 0 Blog**；6 张卡片 / 9 条推文渲染，5 条未渲染（Swyx、Nikunj Kothari、Dan Shipper 三位整位缺席）。文件 61,520 字节，脚本 `/tmp/dg/b1027.py`。
+- **窗口**：快照 2026-10-26T06:55Z（太平洋 10-25 23:55），14 条全在太平洋 10-25，00:19 → 22:48；与上一期（10-26，止于太平洋 10-24 23:06）之间约 1h13m 未覆盖，窗口在快照前约 1h 收口。**本期新增第四种覆盖形态**：成文时刻是太平洋 10-26 23:20，快照落后约 23 小时，太平洋 10-26 整日尚未进 feed。太平洋 10-21～10-23 仍整段缺席。
+- **互动数字**：四个字段（likes/retweets/replies/quotes）全部有值，与 10-26 那期整批 null 相反，所以本期重新能做热度排序。写「最…」前已做全窗口三项排序验证。
+- **去重**：14 个推文 ID 全部零命中。**播客格 1**：No Priors × Greg Brockman（OpenAI 总裁），publishedAt 2026-10-15 —— 比快照早 11 天，写成「迟到而不是新鲜」；url 仍是频道页。**博客格 0**（空数组，连续第四期）。
+- **主线**：① **Day 21 是第四次 reset（Day 10/15/20/21），且第一次给出终点** —— 「还剩七天」把整件事推到 Day 28；同时它没有回答 Day 20 那两句（"It is all propagated" 无主语、午夜是截止时间）。② **安全是本期唯一被两个独立信源同时讲到的话题**：Brockman 播客（安全支出应远超软件支出、defender's window、Daybreak 计划、10 亿美元承诺、CrowdStrike、25/25% 工程师演练）与 Levie 09:18 那条（风险面已超企业承受、agent 集群改变算术、先做基础）。一个方向、无共享测量、互不引用。③ **播客把 10-20 挂账项推进了一格**：Daybreak 现在有了用途（用强模型发现并修复漏洞）和受众（防御者），10-20 只解释为"cyber permissive setup"；但仍不知 Blue 与计划的关系。④ 渲染 9 条推文里只有 1 条带数字（Day 21 与七天，日历计数）。⑤ 热度和内容再次分离：前两高都是 Sottiaux 且都无宾语（5,168 / 1,136），唯一描述已上线能力的 HyperFrames 排第四（245），唯一有结构的企业论证排第五（244）。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-27`（meta: 9 Builders · 14 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/10/27/` → 只 add index.html 与目标目录 → commit `d9e32d7` → push（d62f107..d9e32d7）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 40461380662）→ GET 子路径**首查 HTTP 200**，61,520 字节与本地 `diff` IDENTICAL；线上 6 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-27`。四项校验首跑全绿。CSS style 块与 10-26 基线 diff 断言通过；中文拉丁词扫描只剩专有名词与引文原文。
+
+## 关键经验（本期新增）
+- **覆盖问题有第四种形态：快照整日滞后于消费时刻** —— 覆盖那一节要给三个时间戳（快照 / 窗口 / 成文）。已写入项目经验库。
+- **挂账项被旧信源推进时，要写清推进者有多旧**（Daybreak 由 11 天前的播客推进，不能写成「今天有进展」）。已写入项目经验库。
+- **同一拼写出现在两个不同出处且无法判定时（DOTS / Dots），并排写但不建立联系**。已写入项目经验库。
+- **转写文本里的数字先自查算术，算不平就照录并点明**（15M + 1.4B ≠ 1.5B；25 / 25% 两写法照录）。已写入项目经验库与全局分析经验库。
+
+## 下次运行
+- 预计 2026-10-28 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言（脚本里用 `re.sub` 强写 style 块保证字节级一致）；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；**最高级断言前先把窗口内条目按该指标排序**；**动笔前先校验互动数字段是否整批 null**；**覆盖一节写三个时间戳**。
+- 优先追踪：**Day 22 会说什么、七天倒计时会不会被重复或改写**（第一优先，这是本系列拿到的唯一终点）；**Day 20 那个午夜到底有没有东西落地**（现在隔两格）；**Daybreak Blue 与 Daybreak 计划是不是同一件事、谁能拿到**；**那次安全演练会不会给出数量/清单/耗时，25 与 25% 会不会被解决**；**DOTS 是不是 10-09 那期 Dan Shipper 长评的 Dots、它是谁家的**；**intelligent UI 以什么形态上线**；**HyperFrames 那个工作流属于 Claude 还是 HyperFrames**；**iPhone Duo 上未优化应用的默认行为**；**Zara 说的那次访谈是谁**；**Matt Turck 的「罕见影像」指向什么**；**韩国银行被黑事件的名字/日期/数字**；**400 个已解决问题会不会有清单**。仍未移动：**GPT-6.1 命名（本期只点名了 GPT-six 与 Dev Day）**、**Vercel 沙箱逃逸技术说明/第二家供应商**、**10-20 那次针对 OpenCode 用户的攻击**、**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家**、**Grok bot 邮件**、**Amjad 反编译实例**、**Thariq 游戏机制**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 的主语**、**Dan Shipper 分三部分的说法**、**Claude Managed Agents 与 Duet**、**Anthony 是谁**、**Rauch 最小可用英语词数**、**Nikunj 基础设施 A 轮**、**Garry Tan 的 Gstack 链接与 Capy 里的 Captain**、**10-26 播客点名的三家跟随者**、**Day 15 与 Day 20 两次 reset 各清了什么**。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-10-28 执行记录
+
+- **运行**：2026-10-28 10:09（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **17 Builders · 32 Tweets · 0 Podcast · 0 Blog**；17 张卡片 / 24 条推文渲染，8 条未渲染，**无 builder 缺席**。文件 68,810 字节，脚本 `/tmp/dg/b1028.py`。
+- **窗口**：快照 2026-10-27T06:44:38Z（太平洋 10-26 23:44），32 条全在太平洋 10-26，06:44 → 20:56；与上一期（10-27，止于太平洋 10-25 22:48）之间约八小时未覆盖，窗口在快照前 2h48m 收口。成文时刻太平洋 10-27 19:09，快照落后约十九小时 → 沿用第四种覆盖形态（三个时间戳）。太平洋 10-21～10-23 仍整段缺席。
+- **互动数字**：likes / retweets / replies 全部有值（与 10-26 整批 null 相反），quotes 32 条全 null 不使用。写「最…」前已做全窗口排序验证。
+- **去重**：32 个推文 ID 全部零命中。**播客 0 = 判重**：AI & I by Every × Matt Hartman（Factorial Capital），publishedAt 2026-10-14T16:22Z，标题串与嘉宾名只命中 10-16 那期（正是那一期计入的）；该集已被 feed 推过 10-12/13/14/16 与今天 → 信源未轮换。**博客 0 = 空数组**（连续第五期：10-21、10-22、10-26、10-27、今天）。
+- **主线**：① **Anthropic S-1 是重心，5 位 builder 五种读法、互不引用、无人给链接、文件不在 feed**（Dan Shipper 五个头条数字 / Nikunj 算力合同 8 组数字 / Levie 0.1% → 1-5% 推演 / Matt Turck 把提交时间写成玩笑并据以定为周一 10-26 / Swyx 把 2 万亿估值放进问句）。② **Day 22 首次带模型**：6.1 Terra，2X 于 6.1 Sol；未重复 Day 21 的七天倒计时 → Day 28 终点仍只由一条推文支撑、隔一格；Terra 在 08-01 那期作为 GPT-5.6 Terra 出现过（$2/$12），是否同一物不代为断言。③ **Rauch cpu-chat 是沙箱第二条边界**（10-16 是 agent 跑出去，今天是 agent 之间通过 CPU/缓存/DRAM 说话），三条机制、无仓库无测量、供应商自述单次运行；附带的「两家实验室模型拒绝、开源权重做成」是本期最容易传播的一句。④ 两件挂账动了但都没数字：09-27 的 self-driving company → 有了名字 Agent Habitat；10-21 的 Thariq 游戏 → 有了场合（AIE Code 闭幕 keynote）。⑤ **AIE Code 同期两次用法**（37 分钟内，一个像会场、一个像工具），并列摆出不合并。⑥ 注意力给了发布而非分析：赞数前三 Sottiaux 8,700 / Altman 6,298 / Claude 官方 5,464 全为第一方，最细的 S-1 解读（Nikunj 67 赞）排第二十。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-28`（meta: 17 Builders · 32 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/28/` → 只 add index.html 与目标目录 → commit `87c1357` → push（d9e32d7..87c1357）。
+- **验证**：`gh run list --limit 1` 第 3 轮 completed/success（run 40620509623）→ GET 子路径**首查 HTTP 200**，68,810 字节与本地 `diff` IDENTICAL；线上 17 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-28`。四项校验首跑全绿。CSS style 块与 10-27 基线 diff 断言通过；中文拉丁词扫描剩余全为专有名词 / 引文原文 / 字段名。
+
+## 关键经验（本期新增）
+- **同一份外部文件被多人解读 → 写「N 份读法」不写「共识」**，并声明文件不在 feed、谁的数字是二手推演。已写入项目经验库。
+- **grep 命中先排除子串误命中，再判同名异物**（`bun` 命中 "a bunch"；`Terra` 命中 StarCraft 的 Terran 与 08-01 的 GPT-5.6 Terra）。已写入项目经验库。
+- **同一字符串同期被两人以不同词性使用 → 并列不合并**（AIE Code）。已写入项目经验库。
+- **esc() 不能二次转义已有实体；中文拉丁词扫描正则要带词边界并先剥标签/实体/引文**。已写入全局经验库（EXP-GEN-156）。
+
+## 下次运行
+- 预计 2026-10-29 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；**最高级断言前先把窗口内条目按该指标排序**；**动笔前先校验互动数字段是否整批 null**；**覆盖一节写三个时间戳**；grep 命中必读上下文。
+- 优先追踪：**Day 23 会不会重复七天倒计时**（第一优先，Day 28 终点目前只有一处支撑）；**Terra 是不是 08-01 那个 GPT-5.6 Terra**；**AIE Code 到底是什么**、两种用法会不会收敛；**Rauch 会不会放出 cpu-chat 仓库或任何测量**；**Agent Habitat 会不会上线**；**Thariq 那个萨满 build 是不是真的、keynote 在什么时候**；**Peter Yang 说的 bot 是什么**；**bun 预编译器数字会不会有任务/版本/第二次运行**；**Google Beam 那 20 个地点有没有日期或费用**；**S-1 会不会有第二份独立解读、文件本身会不会进 feed**；**GPT-6.1 会不会被写出来**。仍未移动：**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire 与 Hugging Face 书面形式**、**Rauch 流量序列第二家网络**、**10-20 那次针对 OpenCode 用户的攻击与 Daybreak Blue**、**Grok bot 邮件**、**Amjad 反编译实例**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 主语**、**Dan Shipper 三部分说法**、**Claude Managed Agents 与 Duet**、**Anthony 是谁**、**Rauch 最小可用英语词数**、**Nikunj 基础设施 A 轮**、**Garry Tan 的 Gstack 链接与 Capy 里的 Captain**、**10-26 播客点名的三家跟随者**、**韩国银行被黑事件**、**400 个已解决问题**、**intelligent UI**、**HyperFrames**、**iPhone Duo 默认行为**、**Day 15 与 Day 20 两次 reset 各清了什么**。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-10-29 执行记录
+
+- **运行**：2026-10-29 11:05（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **13 Builders · 29 Tweets · 0 Podcast · 0 Blog**；12 张卡片 / 22 条推文渲染，7 条未渲染，Zara Zhang 唯一整位缺席。文件 59,279 字节，脚本 `/tmp/dg/b1029.py`。
+- **窗口**：快照 2026-10-28T06:32:16Z（太平洋 10-27 23:32），29 条全在太平洋 10-27，06:58 → 23:29，闭合在快照前 2m38s，是近期收得最紧的一次；与上一期（10-28，止于太平洋 10-26 20:56）之间约十小时未覆盖。成文太平洋 10-28 20:09，快照落后约 20h37m → 沿用第四种覆盖形态（三个时间戳）。太平洋 10-21～10-23 仍整段缺席。
+- **互动数字**：likes / retweets / replies 三个字段 29 条全部有值，可做热度排序；quotes 29 条全 null 不使用。写「最…」前已做全窗口排序验证：赞数 Thariq 8,262 > Sottiaux 5,209 > Thariq 2,465 > Sottiaux 1,622 > Swyx 1,437；回复 Sottiaux 1,127（第二 Thariq 432）；转发 Thariq 215 > Sottiaux 176；最低 Dan Shipper 1 赞。
+- **去重**：29 个推文 ID 全部零命中。**播客 0 = 空数组**（与 10-28 的判重 0 成因不同，已在文中区分）。**博客 0 = 空数组**（连续第六期：10-21、10-22、10-26、10-27、10-28、今天）。
+- **主线**：① **有东西落地了，feed 不说是什么** —— Sottiaux 三条连发（19:43「Lands by midnight PST」→ 21:18 裸短链接 +「has landed」→ 23:29「And it's done. See you tomorrow for some good news.」），中间那条 5,209 赞 / 1,127 回复为窗口回复第一且内容为空；三条都无 Day 编号，故无法与 Day 21 的午夜钉在一起，七天倒计时与 Day 28 终点未被重复。时间差自查：19:43→21:18 为 1h35m，21:18→午夜还有 2h42m（比自己给的截止早）。② **窗口赞数第一是作者不肯分享的东西** —— Thariq macOS dock 8,262 赞 / 215 转发，同秒附「不分享、边界情况多、不建议用」；且首次有人报告把 jev 跑在自己的软件里（jev 自 09-18 在本系列）。③ **同一数字两人独立给出** —— Matt Turck 10:23（Anthropic 7 / OpenAI 11 / Databricks 7）与 Nikunj 12:02（Anthropic、Databricks 各 7），晚 1h39m、互不引用、无出处。④ **挂账项动了但没闭环**：Capy Captains 有了描述（10 到 20 个 subagent 常驻 GStack/GBrain，回答了 10-22 的提问）；Peter Yang 的 bot 定位到 Grok @bot；斯坦福诉 Anthropic 盗版案与法官 Alsup 首次出现（在一句谐音里）。⑤ 注意力仍给发布：Rauch 两个裸链接 454 赞 > 他真正有内容的终端演示 196；Dan Shipper「extremely good explanation」442 > 他真正的主张 227。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-29`（meta: 13 Builders · 29 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/10/29/` → 只 add index.html 与目标目录 → commit `0cc5d41` → push（87c1357..0cc5d41）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 40811230148）→ GET 子路径**首查 HTTP 200**，59,279 字节与本地 `diff` IDENTICAL；线上 12 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-29`。四项校验首跑全绿。CSS style 块与 10-28 基线 diff 断言通过（5908 字节一致）；双转义实体 0；中文拉丁词扫描剩余全为专有名词 / 引文原文 / 术语。
+
+## 关键经验（本期新增）
+- **发布类推文只带短链接 → 主线写「一次没有宾语的落地」**，并把「编号是否出现」单独记一笔，不能因为时间序列对得上就和此前的倒计时合并。已写入项目经验库。
+- **跨期挂账项被回答时，回溯到当初提问的那一期复述原问法，并写清回答了哪一部分、没回答哪一部分**（Capy Captains、Peter Yang 的 bot）。已写入项目经验库。
+- **同一数字被两人独立给出不算印证**，只能说明两人都知道这个数。已写入项目经验库。
+- **自己给的截止时间和自己宣布落地的时间对不上时，把两个时间差算出来照录**（1h35m / 2h42m），不做解释。随第一条一并写入项目经验库。
+
+## 下次运行
+- 预计 2026-10-30 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；**最高级断言前先把窗口内条目按该指标排序**；**动笔前先校验互动数字段是否整批 null**；**覆盖一节写三个时间戳**；grep 命中必读上下文。
+- 优先追踪：**明天的「good news」是什么**（第一优先，Sottiaux 自己预告）；**这次落地的是什么**，链接会不会被补全；**倒计时会不会重新开始带编号**，Day 28 会不会被提到；**Thariq 会不会分享那个 dock、jev 分类有没有测量**；**他说的开源分发层会不会有名字或代码**；**Rauch 的 bun 上 Vercel 会不会有数字**；**Garry Tan 会不会给 GStack 的 token 用量/延迟数字，10 到 20 是设置还是上限**；**Peter Yang 的 Grok @bot 会不会有名字和日期，预告的视频会不会出现**；**斯坦福诉 Anthropic 那桩案子会不会有诉状/听证/裁决/日期**；**Centai Health 会不会再出现并带描述**；**Nikunj 那八个词会不会有任何一个拿到定义**；**两位投资人会不会给出联合创始人人数的出处**；**Levie 的不到 1% 会不会有测量、1,000 倍会不会补基线**。仍未移动：**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire 与 Hugging Face 书面形式**、**Rauch 流量序列第二家网络**、**Amjad 反编译实例**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 主语**、**Dan Shipper 三部分说法**、**Claude Managed Agents 与 Duet**、**Anthony 是谁**、**Rauch 最小可用英语词数**、**Nikunj 基础设施 A 轮**、**Garry Tan 的 Gstack 链接**、**10-26 播客点名的三家跟随者**、**韩国银行被黑事件**、**400 个已解决问题**、**intelligent UI**、**HyperFrames**、**iPhone Duo 默认行为**、**Day 15 与 Day 20 两次 reset 各清了什么**、**Day 22 的 Terra 是不是 08-01 的 GPT-5.6 Terra**。已定日期：Opal 2026-11-17 关停。
+
+
+---
+
+## 2026-10-30 执行记录
+
+- **运行**：2026-10-30 10:10（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **18 Builders · 39 Tweets · 1 Podcast · 0 Blog**；16 张卡片 / 26 条推文渲染，13 条未渲染，Zara Zhang 与 Nan Yu 两位整位缺席。文件 84,100 字节，脚本 `/tmp/dg/b1030.py`。
+- **窗口**：快照 2026-10-29T06:32:19Z（太平洋 10-28 23:32），38/39 条落在太平洋 10-28（00:16 → 22:53）；唯一例外是 Zara Zhang 的太平洋 10-27 23:55，属前一天尾巴。窗口在自己快照前 39m03s 闭合。**与上一期（10-29，止于太平洋 10-27 23:29）只隔 26m28s —— 十月以来接得最紧的一次**，此前是八小时和十小时。成文太平洋 10-29 19:07，沿用第四种覆盖形态（三个时间戳）。太平洋 10-21～10-23 仍整段缺席。
+- **互动数字**：likes / retweets / replies 三个字段 39 条全部有值，可做热度排序；quotes 39 条全 null 不使用。写「最…」前已做全窗口排序验证：赞数 Claude 24,460 > Thariq 23,251 > Thariq 5,119 > Sottiaux 4,762 > Sottiaux 3,920；转发 Claude 1,521 > Thariq 1,418 > Thariq 323 > Sottiaux 234；回复 Sottiaux 1,538 > Sottiaux 1,215 > Thariq 1,067 > Claude 695 > Sottiaux 606。最低 Amjad 3 赞。
+- **去重**：39 个推文 ID 全部零命中。**播客格 1 且新鲜**：AI & I by Every × Fred Graver（四届艾美奖 filmmaker），publishedAt 2026-10-28T20:23:44Z = 太平洋 10-28 13:23 —— 落在窗口内、同一个太平洋日，是四个条目里第一次不迟到（10-27 迟 11 天、10-28 判重、10-29 空数组）。url 仍是播放列表页。**博客 0 = 空数组**（连续第七期：10-21、10-22、10-26、10-27、10-28、10-29、今天）。
+- **主线**：① **Day 24 是第七个带编号的条目，也是第一个带能力的** —— 前六个（Day 10/15/20/21 是 reset，Day 22 点名模型）都不是；1,538 回复为窗口第一且唯一过 1,500；七天与 Day 28 未重复，终点隔三格；**Day 23 从未出现过**。② **本系列第一次 walk-back**（16:35「not rolling out just yet, sorry for any confusion」，Chat/Work 合并在「今年某个时候」），与 10-29 的「has landed」无共同指涉，两个都印不合并。③ **Particle 三人点名、零链接**，且 Levie（11:49）与 Garry Tan（11:55）`quotedTweetId` 同为 2115497949421883648（不在 feed）—— 不是独立信源，是对同一不可见对象的两份回应；suhail 只有名字。④ **Gemini 4 Carbon 的证据只有「内部体感」**，先给网络安全防御者（与 10-27 Daybreak 的防御者口径无连接）；Woodward 自报「两周前」与本系列 10-02 宣布 / 10-15 Box 测量（21%）对不上，两个计时照录。⑤ **四个信源同写「技术为人」**：Thariq 13:39（23,251）、Thariq 20:05 自引用、Ryo Lu 22:52 长文（79）、播客 Fred Graver（"goes to the mean"），互不引用、无共同测量；23,251 对 79 约 294 倍。⑥ **GPT-6.1 命名项闭合**：Amjad 写全「GPT 6.1 Sol」并挂 ViBench 2.0（新基准，无分数）；Sol 6 分数仍未出现。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-10-30`（meta: 18 Builders · 39 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/10/30/` → 只 add index.html 与目标目录 → commit `dd7e658` → push（0cc5d41..dd7e658）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（run 40991518223）→ GET 子路径**首查 HTTP 200**，84,100 字节与本地 `diff` IDENTICAL；线上 16 卡、2 处 by chloevchen；根 index 200 且含 `2026-10-30`。四项校验首跑全绿。CSS style 块与 10-29 基线字节级一致（5908）；双转义实体 0；中文拉丁词扫描后把 filmmaker / impressive / deck 三处改成中文写法；角色串里的 `&#183;` 改为字面 `·`（esc 会把 & 打成 &amp;）。
+
+## 关键经验（本期新增）
+- **写「N 位独立」之前先按 `quotedTweetId` 归组** —— 命中同组就是对 feed 外同一对象的两份回应，不是独立信源。已写入项目经验库与全局库（EXP-GEN-159）。
+- **自引用意味着两条是同一件事的两半**：只渲染带正文那条，另一条在「未渲染」里写明关系与赞数。已写入项目经验库。
+- **第一次出现 walk-back 时不能和此前的「落地」合并**，并照录原文时间尺度而非日期。已写入项目经验库。
+- **信源自报的「N 周前」与本系列记录冲突时，两个计时都照录不调和**（Gemini 4 Argon）。已写入项目经验库。
+- **播客格为 1 时先比 `publishedAt` 与窗口再决定写「迟到」还是「新鲜」**，别沿用最近几期的语感。已写入项目经验库（升级 10-26 那条）。
+- **自报百分比要乘回样本量**：34 的 80% 是 27.2、71% 是 24.1，落不到整数个人 → 照录并点明。已写入全局库（EXP-GEN-160）。
+- **走 esc() 的字符串不能写 HTML 实体**，要写字面字符（`·`）。已写入全局库（EXP-GEN-161，补全 EXP-GEN-156）。
+
+## 下次运行
+- 预计 2026-10-31 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；**最高级断言前先把窗口内条目按该指标排序**；**动笔前先校验互动数字段是否整批 null**；**覆盖一节写三个时间戳**；grep 命中必读上下文；**写「独立/印证」前先归组 quotedTweetId**。
+- 优先追踪：**Day 25 会不会出现、Day 23 会不会补上、七天与 Day 28 会不会被重复**（第一优先）；**16:35 那个「还没有上线」的到底是什么、Chat/Work 今年会不会合并**；**Particle 会不会有链接/基准/模型名/价格，suhail 的姓氏**；**Gemini 4 Carbon 会不会有基准或日期**；**AAv5 是谁办的、Swyx 会不会回来说 antigravity**；**犹他州试点会不会有对照组或第二个州**；**Day 24 这个 dot 的完整能力边界**；**Peter Yang 世界模型的代际数字**；**Ryo Lu 这篇长文会不会变成产品**；**Thariq 说的草图界面**；**ViBench 2.0 的分数**。仍未移动：**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire 与 Hugging Face 书面形式**、**Rauch 流量序列第二家网络**、**10-20 那次针对 OpenCode 用户的攻击与 Daybreak Blue**、**Grok bot 邮件**、**Amjad 反编译实例**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 主语**、**Dan Shipper 三部分说法**、**Claude Managed Agents 与 Duet**、**Anthony 是谁**、**Rauch 最小可用英语词数**、**Nikunj 基础设施 A 轮**、**Garry Tan 的 Gstack 链接与 Capy 里的 Captain**、**10-26 播客点名的三家跟随者**、**韩国银行被黑事件**、**400 个已解决问题**、**intelligent UI**、**HyperFrames**、**iPhone Duo 默认行为**、**Day 15 与 Day 20 两次 reset 各清了什么**、**Day 22 的 Terra 是不是 08-01 的 GPT-5.6 Terra**、**Agent Habitat**、**Thariq 的萨满 build**、**AIE Code 是什么**、**Google Beam 那 20 个地点**、**S-1 会不会进 feed**。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-11-02 执行记录
+
+- **运行**：2026-11-02 11:10（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **8 Builders · 13 Tweets · 1 Podcast · 0 Blog**；8 张卡片 / 6 条推文渲染，7 条未渲染，**无 builder 缺席**但 8 位是最近五期最少。文件 48,356 字节，脚本 `/tmp/dg/b1102.py`。
+- **窗口**：快照 2026-11-01T06:26:17Z（太平洋 10-31 23:26），13 条全部落在太平洋 10-31，07:53 → 23:03，窗口在快照前 22m40s 收口。成文太平洋 11-01 晚，快照落后约 20 小时 → 沿用第四种覆盖形态（三个时间戳）。
+- **🔴 缺口（本期最重要）**：10-31 与 11-01 两次 cron 未触发 → **太平洋 10-29、10-30 两天快照从未被消费，永久丢失**。上一期（10-30）覆盖太平洋 10-28，本期覆盖太平洋 10-31，中间断两格。按系列规则不补发，只在覆盖节与 Takeaway 各写一次。太平洋 11-01 要等下一份快照（11-02T06:26Z）。
+- **互动数字**：likes / retweets / replies 三个字段 13 条全部有值，可做排序；本 feed **没有 quotes 字段**，不使用。写「最…」前已做全窗口排序验证：赞 Sottiaux 6,582 > Rauch 673 > Levie 618 > Swyx 135 > Garry 119 > Nikunj 74 > Swyx 35 > PY 25 > Turck 17 > Swyx 14 > PY 13 > Nikunj 6 > PY 3；回复 Sottiaux 1,024 > Swyx 156 > Levie 107 > Rauch 48 > Swyx 29 > Garry 19；转发 Sottiaux 181 > Levie 53 > Rauch 18 > Garry 10 > Turck 1。
+- **去重**：13 个推文 ID 全部零命中。**播客格 1 且新鲜**：Latent Space × Aman Singh（Arca，AI platform 负责人），publishedAt 2026-10-31T16:00Z = 太平洋 10-31 09:00，落在窗口内、同一个太平洋日 —— 连续第二期新鲜（10-30 那期也是）。url 仍是频道页。Aman Singh / Arca 在 2026/ 下零命中。**博客 0 = 空数组**（连续第八期：10-21、10-22、10-26、10-27、10-28、10-29、10-30、今天）。
+- **主线**：① **万圣节窗口** —— 13 条里 6 条是个人内容（Nikunj 的雪与装扮梗、Turck 的南瓜、Peter Yang 三条），3 位 builder 除此之外没有别的；8 builders / 13 tweets 都是最近五期最少（18/13/17/9/11）。② **播客是当天唯一实质内容，最可传播的是一句否定**：Luna 太慢太贵、没过 Arca 内部 benchmark，而外部 benchmark 「说了它很多好话」；Luna 在本系列出现过六次（08-01 降价、08-05 永久降价、09-18 跑在 Vercel 审查器、09-24 GPT-6 Luna 发布、09-25、09-30），形态全为发布/降价/在跑，**这是它第一次以失败形态出现**（同名异物已声明不代为判断）。③ **Levie 的 litmus test 是窗口里唯一完整论证却通篇零数字** —— 与他 10-02（63%/42%/30%）、10-28（S-1 读法）的角色相反。④ **Sottiaux「Banked 1/2」三项互动全第一且无宾语、无链接、无 Day 编号** —— Day 计数器（10/15/20/21/22/24）缺席；"banked" 在本系列有过六次（09-05/06/11/24/27/28），几乎每次都是 banked reset，本期不连接两者；10-29 预告的「明天好消息」因缺两天永远无法核对。⑤ 播客还给了 **managed agents 的第一个买方立场**（10-27 首次出现时无描述）：看好模型、不看好依赖该产品，理由是记忆与运营知识即「拥有自己的智能」。⑥ 转写瑕疵已标注：Orka / Iman。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-02`（meta: 8 Builders · 13 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/02/`（11 月目录本期新建）→ 只 add index.html 与目标目录 → commit `74c2443` → push（dd7e658..74c2443）。
+- **验证**：`gh run watch --exit-status` completed/success（run 41382946807）→ GET 子路径**首查 HTTP 200**，48,356 字节与本地 `diff` IDENTICAL；线上 8 卡、2 处 by chloevchen；根 index 200 且含 `2026-11-02`。四项校验首跑全绿。CSS style 块与 10-30 基线字节级一致（5908）；双转义实体 0；中文拉丁词扫描剩余全为专有名词 / 术语 / 引文原文。
+
+## 关键经验（本期新增）
+- **cron 连漏 N 天 = N 个太平洋日永久丢失** —— 覆盖节要写明丢了哪几天、哪几次 cron 没触发，并单说挂账项因此够不着（10-29 的「好消息」）。已写入项目经验库。
+- **节日窗口的主线就写日历**，不另造主题；builder/tweet 数与最近五期比要给出那五期的具体数字。已写入项目经验库。
+- **最高级断言分两类**：排序类先排序；唯一性类必须逐条核对属性（有无宾语/链接、是否并列、与主题是否相关）。本期初稿写错 4 处，全部自检抓到。已写入全局库（EXP-GEN-162）。
+- **转写里的模型名先 grep 全站看既有形态，再决定「首次」能不能写**；范围过大不能证伪的「首次」要收敛到可证伪的那一面。已写入项目经验库。
+- **转写专名错写要标注不静默修正**（Orka / Iman）。已写入项目经验库。
+
+## 下次运行
+- 预计 2026-11-03 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。**重点：本期只覆盖到太平洋 10-31，太平洋 11-01 会随下一份快照（11-02T06:26Z）到达，注意不要与本期内容重复判重。**
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow（或 `gh run watch --exit-status`）、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX/双转义实体；**最高级断言前先把窗口内条目按该指标排序**；**唯一性断言逐条核对属性**；**动笔前先校验互动数字段是否整批 null**；**覆盖一节写三个时间戳并写明丢失区间**；grep 命中必读上下文；写「独立/印证」前先归组 quotedTweetId。
+- 优先追踪：**太平洋 11-01 与 11-02 会不会补上 Day 编号，Day 25 会不会出现**（第一优先，Day 28 终点仍只有一处支撑）；**「Banked 1/2」的 2/2 会不会出现、它到底是什么**（第一优先）；**Hackertube 是什么、Karpathy 会不会自己说**（新增）；**Arca 会不会给出 Luna 的任何数字或第二个信源**；**Arca 那套 harness / Knowledge tab / dreaming process 会不会有产品或代码**；**managed agents 会不会有官方描述，与 Duet 是什么关系**；**Peter Steinberger / Thariq / Ryo Lu / Dan Shipper / Zara Zhang / Cat Wu / Alex Albert / Amjad / Altman / Karpathy 为什么整批沉默**（本期 8/25，需看下期是否恢复）；**Levie 的 litmus test 会不会被任何人接上测量**；**ViBench 2.0 的分数**；**Day 24 那个 dot 的能力边界**。仍未移动：**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家网络**、**10-20 那次针对 OpenCode 用户的攻击与 Daybreak Blue**、**Grok bot 邮件**、**Amjad 反编译实例**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 主语**、**Dan Shipper 三部分说法**、**Anthony 是谁**、**Rauch 最小可用英语词数**、**Nikunj 基础设施 A 轮**、**Garry Tan 的 Gstack 链接与 Capy 里的 Captain**、**10-26 播客点名的三家跟随者**、**韩国银行被黑事件**、**400 个已解决问题**、**intelligent UI**、**HyperFrames**、**iPhone Duo 默认行为**、**Day 15 与 Day 20 两次 reset 各清了什么**、**Day 22 的 Terra 是不是 08-01 的 GPT-5.6 Terra**、**Agent Habitat**、**Thariq 的萨满 build**、**AIE Code 是什么**（本期播客提到 AI Engineer New York 大会，仍未与 AIE Code 连接）、**Google Beam 那 20 个地点**、**S-1 会不会进 feed**。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-11-03 执行记录
+
+- **运行**：2026-11-03 10:03（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **11 Builders · 22 Tweets · 1 Podcast · 0 Blog**；11 张卡片 / 20 条推文渲染，2 条未渲染（Swyx 给 Karpathy 的裸链接回复、Dan Shipper 11:38 那条），**无 builder 缺席**。文件 71,080 字节，脚本 `/tmp/dg/b1103.py`（feed 落在 `/tmp/dg/raw1103.json`）。
+- **窗口**：快照 2026-11-02T06:35:38Z。**夏令时已在太平洋 11-01 02:00 结束**，故换算为太平洋 11-01 22:35（UTC-8），不是 23:35。22 条里 21 条落在太平洋 11-01（07:05 → 22:11），唯一例外是 Swyx 在太平洋 10-31 23:39。窗口在快照前 24m36s 收口。成文太平洋 11-02 18:18，快照落后约 20 小时 → 沿用第四种覆盖形态（三个时间戳）。**本期无缺口**：上一期收在太平洋 10-31 23:03，本期 36 分钟后接上。太平洋 10-29 与 10-30 仍永久缺失。
+- **互动数字**：likes / retweets / replies 三个字段 22 条全部有值；**本 feed 没有 quotes 字段**。写「最…」前已做全窗口三项排序：赞 Karpathy 36,797 > Sottiaux 7,495 > Amjad 2,266 > Rauch 2,251 > Thariq 990；转发 Karpathy 3,269 > Sottiaux 233 > Rauch 222；回复 Karpathy 1,497 > Sottiaux 1,342 > Rauch 242 > Amjad 176。最低 Peter Yang 17 赞。
+- **去重**：22 个推文 ID 全部零命中。**播客格 1 且迟到**：Unsupervised Learning Ep 95 × Modal CEO，publishedAt 太平洋 10-28 06:03，比快照早近四个太平洋日、完全在窗口外 —— 中断了 10-30 与 11-02 连续两条新鲜的纪录。Ep 95 对本系列是新的（此前收过 Ep 86/89/91/92/93/94）。**博客 0 = 空数组**（连续第九期）。
+- **主线**：① **Day 28 到了，而且落在 Day 21 指向的那一天** —— 两个独立推算（Day 22=10-26、Day 24=10-28 按一天一号；Day 21 在 10-25 给出七天）都指向太平洋 11-01，与实测一致；这是本系列第一次有一个预测被编号本身兑付。它也是第一条编号与分数同框的推文（Banked 2/2 接上 11-02 的 1/2），但宾语仍然全程缺席。② **Karpathy 本人回答了 11-02 留下的那个问题**，且带数字：4,300 万条 HN 评论 → 6,454 个视频，Opus 5.5 约两小时，人工只做三步（API key / VPS / 域名），并亲自确认了 Swyx 转述的 medium 档。三项互动全第一且大幅领先（赞数为第二名的 4.9 倍）。③ **「Own your intelligence」变成两个信源无桥**：Rauch 与 11-02 那期 Arca 买方 Aman Singh 用同一说法，互不引用、无共同测量。④ **窗口里唯一的价格比拿了赞数倒数第三**：Garry Tan 的 Particle-1（agentic retrieval 上和大得多模型一样好、价格 1/23）补上了 10-30 缺的名字 + 任务 + 数字，却只拿到 30 赞。⑤ 播客迟到但它是本系列第六次读到那份 S-1、第一次来自 X 之外、也是第一次挂在一个明确改口上（48 小时内改 GPU 价格判断，因为 agent 摘要显示 Anthropic「基本上盈利」）。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-03`（meta: 11 Builders · 22 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/03/` → 只 add index.html 与目标目录 → commit `f86c516` → push（74c2443..f86c516）。
+- **验证**：`gh run watch --exit-status` completed/success（run 41565347046）→ GET 子路径**首查 HTTP 200**，71,080 字节与本地 `diff` IDENTICAL；线上 11 卡、2 处 by chloevchen；根 index 200 且含 `2026-11-03`。四项校验首跑全绿。CSS style 块与 11-02 基线字节级一致（5908）；游离 `&` 扫描 0；双转义实体 0；中文拉丁词扫描剩余全为专有名词 / 引文原文 / 既有术语。
+
+## 关键经验（本期新增）
+- **跨夏令时切换那一期必须重算 UTC 偏移**：太平洋 11-01 02:00 起改 UTC-8，沿用 -7 会整体错一小时，并可能把推文算到错误的太平洋日。已写入项目经验库。
+- **同一个预测要用两条独立路径验算，都一致才写「兑付」**：本期用「一天一号」和「Day 21 的七天」两条路都指向太平洋 11-01，才写下 Day 28 落在它指向的那天。单一路径不能这么写。已写入项目经验库。
+- **「最…」和「倒数…」都要全窗口排序，且倒数第几要精确**：初稿把 Particle-1 写成「互动最低」（实为赞数倒数第三）、Levie 写成「互动第二低」（实为第六低）、Rauch 写成「回复第二」（实为第三）、Amjad 写成「回复第三」（实为第四）、Swyx 写成「赞数最低」（实为第二低）—— 五处全部靠排序自检抓到。已写入全局库（升级 EXP-GEN-162）。
+- **esc() 只转义尖括号、不碰 `&`**：正文是带实体手写的，`&` 一律不转义，否则 `&ldquo;` 会变 `&amp;ldquo;`。已写入全局库（补全 EXP-GEN-156/161）。
+
+## 下次运行
+- 预计 2026-11-04 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。**本期已覆盖到太平洋 11-01 22:11，太平洋 11-02 会随下一份快照到达。**
+- 沿用：三项证据分级、一 builder 一卡、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+**收录形态**）、`gh run list --limit 1` 不带 --workflow（或 `gh run watch --exit-status`）、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX；游离 `&` 正则扫描；**最高级/最低级断言前先把窗口内条目按该指标排序**；唯一性断言逐条核对属性；**动笔前先校验互动数字段是否整批 null**；**覆盖一节写三个时间戳并写明丢失区间**；**跨夏令时切换要重算 UTC 偏移**；grep 命中必读上下文；写「独立/印证」前先归组 quotedTweetId。
+- 优先追踪：**Day 28 之后还有没有 Day 29、Banked 2/2 之后还有没有 3/x**（第一优先，这是本系列唯一被兑付过的终点）；**被 banked 的到底是什么**（八条带编号的推文从未说过）；**HackerTube 会不会有第二个信源、可跑的对照，或站点被点名**（第一优先）；**Thariq 的 vertical slice 会不会在 11-02 那一周出现**（本期第一次给了日期）；**Particle-1 会不会补上链接、基准，以及 1/23 是相对谁**（第一优先）；**Rauch 的「own your intelligence」会不会出现产品或仓库**；**Amjad 那句 rug pull 会不会点名订阅或厂商**；**Argon 会不会被说清是什么**（10-15、10-30、今天三次）；**Peter Yang 的 Grok Bot 会不会有产品名和上线日期**；**Modal 沙箱、那个 15x 的倍数、Anthropic 搬离 Git 会不会有第二信源**（新）。仍未移动：**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家网络**、**10-20 那次针对 OpenCode 用户的攻击与 Daybreak Blue**、**Grok bot 邮件**、**Amjad 反编译实例**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 主语**、**Dan Shipper 三部分说法**、**Anthony 是谁**、**Rauch 最小可用英语词数**、**Nikunj 基础设施 A 轮**、**Garry Tan 的 Gstack 链接与 Capy 里的 Captain**、**10-26 播客点名的三家跟随者**、**韩国银行被黑事件**、**400 个已解决问题**、**intelligent UI**、**HyperFrames**、**iPhone Duo 默认行为**、**Day 15 与 Day 20 两次 reset 各清了什么**、**Day 22 的 Terra 是不是 08-01 的 GPT-5.6 Terra**、**Agent Habitat**、**Thariq 的萨满 build**、**AIE Code 是什么**、**Google Beam 那 20 个地点**、**S-1 会不会进 feed**、**ViBench 2.0 分数**、**Levie 的 litmus test 会不会有测量**（已连续两期零数字）。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-11-04 执行记录
+
+- **运行**：2026-11-04 10:15（北京时间）由 cron 触发。`prepare-digest.js` 一次跑通，无报错。产出 **12 Builders · 29 Tweets · 1 Podcast · 0 Blog**，12 张卡片 / 29 条链接。文件 65,566 字节，脚本 `/tmp/dg/b1104.py`，feed `/tmp/dg/raw1104.json`。
+- **窗口**：快照 2026-11-03T06:27:49.784Z = 太平洋 11-02 22:27:49（UTC-8）。29 条**全部**落在太平洋 11-02，06:30:05 → 22:08:15，窗口在快照前 19m34s 收口。成文太平洋 11-03 18:15，快照落后约 20 小时。上一份快照 2026-11-02T06:35:38Z，两份相隔一天，**无缺口**；太平洋 10-29、10-30 仍永久缺失。
+- **互动数字**：likes / reposts / replies 29 条全有值，本 feed **没有 quotes 字段**。写「最…/倒数…」前已做三项升降序全表核对：赞 Thariq 6,728 > Woodward 3,455 > Sottiaux 2,538 > 2,364 > 2,176；转发 Woodward 762 > Thariq 133 > Sottiaux 80 > 75 > Masad 48；回复 Sottiaux 567 > Thariq 409 > Sottiaux 330 > 267 > Rauch 123。最低 Nikunj「Proof 😂」0 赞/0 转发/0 回复。762/133 = 5.7。
+- **去重**：29 个推文 ID 全站零命中。15/29 是引用推文，被引用 ID 全部在 feed 外，**无同组**（无隐藏的同一不可见对象）。**播客格 1 且新鲜**：Latent Space × Jacob Lauritzen（Legora CTO），publishedAt 2026-11-02T20:50:24Z = 太平洋 11-02 12:50，落在窗口内、同一个太平洋日；中断了 11-03 那期的迟到（10-30、11-02 新鲜 → 11-03 迟到 → 今天新鲜）。url 仍是频道页。Legora 全站此前仅 06-27 一处（Garry Tan 一句称赞）。**博客 0 = 空数组**（连续第十期：10-21、10-22、10-26、10-27、10-28、10-29、10-30、11-02、11-03、今天）。
+- **主线**：① **编号计数器在兑付后的下一期停了** —— 11-03 的 Day 28 / Banked 2/2 是本系列唯一被兑付的终点，本期 Sottiaux 三条（07:51、16:26、21:29）没有编号、没有分数、没有宾语；三条合计 7,078 赞 / 189 转发 / 1,164 回复，占窗口 34% / 15% / 54%；「Le GPT Fat」三个词以 567 回复排第一、唯一过 500。07:51 那条第一次说 dot 会按任务挑模型（dot 此前见 10-03 / 10-07 / 10-30）。② **热度与信息量倒挂**：赞数前三里两条 ≤4 个词（「HBD SRK!」转发 762 = 第二名的 5.7 倍），而窗口最长的一条 Peter Yang 499 字符 harness 反馈只有 200 赞。③ **数字大多无口径**：Garry 的 5X、Rauch 的 19 区域与每周两位数增长、Thariq 的 $200、Aditya 的 $280M/$2B、Nikunj 的 11 天 n=17；唯一带机制的一组在播客（70%→99% 引用正确率被模型发布解决、团队什么都没做）。④ **三处 agent 环境表述互不引用、方向不同**：Rauch 要工作区随 agent 走（230 赞）、Masad 要组织可控的隔离环境（8 赞）、播客因律所不接受 AWS 把基础设施全放 Azure；记成三条不记成趋势。⑤ 播客是本系列第一次从法律 AI 公司内部听到说法，早期把精力放 harness 而非 evals，现在 3 工程师 + 3 律师的 eval 团队与 heat map 发现发布常「improve some and regress in others」。⑥ **转写与 feed 标题专名冲突**（Lauridsen/Lagora vs Lauritzen/Legora，嘉宾本人确认姓氏读法）两种都印、不代为判断；cold open 被立刻否掉的「Paralegals, gone」不当立场引用。
+- **做法变化（本期起）**：29 条**全部给链接**，薄内容只在各自卡片里一句点名（10 条），不再用「未渲染」口径，stats strip / section-meta / index meta / 正文链接数四处天然一致。已写入项目经验库。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-04`（meta: 12 Builders · 29 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/04/` → 只 add index.html 与目标目录 → commit `bc88496` → push（f86c516..bc88496）。
+- **验证**：`gh run watch 41760504210 --exit-status` completed/success（deploy 16s）→ GET 子路径**首查 HTTP 200**，65,566 字节与本地 `cmp` IDENTICAL；线上 12 卡 / 29 链接 / 2 处 by chloevchen / stats 12·29·1·0；根 index 200 且含 `2026-11-04`。CSS style 块与 11-03 基线字节级一致（5908）；游离 `&` 0；双转义实体 0；中文引号配对 66/66、英文 57/57；URL 全部从 JSON 取且各出现一次。四项校验首跑全绿。
+
+## 关键经验（本期新增，均已写入项目经验库）
+- **全部给链接 + 薄内容一句点名**，把「有没有链接」与「有没有观点」拆开，终结 stats 数与渲染数的长期对账。
+- **feed 标题与转写的专名冲突要两种都印、不代为判断**，升级 11-02 那条「转写专名错写要标注」；cold open 被立刻否掉的句子不当立场引用；无 speaker 标签的转写不要写「嘉宾说」。
+- 全局层本次无新增（无跨项目通用踩坑），仅项目级两条。
+
+## 下次运行
+- 预计 2026-11-05 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。**本期已覆盖到太平洋 11-02 22:08，太平洋 11-03 会随下一份快照到达。**
+- 沿用：三项证据分级、一 builder 一卡、**全部推文给链接 + 薄内容一句点名**、推文 ID 与 feed `diff` 校验、内容级去重（blog 完整 URL / podcast 主持人+嘉宾+publishedAt+收录形态）、`gh run list --limit 1` 不带 --workflow（或 `gh run watch --exit-status`）、curl 用 GET 不用 -I、`/tmp/dg/` 下 raw.json + 新文件名脚本；CSS 按 `<style>` 标签边界抽取 + style 块 diff 断言；git 只 add index.html 与目标日期目录；placeholder 断言只用 TODO/XXX；游离 `&` 正则扫描 + 引号配对扫描；**最高级/最低级断言前先把窗口内条目按该指标排序**；唯一性断言逐条核对属性；**动笔前先校验互动数字段是否整批 null**；**覆盖一节写三个时间戳并写明丢失区间**；**跨夏令时切换要重算 UTC 偏移**；grep 命中必读上下文；写「独立/印证」前先归组 quotedTweetId；**播客 title 与转写专名不一致时两种都印**。
+- 优先追踪：**Day 29 / 3/x 会不会出现、被 banked 的到底是什么**（第一优先，编号在兑付次日停了）；**dot 会不会被说清是什么、在哪些模型之间挑**；**HackerTube 会不会有第二个信源或可跑的对照**；**Particle-1 的链接、基准与 1/23 的对照基线**；**Thariq 的 vertical slice 会不会在他给的那个星期出现**；**Capy 的 5X 会不会给观测窗口**；**Rauch 的 19 区域与每周增长率会不会给单位／基数**；**WebMCP 会不会从四个字变成产品或规格**（09-03 / 09-06 / 09-19 / 今天四次）；**Argon 会不会被描述清楚**（10-15 / 10-30 / 11-03 / 今天）；**Legora 的 eval heat map 与 1 万文件 data room 会不会有公开结果**；**Amjad 的 ban hammer 会不会点名做法或厂商**；**weight-space programming 会不会有第二个信源**。仍未移动：**Sol 6 分数**、**Muse Wonder Full 上 API**、**Ghost Pepper 维护成本**、**Sonnet 5.5 外部复现**、**OpenClaw 安卓审核**、**10x 编码 agent 提问**、**Goodfire × HF 书面形式**、**Rauch 流量序列第二家网络**、**Amjad 反编译实例**、**Wabi 2.0 走出预览**、**Rauch 每秒 1,000 token 主语**、**Dan Shipper 三部分说法**、**Anthony 是谁**、**Rauch 最小可用英语词数**、**Nikunj 基础设施 A 轮**、**Garry Tan 的 Gstack 链接与 Capy 里的 Captain**、**10-26 播客点名的三家跟随者**、**韩国银行被黑事件**、**400 个已解决问题**、**intelligent UI**、**HyperFrames**、**iPhone Duo 默认行为**、**Day 15 与 Day 20 两次 reset 各清了什么**、**Day 22 的 Terra 是不是 08-01 的 GPT-5.6 Terra**、**Agent Habitat**、**Thariq 的萨满 build**、**AIE Code 是什么**、**Google Beam 那 20 个地点**、**S-1 会不会进 feed**、**ViBench 2.0 分数**、**Levie 的 litmus test 会不会有测量**（已连续三期零数字）、**Peter Yang 的 Grok Bot 产品名与上线日期**、**Modal 沙箱 / 15x / Anthropic 搬离 Git 的第二信源**。已定日期：Opal 2026-11-17 关停。
+
+
+---
+
+## 2026-11-05 执行记录
+
+- **运行**：10:19（北京时间）cron 触发，`prepare-digest.js` 一次跑通。产出 **18 Builders · 29 Tweets · 1 Podcast · 0 Blog**，18 卡 / 29 链接，文件 59,350 字节（脚本 `/tmp/dg/b1105.py`，feed `/tmp/dg/raw1105.json`）。
+- **窗口**：快照 2026-11-04T06:28:22.825Z = 太平洋 11-03 22:28（UTC-8）。28/29 在太平洋 11-03（02:03 → 19:47），1 条（Aaron Levie）在太平洋 11-02 22:34，比上一期窗口收口晚 26 分钟，无重叠、无缺口。太平洋 10-29、10-30 仍永久缺失。
+- **去重**：29 个推文 ID 全站零命中；19 条引用推文中 18 个被引用 ID 在 feed 外、**1 个在 feed 内**（Cat Wu 离职信 → Peter Yang 玩笑），按关系照录、不算独立信源。**播客格 1 且迟到**（Ep 96 发布于太平洋 11-02 05:54），Ep 96 / Nebius 全站首次；**博客 0 = 空数组**（连续第十一期）。
+- **互动**：likes/reposts/replies 29 条全有值，无 quotes 字段。赞 Sam Altman 10,173 > Cat Wu 9,473 > Sottiaux 8,425 > Thariq 6,154 > Boris Cherny 1,941；转发 528 > 260 > 207；回复 2,312 > 1,340 > 830。
+- **主线摘要**：三项互动第一是一条无链接、无数字、无政策的立场声明，唯一给前后对照基线的长论证只有 391 赞；Day 编号与 banked 连续第二期缺席；两条给机制的产品发布（Claude 插件自动连接、Vercel Security Review）；Cat Wu 离职信补上 Claude Code 内部两年前后对照；Grok @Bot 首次有功能描述；播客最完整的一段是管理立场而非市场数字。
+- **交付前审查返工两处**：① 生成脚本 `en2`/`zh2` 混用 list 与 str，`['...']` 字面量泄漏 15 处；② 播客 13:54:35Z 心算成 06:54（正确 05:54），全文 6 处。两类错误常规校验（CSS / URL / stats / ID / 游离 & / 引号）都抓不到，已写入全局经验库 EXP-GEN-182、EXP-GEN-183 与项目经验库。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-05`（meta: 18 Builders · 29 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/05/` → 只 add index.html 与目标目录 → commit `761cbc5` → push（bc88496..761cbc5）。
+- **验证**：`gh run list --limit 1` 第 3 轮 completed/success（run 41955424924）→ GET 子路径**首查 HTTP 200**，59,350 字节与本地 `cmp` IDENTICAL；线上 18 卡 / 2 处 by chloevchen / stats 18·29·1·0；根 index 200 且含 `2026-11-05`。CSS style 块与 11-04 基线字节级一致（5908）；游离 `&` 0；双转义实体 0；URL 全部从 JSON 取且各出现一次。
+
+## 下次运行
+- 预计 2026-11-06 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。**本期已覆盖到太平洋 11-03 19:47，太平洋 11-04 会随下一份快照到达。**
+- 沿用既有 SOP，新增两条自检：**`['` / `']` 字面量扫描**、**所有时区换算由脚本生成并逐个复核**。
+- 优先追踪：**Day 29 / 3/x 会不会出现、被 banked 的到底是什么**（第一优先，编号已连续两期缺席）；**dot 是什么**；**Grok @Bot 的上线日期**；**Claude 插件自动连接与 Vercel Security Review 会不会有第二信源或实测**；**Nebius 的 1% of AWS / tenfold、Levie 的 5-10X 会不会有可核对口径**。仍未移动：Sol 6 分数、Muse Wonder Full 上 API、HackerTube 第二信源、Particle-1 的 1/23 基线、WebMCP、Argon、ViBench 2.0 分数、Legora eval heat map 结果。已定日期：Opal 2026-11-17 关停。
+
+---
+
+## 2026-11-06 执行记录
+
+- **运行**：10:19（北京时间）cron 触发，`prepare-digest.js` 一次跑通。产出 **15 Builders · 30 Tweets · 1 Podcast · 0 Blog**，15 卡 / 30 链接，文件 63,928 字节（脚本 `/tmp/dg/b1106.py`，feed `/tmp/dg/raw1106.json`）。
+- **窗口**：快照 2026-11-05T06:28:43.321Z = 太平洋 11-04 22:28（UTC-8，夏令时已在 11-01 结束）。29/30 在太平洋 11-04（01:00 → 21:57），1 条（Zara Zhang）在太平洋 11-03 22:39，比上一期窗口收口晚 2h52m，无重叠、无缺口。太平洋 10-29、10-30 仍永久缺失。
+- **主线**：Cat Wu 加入 OpenAI（11,973 赞，三项第一且唯一过万）直接接上 11-05 的离开 Anthropic，bio 同步变化；Day 编号与 banked 连续第三期缺席，Sottiaux 三条给了新内容「world class cyber team」但无名字/范围/日期；Vercel Security Review 发布次日给出 24 小时自报数字（6,817 / 580 / 1,411，免费到 Nov 10）；热度与可核对信息继续倒挂；播客恢复新鲜（AI & I by Every × Kevin Roose，《The AGI Chronicles》），最可传播的是 weightlifting / forklifting 与「没用 AI 写正文、用一组 Claude 人格审校每章」。
+- **去重与校验**：30 个推文 ID 全站 117 个 HTML 零命中；18 条引用推文中 17 个被引用 ID 在 feed 外、1 个（Cat Wu 公告）在 feed 内且被 2 条引用，按「同组两份回应」处理；博客连续第十二期空数组。全部自检断言首跑通过，CSS 5,908 字节与基线一致；交付前审查收紧一处 Dario 备忘录的时间表述。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-06`（meta: 15 Builders · 30 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/06/` → 只 add index.html 与目标目录 → commit `39f6be0` → push（761cbc5..39f6be0）。
+- **验证**：Actions run 42150699150 completed/success（19s）→ GET 子路径 HTTP 200、63,928 字节与本地 `cmp` IDENTICAL；线上 15 卡 / 30 推文链接 / 1 播客链接 / 2 处 by chloevchen / stats 15·30·1·0；根 index 200（36,728 字节）含 2026-11-06。四项校验全绿。
+
+## 下次运行
+- 预计 2026-11-07 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。**本期已覆盖到太平洋 11-04 21:57，太平洋 11-05 会随下一份快照到达。**
+- 沿用既有 SOP，新增三条：卡片顺序由 createdAt 自动排序、文案字段统一 str 加类型断言与 `['` 扫描、URL 断言按 `href` 计数。
+
+---
+
+## 2026-11-07 执行记录
+
+- **运行**：10:19（北京时间）cron 触发，`prepare-digest.js` 一次跑通（102KB JSON，无报错）。产出 **13 Builders · 29 Tweets · 1 Podcast · 0 Blog**，13 卡 / 29 链接，文件 61,424 字节（脚本 `/tmp/dg/b1107.py`，feed `/tmp/dg/raw1107.json`）。
+- **窗口**：快照 2026-11-06T06:29:10.275Z = 太平洋 11-05 22:29:10（UTC-8）。29 条全部落在太平洋 11-05（08:32:27 → 22:20:51），窗口在快照前 8m19s 收口；上一份快照相隔一天，无缺口。太平洋 10-29、10-30 仍永久缺失。成文太平洋 11-06 18:19。
+- **去重**：29 个推文 ID 对全站 118 个 HTML 零命中；11 条引用推文的 11 个被引用 ID 互不相同、全部在 feed 外，无同组。**播客格 1 且新鲜**：Unsupervised Learning Ep 97「Jev Creator on Decision Models, Benchmark Fatigue & Why the Labs Missed It」，publishedAt 太平洋 11-05 06:05:50，早于窗口首条推文 2h26m 但同一太平洋日、在快照前；标题关键词全站零命中（Decision Models 在 10-03 / 11-02 有不同语境命中，不合并）。url 是 RedpointAI 频道页，按原样照录。**博客 0 = 空数组**（连续第十三期）。
+- **主线**：Claude 官方 Personal Finance 发布三项互动第一且唯一过万赞（30,096 / 1,488 / 1,058），同秒第二条补齐只读/无广告/非投资建议/美国三档渐进的边界；Sottiaux 两条晨间推文（3,558 / 161 / 417，三项第二）把 11-06 的「世界级网络安全团队」变成安全基础设施立场，编号计数器连续第四期缺席；Thariq 与 Rauch 两个独立信源各提 Instinct / Muse 的长时间代理能力、互不引用；Levie 的 100X / 90% 与 Amjad 的 96% 均无基线或外部复核；播客给出 jev 的词源（Jevons 悖论）、反 benchmark 立场、图像模型「只有文本模型 10%」与编码 agent 20-40% 提速估计。jev 与本系列 09-18 起的 JSON 分类器形态不代为判断是否同一物。
+- **交付前审查**：机械断言全绿后通读全文，改掉 4 处（枚举计数 Four→Five、Ten→Twelve；去掉一处最高级断言；嘉宾身份改为「转写里被介绍为」）。已写入项目经验库与全局 EXP-GEN-189。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-07`（meta: 13 Builders · 29 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/07/` → 只 add index.html 与目标目录 → commit `45f6ca0` → push（39f6be0..45f6ca0）。
+- **验证**：`gh run list --limit 1` 第 2 轮 completed/success（displayTitle = commit message）→ GET 子路径**首查 HTTP 200**，61,424 字节与本地 `cmp` IDENTICAL；线上 13 卡 / 29 推文链接 / 2 处 by chloevchen / stats 13·29·1·0；根 index 200（36,903 字节）含 2026-11-07。CSS 5,908 字节与 11-06 基线一致；游离 & 0；双转义实体 0；引号配对 38/38、45/45。
+
+## 下次运行
+- 预计 2026-11-08 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。**本期已覆盖到太平洋 11-05 22:20，太平洋 11-06 会随下一份快照到达。**
+- 沿用既有 SOP，新增两条：**交付前人工语义审查（枚举计数 / 最高级断言 / 二手归属写明出处）**；**播客 publishedAt 早于窗口首条推文但同一太平洋日时，写清三个时刻与间隔再判新鲜**。
+- 优先追踪：Day 29 / 3/x 会不会出现、被 banked 的到底是什么；09-18 起记录的 jev 与本期播客的 Jev 是不是同一物；Personal Finance 会不会有第二信源；Vercel Schedules 会不会有实测；SpaceXSI 是什么；Replit 96% 的外部复核；Particle-1 的 1/23 基线；Grok Bot 上线日期；Sol 6 分数；ViBench 2.0 分数。已定日期：Opal 2026-11-17 关停；Vercel Security Reviews 免费到 11 月 10 日。
+
+---
+
+## 2026-11-08 执行记录
+
+- **运行**：10:15（北京时间）cron 触发，`prepare-digest.js` 一次跑通（90,718 字节 JSON，无报错）。产出 **13 Builders · 29 Tweets · 1 Podcast · 0 Blog**，13 卡 / 29 链接，文件 63,880 字节（脚本 `/tmp/dg/b1108.py`，feed `/tmp/dg/raw1108.json`）。
+- **窗口**：快照 2026-11-07T06:25:13.003Z = 太平洋 11-06 22:25:13（UTC-8）。28/29 在太平洋 11-06（06:10:42 → 22:18:49），1 条（Nikunj）在太平洋 11-05 23:27:42，比上一份快照晚 58m32s，无重叠、无缺口。窗口在快照前 6m24s 收口。成文太平洋 11-07 18:16。太平洋 10-29、10-30 仍永久缺失。
+- **去重**：29 个推文 ID 对全站 119 个 HTML 零命中。11 条引用推文 / 10 个被引用 ID：**1 个 feed 内引用**（Sottiaux 21:29 引用自己 17:03 的「It's Friday」）、**1 组同组外部引用**（Nan Yu 与 Thariq 同指 2118783732316573851），其余 8 个互不相同、全在 feed 外。**播客格 1 且新鲜**：Latent Space AI for Science × Fabian Theis（Helmholtz Munich），publishedAt 太平洋 11-06 06:48:24，比当天首条推文晚 37m42s、同一太平洋日且在快照前；标题/嘉宾/机构全站零命中，@LatentSpacePod 频道 URL 3 次命中属频道级资源不作去重证据；URL 按原样照录。virtual cell 在 09-21 是世界模型语境，不合并。**博客 0 = 空数组**（连续第十四期）。
+- **主线**：三项互动第一是三个词的「It's Friday」（5,778 / 110 / 1,692，赞数窗口最高、唯一破千回复、唯一转发过百），4h26m 后被作者自己引用（1,776 / 48 / 586，回复第二）；编号计数器连续第五期缺席。破千赞实际 6 条，其中 4 条是无观点短句、2 条带实质内容（Rauch generative UI、Thariq MCP）。Nikunj 2,122 字符讽刺长文只有 72 赞。播客最可带走的是 baseline 纪律（Deep Learning is not needed for cell type prediction、better than the mean、Arc 竞赛 metric 问题）与 mapping → prediction → steering 三段式；Lab Compass 是 inverse generative model，「RL everything」被本人收为「有点远」、目前更像 active learning。cold open 与结尾重复不当独立发言，18 亿美元合作是主持人说的。
+- **交付前审查**：全部机械断言（CSS 5,908 字节与 11-07 基线一致 / 29+1 链接 / stats 四处一致 / 游离 & 0 / 双转义 0 / 引号 36·36 与 45·45 / 无 em dash / 无 list 字面量）首跑全绿后通读全文，抓到 **2 处并已改**：①「唯一破千赞」实际 6 条（改为「赞数窗口最高、唯一破千回复、唯一转发过百」），② Thin posts 手写 14 条但清单 20 条。修正方式：枚举数字改为脚本从清单与数据自动算并加断言（THIN_IDS 的 len、likes>1000==6 等）。已写入全局 EXP-GEN-191 与项目经验库。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-08`（meta: 13 Builders · 29 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/08/` → 只 add index.html 与目标目录 → commit `fcfcc82` → push（45f6ca0..fcfcc82）。
+- **验证**：Actions run 42438614709 completed/success（displayTitle = commit message）→ GET 子路径**首查 HTTP 200**，63,880 字节与本地 `cmp` IDENTICAL；线上 13 卡 / 29 推文链接 / 1 播客链接 / 2 处 by chloevchen / stats 13·29·1·0；根 index 200（37,078 字节）含 2026-11-08。四项校验全绿。
+
+## 关键经验（本期新增）
+- **报告文案里的枚举计数一律由脚本从清单/数据算，不手写**；最高级断言分排序类与计数类，计数类先数出满足条件的条数，「这条最大」不等于「唯一」。已写入全局 EXP-GEN-191 与项目经验库。
+
+## 下次运行
+- 预计 2026-11-09 由 cron 触发；若该日无新内容（stats 全 0）则按 skill 规则跳过生成。**本期已覆盖到太平洋 11-06 22:18，太平洋 11-07 会随下一份快照到达。**
+- 沿用既有 SOP，新增三条：**生成脚本里先对数据算断言（破千 / 过百 / 最大值）再写文案**；**清单型枚举用 len(列表) 填数字并断言描述与 id 清单等长**；**交付前人工语义审查只查枚举与断言一致性 / 最高级措辞 / 二手归属**。
+- 优先追踪：Day 29 / 3/x 与被 banked 的对象；jev 与 11-07 播客的 Jev 是不是同一物；Personal Finance 第二信源；Vercel Schedules 实测；SpaceXSI；Replit 96% 外部复核；Particle-1 的 1/23 基线；Grok Bot 上线日期；Sol 6 与 ViBench 2.0 分数；Legora eval heat map 结果；**Swyx 的 Anthropic IPO 周更会不会出现**；**Lab Compass 会不会有论文或代码**；**texts wrapped 会不会有第二信源**；下一家被收购的跨实验室应用会不会被点名。已定日期：Opal 2026-11-17 关停；Vercel Security Reviews 免费到 11 月 10 日。
+
+---
+
+## 2026-11-09 执行记录
+
+- **运行**：10:13（北京时间）cron 触发，`prepare-digest.js` 一次跑通（73,767 字节 JSON，无报错）。产出 **10 Builders · 19 Tweets · 1 Podcast · 0 Blog**，10 卡 / 20 链接，文件 62,574 字节（脚本 `/tmp/dg/b1109.py`，feed `/tmp/dg/raw1109.json`）。
+- **窗口**：快照 2026-11-08T06:25:57.526Z = 太平洋 11-07 22:25:57（UTC-8）。16 条在太平洋 11-07（08:54:46 → 21:45:31），3 条在太平洋 11-06（22:27:04 → 23:28:40），均晚于上一期收口 22:18:49，无缺口；窗口在快照前 40m26s 收口。上一份快照相隔一天。成文太平洋 11-08 18:13。太平洋 10-29、10-30 仍永久缺失。
+- **主线**：Karpathy TristanTube 拿 likes 6445 / reposts 515 两项第一（replies 475 第三）；Sottiaux 三条合计 5726/183/1922，唯一带数字的是 Pro 档位澄清（10X/20X/50X、无 5 小时限制），并自引问 Pro 50；与 10-13 的「2X + 恢复 5 小时限制」两处口径并列不合并。播客迟到但新（No Priors × Vlad Tenev，太平洋 11-05 03:00，比快照早 2 天 19h25m57s）。13 条引用推文中 2 个 feed 内自引、11 个 feed 外无同组。
+- **交付前审查抓到 3 处并已改**：三项互动第一 → 两项第一 + 回复第三；回复数前三 → 前二 + 第四；"low single-digit share" → "a low percentage"。另收紧 KPI contracts 两种时态并印、Robinhood Chain 不简化。已写入全局 EXP-GEN-193 与项目经验库。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-09`（meta: 10 Builders · 19 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/09/` → 只 add index.html 与目标目录 → commit `da2ec34` → push（fcfcc82..da2ec34）。
+- **验证**：Actions run 42550693778 completed/success（16s）→ GET 子路径 HTTP 200，62,574 字节与本地 `cmp` IDENTICAL；线上 10 卡 / 19 推文链接 / 1 播客链接 / 2 处 by chloevchen / stats 10·19·1·0；根 index 200（37,253 字节）含 2026-11-09 且 meta 一致。CSS 与 11-08 基线字节级一致（5893）；游离 & 0；裸 em dash 0；引号配对 17·17 / 24·24；无 list 字面量、无 placeholder。
+
+## 下次运行
+- 预计 2026-11-10 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-07 21:45，太平洋 11-08 会随下一份快照到达。**
+- 沿用既有 SOP，新增三条：**每个指标单独排全窗口序列并写进断言，复合最高级逐指标回查**；**证伪过的错误措辞写成禁用断言**；**二手材料的时态冲突两种都印、不代为判断**。
+- 优先追踪：Day 29 / 3/x 与被 banked 的对象；TristanTube 与 HackerTube 会不会被说明有关系；Asahi 及那次 AI rejection 指什么；Pro 50 会不会出现；今天的 Pro 澄清与 10-13 投票会不会被说清关系；jev 与 11-07 播客的 Jev 是否同一物；Personal Finance / Vercel Schedules / Replit 96% 第二信源；SpaceXSI；Particle-1 的 1/23 基线；Grok Bot 上线日期；Sol 6 与 ViBench 2.0 分数；Legora eval heat map 结果；Swyx 的 Anthropic IPO 周更；Lab Compass 论文或代码；texts wrapped 第二信源。已定日期：Opal 2026-11-17 关停；Vercel Security Reviews 免费到 11 月 10 日。
+
+---
+
+## 2026-11-10 执行记录
+
+- **运行**：10:19（北京时间）cron 触发，`prepare-digest.js` 一次跑通（187,573 字节 JSON，无报错）。产出 **10 Builders · 21 Tweets · 1 Podcast · 0 Blog**，10 卡 / 22 链接，文件 68,443 字节（脚本 `/tmp/dg/b1110.py`，feed `/tmp/dg/raw1110.json`）。
+- **窗口**：快照 2026-11-09T06:36:37.960Z = 太平洋 11-08 22:36:37（UTC-8）。21 条全部落在太平洋 11-08，00:13:03 → 21:56:50，窗口在快照前 39m47s 收口；距上一期收口（太平洋 11-07 21:45:31）2h27m32s，无缺口。太平洋 10-29、10-30 仍永久缺失。
+- **互动**：likes / retweets / replies 21 条全有值；reposts 与 quotes 全 null 不使用。Rauch 唱片机模拟拿三项第一（2242 / 143 / 187）；破千赞 2 条、破千回复 0、转发过百 2 条；最低 Swyx 1 赞。
+- **去重**：21 个推文 ID 对全站 121 个 HTML 零命中；9 条引用推文 / 9 个被引用 ID 全在 feed 外、无同组、无自引。播客新鲜（具体视频 URL）；博客连续第十六期空数组。
+- **主线**：Rauch 用 WebGL2 + Web Audio 做唱片机物理模拟（每秒 384,000 次 stylus），是窗口唯一同时带机制 / 数字 / 代码链接的推文；窗口第二高赞 2018 给了一条与 AI 无关的 Tucker Carlson 模仿反应；四条独立说法绕着「动手前要什么」但不写趋势；播客是 Stanford CS 146S 十周大纲与 code review 瓶颈。
+- **交付前审查抓到 3 类并已改**：① Nikunj「倒数第三」实为倒数第四（补 `LIKES_RANK[-4]` 断言）；② `Jev Engineering` 全站零命中却误写进「有旧命中」清单（词边界逐个证伪，大小写变体分别查）；③ 两位 builder 的 role 未回查 bio（改 `VC at FirstMarkCap` / `Designed Cursor, Notion, Stripe`）。另删掉给读者无用的实体说明，收紧 Boris 五级与 Vercel 提案表述。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-10`（meta: 10 Builders · 21 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/10/` → 只 add index.html 与目标目录 → commit `96b7de2` → push（da2ec34..96b7de2）。
+- **验证**：Actions run 42744473492 completed/success（1m44s）→ GET 子路径**首查 HTTP 200**，68,443 字节与本地 `cmp` IDENTICAL；线上 10 卡 / 21 推文链接 / 1 播客链接 / 2 处 by chloevchen / stats 10·21·1·0；根 index 200（37,428 字节）含 2026-11-10 且 meta 一致。CSS 与 11-09 基线字节级一致（5893）；游离 & 0；双转义 0；引号配对 22·22 / 35·35；无裸 em dash、无 list 字面量、无 placeholder。
+
+## 下次运行
+- 预计 2026-11-11 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-08 21:56，太平洋 11-09 会随下一份快照到达。**
+- 沿用既有 SOP，新增三条：**「倒数第 N」也写成脚本断言**；**零命中 / 旧命中清单每个专名用词边界正则逐个证伪（含大小写变体）**；**每位 builder 的 role 回查当期 feed 的 bio 字段**。
+- 优先追踪：Day 29 / 3/x 与被 banked 的对象；dot 是什么；jev 与 11-07 播客的 Jev、Garry Tan 的 Jev Engineering 文章与 particle-1 是不是此前记录的对象；CS 146S 开源伙伴最终交付什么；百万订阅特别节目第二信源；AIU Code 是不是此前记下的 AIE Code；Personal Finance / Vercel Schedules / Replit 96% 第二信源；SpaceXSI；Particle-1 的 1/23 基线；HackerTube 第二信源；Grok Bot 上线日期；Sol 6 与 ViBench 2.0 分数；Legora eval heat map 结果；Swyx 的 Anthropic IPO 周更；Lab Compass 论文或代码；texts wrapped 第二信源；下一家被收购的跨实验室应用会不会被点名。已定日期：Opal 2026-11-17 关停；Vercel Security Reviews 免费到 11 月 10 日（今日到期）。
+
+---
+
+## 2026-11-11 执行记录
+
+- **运行**：10:54（北京时间）cron 触发。按 skill 重跑 `prepare-digest.js` 与 /tmp/dg 里 10:16 的既有快照比对，feedGeneratedAt / 29 个推文 ID / 播客 / 转写长度全同，确认数据权威后复用。产出 **15 Builders · 29 Tweets · 1 Podcast · 0 Blog**，15 卡 / 30 链接，78,055 字节（锁数据 `/tmp/dg/b1111.py`，生成 `/tmp/dg/gen1111.py`，feed `/tmp/dg/raw1111.json`）。
+- **窗口**：快照 2026-11-10T06:27:38.415Z = 太平洋 11-09 22:27:38（UTC-8）。29 条全在太平洋 11-09（09:52:47 → 22:14:46），窗口在快照前 12m52s 收口；距上一期收口 11h55m57s，无整天缺口。播客新鲜（太平洋 11-09 08:41:48，比首条推文早 1h10m59s、比快照早 13h45m50s，同一太平洋日），连续第二期新鲜；URL 是频道页按原样照录。太平洋 10-29、10-30 仍永久缺失。
+- **主线**：Claude Fable 5.2 发布日，7/29 条点名、来自 5 个账号；Boris Cherny 的 Fable resets 一句拿三项第一（14,483 / 552 / 1,105，唯一五位数赞数、唯一破千回复）；Alex Albert 的固定体检 prompt 6,350 赞第二；Dan Shipper 的 2,123 字符 day-zero vibe check 只有 776 赞。播客 Latent Space × Handshake AI 讲数据市场 10 亿→100 亿→1000 亿美元、专家 authored data、生命科学基准所有模型 50% 或更差、Atlas 金融基准 sub 20%、146 条 rubric、Gandalf grader 与 reward hack、Care Bench 与 agent 越权轨迹；与发布日热度并列不合并。
+- **去重**：29 个推文 ID 对 122 个历史 HTML 零命中；12 条引用推文 / 11 个唯一被引用 ID，全在 feed 外、无自引，1 组同组（Swyx 与 Boris Cherny 同指 2119867114450268322）；博客连续第十七期空数组。破千赞 6、破万 1、破千回复 1、转发过百 4，均由脚本算并断言。
+- **交付前审查返工 4 类**：① 3 处「第 N 名」写错（Rauch 114 / 101 回复、Aaron Levie 73 回复）→ 改 `RANK_CLAIMS` 表按全窗口排序逐条断言（11-09、11-10 后第三次同类复发）；② 2 处把「7/29 条点名」概括成「15 个账号 / 整个 feed 都在讲发布」→ 改脚本计数并断言；③ 3 处转写归属收紧（Gandalf 的 NeurIPS 是对话里的提及、5.4 失败率 60%/58% 两种都印、金融分数按「similar, sub 20%」写）；④ 全站去重基线未排除当日已生成输出导致重跑假失败 → glob 过滤 `/2026/11/11/`。另统一 title 分隔符为历史 `&middot;`、中文专名清单改顿号。任务给的样式参考 2026-05-05 文件不存在，以 11-10 为基线（CSS 5908 字节一致）。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-11`（meta: 15 Builders · 29 Tweets · 1 Podcast · 0 Blog）→ 只 add index.html 与目标目录 → commit `eac5a31` → push（96b7de2..eac5a31）。
+- **验证**：Actions run 42952273335 completed/success → GET 子路径**首查 HTTP 200**，78,055 字节与本地 `cmp` IDENTICAL；线上 15 卡 / 29 推文链接 / 1 播客链接 / 2 处 by chloevchen / stats 15·29·1·0；根 index 200 含 2026-11-11。全套机械断言首跑全绿（CSS / URL 唯一 / 游离 & 0 / 双转义 0 / 引号配对 / 无裸 em dash / 无 list 字面量 / 无 placeholder / rank 表）。
+- **新经验**：全局 EXP-GEN-202（可重跑脚本的全站基线排除本次输出）、EXP-GEN-203（把部分当整体的概括句改脚本计数）；项目经验库 2026-11-11 条目。
+
+## 下次运行
+- 预计 2026-11-12 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-09 22:14，太平洋 11-10 会随下一份快照到达。**
+- 沿用既有 SOP，新增四条：**全站去重基线过滤当日输出目录**；**所有「第 N 名」声明走 `RANK_CLAIMS` 表按指标排序回查**；**整体概括句先用 `text.lower()` 计数再加断言，禁止「都 / 整个 / 一整天」**；**转写里的投稿、时态、分数两种说法只照录不代为判断**。另：样式参考 05-05 文件缺失，继续以最近一期为基线。
+- 优先追踪：Day 29 / 3/x 与被 banked 的对象；dot 是什么；jev 与 11-07 播客的 Jev 是否同一物；Fable resets 档位与 Claude Mythos 5.2 申请；Fable 5.2 两篇物理 preprints；Everycut / MCP Events / Vercel Queues 会不会有规格或第二信源；nuance_ai 当天发布了什么；aie code talk 是不是此前记下的 AIE Code；$ANT IPO 路演第二信源；Dots 控制多台机器的范围；Handshake AI 的 Atlas / Care Bench / Gandalf 会不会公开结果；生命科学 50% 与金融 sub 20% 的第二信源；100 亿→1000 亿美元数据市场预测的口径；Personal Finance / Vercel Schedules / Replit 96% 第二信源；SpaceXSI；Particle-1 的 1/23 基线；HackerTube 第二信源；Grok Bot 上线日期；Sol 6 与 ViBench 2.0 分数；Legora eval heat map 结果；Swyx 的 Anthropic IPO 周更；Lab Compass 论文或代码；texts wrapped 第二信源。已定日期：Opal 2026-11-17 关停；《Enterprise Vibe Coding》11 月 27 日出版。
+
+---
+
+## 2026-11-12 执行记录
+
+- **运行**：10:16（北京时间）cron 触发，`prepare-digest.js` 一次跑通（126,593 字节 JSON，无报错）。产出 **15 Builders · 32 Tweets · 1 Podcast · 0 Blog**，15 卡 / 33 链接，74,784 字节（生成 `/tmp/dg/gen1112.py`，数据核算 `/tmp/dg/b1112.py`，feed `/tmp/dg/raw1112.json`）。
+- **窗口**：快照 2026-11-11T06:28:17.628Z = 太平洋 11-10 22:28:17（UTC-8）。31 条在太平洋 11-10，1 条（Zara Zhang）在太平洋 11-09 22:29:04，比上一期收口（太平洋 11-09 22:14:46）晚 0h14m18s，无重叠、无缺口；窗口长 22h54m41s，在快照前 1h04m33s 收口，上一份快照相隔 24h00m39s。太平洋 10-29、10-30 仍永久缺失。成文太平洋 2026-11-11 18:28:32。
+- **播客**：Latent Space「Designing for Agents — Zeno Rocha, Resend」，publishedAt 太平洋 11-10 12:06:15，比首条推文晚 13h37m11s、比末条早 9h17m30s、比快照早 10h22m03s，落在窗口中段、同一太平洋日 → 新鲜；标题 / 嘉宾 / Resend 全站零命中，URL 是频道页按原样照录。转写无 speaker 标签与时间戳，所有数字为自述、feed 未核实。博客连续第十八期空数组。
+- **主线**：三项互动第一分散在三条推文上，其中两条是 Sottiaux 的无观点短句（likes 3,892 / replies 866），转发第一 135 是 Steinberger 的一段引述；窗口最长 2,265 字符的 Dan Shipper Gemini 4 Carbon vibe check 只有 143 赞。Claude 09:26:06 的 interactive connectors 是本期唯一被 feed 内两条推文引用的 ID（Sottiaux 与 Aaron Levie）。10-30 期「Gemini 4 Carbon 会不会有基准或日期」追踪项在本期落地。
+- **去重与校验**：32 个推文 ID 对 123 个历史 HTML 零命中（排除 11/12 目录）；19 条引用推文 / 18 个被引用 ID，1 个 feed 内被两条引用、17 个 feed 外、无自引。全套机械断言（CSS 5893 字节与 11-11 一致 / URL 唯一 / rank 表 / 枚举计数 / 游离 & 0 / 双转义 0 / 引号配对 / 无裸 em dash / 无 list 字面量 / 无 placeholder）通过后全文人工复核，返工 6 处（繁体字、2 处二手归属、2 处内部术语说明、2 处英文措辞）。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-12`（meta: 15 Builders · 32 Tweets · 1 Podcast · 0 Blog）→ 只 add index.html 与目标目录 → commit `8ce9f75` → push（eac5a31..8ce9f75）。
+- **验证**：Actions run 43142177251 completed/success → GET 子路径**首查 HTTP 200**，74,784 字节与本地 `cmp` IDENTICAL；线上 15 卡 / 33 链接 / 2 处 by chloevchen / stats 15·32·1·0；根 index 200（37,778 字节）含 2026-11-12 与新 meta、ISSUES key 仅 1 条。
+- **新经验**：全局 EXP-GEN-205（专名全站命中必须剥离 style 块，CSS 属性名会造成伪命中）；项目经验库 2026-11-12 条目（播客在窗口中段的三时刻措辞、feed 内同组引用、跨期追踪项闭环、同一 meta 字符串在不同日期重复）。
+
+## 下次运行
+- 预计 2026-11-13 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-10 21:23，太平洋 11-11 会随下一份快照到达。**
+- 沿用既有 SOP，新增两条：**播客 publishedAt 落在窗口中段时写清「晚于首条 / 早于末条 / 早于快照」三个时刻，不照抄上期措辞**；**专名全站命中检查先剥离 style/script 块**。另：样式参考 05-05 文件仍缺失，继续以最近一期为基线。
+- 优先追踪：Day 29 / 3/x 与被 banked 的对象；dot 是什么；jev 与 11-07 播客的 Jev 是否同一物；Personal Finance / Vercel Schedules / Replit 96% 第二信源；SpaceXSI；Particle-1 的 1/23 基线；HackerTube 第二信源；Grok Bot 上线日期；Sol 6 与 ViBench 2.0 分数；Legora eval heat map 结果；Swyx 的 Anthropic IPO 周更；Lab Compass 论文或代码；texts wrapped 第二信源；Handshake AI 的 Atlas / Care Bench / Gandalf 结果；生命科学 50% 与金融 sub 20% 的第二信源；100 亿→1000 亿美元数据市场预测的口径。本期新增：Claude Whiteboards / Sheets / Data 的规格或第二信源；Box 与 Claude 读写互通是否按描述上线；interactive connectors 除 Adobe / Atlassian / Box 外还覆盖什么；Gemini 4 Carbon 的 44% 基准与 Everycut 约 95% 是否有别的信源；AIE 那场 embargo keynote 与 engines thread；Railway 的 post-mortem；Zeno Rocha 的 AEO 做法哪一招有用；Resend 下沉到基础设施的公告；MCP 工具数与 120 万次调用；Swyx 的 CEO of AEO 说法与 aie 直播；small business 提问有没有下文。
+- 已定日期：Opal 2026-11-17 关停；《Enterprise Vibe Coding》11 月 27 日出版。
+
+
+---
+
+## 2026-11-13 执行记录
+
+- **运行**：11:25（北京时间）cron 触发。重跑 `prepare-digest.js` 与 /tmp/dg 里 10:56 的既有快照比对，feedGeneratedAt / 32 个推文 ID / 播客 / 转写长度 / stats / config 全同，确认数据权威后复用。产出 **16 Builders · 32 Tweets · 1 Podcast · 0 Blog**，16 卡 / 33 链接，80,929 字节（脚本 `/tmp/dg/gen1113.py`，核算 `/tmp/dg/b1113.py`，feed `/tmp/dg/raw1113.json`）。
+- **窗口**：快照 `2026-11-12T06:28:54.625Z` = 太平洋 11-11 22:28:54（UTC-8）。30 条在太平洋 11-11，2 条（Sottiaux）在太平洋 11-10 22:55 / 22:57，比上一期收口晚 1h31m30s，无缺口；窗口 23h10m29s，快照前 23m11s 收口。太平洋 10-29、10-30 仍永久缺失。
+- **主线**：两条 Sottiaux 短句包揽赞数、回复前两名（17,211 / 2,698 与 10,507 / 1,105），也是仅有的两条破万赞；转发第一 389 是 Amjad Masad。5 条推文来自 4 个账号围绕「Nvidia 董事会可能对 Jensen Huang 采取行动」作出反应，feed 无独立信源，全部按反应记录。播客与 Dan Shipper 2,764 字符长推是同一场演讲的文字版与音频版（publishedAt = createdAt），两种口径并列不合并。博客连续第十九期空数组。
+- **交付前审查**：全套机械断言首跑全绿；通读全文返工 10 处，主要是把 `Astra` 误列为 ASR 拼写变体（实为独立模型名）以及播客段落混用两个渠道的数字口径。已写入全局 EXP-GEN-207 与项目经验库 2026-11-13 条目。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-13`（meta: 16 Builders · 32 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/13/` → 只 add index.html 与目标目录 → commit `d06a91f` → push（8ce9f75..d06a91f）。
+- **验证**：Actions run 43360434603 completed/success（18s）→ GET 子路径 HTTP 200，80,929 字节与本地 `cmp` IDENTICAL；线上 16 卡 / 33 链接 / 2 处 by chloevchen / stats 16·32·1·0；根 index 200（37,953 字节）含 2026-11-13、meta 一致、日期 key 仅 1 条。CSS 与 11-12 基线字节级一致（5893）。
+
+## 下次运行
+- 预计 2026-11-14 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-11 22:05，太平洋 11-12 会随下一份快照到达。**
+- 沿用既有 SOP，新增三条：**ASR 变体清单逐个回查转写原文，独立实体另起一句按原样记录、不并入变体**；**同一内容出现在两个渠道且数字口径不同时并列两种说法、不合并**；**并列互动值（如两个 183 回复）按并列写、不拆名次**。另：样式参考 05-05 文件仍缺失，继续以最近一期为基线。
+- 优先追踪：Day 29 / 3/x 与被 banked 的对象；dot 是什么；jev 与 11-07 播客的 Jev 是否同一物；Jev Day 是什么、和 09-18 起记录的 jev 是否同一个；Personal Finance / Vercel Schedules / Replit 96% 第二信源；SpaceXSI；Particle-1 的 1/23 基线；HackerTube 第二信源；Grok Bot 上线日期；Sol 6 与 ViBench 2.0 分数；Legora eval heat map 结果；Swyx 的 Anthropic IPO 周更；Lab Compass 论文或代码；texts wrapped 第二信源；Handshake AI 的 Atlas / Care Bench / Gandalf 结果；生命科学 50% 与金融 sub 20% 的第二信源；100 亿→1000 亿美元数据市场口径；Claude Whiteboards / Sheets / Data 规格；Box 与 Claude 读写互通；interactive connectors 覆盖范围；Gemini 4 Carbon 44% 与 Everycut 约 95% 第二信源；AIE embargo keynote 与 engines thread；Railway post-mortem；Zeno Rocha 的 AEO 哪一招有用；Resend 基础设施公告；MCP 工具数与 120 万次调用；Swyx 的 CEO of AEO 说法。本期新增：Tabletop 的日期、价格或 waitlist 之外内容；Beam by Reflection 在 11-12 之后的范围；Mariko Mori 的 All That Shines 装置细节；803 家 subprocessor 数据集与 86 对互列；deploygraph 更新口径；Externa / Epana Bio / VenomicsAI / Equivariant 的论文或产品；Thariq 的 the sweet side of the bitter lesson 内容；AIE code 的 closing keynote 与此前 embargo keynote 是否同一场；Swyx 提到的前员工与邮箱域名争议；Nvidia 董事会与 Jensen 相关说法会不会有第二信源或官方声明；French execs 的第二条 Jensen 故事；Peter Yang 说的作弊与解雇指什么；Acts 17 活动内容；2027 Yash 与 allocation economy 后续；GDPval 2025 年 47.6% 与 GPT 5.4 饱和说法的出处；hammer_mt 与 Mike Taylor 是否同一人；2028 Astra 指什么。已定日期：Opal 2026-11-17 关停；《Enterprise Vibe Coding》11 月 27 日出版。
+
+
+---
+
+## 2026-11-14 执行记录
+
+- **运行**：10:11（北京时间）cron 触发，`prepare-digest.js` 一次跑通（80,629 字节 JSON）。产出 **16 Builders · 38 Tweets · 1 Podcast · 0 Blog**，16 卡 / 39 内容链接，89,120 字节（核算 `/tmp/dg/b1114.py`，生成 `/tmp/dg/gen1114.py`，返工 `/tmp/dg/patch1114.py`，feed `/tmp/dg/raw1114.json`）。CSS 与 11-13 基线字节级一致（5893）。
+- **窗口**：快照 `2026-11-13T06:28:02.651Z` = 太平洋 11-12 22:28:02（UTC-8）。38 条全在太平洋 11-12（00:17:26 → 20:39:09），窗口 20h21m43s，快照前 1h48m53s 收口；距上一期收口（太平洋 11-11 22:05:44）2h11m42s，无缺口；上一份快照相隔 23h59m08s。太平洋 10-29、10-30 仍永久缺失。
+- **主线**：Sottiaux 三条包揽 likes 与 replies 前三（5,699 / 5,486 / 2,350 与 7,891 / 1,474 / 590），其中「How can codex be improved? Try not to say model.」拿 7,891 回复；破千赞 8、破万 0、破千回复 2、转发过百 3，合计 27,730 / 1,131 / 11,099。三条产品线并行：Gemini 4 Hydrogen（Josh Woodward 3 条 + Aaron Levie 的 Box AI Complex Work Eval 实测 5 个百分点 / 时间减半 / 少约 12% token）、Claude Meetings（Claude 官方 3 条同秒 thread）、dots banked reset 与网络安全工具。6 条点名 jensen、来自 6 个账号，feed 无独立信源，全部按反应记录。
+- **播客**：No Priors × Isomorphic Labs 总裁 Max Jaderberg，publishedAt 太平洋 11-12 03:00:00，比首条推文晚 2h42m34s、比末条早 17h39m09s、比快照早 19h28m02s，同一太平洋日 → 新鲜；URL 是频道页按原样照录。**与 11-13 期不同，播客与任何推文都没有同源关系**，每期独立判断、不照抄上期结论。转写 47,939 字符 / 500 行，带 speaker 标签与时间戳；cold open 与订阅口播不当独立论点；ASR 写法按原样记录、不代为判断实体对应。
+- **引用与去重**：17 条引用推文 / 16 个不同被引用 ID，全部 feed 外、无自引，唯一同组 `2120973994191094179`（Alex Albert 与 Dan Shipper）。38 个推文 ID 对 125 个历史 HTML 零命中（排除 11/14 目录）。博客连续第二十期空数组。16 账号里 8 位在名单、8 位不在；Sam Altman 连续第九期缺席；Garry Tan 本期未出现。
+- **交付前审查**：全套机械断言首跑全绿后通读全文，返工 8 类（重复字、点名计数、名次措辞、引用归属暗示、零命中清单元描述词、中文薄内容清单、删工程说明、链接改时间升序），改完重跑断言全绿。新经验：全局 EXP-GEN-210、项目经验库 2026-11-14 条目。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-14`（meta: 16 Builders · 38 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/14/` → 只 add index.html 与目标目录 → commit `14e4a98` → push（d06a91f..14e4a98）。
+- **验证**：Actions run 43546278916 completed/success（14s）→ GET 子路径 HTTP 200，89,120 字节与本地 `cmp` IDENTICAL；线上 16 卡 / 38 推文链接 / 1 播客链接 / 2 处 by chloevchen / stats 16·38·1·0；根 index 200（38,128 字节）含 2026-11-14、meta 一致、日期 key 仅 1 条。
+
+## 下次运行
+- 预计 2026-11-15 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-12 20:39，太平洋 11-13 会随下一份快照到达。**
+- 沿用既有 SOP，新增四条：**零命中清单只放具体专名字符串，不放「本集标题 / the episode title」这类元描述词**；**全站专名基线剥三层（style 块 / script 块 / inline style 属性）**；**概括句里「点名了什么」按具体关键词分别计数，宾语与计数关键词逐字一致，关系动词（in response / 作答）feed 无据就去掉**；**卡片链接按时间升序排、与正文叙述一致（本期 feed 数组是降序）**。另：样式参考 05-05 文件仍缺失，继续以最近一期为基线。
+- 优先追踪：Day 29 / 3/x 与被 banked 的对象；dot 是什么；jev 与 11-07 播客的 Jev 是否同一物；Personal Finance / Vercel Schedules / Replit 96% 第二信源；SpaceXSI；Particle-1 的 1/23 基线；HackerTube 第二信源；Grok Bot 上线日期；Sol 6 与 ViBench 2.0 分数；Legora eval heat map 结果；Swyx 的 Anthropic IPO 周更；Lab Compass 论文或代码；texts wrapped 第二信源；Handshake AI 的 Atlas / Care Bench / Gandalf 结果；生命科学 50% 与金融 sub 20% 第二信源；100 亿→1000 亿美元数据市场口径；Claude Whiteboards / Sheets / Data 规格；Box 与 Claude 读写互通；interactive connectors 覆盖范围；Gemini 4 Carbon 44% 与 Everycut 约 95% 第二信源；AIE embargo keynote 与 engines thread；Railway post-mortem；Zeno Rocha 的 AEO 做法；Resend 基础设施公告；MCP 工具数与 120 万次调用。本期新增：Gemini 4 Hydrogen 的规格或第二信源；12 月 10 日预购覆盖什么；Box AI Complex Work Eval 的 5 个百分点 / 时间减半 / 12% token 有没有外部复核；Claude Meetings 继 Google Meet 之后的平台与上线时间；dots banked reset 落地什么、被 banked 的是什么；codex 改进征集有没有汇总；自动补丁与自动红队工具规格；UI SDK 的产品或文档；Steinberger 说的本周稍后上线的是哪个 agent、付费营销说法第二信源；persistent agents 文章范围；Replit Agent 买广告的边界；Jensen 事件会不会有官方声明或独立报道；NVIDIA employees 想做的 something like this 指什么；Zara Zhang 的 2 prompt 讲解内容；honeypot 独白是不是在回应某篇报道；Isomorphic Labs 首个临床试验日期；experimental accuracy 的 leaderboard 会不会公开；data scaling laws 口径；organoids 与 organs on a chip 的合作方；diraxonerasib 与 Revolution Medicines 后续；80% 癌症可治会不会有人给出预测；约 30 predictive 的大鼠毒性数字出处；Janssen 与青霉素故事出处；主持人姓名。
+- 已定日期：Opal 2026-11-17 关停；《Enterprise Vibe Coding》11 月 27 日出版。
+
+
+---
+
+## 2026-11-15 执行记录
+
+- **运行**：10:01（北京时间）cron 触发，`prepare-digest.js` 一次跑通（57,472 字节 JSON），并重跑比对确认数据权威。产出 **9 Builders · 21 Tweets · 1 Podcast · 0 Blog**，9 卡 / 21 推文链接 / 1 播客链接，42,972 字节（核算 `/tmp/dg/b1115.py`，生成 `/tmp/dg/gen1115.py`，返工 `/tmp/dg/patch1115.py`，feed `/tmp/dg/raw1115.json`）。CSS 与 11-14 基线字节级一致（5893）。
+- **窗口**：快照 `2026-11-14T06:25:34.902Z` = 太平洋 11-13 22:25:34。21 条全在太平洋 11-13（06:06:52 → 21:19:32），窗口 15h12m40s，快照前 1h06m03s 收口；距上一期收口 9h27m43s，无缺口。太平洋 10-29、10-30 仍永久缺失。
+- **播客**：Training Data × Trajectory 的 Ronak，publishedAt 太平洋 11-05 02:00:00，比首条推文早 8 天多（196h06m52s），完全在窗口外 → 迟到；但完整标题与 Ronak / Rogo 等专名全站零命中 → 对本系列仍是新的。URL 是 playlist 页按原样照录。与 09-02 期同一频道 Rich Sutton 那集部分人名重合、第三人不同，只并列不合并。
+- **主线**：Stand with Jensen 延续第三期（feed 无独立报道，全部按反应记录）；三项互动第一分散在 Guillermo「Co-sign」3,392 赞与 Amjad 公开信 108 回复 / 367 转发；破千赞 4、破万 0、转发过百 4，合计 11,209 / 805 / 643。13 条引用全部 feed 外、无自引、无同组；博客连续第二十一期空数组。9 账号里 8 位在 24 位名单、1 位不在；Sam Altman 连续第十期缺席。
+- **交付前审查**：全套机械断言首跑全绿后通读全文，返工 8 类 16 处（Co-sign 词数、Amjad「三条都」概括、Harvey/Rogo 补公司类型、书名多 The、零命中清单元描述词、工程术语、"the two" 指代、neither 措辞），改完重跑断言全绿。新经验：全局 EXP-GEN-212、项目经验库 2026-11-15 条目。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-15`（meta: 9 Builders · 21 Tweets · 1 Podcast · 0 Blog）→ copy 到 `2026/11/15/` → 只 add index.html 与目标目录 → commit `60f66d2` → push（14e4a98..60f66d2）。
+- **验证**：Actions run 43667144982 completed/success → 子路径首查 404（CDN 边缘未同步，误报）→ 部署完成后 HTTP 200，42,972 字节与本地 `cmp` IDENTICAL；线上 9 卡 / 21 推文链接 / 1 播客链接 / 2 处 by chloevchen / stats 9·21·1·0；根 index 200（38,302 字节）含 2026-11-15、meta 一致、日期 key 仅 1 条。
+
+## 下次运行
+- 预计 2026-11-16 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-13 21:19，太平洋 11-14 会随下一份快照到达。**
+- 沿用既有 SOP，新增两条：**专名零命中检查默认大小写敏感、同形不同词性分别列**（`Trajectory` 公司名 0 / 小写普通名词 4；`gRPO` 0 / `GRPO` 6）；**实体的类别、词数这类描述落纸面前回查原文有没有这个词，没有就不写**。另：样式参考 05-05 文件仍缺失，继续以最近一期为基线；子路径首查 404 等 Actions 完成后复查即 200。
+- 优先追踪：Stand with Jensen 会不会有独立报道或 NVIDIA 董事会声明；Guillermo「Co-sign」链接指向什么；Workflow SDK 5 / Vercel Sandbox / Fable 5.2 的 2.80x 成本 / Visa 合作的第二信源；转写里 Rich Sutton 与 David Silver 那集是不是 09-02 收录的那集；本期播客的具体视频地址；durable-harness 规格；AI 100 名单；以及往期长期项（Day 29 / 3/x、dot、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数）。已定日期：Opal 2026-11-17 关停；《Enterprise Vibe Coding》11 月 27 日出版。
+
+---
+
+## 2026-11-16 执行记录
+
+- **运行**：10:04（北京时间）cron 触发，`prepare-digest.js` 一次跑通（100,547 字节 JSON）。原始 stats 13 Builders · 26 Tweets · 1 Podcast · 0 Blog；**播客判重命中 11-07 期 → 去重后 13 / 26 / 0 / 0**。产出 45,230 字节，13 卡 / 26 推文链接（核算 `/tmp/dg/b1116.py`，生成 `/tmp/dg/gen1116.py`，返工 `/tmp/dg/patch1116.py`，feed `/tmp/dg/raw1116.json`）。CSS 与 11-15 基线字节级一致（5893）。
+- **窗口**：快照 `2026-11-15T06:26:52.164Z` = 太平洋 11-14 22:26:52（UTC-8）。26 条全在太平洋 11-14（00:25:42 → 22:01:14），窗口 21h35m32s，快照前 0h25m38s 收口；距上一期收口（太平洋 11-13 21:19:32）3h06m10s，无缺口；上一份快照相隔 24h01m17s。太平洋 10-29、10-30 仍永久缺失。
+- **播客判重（本期关键）**：podcasts 数组非空，装的是 Unsupervised Learning Ep 97，publishedAt 2026-11-05T14:05:50Z、频道 URL `https://www.youtube.com/@RedpointAI`。四要素（标题 / 时间戳 / 链接 / 转写锚点 Jev·TypeSave CEO·JEV）与 11-07 期 Podcast 格完全一致 → 按去重规则计 0，进「已收录 / Already Covered」区块回链 11-07。两期都只有频道页、无具体视频地址，本期无可补记的新信息。11-08 到 11-15 连续八个窗口各是不同集，本期是 11-07 之后第一次重复。**Blog 的 0 是空数组（连续第二十二期），两个 0 成因不同，note-line / Takeaway / Notes 三处分开写。**
+- **主线**：Amjad「Murphy's world」拿赞数第一（1,115）与转发第一（87）、回复第二（142）；Sottiaux 的 Daybreak 反馈征集拿回复第一（534）、赞数第二（737），把 cyber team 这条线想要反馈的范围列具体（models / codex plugins / blue/red access / documentation / red teaming / defense factory）。破千赞 1、破万 0、转发过百 0、回复过百 2，合计 6,903 / 360 / 1,476。Josh Woodward 同秒两条讲 Gemini 接入 Google Wallet（与 11-07 Claude Personal Finance 不合并）；Aaron Levie 长推 206 赞 / 96 回复（回复第三）。13 条引用推文指向 13 个不同 ID，全在 feed 外、无自引、无同组。13 账号里 8 位在名单、5 位不在；Sam Altman 连续第十一期缺席。
+- **交付前审查**：全套机械断言首跑通过（先修正 2 处 URL 次数断言：双语已收录区块各放一次链接，应为 2 而非 1）；通读全文返工 9 处，去掉一处缺逐期证据的「首次」断言、两处最高级措辞、已收录与 Notes 的同句重复，并把一条卡片链接顺序对齐叙述。用户指令「末尾加 `<!-- by chloevchen -->`」与近期骨架位置（`</body>` 前）不同，按 05-05 参考移到 `</html>` 后并加末尾断言。
+- **部署**：index.html `ISSUES` 顶部追加 `2026-11-16`（meta: 13 Builders · 26 Tweets · 0 Podcast · 0 Blog）→ copy 到 `2026/11/16/` → 只 add index.html 与目标目录 → commit `c419e24` → push（60f66d2..c419e24）。
+- **验证**：Actions run 43790859681 completed/success → 子路径**首查即 HTTP 200**，45,230 字节与本地 `cmp` IDENTICAL；线上 13 卡 / 26 推文链接 / 2 处 by chloevchen / 末尾注释 / stats 13·26·0·0；根 index 200（38,477 字节）含当日、meta 一致、日期 key 仅 1 条。CSS 5893 与基线一致；游离 & / 双转义 / 裸 em dash / list 字面量 / placeholder 全 0。
+- **新经验**：全局 EXP-GEN-213（双语区块 URL 断言按实际次数）、项目经验库 2026-11-16 条目（隔九窗口重复回吐的四要素判重与「连续 N 窗口非重复」表述、两个 0 成因分列、末尾注释按用户指令对齐）。
+
+## 下次运行
+- 预计 2026-11-17 由 cron 触发；若 stats 全 0 则按 skill 规则跳过。**本期已覆盖到太平洋 11-14 22:01，太平洋 11-15 会随下一份快照到达。**
+- 沿用既有 SOP，新增三条：**判重命中后先回查那一期的收录形态（是否占据 Podcast 格），再核对四要素与有无可补记的新信息**；**双语区块里同一 URL 出现两次时断言写 2，不照抄上期骨架的 1**；**用户显式指令与骨架惯性冲突时以指令 + 参考文件为准，并补一条结构断言**。另：样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。
+- 优先追踪：Stand with Jensen 会不会有独立报道或 NVIDIA 董事会声明；Guillermo「Co-sign」链接指向什么；Daybreak 与 10-20 提过的 Daybreak Blue 是否同一物；Gemini Wallet / @uisdk / 14 个 UI SDK behaviors / 2.80x 成本 / Visa 合作的第二信源；Ep 97 的具体视频地址；durable-harness 规格；AI 100 名单；以及往期长期项（Day 29 / 3/x、dot、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数）。已定日期：Opal 2026-11-17 关停；《Enterprise Vibe Coding》11 月 27 日出版。
+
+## 2026-11-17 执行摘要
+
+- 结果：成功。feed 11 / 19 / 1 / 0，播客判重命中 11-09 期，交付 stats 11 / 19 / 0 / 0；生成 45,924 字节（CSS 5893 与基线一致）；commit `9f25741`，push c419e24..9f25741；Actions run 44012746452 success，线上子路径 200 且 `cmp` IDENTICAL，根 index 含当日条目且 meta 一致。
+- 关键：连续第二期播客判重，但本期重复的是 11-09（11-16 重复的是 11-07），两集不同；两个 0 成因分列。19 条推文全落在太平洋 11-15，13 条薄内容按 skip 规则不补内容；19 个推文 ID 对 128 个历史页面零命中。
+- 记忆：已写 `/Users/workingchloe/Desktop/个人/.workbuddy/memory/2026-11-17.md`、项目日志与项目经验库 2026-11-17 条目。
+- 下一次：预计 2026-11-18 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-15 21:55，太平洋 11-16 会随下一份快照到达。
+
+## 2026-11-18 执行摘要
+
+- 结果：成功。feed 14 / 29 / 1 / 0，播客判重命中 11-10 期（四要素一致，但 11-10 有具体视频 URL、本期只有频道页，无可补记），交付 stats 14 / 29 / 0 / 0；生成 53,708 字节（CSS 与 11-17 基线字节级一致）；commit `d10b25a`，push 9f25741..d10b25a；Actions run 44223104082 completed/success（22s），线上子路径 200 且 `cmp` IDENTICAL，根 index 含当日条目且 meta 一致。
+- 关键：连续第三期播客判重，三集各不相同（11-16→11-07、11-17→11-09、11-18→11-10）；两个 0 成因分列。29 条推文全落在太平洋 11-16，19 条引用里 2 个在 feed 内（Nan Yu 引 Thariq、Josh Woodward 引 Google Labs）；29 个推文 ID 对 129 个历史页面零命中。机械断言 62/62 全绿，全文复核收紧 3 处表述（URL 形态、删编辑性分类句、频道一致性措辞）。
+- 记忆：已写桌面根与项目日志 2026-11-18.md、项目经验库 2026-11-18 条目、全局 EXP-GEN-218。
+- 下一次：预计 2026-11-19 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-16 22:25，太平洋 11-17 会随下一份快照到达。
+
+---
+
+## 2026-11-19 执行摘要
+
+- 结果：成功。feed 13 / 33 / 1 / 0，播客四要素对 130 个历史页面全零命中 → 全新一集（Latent Space × Black Forest Labs，具体视频 URL），虽迟到窗口外仍计入，交付 stats 13 / 33 / 1 / 0，结束连续三期播客判重。生成 61,914 字节（CSS 5893 与 11-18 基线一致）；commit `482f21f`，push d10b25a..482f21f；Actions run 44444570481 completed/success；线上子路径首查 HTTP 200 且 `cmp` IDENTICAL，根 index 200 含当日条目、meta 一致、日期 key 仅 1 条。
+- 关键：Sam Altman 连续十三期缺席后回归，同秒两条包揽三项互动第一（7,670 / 336 / 739）；主线 6.2 Sol / Astra 发布，7 条推文来自 5 个账号点名 6.2；17 条引用全在 feed 外、无自引无同组；33 个推文 ID 对 130 个历史页面零命中；blogs 数组连续第二十五期为空。33 条全在太平洋 11-17，窗口 14h03m58s。全文复核收紧 8 处（明细清单计数 12→17 并加 ID 断言、英文语法、handle 转写、删自造关联、引号实体统一），机械断言与线上断言全绿。
+- 记忆：已写桌面根与项目日志 2026-11-19.md、项目经验库 2026-11-19 条目、全局 EXP-GEN-219。
+- 下一次：预计 2026-11-20 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-17 21:48，太平洋 11-18 会随下一份快照到达。
+
+## 2026-11-20 执行摘要
+
+- 结果：成功。feed 15 / 31 / 1 / 0；播客四要素对 131 个历史页面零命中 → 全新一集（AI & I by Every × Ivan Zhao，具体视频 URL），窗口中段、同一太平洋日 → 新鲜，结束连续三期判重；交付 stats 15 / 31 / 1 / 0。生成 61,280 字节（CSS 5893 与 11-19 基线一致）；commit `a0a3409`，push 482f21f..a0a3409；Actions run 44661239276 success；线上子路径首查 HTTP 200 且 cmp IDENTICAL，根 index 200 含当日、meta 一致、日期 key 仅 1 条。
+- 关键：窗口太平洋 11-17 22:41 → 11-18 22:13（29 条在 11-18、2 条在 11-17）；13 条引用全在 feed 外、无自引无同组；31 个推文 ID 零命中；blogs 空数组第二十六期。数据复核重跑返回空文件，按「失败不重试」记录后继续用首跑完整数据。交付前审查 19 处精确替换（43 秒间隔、全名、条件句、旧命中清单去计数等）。
+- 记忆：已写桌面根与项目日志 2026-11-20.md、项目经验库 2026-11-20 条目、全局 EXP-GEN-220。
+- 下一次：预计 2026-11-21 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-18 22:13，太平洋 11-19 会随下一份快照到达。
+
+## 2026-11-21 执行摘要
+
+- 结果：成功。feed 14 / 33 / 1 / 0；播客 No Priors × Arda 的 Bob McGrew，四要素对 132 个历史页面全零命中 → 全新一集（连续第三期全新），交付 stats 14 / 33 / 1 / 0。生成 60,035 字节（CSS 5893 与 11-20 基线一致）；commit `1844892`，push a0a3409..1844892；Actions run 44855408945 completed/success；线上子路径首查 HTTP 200 且 cmp IDENTICAL，根 index 200 含当日、meta 一致、日期 key 仅 1 条。
+- 关键：33 条全在太平洋 11-19（06:33:11 → 22:08:37），窗口 15h35m26s；播客 publishedAt 太平洋 11-19 03:44:00，早于首条 2h49m11s、同一太平洋日 → 新鲜，措辞用「早于首条 / 早于末条 / 早于快照」不照抄上期。33 个推文 ID 零命中；21 条引用 / 20 个不同 ID，3 次落在 2 个 feed 内 ID、18 次在 feed 外；blogs 空数组第二十七期。数据权威复核重跑完全一致（feedGeneratedAt / 33 ID / 播客 / 转写长度 / stats）。
+- 交付前审查：机械断言首跑全绿后通读全文，抓到 1 处「第 N 名」错绑并修正（Rauch likes，详见全局 EXP-GEN-221），补 CLAIMS 逐条回查断言；另收紧 2 处 ASR 拼写清单（shadow hand 小写、补 Andrew 变体）。
+- 记忆：已写桌面根与项目日志 2026-11-21.md、项目经验库 2026-11-21 条目、全局 EXP-GEN-221。
+- 下一次：预计 2026-11-22 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-19 22:08，太平洋 11-20 会随下一份快照到达。
+
+---
+
+## 2026-11-22 执行摘要
+
+- 结果：成功。feed 15 / 31 / 1 / 0；播客 Latent Space × Cristina Cordova（Linear COO），四要素对 133 个已发布页面零命中 → 全新一集（连续第四期全新：11-19 至 11-22），交付 stats 15 / 31 / 1 / 0。生成 59,256 字节（CSS 5893 与 11-21 基线一致）；commit `88c3560`，push 1844892..88c3560；Actions run 44977485009 completed/success；线上子路径首查 HTTP 200 且 cmp IDENTICAL，根 index 200 含当日、meta 一致、日期 key 仅 1 条且置顶。
+- 关键：1 条推文在太平洋 11-19 23:54、30 条在 11-20，窗口 22h02m33s，快照前 0h30m25s 收口；播客早于首条 8h15m19s（同一太平洋日）、其余 30 条在次日，措辞按三个时刻写不照抄上期。姓名标题拼 Cristina / 转写拼 Christina，并列保留。31 个推文 ID 零命中；18 条引用 / 18 个不同 ID 全在 feed 外，其中 1 个在上一期出现过（Peter Yang 自己的视频）；blogs 空数组第二十八期。数据权威复核重跑完全一致。
+- 交付前审查：机械断言首跑全绿后通读全文，返工 9 类（原文形态描述、推断伪装事实、叙述与链接顺序、计数概括句、跨语言同步与破折号密度），详见全局 EXP-GEN-223；改完重跑全绿。
+- 记忆：已写桌面根与项目日志 2026-11-22.md、项目经验库 2026-11-22 条目、全局 EXP-GEN-223。
+- 下一次：预计 2026-11-23 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-20 21:56，太平洋 11-21 会随下一份快照到达。
+
+---
+
+## 2026-11-23 执行摘要
+
+- 结果：成功。feed 12 / 23 / 1 / 0；播客 No Priors × Isomorphic Labs 总裁 Max Jaderberg 判重命中 11-14 期（完整标题 / 时间戳 / 47,939 字符转写 / 嘉宾机构一致），交付 stats 12 / 23 / 0 / 0，两个 0 成因分列。与 11-16 / 11-18 不同：本期 feed 多给了 11-14 没有的具体视频地址 `https://www.youtube.com/watch?v=IiKf3BgBezE`（对 134 个已发布页面零命中），在「已收录」区块补记该地址并回链 11-14，Takeaway / Notes / 已收录三处口径一致。生成 48,199 字节（CSS 5893 与 11-22 基线字节级一致）；commit `38c130d`，push 88c3560..38c130d；Actions run 45102644719 completed/success；子路径首查 404（CDN 误报）→ 部署完成后 HTTP 200 且 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 关键：23 条全在太平洋 11-21（03:30:04 → 22:14:54），窗口 18h44m50s，快照前 0h12m16s 收口，无缺口；23 个推文 ID 对 134 个历史页面零命中；8 条引用 / 8 个不同 ID 全在 feed 外、无自引无同组；blogs 空数组第二十九期；Sam Altman 连续第三期缺席。数据权威复核重跑完全一致。
+- 交付前审查：机械断言首跑 2 处失败（占位符 `[link]` 改为照录 t.co 原文、双语多区块 URL 次数按实际 8 / 6 / 4 断言），修正后全绿；通读全文返工 2 处（Thariq 同秒三条叙述顺序与链接顺序对齐、Sottiaux 概括句措辞）；补 CLAIMS 逐条回查全绿。
+- 记忆：已写桌面根与项目日志 2026-11-23.md、项目经验库 2026-11-23 条目、全局 EXP-GEN-224。
+- 下一次：预计 2026-11-24 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-21 22:14，太平洋 11-22 会随下一份快照到达。新增判重期动作：命中后先比对新旧期 URL 形态、确认有无可补记信息。
+
+## 2026-11-24 执行摘要
+
+- 结果：成功。feed 11 / 22 / 1 / 0，播客判重命中 11-13（完整标题 / 时间戳 / 来源名 / 转写锚点四项，旧期无转写字符数），但 feed 多给具体视频 `watch?v=WstNofgQF5Q` 且对 135 页零命中 → 交付 stats 11 / 22 / 0 / 0，Already Covered 补记并回链 11-13。生成 51,112 字节（CSS 5893 与 11-23 基线一致）；commit `998e069`，push 38c130d..998e069；Actions run 45318101653 completed/success；线上子路径首查 HTTP 200 且 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 关键：Sam Altman 三条包揽赞数前三 / 转发前两 / 回复第一；Guillermo 491 赞实为第四（初稿写 second，CLAIMS 加 rank 断言抓出）；两条 21 转发并列第三。22 条全在太平洋 11-22，窗口 17h00m45s，6 条引用全在 feed 外，blogs 空数组第三十期。数据权威重跑完全一致。
+- 交付前审查：机械断言首跑 4 处失败（标题次数写 4 实为 6、`&amp;amp;` 双转义、feed 字段名 `reposts`、491 名次错绑），逐条修正后全绿；通读全文返工 1 处（手数「两条线索」改中性表述）。
+- 记忆：已写桌面根与项目日志 2026-11-24.md、项目经验库 2026-11-24 条目、全局 EXP-GEN-225 / 226。
+- 下一次：预计 2026-11-25 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-22 21:04，太平洋 11-23 会随下一份快照到达。
+
+## 2026-11-25 执行摘要
+
+- 结果：成功。feed 17 / 41 / 0 / 0，podcasts 与 blogs 两数组都为空 → 无判重、无 Already Covered，两个 0 成因相同，交付 stats 17 / 41 / 0 / 0。生成 48,921 字节（CSS 5893 与 11-24 基线字节级一致）。
+- 关键：Sam Altman 一句 Jensen! 包揽三项第一（84,928 / 3,397 / 2,004，赞数为第二名 8.04 倍）；合计 136,485 / 5,712 / 6,052。41 条中 38 条在太平洋 11-23、3 条在 11-22，窗口 23h26m35s，快照前 0h10m12s 收口，距上期收口 1h48m59s 无缺口。17 条引用 / 17 个不同 ID：1 条 feed 内、1 条跨期引到 11-24 自己旧推文、15 条 feed 外。
+- 交付前审查：机械断言首跑 3 处失败（Notes 短语不匹配、2 处 role 裸 &），修正后全绿；通读全文返工 6 处（七条→六条、自引措辞、under discussed 中译、主线序号、数字出处点名），重跑全绿。
+- 部署：commit `f764b0d`，push 998e069..f764b0d；Actions run 45531863880 首次 failure（Deploy 报 Found 0 artifact(s)，GitHub 侧瞬时故障）→ `gh run rerun` 后 success。线上子路径 200、48,921 字节 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 记忆：已写桌面根与项目日志 2026-11-25.md、项目经验库 2026-11-25 条目、全局 EXP-GEN-229 / 230。
+- 下一次：预计 2026-11-26 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-23 22:19，太平洋 11-24 会随下一份快照到达。
+
+## 2026-11-26 执行摘要
+
+- 结果：成功。feed 16 / 34 / 1 / 0；播客 Unsupervised Learning Ep 98《China Expert on Jensen's Return》四要素（完整标题 / 视频 URL gkd5eOQGASU / publishedAt 2026-11-24T13:05:03Z / 转写锚点 Jordan Schneider、China Talk）对 137 个历史页面零命中 → 全新一集，交付 stats 16 / 34 / 1 / 0。标题里 `China Expert` 在 11-25 期有命中但只是推文措辞，非判重。blogs 空数组。
+- 关键：34 条全在太平洋 11-24（01:15:17 Thariq → 20:35:06 Swyx），窗口 19h19m49s，快照前 1h55m25s 收口，距上期收口 2h55m26s 无缺口。播客太平洋 05:05:03，晚于首条 3h49m46s、早于末条 15h30m03s、早于快照 17h25m28s，同一日 → 新鲜。Thibault Sottiaux 的 ChatGPT Business 拿赞 5,295 与回复 1,064 第一；Boris Cherny 的 MCP skills 转发 210 第一、赞 5,102。合计 16,900 / 668 / 1,956；3 条破千赞、0 破万、2 转发过百、2 回复过百；最长 Amjad 1,299 字符。17 条引用 / 17 个不同 ID，1 条是 Guillermo 本期同页自引，16 条在 feed 外；34 个推文 ID 对 137 页零命中。
+- 播客主题敏感（地缘政治访谈），摘要只取有据的产业技术观点并归属给说话人，排除词断言全零命中。
+- 交付前审查：机械断言首跑 5 FAIL 全为断言写错（URL href+正文各一次、by chloevchen 实际 2 次、播客 URL 6 次、英文 137 页 3 次、`PLA` 子串误命中 display/planning），grep 核实后修断言（全局 EXP-GEN-237）；通读返工 7 处措辞，重跑全绿。CSS 5893 与 11-25 基线字节级一致，末尾注释在 `</html>` 后。
+- 部署：commit `8a33678`，push f764b0d..8a33678；Actions run 45741108142 completed/success（15s）；线上子路径首查即 HTTP 200、51,261 字节 cmp IDENTICAL，16 卡 / stats 16·34·1·0 / 2 处署名 / 末行注释；根 index 200 含当日条目、meta 一致、日期 key 仅 1 条。
+- 记忆：已写桌面根与项目日志 2026-11-26.md、项目经验库 2026-11-26 条目、全局 EXP-GEN-237。
+- 下一次：预计 2026-11-27 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-24 20:35，太平洋 11-25 会随下一份快照到达。
+
+## 2026-11-27 执行摘要
+
+- 结果：成功。feed 21 / 42 / 1 / 0，数据权威重跑完全一致（快照 2026-11-26T06:30:27.231Z）。播客 Training Data《OpenAI's Noam Brown: Why Game Theory Didn't Lead to General Intelligence (Live at No Limit Finals)》四要素对 138 页零命中 → 全新一集，迟到窗口外仍计入（比首条早 21h23m11s、比末条早 45h39m06s、比快照早 45h29m33s，与首条同一太平洋日、其余 40 条在次日）；blogs 空数组。交付 stats 21 / 42 / 1 / 0。生成 67,416 字节（CSS 5893 与 11-26 基线一致）。
+- 关键：窗口太平洋 11-24 22:36:49（Zara Zhang）→ 11-25 22:20:54（Aaron Levie），23h44m05s，快照前 9m33s 收口；2 条在 11-24、40 条在 11-25，距上期收口 2h01m43s 无缺口。Thariq 加入 OpenAI 赞 25,330（1）/ 转发 946（1）/ 回复 2,000（2），Sottiaux 计费说明回复 3,652（1）/ 赞 9,460（2）。合计 70,086 / 3,514 / 9,419；8 破千赞、1 破万、6 转发过百、10 回复过百。20 引用 / 20 不同 ID，1 条 in-feed（Nan Yu 引 Thariq，非自引）、19 条 feed 外；42 ID 对 138 页零命中。Noam Brown 在 06-28 仅推文提及、非判重。
+- 交付前审查：CLAIMS 首跑抓出「三项第一」错绑（replies 实为第二），逐条按 metric+rank+id+value 修正；另修字段名 retweets、x.com 双次计数、stats 断言、`R&D` 裸 &、播客 GTO 归因推断。全文通读后重跑全绿。
+- 部署：commit `c9b9f76`，push 8a33678..c9b9f76；Actions run 45927003092 completed/success；线上子路径首查即 HTTP 200、67,416 字节 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 记忆：已写桌面根与项目日志 2026-11-27.md、项目经验库 2026-11-27 条目、全局 EXP-GEN-241。
+- 下一次：预计 2026-11-28 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-25 22:20，太平洋 11-26 会随下一份快照到达。新增：写「三项第一」前三个指标各自进 CLAIMS 回查。
+
+## 2026-11-28 执行摘要
+
+- 结果：成功。feed 12 / 18 / 1 / 0，数据权威重跑一致（快照 2026-11-27T06:30:29.812Z，仅外层 generatedAt 差 10s）。播客 Latent Space《The Revolution vs The Renaissance — Thariq Shihipar, OpenAI》（视频 Qe9d9dWyED0，publishedAt 太平洋 11-25 14:28:01）比首条早 8h58m15s、与首条同一太平洋日 → 早到仍计入；四要素对 139 页零命中 → 全新一集。blogs 空数组。交付 stats 12 / 18 / 1 / 0。生成 55,541 字节（CSS 5893 与 11-27 基线一致）。
+- 关键：18 条中 1 条在太平洋 11-25、17 条在 11-26，窗口 23h02m59s，快照前 1m14s 收口，距上期收口 1h05m22s 无缺口。9 条引用 / 9 个 ID，其中 1 个是 Peter Yang 本期自引（feed 内目标）；18 个推文 ID 对 139 页零命中。Sam 家庭帖赞 13,315（1）/ 转发 384（1）/ 回复 905（2）；Sottiaux banked reset 回复 1,538（1）/ 赞 7,984（2）；Ven 帖赞 6,775（3）/ 转发 321（2）/ 回复 435（3）；无三项第一。合计 33,287 / 1,069 / 3,431。
+- 交付前审查：机械断言抓出字段名 retweets、URL 次数 6、CLAIMS 短语未出现；全文通读修 4 处（firewalls 照录不改 fireball、「前七期」编造范围改具体 4 页日期、pre-training 中英分隔等），重跑全绿。
+- 部署：commit `62ed91f`，push c9b9f76..62ed91f；Actions run 46096699120 首跑 Deploy 报 `No artifacts named "github-pages" were found`（EXP-GEN-230 新措辞），rerun 后 success；线上子路径 200、55,541 字节 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 记忆：已写桌面根与项目日志 2026-11-28.md、项目经验库 2026-11-28 条目、全局 EXP-GEN-242。
+- 下一次：预计 2026-11-29 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-26 22:29，太平洋 11-27 会随下一份快照到达。新增：转写怪词照录不订正；命中页数的概括句不凭印象加时间范围。
+
+## 2026-11-29 执行摘要
+
+- 结果：成功。feed 10 / 22 / 1 / 0，数据权威重跑一致（快照 2026-11-28T06:27:35.385Z，仅外层 generatedAt 差 27s）。播客 Latent Space《Inside the AI Training Data Market — Gabe Greenberg, G2i》，publishedAt 太平洋 11-27 14:19:18，比首条晚 7h34m18s、比末条早 6h09m33s、比快照早 9h51m43s，与全部推文同一太平洋日 → 窗口内、新鲜；四要素（标题 / publishedAt / Gabe Greenberg / G2i）对 140 页零命中 → 全新一集。频道页 URL 在 6 个往期页命中，单独断言、不作锚点；feed 无具体视频地址。blogs 空数组。交付 stats 10 / 22 / 1 / 0。生成 54,797 字节（CSS 5893 与 11-28 基线一致）。
+- 关键：Thariq 的 RPG stat sheet 推文三项第一（4,791 / 196 / 254）；Ryo Lu 反竞赛长文赞 1,744（2）/ 转发 188（2）/ 回复 90（3）；Nikunj 转售算力推文赞 711（3）/ 转发 50（3）；Aaron Levie 回复 92（2）。合计 9,246 / 512 / 736，2 过千赞、0 过万、2 转发过百、1 回复过百。6 条引用 / 6 个不同 ID 全在 feed 外、无自引无同组；22 个推文 ID 对 140 页零命中；10 账号 5 在名单、5 不在。窗口太平洋 11-27 06:45:00（Nikunj）→ 20:09:45（Swyx），13h24m45s，快照前 2h17m50s 收口，距上期收口 8h15m45s 无缺口。
+- 交付前审查：机械断言全绿后全文复核返工 5 处，核心是 Guillermo 卡片英文把三条里最高的 259 写成 second most liked（中文写「最高」对）——账号内相对比较不在 CLAIMS 覆盖面，断言全绿也藏错；另修 Ryo Lu 链接顺序与正文对齐（Thariq 三条同秒、Ryo Lu 两条颠倒）、巨 Oak 中英混排、newsletter 拼写。重跑全绿。新经验：全局 EXP-GEN-243、项目经验库 11-29 条目。
+- 部署：index.html ISSUES 顶部追加 2026-11-29（meta: 10 Builders · 22 Tweets · 1 Podcast · 0 Blog）→ copy 到 2026/11/29/ → commit `08d7e2f` → push 62ed91f..08d7e2f → Actions run 46215359417 completed/success → 线上子路径首查即 HTTP 200、54,797 字节 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 记忆：已写桌面根与项目日志 2026-11-29.md、项目经验库 2026-11-29 条目、全局 EXP-GEN-243。
+- 下一次：预计 2026-11-30 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-27 20:09，太平洋 11-28 会随下一份快照到达。新增：账号内相对比较（most/second/longest of his N）逐条实算、渲染链接按 createdAt 升序与正文叙述对齐、频道页 URL 命中数单独断言。
