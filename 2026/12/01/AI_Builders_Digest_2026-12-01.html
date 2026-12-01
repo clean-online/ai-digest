@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-01</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-01</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">11</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">20</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-11-30T06:40:33.384Z (Pacific 2026-11-29 22:40:33). All 20 tweets are rendered across 11 builders, none dropped. The podcast slot is 1 but repeats the No Priors conversation with Arda&rsquo;s Bob McGrew already carried on 11-21, so it is listed under Already Covered and counted as 0; the blogs array is empty. All 20 posts fall on Pacific 11-29. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-11-30T06:40:33.384Z（太平洋 2026-11-29 22:40:33）。20 条推文全部渲染，分布在 11 位 builder，一条没删。播客这一格是 1，但重复了 11-21 已经收录过的 No Priors 与 Arda 的 Bob McGrew 对谈，因此列入「已收录」、统计记 0；blogs 数组为空。20 条全落在太平洋 11-29。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">11 Builders &middot; 20 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times. The first, and the earliest of the three, says tweeting this chart on thanksgiving week is wild, with two t.co links (87 likes, no reposts, 33 replies). The feed gives neither text nor image for either link.</p>
+<p class="summary-zh zh">Swyx 发了三条。最早一条说在感恩节周发这张图很疯狂，附两条 t.co 链接（87 赞、0 转发、33 回复）。feed 没有给出这两条链接的正文或图片。</p>
+<p class="summary-en">The second is a bare link with the single word wild (2 likes, no reposts, 1 reply). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第二条只有一个词 wild 和一条链接（2 赞、0 转发、1 回复）。feed 没给被链接内容的正文。</p>
+<p class="summary-en">The third says he does not have to establish his pro-AI credentials here and knows the street is too bearish, but doing the math is their job. He calls past-predicts-future charts childish and ignorant, says one can and deserves to do better, and closes by advising a conversation with a finance guy for two seconds; one link (1 like, no reposts, 1 reply). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第三条说自己不需要在这里证明自己的亲 AI 立场，也知道街头看法太悲观，但算账是那些人的工作。他说「过去预测未来」的图表幼稚、无知，人们做得到也应该做得更好；最后建议跟搞金融的人聊两秒钟，附一条链接（1 赞、0 转发、1 回复）。feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2127227032551792874" target="_blank">https://x.com/swyx/status/2127227032551792874</a>
+<a href="https://x.com/swyx/status/2127263202841182681" target="_blank">https://x.com/swyx/status/2127263202841182681</a>
+<a href="https://x.com/swyx/status/2127281826184265814" target="_blank">https://x.com/swyx/status/2127281826184265814</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The first says he loves the Trump accounts, and billionaires giving free money to kids, but bets they would be a lot more popular if they were not called that (375 likes, no reposts, 182 replies). This is the most replied-to post in the whole feed; the judgment is his own and the feed carries no supporting report.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。第一条说他喜欢 Trump accounts 这件事，也喜欢亿万富豪给孩子发钱，但打赌如果不叫这个名字会受欢迎得多（375 赞、0 转发、182 回复）。这是本期回复最高的一条；这是他本人的判断，feed 没有附带任何报道。</p>
+<p class="summary-en">The second is a bare link with the words Great advice (13 likes, no reposts, no replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第二条只有一个短语 Great advice 和一条链接（13 赞、0 转发、0 回复）。feed 没给被链接内容的正文。</p>
+<p class="summary-en">The third says the newsletter posts he wants to read himself, as opposed to getting his agent to read them, are personal and vulnerable essays that create an emotional response. For pure news, advice or tips he would rather have the agent read and then question the AI for detail. He says he rarely writes personal essays but notices they get the most email replies, and maybe he should write more (15 likes, no reposts, 16 replies).</p>
+<p class="summary-zh zh">第三条说，他自己想读、而不是让 agent 代读的 newsletter，是那种个人化、写得脆弱、能激起情绪反应的随笔；纯新闻、建议和技巧他宁愿让 agent 读完，再追问 AI 要细节。他说自己很少写个人随笔，但发现这类文章收到的邮件回复最多，也许该多写（15 赞、0 转发、16 回复）。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2127103998767579172" target="_blank">https://x.com/petergyang/status/2127103998767579172</a>
+<a href="https://x.com/petergyang/status/2127129272435548259" target="_blank">https://x.com/petergyang/status/2127129272435548259</a>
+<a href="https://x.com/petergyang/status/2127235086038995064" target="_blank">https://x.com/petergyang/status/2127235086038995064</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu posts once, asking whether the Google banhammer problem is mitigated by creating a dedicated Gmail act (20 likes, no reposts, 9 replies). The feed gives no context for the question and no linked item.</p>
+<p class="summary-zh zh">Nan Yu 发了一条，问 Google 的封禁问题是否可以通过设立一个专门的 Gmail 法案来缓解（20 赞、0 转发、9 回复）。feed 没有给出这个问题的背景，也没有附链接。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2127097685966819830" target="_blank">https://x.com/thenanyu/status/2127097685966819830</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; formerly Claude Code at Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts once, saying he wants videos like the linked one but for explaining a legacy codebase (5,851 likes, 139 reposts, 146 replies). This post leads the feed on likes and reposts and is fourth on replies. The feed gives no text for the linked video.</p>
+<p class="summary-zh zh">Thariq 发了一条，说想要类似链接里这种视频，但用来解释遗留代码库（5,851 赞、139 转发、146 回复）。这条是本期赞数和转发第一、回复第四。feed 没给被链接视频的正文。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2127117052590891357" target="_blank">https://x.com/trq212/status/2127117052590891357</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Amjad Masad posts twice. The first is a long note titled The Paradox of AI-Accelerated Science. He says frontier models are very good at searching and recombining existing human knowledge, joining ideas across seemingly unrelated fields to reach solutions that would be exceedingly hard for humans to discover, so AI could be a major accelerant for science. He separates searching a conceptual space from expanding it or questioning its premises, saying he has seen little evidence that LLMs are good at the latter, the kind of discovery that often looks like divine inspiration. His caution is that if machines get so good at combining existing ideas that they pick all the low-hanging fruit, it may become harder for human scientists to compete and the capacity for fundamental discovery could slowly atrophy; he calls it ironic if unprecedented acceleration in scientific output ends up trapping civilization in a local optimum (846 likes, 107 reposts, 152 replies). This is second on reposts and third on replies.</p>
+<p class="summary-zh zh">Amjad Masad 发了两条。第一条是长文，题为《The Paradox of AI-Accelerated Science》。他说前沿模型非常擅长搜索和重组已有的人类知识，能把看似无关领域的想法拼在一起，得到人类很难发现的答案，所以 AI 可能成为科学的强力加速器。他把「在概念空间里搜索」和「扩展这个空间、质疑它的前提」分开，说自己没看到多少证据表明 LLM 擅长后者，而那类发现常常看起来像灵感。他提醒说，如果机器把现成想法里的低垂果实都摘完，人类科学家会更难竞争，做基础发现的能力可能慢慢萎缩；他称这是一种讽刺：空前的科学产出加速，最后把文明困在一个局部最优里（846 赞、107 转发、152 回复）。这条转发第二、回复第三。</p>
+<p class="summary-en">The second says this is the one issue on which censorship, cancellation and AI or algorithmic manipulation remain acceptable, calls it Woke 2.0 and adds one link (449 likes, 54 reposts, 16 replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第二条说这是审查、取消文化和 AI 或算法操纵仍然可以被接受的一个问题，称其为 Woke 2.0，附一条链接（449 赞、54 转发、16 回复）。feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2127126504438214988" target="_blank">https://x.com/amasad/status/2127126504438214988</a>
+<a href="https://x.com/amasad/status/2127190298052968806" target="_blank">https://x.com/amasad/status/2127190298052968806</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts twice. The first says the emergent creativity from @uisdk has greatly surpassed his expectations, praises @kostyniuk00, and adds two links (972 likes, 55 reposts, 55 replies). The feed gives no text for the linked items.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了两条。第一条说 @uisdk 带来的涌现创造力大大超出他的预期，并称赞 @kostyniuk00，附两条链接（972 赞、55 转发、55 回复）。feed 没给被链接内容的正文。</p>
+<p class="summary-en">The second says it is fascinating to watch verifiably high IQ people he knows refuse to acknowledge and maximally leverage the supremacy of agentic superintelligence. He says he does not put IQ on a pedestal, but that many built a self-image around having a great classical computer on their shoulders, and that the puzzle-solving, logic-labyrinth-navigating part of the brain which once carried a premium in science and engineering is now commoditizing. He says leverage has moved elsewhere rather than ceased to exist, and that the metric he would optimize for is the ability to correctly allocate tokens, as capital, and distribute the value they create, in order to scale intelligence (1,372 likes, 92 reposts, 156 replies). This is second on likes and replies and third on reposts.</p>
+<p class="summary-zh zh">第二条说，看着他认识的那些可验证的高智商人士拒绝承认、也不充分利用 agentic superintelligence 的优势，很有意思。他说自己并不把智商供上神坛，但很多人把自我形象建立在「肩上有一台很棒的经典计算机」上；大脑里负责解题、走逻辑迷宫的那部分，曾经在科学和工程上带来显著溢价，现在正在商品化。他说杠杆转移到了别处，并没有消失；如果只能选一个现在要优化的机制，那就是正确分配 token（资本）并成功分配这些 token 创造的价值，以此扩展智能（1,372 赞、92 转发、156 回复）。这条赞数和回复第二、转发第三。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2127116788391616847" target="_blank">https://x.com/rauchg/status/2127116788391616847</a>
+<a href="https://x.com/rauchg/status/2127185069630713936" target="_blank">https://x.com/rauchg/status/2127185069630713936</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie posts once, a long reading of the applied AI opportunity. He says long-running agents beyond coding have a range of issues that make it very hard to set and forget them in a general purpose way: integrations, upgrades, evals, context rot and human-in-the-loop decisions all have to be thought through almost every time for each use case. Some of this will be solved by the bitter lesson as models get better, but other parts are endemic to non-deterministic systems. He expects platforms to emerge for agent swarms and background agents in almost every domain of work, with architectural overlap but a great deal of domain depth and custom implementation per vertical. Where implementing basic chat made change management trivial, reengineering a loan process or insurance claims means deciding what should be agentic versus deterministic, wiring data platforms, evaling models per use case, upgrading reliably as models improve and choosing the human-in-the-loop moments. He closes on the amount of forward deployed engineering work ahead: the more complex the work agents can solve, the more implementation and change management is required (435 likes, 39 reposts, 134 replies). This is the longest post in the feed at 1,469 characters.</p>
+<p class="summary-zh zh">Aaron Levie 发了一条长文，讲 applied AI 的机会。他说 coding 之外的 long-running agent 有一堆问题，很难通用地「设好就不管」：集成、升级、eval、上下文腐化、人在回路的决策，几乎每个用例每次都要认真想一遍。其中一部分会随着模型变强、按 bitter lesson 被解决，但另一些是非确定性系统固有的。他预计几乎每个工作领域都会出现平台，用来管 agent 群和后台 agent；架构上有重叠，但每个垂直行业都需要大量领域深度和定制实现。过去实现基本聊天系统时变更管理很简单，而重构贷款流程或保险理赔，要决定哪些环节 agentic、哪些确定性，接各种数据平台，为每个用例做 eval，模型升级时可靠地升级系统，并选定人在回路的节点。他最后说未来会有大量 FDE 工作：agent 能解决的工作越复杂，实施和变更管理要做的就越多（435 赞、39 转发、134 回复）。这是本期最长的一条，1,469 字符。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2127123010494865813" target="_blank">https://x.com/levie/status/2127123010494865813</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. The first says you can just find planets now and that the era of the gentleman scientist is here, with two links (374 likes, 40 reposts, 82 replies). The feed gives no text for the linked items.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。第一条说现在可以直接找到行星了，绅士科学家的时代来了，附两条链接（374 赞、40 转发、82 回复）。feed 没给被链接内容的正文。</p>
+<p class="summary-en">The second says he switched his agent swarm to Neon but is hitting rate limits even on the enterprise key, with one link (422 likes, no reposts, 69 replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第二条说他把 agent swarm 切到了 Neon，但即使用企业 key 也碰到速率限制，附一条链接（422 赞、0 转发、69 回复）。feed 没给被链接内容的正文。</p>
+<p class="summary-en">The third tips his hat to the Gemini model training team and says Neon is special (62 likes, no reposts, 4 replies).</p>
+<p class="summary-zh zh">第三条向 Gemini 模型训练团队致敬，并说 Neon 很特别（62 赞、0 转发、4 回复）。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2127035767616876652" target="_blank">https://x.com/garrytan/status/2127035767616876652</a>
+<a href="https://x.com/garrytan/status/2127257333114036375" target="_blank">https://x.com/garrytan/status/2127257333114036375</a>
+<a href="https://x.com/garrytan/status/2127259402340389114" target="_blank">https://x.com/garrytan/status/2127259402340389114</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder; Harvard’17</span>
+</div>
+<p class="summary-en">Zara Zhang posts once, asking how many people want to make talking videos but have procrastinated forever because they are self-conscious about how they look on camera, worried about not having a great environment or lighting to film in, or think it requires professional equipment they do not have (274 likes, 6 reposts, 97 replies).</p>
+<p class="summary-zh zh">Zara Zhang 发了一条，问有多少人想做出镜视频，却一直拖着，因为上镜时不自在、担心没有好的环境和光线、或者以为需要自己并没有的专业设备（274 赞、6 转发、97 回复）。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2127090614806393265" target="_blank">https://x.com/zarazhangrui/status/2127090614806393265</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice. The first announces a session on Wednesday December 2 at noon with @jeff_weinstein, a product lead at @stripe, on agent payments, commerce, company formation and taxes. He describes the format as 60 minutes in person in San Francisco, 45 minutes of his own questions and 15 minutes for the guest to ask him about venture, off the record under Chatham House rules, open to 15 guests, with a signup link (36 likes, no reposts, 3 replies).</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条。第一条预告 12 月 2 日周三中午和 @stripe 的产品负责人 @jeff_weinstein 的一场活动，聊 agent 支付、商务、公司注册和税务。他说形式是旧金山线下 60 分钟：前 45 分钟由他问嘉宾专业问题，后 15 分钟嘉宾问他想了解的创投问题，全程 off the record、按 Chatham House 规则，开放 15 位听众，附报名链接（36 赞、0 转发、3 回复）。</p>
+<p class="summary-en">The second says he played with a lot of products this past week but none wilder than the linked one, which he says will be the next @reatools and will spark a million side projects, with one link (19 likes, 1 repost, 1 reply). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第二条说过去一周玩了很多产品，但没有比链接里这个更狂野的，并说它会成为下一个 @reatools、催生一百万个 side project，附一条链接（19 赞、1 转发、1 回复）。feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2127051541094002935" target="_blank">https://x.com/nikunj/status/2127051541094002935</a>
+<a href="https://x.com/nikunj/status/2127261837637148904" target="_blank">https://x.com/nikunj/status/2127261837637148904</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC; Co-Founder, Bevel Health</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts once, saying the universe does not owe us anything and that the root thought that it should be governed by simple laws and interactions is human cope. He says the real beauty is in our ability to construct machines, tools and abstractions to understand something of such complexity (27 likes, 1 repost, 3 replies).</p>
+<p class="summary-zh zh">Aditya Agarwal 发了一条，说宇宙不欠我们任何东西，而「宇宙应当由简单的规律和相互作用支配」这种根本想法只是人类的自我安慰。他说真正的美在于我们建造机器、工具和抽象，去真正理解如此复杂的东西的能力（27 赞、1 转发、3 回复）。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2127254094570029210" target="_blank">https://x.com/adityaag/status/2127254094570029210</a>
+</div>
+</article>
+
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">No Podcast Today &middot; 2026-12-01</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Thariq&rsquo;s legacy-codebase video request leads on likes (5,851) and reposts (139) and is fourth on replies (146). Peter Yang&rsquo;s post on the Trump accounts name leads on replies (182) and is eighth on likes (375). Guillermo Rauch&rsquo;s agentic-superintelligence post is second on likes (1,372) and replies (156) and third on reposts (92). No post leads all three measures. Across 20 posts the totals are 11,652 likes, 528 reposts and 1,160 replies; two clear 1,000 likes, none clears 10,000, ten clear 100 likes, two clear 100 reposts and five clear 100 replies.</p>
+<p class="">Two threads run through the posts. One is about the limits of what models do: Amjad Masad argues AI is good at searching and recombining existing knowledge but has shown little ability to expand a conceptual space or question its premises, and warns that sweeping the low-hanging fruit could atrophy fundamental discovery; Guillermo Rauch says the puzzle-solving part of the brain is commoditizing and that leverage now lies in allocating tokens and distributing the value they create; Aditya Agarwal says the universe owes us nothing and our real advantage is building tools to understand complexity. Thariq simply wants videos that explain a legacy codebase. The other thread is what agents change in practice: Aaron Levie lays out the integration, eval and context-rot work behind long-running agents and the forward deployed engineering that follows, Garry Tan reports rate limits after switching his agent swarm to Neon, Peter Yang asks which newsletter posts are worth reading himself rather than through an agent, Zara Zhang asks what keeps people from making talking videos, and Nan Yu asks about the Google banhammer problem.</p>
+<p class="">The podcast slot is 1 but it is a repeat, not a new episode. No Priors published Superintelligence Needs the Physical World with CEO and Co-Founder of Arda Bob McGrew at 2026-11-19T11:44:00.000Z (Pacific 11-19 03:44:00), 10 days 1h59m40s before the first post, 10 days 18h17m25s before the last and 10 days 18h56m33s before the snapshot, entirely outside this window and on a different Pacific day. The full title, the video ID _wLzJINt9iQ, the publishedAt timestamp and the pair Bob McGrew and Arda all hit the 11-21 issue, which carried the same title, video address, timestamp and 72,822-character transcript. The feed gives the same specific URL that 11-21 linked, so there is nothing new to backfill. The episode is listed under Already Covered and does not count toward the stats.</p>
+<p class="">Quote structure and coverage: 9 of the 20 posts are quote posts pointing at 9 distinct IDs, all outside the feed, with no in-feed target, no self quote and no shared target; the feed gives the text of none of them. All 20 tweet IDs return zero hits against the 142 published pages. The window runs from Pacific 2026-11-29 05:43:40 (Garry Tan) to 22:01:25 (Swyx), a 16h17m45s span closing 0h39m08s before the snapshot; all 20 posts fall on Pacific 11-29. The first post is 6h29m57s after the previous issue&rsquo;s close (Pacific 11-28 23:13:43), the previous snapshot was 24h12m20s earlier, and there is no gap. Pacific 10-29 and 10-30 remain missing from the series.</p>
+<p class="">11 accounts posted: 7 are on the 24-name tracking list (Swyx, Peter Yang, Amjad Masad, Guillermo Rauch, Garry Tan, Nikunj Kothari, Aditya Agarwal) and 4 are not (Nan Yu, Thariq, Aaron Levie, Zara Zhang). Four posts are thin: Swyx&rsquo;s bare link and the chart post, Peter Yang&rsquo;s Great advice link and Nikunj Kothari&rsquo;s product recommendation. Their links are kept and no subject is added. The longest post is Aaron Levie&rsquo;s applied AI note at 1,469 characters. The blogs array is empty again, the same cause as an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">Thariq 那条想要解释遗留代码库视频的推文赞数第一 5,851、转发第一 139、回复第四 146。Peter Yang 讲 Trump accounts 名字的那条回复第一 182、赞数第八 375。Guillermo Rauch 讲 agentic superintelligence 的那条赞数第二 1,372、回复第二 156、转发第三 92。没有一条推文三项都是第一。20 条合计 11,652 赞、528 转发、1,160 回复；2 条过千赞、0 条过万，10 条过百赞、2 条转发过百、5 条回复过百。</p>
+<p class="">推文里有两条线。一条讲模型能做什么的边界：Amjad Masad 说 AI 擅长搜索和重组已有知识，却很少显示出扩展概念空间、质疑前提的能力，并提醒把低垂果实摘完可能让基础发现能力萎缩；Guillermo Rauch 说大脑里解题那部分正在商品化，杠杆转移到了分配 token 和分配它创造的价值上；Aditya Agarwal 说宇宙不欠我们什么，真正的优势是造工具去理解复杂性。Thariq 的要求更简单，只想要能解释遗留代码库的视频。另一条讲 agent 在实践中改变了什么：Aaron Levie 列出 long-running agent 背后的集成、eval、上下文腐化工作，以及随之而来的 FDE 工作；Garry Tan 说把 agent swarm 切到 Neon 后碰到速率限制；Peter Yang 问哪些 newsletter 值得自己读而不是让 agent 代读；Zara Zhang 问是什么让人一直拖着不做出镜视频；Nan Yu 问 Google 的封禁问题。</p>
+<p class="">播客这一格是 1，但不是新一集，而是重复回吐。No Priors 的《Superintelligence Needs the Physical World with CEO and Co-Founder of Arda Bob McGrew》发布于 2026-11-19T11:44:00.000Z（太平洋 11-19 03:44:00），比首条推文早 10 天 1 小时 59 分 40 秒、比末条早 10 天 18 小时 17 分 25 秒、比快照早 10 天 18 小时 56 分 33 秒，完全在窗口之外，也不在同一个太平洋日。完整标题、视频 ID _wLzJINt9iQ、publishedAt 时间戳，以及 Bob McGrew 与 Arda 这一组，都命中 11-21 期；那一期的标题、视频地址、时间戳和 72,822 字符转写都与本期一致。feed 给的具体视频地址和 11-21 链的是同一个，没有可补记的新信息。这一集只列入「已收录」，不计入统计。</p>
+<p class="">引用结构与覆盖：20 条里 9 条是引用推文，指向 9 个不同 ID，全部在 feed 外，没有 feed 内目标、没有自引，也没有两条指向同一目标；feed 没给其中任何一条的正文。20 个推文 ID 对 142 个已发布页面零命中。窗口从太平洋 2026-11-29 05:43:40（Garry Tan）到 22:01:25（Swyx），跨度 16 小时 17 分 45 秒，在快照前 0 小时 39 分 08 秒收口；20 条全落在太平洋 11-29。首条距上一期收口（太平洋 11-28 23:13:43）6 小时 29 分 57 秒，上一份快照相隔 24 小时 12 分 20 秒，覆盖没有缺口。太平洋 10-29、10-30 在本系列仍缺失。</p>
+<p class="">有内容的账号 11 个：7 位在 24 位追踪名单内（Swyx、Peter Yang、Amjad Masad、Guillermo Rauch、Garry Tan、Nikunj Kothari、Aditya Agarwal），4 位不在（Nan Yu、Thariq、Aaron Levie、Zara Zhang）。4 条属于薄内容：Swyx 的纯链接帖和那张图表帖、Peter Yang 的 Great advice 链接帖，以及 Nikunj Kothari 的产品推荐帖。链接都保留，不补主语。最长一条是 Aaron Levie 的 applied AI 长文，1,469 字符。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== ALREADY COVERED ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128257;</span>
+<h2 class="section-title">&#24050;&#25910;&#24405; / Already Covered</h2>
+<span class="section-meta">1 Item &middot; Deduped</span></div>
+<div class="dedup">
+<p>No Priors &middot; Superintelligence Needs the Physical World with CEO and Co-Founder of Arda Bob McGrew &middot; publishedAt 2026-11-19T11:44:00.000Z (Pacific 2026-11-19 03:44:00), full transcript 72,822 characters. Already carried as the Podcast item in the <a href="https://clean-online.github.io/ai-digest/2026/11/21/AI_Builders_Digest_2026-11-21.html">2026-11-21 issue</a>. Judged the same episode on four things: the identical full title, the identical publication timestamp, the same video address <a href="https://www.youtube.com/watch?v=_wLzJINt9iQ">https://www.youtube.com/watch?v=_wLzJINt9iQ</a>, and the same transcript anchors, Bob McGrew and Arda and the physical-world argument, all of which appear in the 11-21 issue. That issue linked the same video address, so there is no new URL to backfill. The nine issues from 11-22 to 11-30 carried other episodes, two dedup hits and one empty slot; this episode returns after those nine issues. It is 10 days 1h59m40s older than this window&rsquo;s first post and falls entirely outside the window. Listed here but not counted in the Podcast stat.</p>
+<p class="zh">No Priors &middot;《Superintelligence Needs the Physical World with CEO and Co-Founder of Arda Bob McGrew》&middot; 发布时间 2026-11-19T11:44:00.000Z（太平洋 11-19 03:44:00），完整转写 72,822 字符。已在 <a href="https://clean-online.github.io/ai-digest/2026/11/21/AI_Builders_Digest_2026-11-21.html">2026-11-21 那期</a>作为 Podcast 收录。判为同一集靠四件事：完整标题一致、发布时间戳一致、视频地址同为 <a href="https://www.youtube.com/watch?v=_wLzJINt9iQ">https://www.youtube.com/watch?v=_wLzJINt9iQ</a>、转写锚点一致（Bob McGrew、Arda 以及「瓶颈在物理世界」的论证，这些都在 11-21 期出现过）。那一期链的是同一个视频地址，所以没有新的网址可以补记。11-22 到 11-30 这九期收录过别的新集，其中两期判重、一期槽位为空，这一集在九期之后回吐。它比本期窗口首条早 10 天 1 小时 59 分 40 秒，完全在窗口之外。这里只列出，不计入 Podcast 统计。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">20 Zero &middot; 1 Deduped &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 20 tweet IDs have zero hits across the 142 published digest pages. 9 of the 20 are quote posts pointing at 9 distinct IDs, all outside the feed, with no in-feed target, no self quote and no two posts sharing a target. The feed gives the text of none of the quoted posts. All 20 tweet URLs are unique.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The slot is 1 but is a repeat. No Priors, Superintelligence Needs the Physical World with CEO and Co-Founder of Arda Bob McGrew, publishedAt 2026-11-19T11:44:00.000Z (Pacific 11-19 03:44:00), 10 days 1h59m40s before the first post, 10 days 18h17m25s before the last and 10 days 18h56m33s before the snapshot, entirely outside the window and on a different Pacific day. The full title, the video ID _wLzJINt9iQ, the publishedAt timestamp and the pair Bob McGrew and Arda hit the 11-21 issue, which carried the same title, address, timestamp and 72,822-character transcript. The feed gives the same address 11-21 linked. Listed under Already Covered and counted as 0, not a fresh episode.</p>
+<p style="margin-top:12px"><strong>Blog</strong> The slot is 0 because the blogs array is empty. This zero has the same cause as an empty array rather than a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage and thin posts</strong> Three timestamps: snapshot 2026-11-30T06:40:33.384Z (Pacific 11-29 22:40:33), first post Pacific 11-29 05:43:40 (Garry Tan), last post Pacific 11-29 22:01:25 (Swyx). Window 16h17m45s, closing 0h39m08s before the snapshot; 6h29m57s after the previous issue&rsquo;s close (Pacific 11-28 23:13:43); previous snapshot 24h12m20s earlier. All 20 posts fall on Pacific 11-29. Pacific 10-29 and 10-30 remain missing. 4 of the 20 posts are thin: the Swyx bare link and chart posts, Peter Yang&rsquo;s Great advice link and Nikunj Kothari&rsquo;s product recommendation. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 20 posts: 11,652 likes, 528 reposts and 1,160 replies. Thariq&rsquo;s legacy-codebase video request is first on likes (5,851) and reposts (139) and fourth on replies (146). Peter Yang&rsquo;s Trump accounts name post is first on replies (182) and eighth on likes (375). Guillermo Rauch&rsquo;s agentic-superintelligence post is second on likes (1,372) and replies (156) and third on reposts (92). No post leads all three measures. Two posts clear 1,000 likes, none clears 10,000; ten clear 100 likes, two clear 100 reposts and five clear 100 replies. The longest post is Aaron Levie&rsquo;s at 1,469 characters. Of the 11 accounts, 7 are on the tracked 24 builder list and 4 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the three t.co links in the Swyx posts point to, and what the chart shows; what the Great advice link in Peter Yang&rsquo;s post contains; the context behind Nan Yu&rsquo;s Gmail act question; what the linked video in Thariq&rsquo;s post shows; what the Woke 2.0 link in Amjad Masad&rsquo;s post contains; what the two @uisdk links show; what the planet and Neon links in Garry Tan&rsquo;s posts point to; what the signup and product links in Nikunj Kothari&rsquo;s posts show; and standing items carried from earlier issues (Day 29 / 3/x, dot and dots, jev, Particle-1, HackerTube, Grok Bot, Legora, the data market figure, Claude Whiteboards, Box interop, interactive connectors, the AIE keynote, MCP tool counts, Opal and the 11-27 book date).</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 20 个推文 ID 对 142 个已发布页面全部零命中。20 条里 9 条是引用推文，指向 9 个不同 ID，全部在 feed 外，没有 feed 内目标、没有自引，也没有两条指向同一目标。feed 没给任何一条被引用推文的正文。20 条推文 URL 全部唯一。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，但是重复回吐，不是新一集。No Priors 的《Superintelligence Needs the Physical World with CEO and Co-Founder of Arda Bob McGrew》，publishedAt 为 2026-11-19T11:44:00.000Z（太平洋 11-19 03:44:00），比首条推文早 10 天 1 小时 59 分 40 秒、比末条早 10 天 18 小时 17 分 25 秒、比快照早 10 天 18 小时 56 分 33 秒，完全在窗口之外，也不在同一个太平洋日。完整标题、视频 ID _wLzJINt9iQ、publishedAt 时间戳，以及 Bob McGrew 与 Arda 这一组，都命中 11-21 期；那一期的标题、地址、时间戳和 72,822 字符转写都与本期一致。feed 给的是同一个地址。这一集只列入「已收录」，记 0，不算新收录。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-11-30T06:40:33.384Z（太平洋 11-29 22:40:33），首条太平洋 11-29 05:43:40（Garry Tan），末条太平洋 11-29 22:01:25（Swyx）。窗口 16 小时 17 分 45 秒，在快照前 0 小时 39 分 08 秒收口；距上一期收口（太平洋 11-28 23:13:43）6 小时 29 分 57 秒；上一份快照相隔 24 小时 12 分 20 秒。20 条全落在太平洋 11-29。太平洋 10-29、10-30 仍永久缺失。20 条里 4 条属于薄内容：Swyx 的纯链接帖和图表帖、Peter Yang 的 Great advice 链接帖、Nikunj Kothari 的产品推荐帖。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 20 条合计 11,652 赞、528 转发、1,160 回复。Thariq 的解释遗留代码库推文赞数第一 5,851、转发第一 139、回复第四 146。Peter Yang 的 Trump accounts 名字推文回复第一 182、赞数第八 375。Guillermo Rauch 的 agentic superintelligence 推文赞数第二 1,372、回复第二 156、转发第三 92。没有一条推文三项都是第一。2 条赞数过千，0 条过万；10 条赞数过百，2 条转发过百，5 条回复过百。最长一条是 Aaron Levie 的 1,469 字符。11 个账号里 7 位在追踪的 24 人名单内、4 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> Swyx 三条推文里的 t.co 链接指向什么、那张图表是什么；Peter Yang 的 Great advice 链接里是什么；Nan Yu 关于 Gmail 法案的提问背景；Thariq 链接的视频内容；Amjad Masad 的 Woke 2.0 链接里是什么；@uisdk 的两条链接展示了什么；Garry Tan 的行星与 Neon 链接指向什么；Nikunj Kothari 的报名与产品链接展示了什么；以及往期长期项（Day 29 / 3/x、dot 与 dots、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数、Opal 和 11-27 新书日期）。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->

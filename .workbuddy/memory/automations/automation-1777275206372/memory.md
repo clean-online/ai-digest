@@ -1385,3 +1385,20 @@
 - 部署：index.html ISSUES 顶部追加 2026-11-29（meta: 10 Builders · 22 Tweets · 1 Podcast · 0 Blog）→ copy 到 2026/11/29/ → commit `08d7e2f` → push 62ed91f..08d7e2f → Actions run 46215359417 completed/success → 线上子路径首查即 HTTP 200、54,797 字节 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
 - 记忆：已写桌面根与项目日志 2026-11-29.md、项目经验库 2026-11-29 条目、全局 EXP-GEN-243。
 - 下一次：预计 2026-11-30 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-27 20:09，太平洋 11-28 会随下一份快照到达。新增：账号内相对比较（most/second/longest of his N）逐条实算、渲染链接按 createdAt 升序与正文叙述对齐、频道页 URL 命中数单独断言。
+
+## 2026-11-30 执行摘要
+
+- 结果：成功。feed 10 / 20 / 1 / 0，数据权威重跑完全一致（快照 2026-11-29T06:28:12.954Z）。播客 Latent Space《How Clay Builds GTM Agents — Jeff Barg, Head of AI》，publishedAt 太平洋 11-26 15:44:44，比首条推文（太平洋 11-28 08:43:28）早 40h58m44s、比末条早 55h28m59s、比快照早 55h43m28s，与首条不同太平洋日 → 迟到且完全在窗口外，但四要素（标题 / 视频 ID qjPcaZf_plo / publishedAt / Jeff Barg+GTM agents）对 141 页零命中 → 全新一集计入。feed 给了具体视频地址；Clay 一词在 11-13 期仅推文措辞命中、不作判重；转写嘉宾拼作 Jeff Bard、标题作 Jeff Barg，并列说明保留标题拼法。blogs 空数组。交付 stats 10 / 20 / 1 / 0。生成 46,968 字节（CSS 5908 与 11-29 基线字节级一致）。
+- 关键：无一条包揽三项第一。Thariq margin 帖 likes 6,483（1）/ replies 334（1）/ reposts 209（2）；Amjad Claude 帖 reposts 614（1）/ likes 5,794（2）/ replies 258（2）；Peter Yang 商业模式帖 replies 142（3）；Aaron Levie Situational Awareness 帖 reposts 40（3）。合计 14,996 / 921 / 987，2 过千赞、0 过万、2 转发过百、3 回复过百；最长 Aaron Levie 1,250 字符。20 条全在太平洋 11-28，窗口 14h30m15s，快照前 0h14m29s 收口，距上期收口 12h33m43s、上一份快照相隔 24h00m37s 无缺口。9 引用 / 9 不同 ID 全在 feed 外、无自引无同组；20 推文 ID 对 141 页零命中；10 账号 6 在名单、4 不在。
+- 交付前审查：生成脚本阶段就把「三项第一」错绑改成逐项实写（初稿把 Thariq reposts 209 写成第一，实为 Amjad 614 第一）。机械断言全绿后全文复核返工 2 处：播客把转写里「旧工具需要能串联/一次建五列」写成新 CLI「已具备」，英中同步改正；Swyx 中文 somewhat disagree 与英文 mildly disagree 不同步。断言两处 FAIL 均为断言写错（URL 实为 4 次、leaders 判据写反），grep 核实后修正，重跑全绿。新经验：全局 EXP-GEN-244、项目经验库 11-30 条目。
+- 部署：index.html ISSUES 顶部追加 2026-11-30（meta: 10 Builders · 20 Tweets · 1 Podcast · 0 Blog）→ copy 到 2026/11/30/ → commit `b0d451f` → push 08d7e2f..b0d451f → Actions run 46339990299 completed/success（仅 Node 20 弃用警告）→ 线上子路径首查即 HTTP 200、46,968 字节 cmp IDENTICAL，根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 记忆：已写桌面根与项目日志 2026-11-30.md、项目经验库 2026-11-30 条目、全局 EXP-GEN-244。
+- 下一次：预计 2026-12-01 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-28 23:13，太平洋 11-29 会随下一份快照到达。新增：播客「需求/目标」不可写成「已具备能力」、CLAIMS 五项绑定生成时就做、leaders 判据按「distinct 数 < 指标数」判无人包揽。
+
+## 2026-12-01 执行摘要
+
+- 结果：成功。feed 11 / 20 / 1 / 0，数据权威重跑完全一致（快照 2026-11-30T06:40:33.384Z）。播客 No Priors《Superintelligence Needs the Physical World with CEO and Co-Founder of Arda Bob McGrew》，publishedAt 太平洋 11-19 03:44:00、比首条推文早 10 天 1h59m40s、完全在窗口外；四要素（完整标题 / 视频 ID _wLzJINt9iQ / publishedAt / Bob McGrew+Arda）命中 11-21 期（同标题、同地址、同时间戳、同 72,822 字符转写）→ 判重计 0，列入 Already Covered 回链 11-21；本期 feed 地址与 11-21 相同，无新 URL 可补记。blogs 空数组，两个 0 成因分列。交付 stats 11 / 20 / 0 / 0。生成 46,096 字节（CSS 5908 与 11-30 基线一致）。
+- 关键：Thariq 解释遗留代码库推文 likes 5,851（1）/ reposts 139（1）/ replies 146（4）；Peter Yang 名字推文 replies 182（1）/ likes 375（8）；Guillermo agentic superintelligence 推文 likes 1,372（2）/ replies 156（2）/ reposts 92（3）。无一条三项第一。合计 11,652 / 528 / 1,160；2 过千赞、0 过万、10 过百赞、2 转发过百、5 回复过百。20 条全在太平洋 11-29，窗口 16h17m45s，快照前 0h39m08s 收口，距上期收口 6h29m57s，无缺口。9 引用 / 9 不同 ID 全在 feed 外、无自引无同组；20 推文 ID 对 142 页零命中；11 账号 7 在名单内、4 不在。
+- 交付前审查：机械断言 24/24 全绿；生成脚本阶段修正「九期」误写为 two issues 的概括错误；全文通读无返工。新经验：全局 EXP-GEN-245、项目经验库 2026-12-01 条目。
+- 部署：index.html ISSUES 顶部追加 2026-12-01（meta: 11 Builders · 20 Tweets · 0 Podcast · 0 Blog）→ copy 到 2026/12/01/ → commit 与 push 见下方补记。
+- 下一次：预计 2026-12-02 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 11-29 22:01，太平洋 11-30 会随下一份快照到达。新增：概括句里的 N（连续 N 期 / 两期判重一期为空）落笔前按日期逐个数。
