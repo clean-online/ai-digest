@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-02</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-02</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">11</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">22</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-01T06:40:55.876Z (Pacific 2026-11-30 22:40:55). All 22 tweets are rendered across 11 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published its Viren Jain conversation 55 seconds after the first post in this window. The blogs array is empty. All 22 posts fall on Pacific 11-30. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-01T06:40:55.876Z（太平洋 2026-11-30 22:40:55）。22 条推文全部渲染，分布在 11 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的 Viren Jain 对谈发布于本期首条推文之后 55 秒。blogs 数组为空。22 条全落在太平洋 11-30。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">11 Builders &middot; 22 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts once, marking four years of ChatGPT. He says he remembers exactly where he was and what he was wearing, and quotes the phrase low key research preview with a dismissive add-on (60 likes, no reposts, 39 replies). The post is a quote of an older tweet; the feed gives no text for the linked item and no text for the quoted post.</p>
+<p class="summary-zh zh">Swyx 发了一条，纪念 ChatGPT 四周年。他说自己清楚记得当时人在哪里、穿什么，引用了当年「low key research preview」的说法，后面加了一句不以为然的调侃（60 赞、0 转发、39 回复）。这条引用的是一条较早的推文；feed 没给被链接内容的正文，也没给被引用推文的正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2127626224759714115" target="_blank">https://x.com/swyx/status/2127626224759714115</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts three times, all about Codex. The first says 2027 will be the year of codex cloud, and that teams taking five minutes to set it up seem quite a bit more productive than teams developing locally; one link (1,763 likes, 86 reposts, 473 replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">Thibault Sottiaux 发了三条，都和 Codex 有关。第一条说 2027 年会是 codex cloud 之年，花五分钟配置好的团队看起来比在本地开发的团队效率高不少，附一条链接（1,763 赞、86 转发、473 回复）。feed 没给被链接内容的正文。</p>
+<p class="summary-en">The second is a one-line question, Should we rebrand Codex to Cursor (4,939 likes, 96 reposts, 1,293 replies). It is third on replies in the whole feed. The feed gives no follow-up context.</p>
+<p class="summary-zh zh">第二条只有一句提问：要不要把 Codex 改名成 Cursor（4,939 赞、96 转发、1,293 回复）。回复数在本期排第三。feed 没有给出后续背景。</p>
+<p class="summary-en">The third, and the last post in this window, says Global reset tomorrow around 4pm PST. We're so back (2,622 likes, 181 reposts, 815 replies). It is fifth on reposts and fourth on replies. The feed gives no explanation of what the reset covers.</p>
+<p class="summary-zh zh">第三条也是本期窗口的最后一条，说明天太平洋时间下午四点左右做一次 global reset，并写了一句 We're so back（2,622 赞、181 转发、815 回复）。这条转发第五、回复第四。feed 没有说明这次 reset 具体包含什么。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2127630384460668973" target="_blank">https://x.com/thsottiaux/status/2127630384460668973</a>
+<a href="https://x.com/thsottiaux/status/2127632122823549130" target="_blank">https://x.com/thsottiaux/status/2127632122823549130</a>
+<a href="https://x.com/thsottiaux/status/2127647342405054646" target="_blank">https://x.com/thsottiaux/status/2127647342405054646</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times, two of them on who will read newsletters. The first argues that the common take on newsletters dying, just write better content people want to read, is true but misses a fundamental shift: agents will soon consume more content than people. He says making content good for agents is fundamentally different from making it good for humans, that agents already read most code and websites, and that a writer has to think about both types of customers (29 likes, no reposts, 22 replies).</p>
+<p class="summary-zh zh">Peter Yang 发了三条，其中两条讲谁来读 newsletter。第一条说，关于 newsletter「正在消亡」的常见建议「把内容写得更好、让人想读」没错，但漏了一个根本变化：很快消费内容更多的会是 agent，而不是人。他说为 agent 写内容和为人写内容根本不是一回事，agent 已经读了大部分代码和网站，作者必须同时考虑两类读者（29 赞、0 转发、22 回复）。</p>
+<p class="summary-en">The second says he does not want to vague post and gives one example: humans are lazy, do not want to read too much and want the tl:dr version unless they are reading for emotion, while agents are the opposite, happily reading 100-plus pages, parsing everything and, as far as he knows, not caring about emotions or feelings (7 likes, no reposts, 2 replies).</p>
+<p class="summary-zh zh">第二条说不想含糊其辞，就举一个例子：人本质上是懒的，不想读太多，除非是为了从内容里获得情绪，否则只要 tl:dr 版本；agent 正相反，会乐意读一百多页、把内容全部解析一遍，而且据他所知并不在意情绪或感受（7 赞、0 转发、2 回复）。</p>
+<p class="summary-en">The third asks why The Information is still running a dumb ad, with one link (4 likes, no reposts, no replies). The feed gives no text or image for the linked item. This is the lowest-engagement post in the feed.</p>
+<p class="summary-zh zh">第三条问 The Information 为什么还在投那条蠢广告，附一条链接（4 赞、0 转发、0 回复）。feed 没给被链接内容的正文或图片。这是本期互动最低的一条。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2127542229313196080" target="_blank">https://x.com/petergyang/status/2127542229313196080</a>
+<a href="https://x.com/petergyang/status/2127543291755610555" target="_blank">https://x.com/petergyang/status/2127543291755610555</a>
+<a href="https://x.com/petergyang/status/2127608222068695370" target="_blank">https://x.com/petergyang/status/2127608222068695370</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie posts once, quoting a passage that says for real-world key sizes the method is still dramatically slower than the methods that already exist, that the authors tested whether it could be extended to pose a practical threat to widely-deployed security schemes and that it could not. He adds: The Internet survives another day (315 likes, 15 reposts, 31 replies). The passage is his quote text; the feed gives no text for the linked item and no attribution for the original author.</p>
+<p class="summary-zh zh">Aaron Levie 发了一条，引用一段文字：在真实密钥长度下，该方法仍然比已有方法慢得多；作者测试了它能否被扩展成对广泛部署的安全方案构成实际威胁，结论是不能。他自己补了一句：互联网又多活了一天（315 赞、15 转发、31 回复）。这段文字是他引用出来的内容，feed 没给被链接内容的正文，也没给原文作者。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2127539948891050155" target="_blank">https://x.com/levie/status/2127539948891050155</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts once, a quote post saying GBrain is open source and can be self hosted, and that the fastest route to having it work is the hosted GBrain at the linked address; two links (53 likes, 2 reposts, 20 replies). The feed gives no text for either linked item.</p>
+<p class="summary-zh zh">Garry Tan 发了一条引用推文，说 GBrain 已开源、可以自己托管，而要最快跑起来就用链接里的托管版 GBrain，附两条链接（53 赞、2 转发、20 回复）。feed 没给这两条被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2127642910153900324" target="_blank">https://x.com/garrytan/status/2127642910153900324</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital; host, MAD Podcast</span>
+</div>
+<p class="summary-en">Matt Turck posts once, saying the depth of the cyber issue ahead is hard to fathom and attributing that framing to Dario. He adds that AI will hopefully fix the issues it identifies, but the ride is going to be bumpy for a while; one link (19 likes, 7 reposts, 4 replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">Matt Turck 发了一条，说眼前网络安全问题的深度难以估量，并把这个判断归给 Dario。他补了一句，AI 有望修好它发现的问题，但这段时间会不太好过，附一条链接（19 赞、7 转发、4 回复）。feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2127493223421460805" target="_blank">https://x.com/mattturck/status/2127493223421460805</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts once, saying a new Zoom background just dropped for work and crediting two other accounts; one link (31 likes, no reposts, 3 replies). The feed gives no text or image for the linked item.</p>
+<p class="summary-zh zh">Nikunj Kothari 发了一条，说工作上用的新 Zoom 背景出来了，并点名另外两个账号，附一条链接（31 赞、0 转发、3 回复）。feed 没给被链接内容的正文或图片。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2127562833680544097" target="_blank">https://x.com/nikunj/status/2127562833680544097</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw / OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger posts three times. The first calls the rename of Cursor to Grok Build a puzzling move, saying the Grok brand reads to him as low-guardrails and not a serious enterprise product (5,631 likes, 108 reposts, 615 replies). It is fifth on likes. The wording here is a neutral rendering of his own characterization; the feed gives no context beyond the post.</p>
+<p class="summary-zh zh">Peter Steinberger 发了三条。第一条说把 Cursor 改名为 Grok Build 令人费解，因为 Grok 这个品牌在他看来偏低护栏、不像严肃的企业产品（5,631 赞、108 转发、615 回复）。赞数排第五。这里只做中性转述，feed 没有给出这条之外的背景。</p>
+<p class="summary-en">The second says he did this for 18 months, then realized almost everyone is building the same thing and that whatever is hard or slow now will be easy and fast in n+1 time, closing with Been fun tho; one link (2,371 likes, 53 reposts, 103 replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第二条说自己这么做了 18 个月，最后发现几乎所有人都在做同一件事，现在难、慢的东西到下一个时间点都会变容易、变快，末了加一句 Been fun tho，附一条链接（2,371 赞、53 转发、103 回复）。feed 没给被链接内容的正文。</p>
+<p class="summary-en">The third says the most impressive part of the story is that it was all done with GPT Instant; one link (70 likes, 4 reposts, 10 replies). The feed gives no text for the linked item, so what the story refers to is not resolved.</p>
+<p class="summary-zh zh">第三条说这件事里最厉害的一点是全部用 GPT Instant 做完，附一条链接（70 赞、4 转发、10 回复）。feed 没给被链接内容的正文，所以「这件事」指什么仍不清楚。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2127518604203864384" target="_blank">https://x.com/steipete/status/2127518604203864384</a>
+<a href="https://x.com/steipete/status/2127601591977164996" target="_blank">https://x.com/steipete/status/2127601591977164996</a>
+<a href="https://x.com/steipete/status/2127619116639162653" target="_blank">https://x.com/steipete/status/2127619116639162653</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Dan Shipper posts three times. The first says frontier AI writing output has passed a critical point recently and is actually good enough to use as a professional writer. He points to a compilation of best practices from top internet writers at Every and elsewhere, with two links (367 likes, 16 reposts, 29 replies). The feed gives no text for the linked items.</p>
+<p class="summary-zh zh">Dan Shipper 发了三条。第一条说前沿 AI 的写作产出最近越过了一个临界点，已经好到可以当专业写手用。他提到有人把 Every 及其他地方顶尖网络作者的最佳实践整理成了一份材料，附两条链接（367 赞、16 转发、29 回复）。feed 没给这两条被链接内容的正文。</p>
+<p class="summary-en">The second describes a benchmark task where he asks models to turn a full-length book into a 3D world plus a story, something like SparkNotes but as a 3D game. He shares a visual comparison of where Claude and GPT models spent their time and calls it SO telling; one link (81 likes, 5 reposts, 34 replies). The feed gives no text or image for the linked item.</p>
+<p class="summary-zh zh">第二条讲他做的一个 benchmark 任务：让模型把一整本书变成一个 3D 世界加一个故事，有点像 SparkNotes 的 3D 游戏版。他贴了一张对比图，看 Claude 和 GPT 系列模型分别把时间花在哪里，说结果很说明问题，附一条链接（81 赞、5 转发、34 回复）。feed 没给被链接内容的正文或图片。</p>
+<p class="summary-en">The third is a one-liner on the disturbing lack of Annie Dillard on here, with one link (21 likes, no reposts, 4 replies). The feed gives no text for the linked item.</p>
+<p class="summary-zh zh">第三条只有一句，吐槽这里关于 Annie Dillard 的内容少得让人不安，附一条链接（21 赞、0 转发、4 回复）。feed 没给被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2127477880775164332" target="_blank">https://x.com/danshipper/status/2127477880775164332</a>
+<a href="https://x.com/danshipper/status/2127563872374796323" target="_blank">https://x.com/danshipper/status/2127563872374796323</a>
+<a href="https://x.com/danshipper/status/2127586565237150117" target="_blank">https://x.com/danshipper/status/2127586565237150117</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">CEO, OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman posts three times, and together they take the top three slots on likes and reposts and the top two on replies. The first is the longest post in the feed at 840 characters and opens the window. He argues that we need limits on how smart superintelligence can get relative to people, that these limits can increase over time as confidence in safety measures increases and as human capabilities grow, and that this is needed to ensure people remain in control of the future. He says AI systems vastly beyond our understanding may also be beyond our control, that the near-term limiters will be monitorability and alignment, and that society will soon have to decide how much smarter than people it is comfortable with AI becoming. He closes by saying it is not a natural position for him to be excited about, but he is, and that he loves technology and technological acceleration but loves people more (10,254 likes, 984 reposts, 2,830 replies). This post leads replies and is third on likes and second on reposts.</p>
+<p class="summary-zh zh">Sam Altman 发了三条，合起来占掉赞数前三、转发前三和回复前二。第一条是本期最长的一条，840 字符，也是窗口的起点。他主张要给超级智能相对于人类能有多聪明设上限，这些上限可以随安全措施信心提升、人类能力增长而逐步放宽，目的是确保人仍然掌控未来。他说远超我们理解能力的 AI 系统可能也超出我们的控制，近期的约束会落在可监测性和对齐上，而社会很快要决定能接受 AI 比人聪明到什么程度。结尾他说这个立场并不是自己天然会感到兴奋的那一类，但他确实兴奋；他爱技术、爱技术加速，但更爱人（10,254 赞、984 转发、2,830 回复）。这条回复第一、赞数第三、转发第二。</p>
+<p class="summary-en">The second marks four years since ChatGPT launched. He says AI has progressed astonishingly far from the bumbling preview and that society has something genuinely great, that he is excited for the next four years too but with more reservations, and that we must proceed with some limits that ensure people remain in control; one link (20,103 likes, 1,607 reposts, 1,454 replies). This post leads both likes and reposts and is second on replies, but no post leads all three measures. It is a quote of the same tweet ID that Swyx quotes, 1598038815599661056, so two posts share one target.</p>
+<p class="summary-zh zh">第二条纪念 ChatGPT 发布四周年。他说 AI 从当年那个笨拙的预览版走到了令人惊讶的远处，社会手里有了真正了不起的东西；对下一个四年他同样期待，但保留更多，还说必须在确保人保有控制权的前提下往前走，附一条链接（20,103 赞、1,607 转发、1,454 回复）。这条赞数和转发都是第一、回复第二，但没有任何一条推文三项都第一。它引用的正是 Swyx 也引用的那条推文（ID 1598038815599661056），所以有两条指向同一个目标。</p>
+<p class="summary-en">The third is a bracketed parenthetical: For example, I don't really know how to make a prediction like this for the next 4 years; one link (15,523 likes, 676 reposts, 793 replies). It is second on likes and third on reposts. The feed gives no text for the linked item; the parenthetical reads as a follow-up to the four-year post, and the feed does not state what prediction it refers to.</p>
+<p class="summary-zh zh">第三条是一句括号里的话：举例来说，他其实不知道怎么对下一个四年做这样的预测，附一条链接（15,523 赞、676 转发、793 回复）。这条赞数第二、转发第三。feed 没给被链接内容的正文；从措辞看是接着四周年那条说的，但 feed 没有说明「这样的预测」具体指什么。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2127475421830852976" target="_blank">https://x.com/sama/status/2127475421830852976</a>
+<a href="https://x.com/sama/status/2127481816756216165" target="_blank">https://x.com/sama/status/2127481816756216165</a>
+<a href="https://x.com/sama/status/2127482054468386835" target="_blank">https://x.com/sama/status/2127482054468386835</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">Official Claude account, Anthropic</span>
+</div>
+<p class="summary-en">The Claude account posts twice, one second apart. The first announces that Projects are now in beta on Team and Enterprise plans: give Claude a large job like answering an RFP or a code migration and it splits the work into threads and runs them in parallel; one link (6,725 likes, 331 reposts, 333 replies). It is fourth on likes and reposts.</p>
+<p class="summary-zh zh">Claude 官方账号连发两条，相隔一秒。第一条宣布 Projects 已在 Team 和 Enterprise 方案上开启 beta：给 Claude 一个大任务，比如答一份 RFP 或者做一次代码迁移，它会把工作拆成多个线程并行跑，附一条链接（6,725 赞、331 转发、333 回复）。这条赞数和转发都是第四。</p>
+<p class="summary-en">The second is the continuation, saying admins decide whether it is on for their organization, followed by Read more and one link (184 likes, 3 reposts, 7 replies). The feed gives no text for either linked item.</p>
+<p class="summary-zh zh">第二条是续帖，说是否对组织开启由管理员决定，后面是 Read more 和一条链接（184 赞、3 转发、7 回复）。feed 没给这两条被链接内容的正文。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2127510153205608636" target="_blank">https://x.com/claudeai/status/2127510153205608636</a>
+<a href="https://x.com/claudeai/status/2127510156435169708" target="_blank">https://x.com/claudeai/status/2127510156435169708</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">Latent Space</div><div class="podcast-title">🔬 Your Brain Is Not RAM: Your Personality Is In the Wetware &mdash; Viren Jain, Google Research</div>
+<p class="summary-en">The Takeaway: Viren Jain of Google Research argues that a brain is not like computer RAM. His evidence is an extreme natural experiment: people who fall through ice can lose essentially all electrical activity in the brain for several minutes, and when revived in fortunate cases they are basically the same person. If the brain worked like RAM, switching it off would erase what was in it. His conclusion is that the physical structures of the brain and body, the wetware, encode the most crucial aspects of how a brain works and what it is; the electrical state is what the brain is doing, and the structure is what provides the causality for that activity. As he puts it, "it's actually the physical structures in the brain and body which ultimately are encoding, you know, the most crucial aspects of how the brain works and what it is." He works in connectomics, which turns a piece of neural tissue into a graph of neurons and the connections between them.</p>
+<p class="summary-en">The field got unexpected attention when his team released the Drosophila male CNS connectome. A post about the dataset drew what he says was something like 17 million views after the host mentioned ten million, far beyond anything the team had anticipated, and people fed the Fly Connectome to coding agents to play Minecraft or Beat Saber or even trade Bitcoin. He is careful to separate fact from the viral fiction: most of those projects take the data structure, put it inside a larger machine learning framework and train it on some task, which he says does not actually have a lot to do with flies or their connectomes and is not what scientists would call a brain simulation. The purpose of connectomics so far, he says, is more like the purpose of sequencing the genome, which was to understand the fundamentals of molecular biology rather than to produce an artificial person: the goal is the basic structure of the nervous system and the circuit patterns nature uses.</p>
+<p class="summary-en">Getting from tissue to a graph has two parts. Imaging happens in three dimensions at nanometer resolution, because that is the scale at which the brain wires itself; the fly work used focused ion beam scanning electron microscopy, bouncing electrons off a tissue surface and then vaporizing the next eight nanometers to image again, with sections on the order of eight to ten nanometers. Then millions of 2D images are stitched into a coherent 3D space, like a phone panorama but with millions of images and one more dimension, and machine learning traces each wire from where it begins to which cells it contacts. He compares it to looking at a black-and-white photo of the back of a server closet and working out the wiring diagram. A cubic millimeter of tissue can generate petabytes of data, and errors are catastrophic in the way a wrong answer in one row of a crossword spoils the whole puzzle: terminate a neuron early or enter the wrong branch and every connection attached to it becomes wrong. He likens the accuracy requirement to self-driving cars, where 99 percent is nowhere near good enough for a long drive. Even with quite high automated accuracy, HHMI collaborators had about 15 people proofreading full time for about a year. The fly brain has hundreds of cell types but over 100,000 neurons; in the navigation circuit a ring attractor keeps a bump of activity tracking head direction, and work from Larry Abbott's group at Columbia showed the wiring implements a form of vector subtraction between where the fly is and where it wants to go.</p>
+<p class="summary-en">The current connectome is a static snapshot and leaves out whole layers of biology. It gives neuron shapes, synapses and, in the fly, connection strength from the number of synapses between a pair of neurons, roughly a zero-or-one weight. It does not show the identities of molecules, neurotransmitters, or neuromodulators and hormones, which are secreted and drift locally to whichever cell has a receptor rather than forming a synapse. A newer method called LiCon, developed last year with a group in Austria and published in Nature in 2025, uses photons instead of electrons. It builds on Ed Boyden's expansion microscopy from 10 to 15 years ago at MIT: inject a polymer scaffold, dissolve the original material, add water and let it swell up to ten times in each dimension, so structures at tens of nanometers become visible to ordinary light. Optical imaging allows multiple color channels for specific proteins or synapse types, and uses an off-the-shelf Zeiss confocal microscope instead of the five or six million dollar multi-beam electron microscope the human cortex work required. If the microscope cost drops tenfold, a fixed budget buys ten times the speed. His team also built Neuroglancer, a browser developed by Jeremy Maitin-Shepard that makes petascale images with hundreds of terabytes of underlying data viewable and shareable by URL; the human cortex project with Harvard reconstructed about a cubic millimeter of tissue donated by an epilepsy surgery patient at a four by four by thirty nanometer voxel size.</p>
+<p class="summary-en">Scale and money are the binding constraints. Imaging that one cubic millimeter took close to a year, and he puts it at roughly a fraction of a percent to about one percent of a mouse brain, with a whole mouse brain in the hundreds of cubic millimeters. The main route to scale is parallelization, chopping a brain into pieces and running ten, twenty or thirty microscopes at once. A Wellcome Trust study priced a whole mouse connectome at around 8 billion dollars, with human proofreading of automated errors the largest line item; Michal Januszewski on his team then developed an automated approach called Pathfinder that cut errors by roughly two orders of magnitude, bringing the estimate to something like 80 million dollars or a bit less. He notes the human genome cost over a billion dollars and, inflation adjusted, perhaps eight to ten billion by now, so a few hundred million for a first version is not unprecedented. A whole human connectome is about a million times beyond today's scale, and he finds a sub-1,000-dollar human connectome hard to imagine, while allowing that technology has surprises. The motivation he gives is mostly foundational: Parkinson's and Alzheimer's have seen limited progress despite heavy investment. He also points to a more direct clinical path, citing GLP-1 receptor agonists as neuroscience drugs that cross the blood-brain barrier, reach the hypothalamus and brain stem and affect not just eating but cognitive behaviors like gambling and drinking, because they take advantage of a communication system already in the body. What is missing, he says, is a map with both connectivity and the molecular details of receptors; with that map one could predict that an agonist for a particular receptor would influence a particular behavior, with sleep and anxiety as examples. He expects more near-term value from subcortical structures that govern breathing and sleep than from the cortex.</p>
+<p class="summary-en">On AI he is measured. Neural networks, reinforcement learning and convolutional networks all came out of neuroscience and psychology, he says, but the bar for contributing another idea of fundamental importance to machine learning keeps rising because AI is progressing rapidly along its own fairly non-biological path. The difference that still interests him is data efficiency: a child does not have to read the entire internet to become a reasonably competent individual, and nobody knows what enables that efficiency. He also notes connectomics may not be the best way to study it, since learning and plasticity are precisely what a static snapshot misses. His group's zebrafish work is his candidate for a rigorous simulation dataset: started in 2018, it took four years and hundreds of fish, used light sheet microscopy and GCaMP calcium imaging to record whole-brain activity across about eight behaviors for four hours in a larval zebrafish, which is transparent, and then reconstructed the connectome of that same individual fish. He calls it the first entire vertebrate brain produced as a connectome, tying three layers together: behavior, activity and wiring. They set up a public benchmark asking whether the previous ten seconds of neural activity predict the next few seconds, and he says he would be satisfied with a connectome-driven model that is merely as accurate as activity-only methods, because then one could ask in silico whether ablating a neuron or changing the wiring reproduces the real fish. He says they are quite a long way off from that. He also keeps simulation and consciousness separate, saying nobody really knows the relationship between them, and declines to judge the startups working on destructive brain uploading after death. His closing takeaway is that neuroscience is reaching the point where, in some organisms at least, you can look at an actual behavior and explain how it works at the level of individual connections and cells, which gives small organisms a blueprint. Names, figures and spellings follow the transcript; the host says Varun once while the episode title gives Viren Jain, and the title spelling is kept. All claims here are the speaker's.</p>
+<p class="summary-zh zh">核心结论：Google Research 的 Viren Jain 主张，大脑不像电脑内存。他给的依据是一个极端的自然实验：有人掉进冰水里，大脑电活动可以停止好几分钟，幸运救回之后基本还是原来那个人。如果大脑像内存那样工作，断电就把内容清空了。他的结论是，编码「这个大脑怎么运作、它是什么」这些最关键信息的，是大脑和身体的物理结构，也就是湿件；电活动是大脑正在做的事，结构才为这些活动提供因果。用他的原话说：「it's actually the physical structures in the brain and body which ultimately are encoding, you know, the most crucial aspects of how the brain works and what it is.」他做的是连接组学，把一块神经组织变成一张由神经元和它们之间的连接构成的图。</p>
+<p class="summary-zh zh">这个领域意外出圈，是因为他的团队发布了雄性果蝇中枢神经系统连接组。主持人提到一千万次浏览，他自己说那条帖子大概一千七百万次，远超团队预期；有人把 Fly Connectome 交给 coding agent 去玩 Minecraft、Beat Saber，甚至拿去交易比特币。他很仔细地把事实和走红的说法分开：这些项目大多是把数据结构塞进一个更大的机器学习框架里训练某项任务，他说这跟果蝇或它们的连接组其实没多大关系，也不算科学意义上的脑模拟。他说连接组学迄今的目的更接近测基因组，后者是为了理解分子生物学的基础，而不是造一个人工人；连接组学要的是神经系统的基本结构，以及自然采用的线路模式。</p>
+<p class="summary-zh zh">从组织到图分两步。先在纳米分辨率下做三维成像，因为大脑连线就是在这个尺度上完成的；果蝇项目用的是聚焦离子束扫描电镜，把电子打到组织表面成像，再把接下来八纳米汽化掉继续拍，切片厚度大约八到十纳米。接着把数百万张二维图像拼成连贯的三维空间，类似手机的全景拼接，只是图像多到百万级、还多一个维度，再用机器学习逐根追踪每根线从哪里起、接触到哪些细胞。他打了个比方：像看一张服务器机柜背面的黑白照片，反推出布线图。一立方毫米组织就能产生 PB 级数据，而且错误代价极大，像填字游戏填错一行、整盘都乱：一根神经元提前截断或者走错分支，挂在它上面的所有连接就都错了。他把准确率要求类比自动驾驶，开很多英里时 99% 远远不够。即便自动重建准确率已经很高，HHMI 的合作者仍安排约 15 人全职校对约一年。果蝇脑有数百种细胞类型、超过 10 万个神经元；导航回路里有一个环形吸引子，用一团活动峰跟踪头部朝向，哥伦比亚大学 Larry Abbott 团队的工作证明这段连线在做一种向量减法，算出果蝇当前朝向和目标朝向之间的差。</p>
+<p class="summary-zh zh">目前的连接组是静态快照，还缺好几层生物学信息。它给出神经元形状、突触；在果蝇里，两个神经元之间的连接强度由它们之间的突触数量决定，接近 0 或 1 的权重。它看不到分子身份、神经递质，也看不到神经调质和激素，后者是分泌出来在局部组织里扩散、碰到有受体的细胞就结合，和突触不是一回事。一种叫 LiCon 的新方法去年与奥地利一个团队合作完成、2025 年发在 Nature，用光子代替电子。它建立在 Ed Boyden 十到十五年前在 MIT 提出的膨胀显微术上：注入聚合物支架，去掉原有物质，加水让它每个维度膨胀最多十倍，于是几十纳米的结构能被普通可见光分辨。光学成像可以用多个颜色通道标记特定蛋白或突触类型，用的是现成的 Zeiss 共聚焦显微镜，而不是人皮层项目那台五六百万美元的多束扫描电镜。显微镜成本降十倍，固定预算下就能快十倍。他的团队还做了 Neuroglancer，由 Jeremy Maitin-Shepard 开发的浏览器，能把 PB 级、底层数百 TB 的图像放进网页里看，还能直接复制 URL 分享；与哈佛合作的人皮层项目重建了约一立方毫米、由一位癫痫手术患者捐赠的组织，体素尺寸是 4×4×30 纳米。</p>
+<p class="summary-zh zh">规模和钱是硬约束。拍那一立方毫米花了接近一年；他给的估计是这大约占鼠脑的百分之零点几到百分之一，而整个鼠脑有数百立方毫米。规模化的主要路径是并行：把脑切成块，用十台、二十台、三十台显微镜同时采。Wellcome Trust 的一项研究给全鼠脑连接组算过价，约 80 亿美元，其中最大一笔是人工校对自动重建的错误；他团队的 Michal Januszewski 后来做了叫 Pathfinder 的自动化方法，把错误降低约两个数量级，估算随之降到约 8,000 万美元、甚至更低。他提到人类基因组当年花了十多亿美元，按通胀折算到现在大约 80 亿到 100 亿，所以第一个版本花几亿并不算没有先例。完整人脑连接组比现在的规模大约高出一百万倍，他很难想象低于 1,000 美元的人脑连接组，但也承认技术常有意外。他讲的动机主要仍在基础层：帕金森、阿尔茨海默投入很多、进展有限。他也给出一条更直接的临床路径，举 GLP-1 受体激动剂为例，说这类药物某种意义上是神经科学药物，能穿过血脑屏障到达下丘脑和脑干、影响那里的特定神经元，因此不只改变进食，还影响赌博、饮酒这类认知行为，原因是它们借用了身体里现成的通信系统。他说缺的是一张同时包含连通性和受体分子细节的图谱；有了这张图，就能预测针对某类受体的激动剂会影响某类行为，睡眠、焦虑都是例子。相比皮层，他更看好先弄清掌管呼吸、睡眠这些基本功能的皮层下结构带来的近期价值。</p>
+<p class="summary-zh zh">谈到 AI 他很克制。他说神经网络、强化学习、卷积网络都源自神经科学和心理学，但如今要再给机器学习贡献一个根本性的想法，门槛越来越高，因为 AI 正沿着自己那条相当非生物的路径快速推进。仍然让他感兴趣的差别是数据效率：小孩不用读完整个互联网就能成为一个基本合格的人，而没人知道这种效率从哪来。他也提醒，连接组学未必是回答这个问题的最佳办法，因为学习和可塑性恰恰是静态快照看不到的。他手上斑马鱼的工作，是他认为能严谨做模拟的数据集：2018 年启动，历时四年、用了数百条鱼，借助幼鱼透明的特点，用光片显微镜和 GCaMP 钙成像记录约八种行为、四小时的全脑活动，再对同一条鱼（不是同种、也不是同一谱系，就是那条）重建连接组。他称这是首个做出完整连接组的脊椎动物脑，把行为、活动、连线三层扣在一起。他们设了一个公开 benchmark，看前 10 秒神经活动能否预测后几秒的活动；他说即便连接组驱动的模型只做到和纯活动方法一样准，他也会满意，因为那样就能在计算机里问：拿掉一个神经元、改一段连线，能不能复现真实鱼脑。他说离那一步还很远。他也将模拟与意识分开，说两者是什么关系其实没人真正知道，并且对那些研究死后破坏性成像、上传意识的创业公司不下判断。最后他给的结论是：神经科学正在到达一个点，至少在某些生物上，能看到一个实际行为，再把它解释到单个连接和细胞的层面，这让小生物有了一份蓝图。人名、数字和拼写按转写原样照录；主持人有一次把他叫成 Varun，标题写的是 Viren Jain，这里保留标题拼法。以上说法都属于说话人本人。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=wxGF8K5Yk-0" target="_blank">https://www.youtube.com/watch?v=wxGF8K5Yk-0</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-02</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Sam Altman's three posts take the top three slots on likes (20,103 / 15,523 / 10,254) and reposts (1,607 / 984 / 676) and the top two on replies (2,830 / 1,454). His four-year ChatGPT post leads on likes and reposts and is second on replies; his long post on limits for superintelligence leads on replies and is third on likes and second on reposts. No post leads all three measures. Across 22 posts the totals are 71,172 likes, 4,174 reposts and 8,914 replies; nine clear 1,000 likes, three clear 10,000, twelve clear 100 likes, six clear 100 reposts and nine clear 100 replies.</p>
+<p class="">One thread is ChatGPT's fourth anniversary and the limits that come with it. Sam Altman says AI has come astonishingly far from the bumbling preview, that society has something genuinely great, and that he is excited for the next four years but with more reservations; his longer post argues for limits on how smart superintelligence can get relative to people, with near-term limiters in monitorability and alignment and a coming societal decision about how much smarter than us AI should become. A third post says he does not really know how to make a prediction like that for the next four years. Swyx marks the same anniversary by using the phrase low key research preview; his post and Sam Altman's anniversary post quote the same tweet ID, the only shared target in this feed.</p>
+<p class="">The other thread is what agents change in products and in reading. Thibault Sottiaux says 2027 will be the year of codex cloud and that teams taking five minutes to set it up look more productive than local teams, then asks whether Codex should be rebranded to Cursor and announces a global reset for the next afternoon; Peter Steinberger calls the Cursor to Grok Build rename puzzling. Claude puts Projects into beta on Team and Enterprise plans, splitting a large job such as an RFP or a code migration into parallel threads. Peter Yang argues agents will soon consume more content than people and that writing for agents is fundamentally different from writing for humans, since agents will happily read 100-plus pages and do not care about emotion. Dan Shipper turns a full-length book into a 3D world plus story as a benchmark and compares where Claude and GPT models spend their time. Garry Tan says GBrain is open source and self hostable, Matt Turck relays a cyber warning attributed to Dario, and Aaron Levie quotes a passage saying a method still too slow at real-world key sizes poses no practical threat to widely deployed security schemes.</p>
+<p class="">The podcast is new and sits inside the window. Latent Space published Your Brain Is Not RAM: Your Personality Is In the Wetware &mdash; Viren Jain, Google Research at 2026-11-30T18:51:36.000Z (Pacific 11-30 10:51:36), 55 seconds after the first post, 11h22m14s before the last and 11h49m19s before the snapshot, on the same Pacific day as all 22 posts. The full title, the video ID wxGF8K5Yk-0, the publishedAt timestamp, the guid, the guest name Viren Jain, the affiliation Google Research and the phrase Your Brain Is Not RAM all return zero hits across the 143 published pages, so it counts as one new episode rather than a dedup. The show name Latent Space appears in 90 earlier issues and the channel page address in 8, so neither is used as an anchor; the feed supplies a specific video URL this time. The previous issue's podcast slot was 0 because it repeated an episode from 11-21; the slot returns to 1 here.</p>
+<p class="">Quote structure and coverage: 10 of the 22 posts are quote posts pointing at 9 distinct IDs, all outside the feed, with no in-feed target and no self quote; one target is shared by two posts, Swyx and Sam Altman quoting the same tweet ID. All 9 quoted IDs also return zero hits against the 143 published pages. All 22 tweet IDs return zero hits. The window runs from Pacific 2026-11-30 10:50:41 (Sam Altman) to 22:13:50 (Thibault Sottiaux), an 11h23m09s span closing 0h27m05s before the snapshot; all 22 posts fall on Pacific 11-30. The first post is 12h49m16s after the previous issue's close (Pacific 11-29 22:01:25), the previous snapshot was 24h00m22s earlier, and there is no gap. Pacific 10-29 and 10-30 remain missing from the series.</p>
+<p class="">11 accounts posted: 7 are on the 24-name tracking list (Swyx, Peter Yang, Garry Tan, Matt Turck, Nikunj Kothari, Peter Steinberger, Sam Altman) and 4 are not (Thibault Sottiaux, Aaron Levie, Dan Shipper, Claude). 7 posts are thin, short one-liners where the feed gives no text for the linked or quoted item: Swyx's anniversary post, Peter Yang's The Information ad post, Nikunj Kothari's Zoom background, Dan Shipper's Annie Dillard line, Claude's admin-decides continuation, and Thibault Sottiaux's rebrand question and global-reset line. The last two carry no link at all. Links are kept and no subject is added. The longest post is Sam Altman's superintelligence note at 840 characters. The blogs array is empty again; this zero is an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">Sam Altman 的三条推文占掉赞数前三（20,103 / 15,523 / 10,254）、转发前三（1,607 / 984 / 676）和回复前二（2,830 / 1,454）。ChatGPT 四周年那条赞数和转发第一、回复第二；讲超级智能上限的长文回复第一、赞数第三、转发第二。没有一条推文三项都第一。22 条合计 71,172 赞、4,174 转发、8,914 回复；9 条过千赞、3 条过万，12 条过百赞、6 条转发过百、9 条回复过百。</p>
+<p class="">一条线是 ChatGPT 四周年，以及随之而来的边界。Sam Altman 说 AI 从当年笨拙的预览版走到了令人惊讶的远处，社会手里有了真正了不起的东西，对下一个四年同样期待但保留更多；长文主张给超级智能相对人类的聪明程度设上限，近期约束在可监测性和对齐上，社会很快要决定能接受 AI 比人聪明到什么程度。第三条说，他其实不知道怎么对下一个四年做这样的预测。Swyx 用当年「low key research preview」那句话纪念同一天；他这条和 Sam Altman 的四周年帖引用的是同一条推文 ID，也是本期唯一被两条引用共同指向的目标。</p>
+<p class="">另一条线是 agent 给产品和阅读带来的变化。Thibault Sottiaux 说 2027 年会是 codex cloud 之年，花五分钟配置好的团队看起来比本地开发更高效，接着问要不要把 Codex 改名成 Cursor，又预告第二天下午做一次 global reset；Peter Steinberger 说 Cursor 改名 Grok Build 让人费解。Claude 把 Projects 放进 Team 和 Enterprise 的 beta，把 RFP、代码迁移这类大任务拆成并行线程。Peter Yang 说很快消费内容更多的会是 agent 而不是人，为 agent 写和为人类写根本不同，因为 agent 会乐意读一百多页、也不在意情绪。Dan Shipper 用「把整本书变成 3D 世界加故事」做 benchmark，对比 Claude 和 GPT 模型把时间花在哪里。Garry Tan 说 GBrain 已开源、可以自托管，Matt Turck 转述了归给 Dario 的网络安全提醒，Aaron Levie 引用一段文字，说某方法在真实密钥长度下仍太慢、对广泛部署的安全方案不构成实际威胁。</p>
+<p class="">播客是全新一集，而且就在窗口之内。Latent Space 的《Your Brain Is Not RAM: Your Personality Is In the Wetware &mdash; Viren Jain, Google Research》发布于 2026-11-30T18:51:36.000Z（太平洋 11-30 10:51:36），比首条推文晚 55 秒、比末条早 11 小时 22 分 14 秒、比快照早 11 小时 49 分 19 秒，和全部 22 条推文在同一个太平洋日。完整标题、视频 ID wxGF8K5Yk-0、publishedAt 时间戳、guid、嘉宾名 Viren Jain、机构 Google Research，以及 Your Brain Is Not RAM 这个说法，对 143 个已发布页面全部零命中，因此算一集新收录而不是判重。节目名 Latent Space 在 90 个往期页面出现过、频道页地址在 8 个往期页面出现过，两者都不作判重锚点；本期 feed 给了具体视频地址。上一期播客那一格是 0，因为重复了 11-21 收录过的一集；这一格本期回到 1。</p>
+<p class="">引用结构与覆盖：22 条里 10 条是引用推文，指向 9 个不同 ID，全部在 feed 外，没有 feed 内目标、没有自引；其中一个目标被两条引用共同指向，即 Swyx 和 Sam Altman 都引用了同一个推文 ID。9 个被引用 ID 对 143 个已发布页面也零命中，22 个推文 ID 同样零命中。窗口从太平洋 2026-11-30 10:50:41（Sam Altman）到 22:13:50（Thibault Sottiaux），跨度 11 小时 23 分 09 秒，在快照前 0 小时 27 分 05 秒收口；22 条全落在太平洋 11-30。首条距上一期收口（太平洋 11-29 22:01:25）12 小时 49 分 16 秒，上一份快照相隔 24 小时 0 分 22 秒，覆盖没有缺口。太平洋 10-29、10-30 在本系列仍缺失。</p>
+<p class="">有内容的账号 11 个：7 位在 24 位追踪名单内（Swyx、Peter Yang、Garry Tan、Matt Turck、Nikunj Kothari、Peter Steinberger、Sam Altman），4 位不在（Thibault Sottiaux、Aaron Levie、Dan Shipper、Claude）。7 条属于薄内容，是短句、且 feed 没给被链接或被引用内容的正文：Swyx 的四周年帖、Peter Yang 的 The Information 广告帖、Nikunj Kothari 的 Zoom 背景、Dan Shipper 的 Annie Dillard 一句、Claude 的管理员续帖，以及 Thibault Sottiaux 的改名提问和 global reset 那句。后两条没有链接。链接都保留，不补主语。最长一条是 Sam Altman 讲超级智能的长文，840 字符。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">22 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 22 tweet IDs have zero hits across the 143 published digest pages. 10 of the 22 are quote posts pointing at 9 distinct IDs, all outside the feed, with no in-feed target and no self quote; one target, 1598038815599661056, is shared by Swyx and Sam Altman. The other 8 quoted IDs are each used once. All 9 quoted IDs also return zero hits against the 143 pages. The feed gives the text of none of the quoted posts. All 22 tweet URLs are unique.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The slot is 1 and it is new, not a dedup. Latent Space published Your Brain Is Not RAM: Your Personality Is In the Wetware &mdash; Viren Jain, Google Research at 2026-11-30T18:51:36.000Z (Pacific 11-30 10:51:36), 55 seconds after the first post, 11h22m14s before the last and 11h49m19s before the snapshot, on the same Pacific day as all 22 posts. The full title, the video ID wxGF8K5Yk-0, the publishedAt timestamp, the guid 01a22d9e-c7cb-7bc6-88d0-c2532495e98e, the guest name Viren Jain, the affiliation Google Research and the phrase Your Brain Is Not RAM all return zero hits across the 143 published pages. The show name Latent Space appears in 90 earlier issues and the channel page address https://www.youtube.com/@LatentSpacePod in 8, so both are counted separately and neither is used as a dedup anchor; the feed supplies the specific video URL https://www.youtube.com/watch?v=wxGF8K5Yk-0 this time. The transcript is 102,149 characters and the host says Varun once while the title spells the guest Viren Jain; the title spelling is kept. The previous issue carried a dedup hit from 11-21 and counted 0; the slot returns to 1 here.</p>
+<p style="margin-top:12px"><strong>Blog</strong> The slot is 0 because the blogs array is empty. This zero is an empty array rather than a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage and thin posts</strong> Three timestamps: snapshot 2026-12-01T06:40:55.876Z (Pacific 11-30 22:40:55), first post Pacific 11-30 10:50:41 (Sam Altman), last post Pacific 11-30 22:13:50 (Thibault Sottiaux). Window 11h23m09s, closing 0h27m05s before the snapshot; 12h49m16s after the previous issue's close (Pacific 11-29 22:01:25); previous snapshot 24h00m22s earlier. All 22 posts fall on Pacific 11-30. Pacific 10-29 and 10-30 remain missing. 7 of the 22 posts are thin short one-liners: Swyx's anniversary post, Peter Yang's The Information ad post, Nikunj Kothari's Zoom background, Dan Shipper's Annie Dillard line, Claude's admin-decides continuation, and Thibault Sottiaux's rebrand question and global-reset line. The last two carry no link. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 22 posts: 71,172 likes, 4,174 reposts and 8,914 replies. Sam Altman's four-year ChatGPT post is first on likes (20,103) and reposts (1,607) and second on replies (1,454). His superintelligence-limits post is first on replies (2,830), third on likes (10,254) and second on reposts (984). His parenthetical post is second on likes (15,523) and third on reposts (676), with 793 replies. No post leads all three measures. Nine posts clear 1,000 likes, three clear 10,000; twelve clear 100 likes, six clear 100 reposts and nine clear 100 replies. The longest post is Sam Altman's at 840 characters. Of the 11 accounts, 7 are on the tracked 24 builder list and 4 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the t.co links in the Swyx, Thibault Sottiaux, Peter Yang, Aaron Levie, Garry Tan, Matt Turck, Nikunj Kothari, Peter Steinberger, Dan Shipper, Sam Altman and Claude posts point to; what the global reset covers and what GPT Instant was used to build; what the rebrand question refers to; what the quoted security passage comes from and who wrote it; the text of the 9 quoted posts; which prediction Sam Altman's parenthetical refers to; what the 3D-world benchmark comparison shows; what the GBrain hosted link leads to; and standing items carried from earlier issues (Day 29 / 3/x, dot and dots, jev, Particle-1, HackerTube, Grok Bot, Legora, the data market figure, Claude Whiteboards, Box interop, interactive connectors, the AIE keynote, MCP tool counts, Opal and the 11-27 book date).</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 22 个推文 ID 对 143 个已发布页面全部零命中。22 条里 10 条是引用推文，指向 9 个不同 ID，全部在 feed 外，没有 feed 内目标、没有自引；其中一个目标 1598038815599661056 被 Swyx 和 Sam Altman 共同引用，两人都引用了同一个推文 ID。其余 8 个被引用 ID 各出现一次。9 个被引用 ID 对 143 个页面也零命中。feed 没给任何一条被引用推文的正文。22 条推文 URL 全部唯一。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《Your Brain Is Not RAM: Your Personality Is In the Wetware &mdash; Viren Jain, Google Research》发布于 2026-11-30T18:51:36.000Z（太平洋 11-30 10:51:36），比首条推文晚 55 秒、比末条早 11 小时 22 分 14 秒、比快照早 11 小时 49 分 19 秒，和全部 22 条推文在同一个太平洋日。完整标题、视频 ID wxGF8K5Yk-0、publishedAt 时间戳、guid 01a22d9e-c7cb-7bc6-88d0-c2532495e98e、嘉宾名 Viren Jain、机构 Google Research，以及 Your Brain Is Not RAM 这个说法，对 143 个已发布页面全部零命中。节目名 Latent Space 在 90 个往期页面出现过、频道页地址 https://www.youtube.com/@LatentSpacePod 在 8 个往期页面出现过，两者都单独计数、不作为判重锚点；本期 feed 给了具体视频地址 https://www.youtube.com/watch?v=wxGF8K5Yk-0。转写长 102,149 字符，主持人有一次把嘉宾叫成 Varun，标题写的是 Viren Jain，这里保留标题拼法。上一期命中了 11-21 的重复回吐、记 0，本期这一格回到 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-01T06:40:55.876Z（太平洋 11-30 22:40:55），首条太平洋 11-30 10:50:41（Sam Altman），末条太平洋 11-30 22:13:50（Thibault Sottiaux）。窗口 11 小时 23 分 09 秒，在快照前 0 小时 27 分 05 秒收口；距上一期收口（太平洋 11-29 22:01:25）12 小时 49 分 16 秒；上一份快照相隔 24 小时 0 分 22 秒。22 条全落在太平洋 11-30。太平洋 10-29、10-30 仍永久缺失。22 条里 7 条属于薄内容短句：Swyx 的四周年帖、Peter Yang 的 The Information 广告帖、Nikunj Kothari 的 Zoom 背景、Dan Shipper 的 Annie Dillard 一句、Claude 的管理员续帖，以及 Thibault Sottiaux 的改名提问和 global reset 那句。后两条没有链接。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 22 条合计 71,172 赞、4,174 转发、8,914 回复。Sam Altman 的 ChatGPT 四周年帖赞数第一 20,103、转发第一 1,607、回复第二 1,454。他讲超级智能上限的长文回复第一 2,830、赞数第三 10,254、转发第二 984。括号里那条赞数第二 15,523、转发第三 676、回复 793。没有一条推文三项都第一。9 条赞数过千、3 条过万；12 条赞数过百、6 条转发过百、9 条回复过百。最长一条是 Sam Altman 的 840 字符。11 个账号里 7 位在追踪的 24 人名单内、4 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> Swyx、Thibault Sottiaux、Peter Yang、Aaron Levie、Garry Tan、Matt Turck、Nikunj Kothari、Peter Steinberger、Dan Shipper、Sam Altman 和 Claude 各条推文里的 t.co 链接指向什么；global reset 具体包含什么、GPT Instant 被用来做了什么；改名提问指的是什么；被引用的那段安全文字出自哪里、原文作者是谁；9 条被引用推文的正文；Sam Altman 括号里说的「这样的预测」指哪一项；3D 世界 benchmark 的对比图展示了什么；GBrain 托管版链接通向哪里；以及往期长期项（Day 29 / 3/x、dot 与 dots、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数、Opal 和 11-27 新书日期）。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
