@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-03</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-03</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">13</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">32</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-02T06:39:27.833Z (Pacific 2026-12-01 22:39:27). All 32 tweets are rendered across 13 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published its Gemini 4 post-training conversation 3h38m20s after the first post in this window, inside the window. The blogs array is empty. All 32 posts fall on Pacific 12-01. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-02T06:39:27.833Z（太平洋 2026-12-01 22:39:27）。32 条推文全部渲染，分布在 13 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的 Gemini 4 post-training 对谈发布于本期首条推文之后 3 小时 38 分 20 秒，落在窗口之内。blogs 数组为空。32 条全落在太平洋 12-01。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">13 Builders &middot; 32 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times. The first calls gemini neon the best performance engineer he has ever seen, fast, knowledgeable and comprehensive, after two prompts: find speed issues, and fix for perf and perceived perf. He says it is basically unlimited for $200 a month, and that his only gripe is that CUA is still weak compared with Codex (374 likes, 11 reposts, 144 replies, second on replies).</p>
+<p class="summary-zh zh">Swyx 发了三条。第一条把 gemini neon 称为他见过最好的性能工程师，快、懂得多、覆盖全，用的两个 prompt 是「find speed issues」和「fix for perf and perceived perf」。他说每月 200 美元基本等于不限量，唯一的抱怨是 CUA 跟 Codex 比还差一些（374 赞、11 转发、144 回复，回复数第二）。</p>
+<p class="summary-en">The second is a podcast plug, a short line pointing at GDM on Gemini 4 posttraining with one link (5 likes, no reposts, 1 reply). It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">第二条是播客预告，一句话指向 GDM 谈 Gemini 4 posttraining 的内容，附一条链接（5 赞、0 转发、1 回复）。这条是引用推文，feed 没给被引用推文和被链接页面的正文。</p>
+<p class="summary-en">The third is the longest post in this feed at 4,136 characters: reasons why your app is slow, eight recurring patterns across full-stack AI and media apps, especially edge and serverless ones. They cover click-time waterfalls from over-eager code splitting, auth and DB middleware taxing every byte, treating immutable media as mutable, startup fan-out and polling loops, background traffic starving foreground interactions, serial I/O and cold starts in inference pipelines, re-paying multimodal extraction costs on the hot path, and missing perceived-performance scaffolding. Each pattern comes with a symptom and a rule of thumb, from preloading heavy routes on hover to batching boot calls and streaming partial output (6 likes, no reposts, 2 replies).</p>
+<p class="summary-zh zh">第三条是本期最长的一条，4,136 字符，主题是「你的应用为什么慢」，列出全栈 AI / 媒体应用（尤其是 edge 和 serverless）里反复出现的八类问题：过度代码分割造成的点击时瀑布流、auth 与 DB 中间件对每个字节收税、把不可变媒体当成可变资源、启动扇出和意外的轮询循环、后台流量抢占前台交互、推理链路里的串行 I/O 与冷启动、热路径上重复付多模态抽取成本、以及缺少感知性能脚手架。每一类都写了症状和一条经验规则，从 hover 时预加载重路由，到合并启动请求、把中间结果流式输出（6 赞、0 转发、2 回复）。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2127851987467444559" target="_blank">https://x.com/swyx/status/2127851987467444559</a>
+<a href="https://x.com/swyx/status/2127866793515688334" target="_blank">https://x.com/swyx/status/2127866793515688334</a>
+<a href="https://x.com/swyx/status/2127886875285463080" target="_blank">https://x.com/swyx/status/2127886875285463080</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts once, and it leads all three measures in this feed: 4,184 likes, 264 reposts and 1,026 replies. He says it took longer to propagate but is done, that there will be another reset tomorrow, and that this time he will give an end-of-day window rather than a specific time to leave more flexibility. There is one link; the feed gives no text for the linked page and does not say what the reset covers. The quoted ID 2127647342405054646 appears in the 12-02 issue among his own posts, so this is a cross-issue self quote, not an in-feed one.</p>
+<p class="summary-zh zh">Thibault Sottiaux 只发了一条，却包揽本期三项第一：4,184 赞、264 转发、1,026 回复。他说这次传播得慢了些但已经完成，明天会再做一次；这次只给「当天结束前」的窗口、不写具体时间，留一点弹性。附一条链接，feed 没给被链接页面正文，也没说明这次 reset 具体包含什么。被引用 ID 2127647342405054646 在 12-02 那期里出现过，是他本人的一条旧推文，属于跨期自引，不是本期 feed 内自引。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2127987172976529572" target="_blank">https://x.com/thsottiaux/status/2127987172976529572</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. His hot take is that whichever lab is in the worst spot rotates every few months or weeks: a few months ago people were saying Gemini was over. He says OpenAI's 6.2 models are not his favorite but still have the best browser and computer use, and a big opportunity in relevant ads and shopping products for free users (193 likes, 5 reposts, 40 replies). This is a quote post; the feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。他的观点是「哪家实验室处境最差」每隔几个月甚至几周就会换人：几个月前大家还在说 Gemini 完了。他说 OpenAI 的 6.2 模型不是他最喜欢的，但浏览器和电脑操作仍然最好，在面向免费用户的相关广告和购物产品上还有一个大机会（193 赞、5 转发、40 回复）。这条是引用推文，feed 没给被引用推文正文。</p>
+<p class="summary-en">The second says you can tell every corner of GTA 6 was handcrafted by someone who cares, the opposite of using AI to generate slop city, and names the endings of chapters 1 and 3 as his favorite moments so far (27 likes, no reposts, 5 replies). The feed gives no text for the linked or quoted item.</p>
+<p class="summary-zh zh">第二条说 GTA 6 的每个角落都能看出是有人用心手工做出来的，和用 AI 批量生成 slop city 正好相反；他说目前最喜欢的是第 1 章和第 3 章的结尾（27 赞、0 转发、5 回复）。feed 没给被链接内容和被引用推文的正文。</p>
+<p class="summary-en">The third returns to browser use: he thinks OpenAI's models are still best at it, that dealing with forms, busywork and legacy websites matters for most people, and that Codex has been a lifesaver while booking hotels and restaurants for a Japan trip. He says he would like to understand how they trained a model to be this good at browser use (18 likes, no reposts, 16 replies).</p>
+<p class="summary-zh zh">第三条又回到浏览器操作：他认为 OpenAI 的模型在这方面仍然最强，和老旧网站上的表单、杂活打交道对绝大多数人是重要场景；为日本行程订酒店和餐厅时 Codex 帮了大忙。他说很想知道他们是怎么把模型的浏览器操作训练到这个水平的（18 赞、0 转发、16 回复）。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2127875894249480476" target="_blank">https://x.com/petergyang/status/2127875894249480476</a>
+<a href="https://x.com/petergyang/status/2127889697485750625" target="_blank">https://x.com/petergyang/status/2127889697485750625</a>
+<a href="https://x.com/petergyang/status/2127991805526634948" target="_blank">https://x.com/petergyang/status/2127991805526634948</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI, formerly Claude Code at Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts three times within one second. The first says the same dynamic applies to building and coding: you can have an idea, but until you sit down and tease apart its tensions and how different audiences want different things, you do not really understand what you are making (2,141 likes, second; 78 reposts, third; 63 replies, fifth). It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Thariq 在一秒内连发三条。第一条说做产品和写代码也是同一个道理：你可以先有一个想法，但只有坐下来把它拆开、看清里面的张力、看清不同受众各要什么，才算真正理解自己在做什么（2,141 赞第二、78 转发第三、63 回复第五）。这是引用推文，feed 没给被引用推文和被链接页面的正文。</p>
+<p class="summary-en">The second says what he puts in Agents.MD now is no longer specific instructions but the philosophy and core ideas of what he is building, so that when agents make design decisions on his behalf they understand the goal (433 likes, 20 reposts, 28 replies).</p>
+<p class="summary-zh zh">第二条说现在写进 Agents.MD 的不再是具体指令，而是他在做什么、背后的理念和核心想法，这样 agent 替他做设计决策时能理解目标（433 赞、20 转发、28 回复）。</p>
+<p class="summary-en">The third says this is also what makes building with AI hard: the agent has to stay aligned with your continually evolving thinking, or the product ends up with a bunch of conflicting ideas in it; he adds that this is also what made building products with a team hard (351 likes, 12 reposts, 17 replies).</p>
+<p class="summary-zh zh">第三条说这也正是用 AI 做产品的难点：得让 agent 一直跟上你不断变化的想法，否则产品里会堆进一堆互相冲突的思路；他补了一句，跟团队协作做产品时本来也一样（351 赞、12 转发、17 回复）。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2127804889002566007" target="_blank">https://x.com/trq212/status/2127804889002566007</a>
+<a href="https://x.com/trq212/status/2127804892097994848" target="_blank">https://x.com/trq212/status/2127804892097994848</a>
+<a href="https://x.com/trq212/status/2127804890743193701" target="_blank">https://x.com/trq212/status/2127804890743193701</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Replit CEO Amjad Masad posts three times, all quote posts with one link each and no text given for the quoted or linked item. The first is the short line Replit for government-related research (47 likes, 1 repost, 15 replies). The second is United at last (1,953 likes, fourth; 72 reposts, fourth; 29 replies).</p>
+<p class="summary-zh zh">Replit CEO Amjad Masad 发了三条，都是带一条链接的引用推文，feed 没给被引用推文和被链接内容的正文。第一条只有一句「Replit for government-related research」（47 赞、1 转发、15 回复）。第二条是「United at last」（1,953 赞第四、72 转发第四、29 回复）。</p>
+<p class="summary-en">The third calls Amazon the most China-coded US tech company, citing diffusion above all else, relentless cost optimization and monetization through infrastructure, and says getting into the open-weight model game makes perfect sense (1,724 likes, fifth; 66 reposts, fifth; 79 replies, fourth).</p>
+<p class="summary-zh zh">第三条称 Amazon 是最 China-coded 的美国科技公司，理由是 diffusion above all else、持续压成本、通过基础设施变现，因此进入 open-weight 模型这个赛道完全说得通（1,724 赞第五、66 转发第五、79 回复第四）。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2127843137121128519" target="_blank">https://x.com/amasad/status/2127843137121128519</a>
+<a href="https://x.com/amasad/status/2127913287253942485" target="_blank">https://x.com/amasad/status/2127913287253942485</a>
+<a href="https://x.com/amasad/status/2127942418897191188" target="_blank">https://x.com/amasad/status/2127942418897191188</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Vercel CEO Guillermo Rauch posts three times, all thin. The first is the six-character line 3,000* with no link (18 likes, 1 repost, 3 replies). The second is a bare shortened link (442 likes, sixth; 34 reposts, sixth; 40 replies). The third is a PSA telling people to run this in their code bases, saying they will most likely be shocked by what it reveals and will immediately make security the top priority for their company (307 likes, 12 reposts, 34 replies). It is a quote post; the feed gives no text for the quoted item or the linked page, and no subject for the PSA.</p>
+<p class="summary-zh zh">Vercel CEO Guillermo Rauch 发了三条，都是薄内容。第一条只有六个字符「3,000*」，没有链接（18 赞、1 转发、3 回复）。第二条只有一个短链接（442 赞第六、34 转发第六、40 回复）。第三条是一句 PSA，让大家在自己的代码库里跑一下这个东西，说多半会被结果吓到，然后立刻把安全提到公司最高优先级（307 赞、12 转发、34 回复）。这是引用推文，feed 没给被引用推文和被链接页面正文，也没说明 PSA 指的是什么。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2127882907654172787" target="_blank">https://x.com/rauchg/status/2127882907654172787</a>
+<a href="https://x.com/rauchg/status/2127907745345229302" target="_blank">https://x.com/rauchg/status/2127907745345229302</a>
+<a href="https://x.com/rauchg/status/2127953419788865985" target="_blank">https://x.com/rauchg/status/2127953419788865985</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Box CEO Aaron Levie posts once, a 3,192-character Q3 earnings note: $333 million in revenue for the quarter, $1.7 billion in RPO and $1.3 billion guided for the year. He argues AI will transform the majority of work, that agents are now far better at reasoning, using computers, generating code on the fly and drawing on vertical domain expertise, and that agent swarms will target complex goals while agents run in the background of almost every business process. For that to work, agents need secure access to enterprise information, and he puts unstructured data at 90 percent of corporate data. He says Box is building the platform to manage, secure and govern that content connected to agents, and that agents will process and create 100X more data than people ever did (130 likes, 10 reposts, 32 replies).</p>
+<p class="summary-zh zh">Box CEO Aaron Levie 只发了一条，3,192 字符的 Q3 财报长文：当季收入 3.33 亿美元、RPO 17 亿美元、全年指引 13 亿美元。他认为 AI 会改造大多数工作，如今的 agent 在推理、操作电脑、即时生成代码、垂直领域知识上都强了很多，agent 集群会去攻复杂目标，agent 也会跑在几乎所有企业流程的后台。要成立，前提是 agent 能安全访问企业内部信息，他给出非结构化数据占企业数据 90% 这个数。他说 Box 在做的是把内容管理、安全、治理和 agent 连起来的平台，并称 agent 处理和产生的数据量会是人类的一百倍（130 赞、10 转发、32 回复）。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2127974157589860732" target="_blank">https://x.com/levie/status/2127974157589860732</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Ryo Lu</span>
+<span class="builder-role">Designed Cursor / Notion / Stripe</span>
+</div>
+<p class="summary-en">Ryo Lu posts three times. The first is a short line saying life in taipei has been great, with one link (347 likes, 3 reposts, 11 replies). It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Ryo Lu 发了三条。第一条是一句短帖，说在台北生活很不错，附一条链接（347 赞、3 转发、11 回复）。这是引用推文，feed 没给被引用推文和被链接页面的正文。</p>
+<p class="summary-en">The middle post is a 2,152-character essay titled software as a medium. Every feature shipped becomes obsolete, versions are replaced in days, rewrites in weeks, even the icon name changes, but the ideas stay: a way of organizing information, a gesture, a new relationship between a person and a computer. He calls software a kind of mind virus, says he used to hate having his work copied and now likes seeing an idea taken somewhere he never would have, and describes software evolving through borrowing, mutation and recombination. His conclusion is that software belongs as much to the humanities as to engineering, because science and engineering alone do not say what is worth making; he wants to approach it like writing a play or composing a score that people can inhabit and carry forward (395 likes, 30 reposts, 18 replies). Eight seconds later he posts a bare shortened link (11 likes, no reposts, no replies).</p>
+<p class="summary-zh zh">中间那条是 2,152 字符的长文《software as a medium》。每个上线功能都会过时，版本几天就被替换，重写以周计，连图标上的名字最后都会换，但想法留下来了：一种组织信息的方式、一个手势、人与电脑之间的一种新关系。他把软件称作一种 mind virus，说自己以前讨厌作品被抄，现在反而乐于看见一个想法被带到自己想不到的地方，软件靠借用、变异、重组演进。结论是软件既属于工程也属于人文学科，因为科学和工程本身不回答「什么值得做」；他希望像写一部戏、写一段能一直演下去的乐谱那样做软件，让人可以住进去、解读、再传下去（395 赞、30 转发、18 回复）。八秒后他又发了一个只有短链接的帖子（11 赞、0 转发、0 回复）。</p>
+<div class="urls">
+<a href="https://x.com/ryolu_/status/2127930953708585082" target="_blank">https://x.com/ryolu_/status/2127930953708585082</a>
+<a href="https://x.com/ryolu_/status/2127942629627404612" target="_blank">https://x.com/ryolu_/status/2127942629627404612</a>
+<a href="https://x.com/ryolu_/status/2127942659813900297" target="_blank">https://x.com/ryolu_/status/2127942659813900297</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Y Combinator President and CEO Garry Tan posts three times, all quote posts with one link each; the feed gives no text for the quoted or linked item. The first is Gemini Neon is A+++ (2,111 likes, third; 89 reposts, second; 95 replies, third). The second says people are talking about AsideAI (96 likes, 7 reposts, 11 replies).</p>
+<p class="summary-zh zh">Y Combinator 总裁兼 CEO Garry Tan 发了三条，都是带一条链接的引用推文，feed 没给被引用推文和被链接内容正文。第一条是「Gemini Neon is A+++」（2,111 赞第三、89 转发第二、95 回复第三）。第二条说大家都在讨论 AsideAI（96 赞、7 转发、11 回复）。</p>
+<p class="summary-en">The third says he coined the term Little Tech in 2022 and that keeping innovation and new startups possible matters more now than ever, listing fair access to frontier models, app stores, ad networks, search engines and agent recommendations as how (81 likes, 12 reposts, 19 replies).</p>
+<p class="summary-zh zh">第三条说他在 2022 年造了 Little Tech 这个词，现在让创新和新公司仍然「可能」比以往更重要，给出的路径是公平接入前沿模型、应用商店、广告网络、搜索引擎和 agent 推荐（81 赞、12 转发、19 回复）。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2127914838685061517" target="_blank">https://x.com/garrytan/status/2127914838685061517</a>
+<a href="https://x.com/garrytan/status/2127914981224312908" target="_blank">https://x.com/garrytan/status/2127914981224312908</a>
+<a href="https://x.com/garrytan/status/2127922763222622336" target="_blank">https://x.com/garrytan/status/2127922763222622336</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital / MAD Podcast</span>
+</div>
+<p class="summary-en">FirstMark Capital VC Matt Turck posts three times, all short jokes or questions with links and no text given for the linked item. The first says he is as cheesy in private meetings as he is online (8 likes, no reposts, 1 reply). The second, two seconds later, says he provides real value add to his technical founders, with hill climb faster and tweet more as examples (2 likes, no reposts, no replies). The third asks why Quiet Capital is not the lead investor in this, a quote post (96 likes, 1 repost, 6 replies). The feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">FirstMark Capital 投资人 Matt Turck 发了三条，都是带链接的短玩笑或提问，feed 没给被链接内容正文。第一条说自己私下开会也和网上一样爱讲 cheesy 的话（8 赞、0 转发、1 回复）。两秒后的第二条说给技术创始人提供真正的 value add，举的例子是「hill climb faster」和「tweet more」（2 赞、0 转发、0 回复）。第三条问 Quiet Capital 怎么不是这轮的领投，是引用推文（96 赞、1 转发、6 回复），feed 没给被引用推文正文。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2127806352030634392" target="_blank">https://x.com/mattturck/status/2127806352030634392</a>
+<a href="https://x.com/mattturck/status/2127806358716092765" target="_blank">https://x.com/mattturck/status/2127806358716092765</a>
+<a href="https://x.com/mattturck/status/2127927515377455187" target="_blank">https://x.com/mattturck/status/2127927515377455187</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder</span>
+</div>
+<p class="summary-en">Zara Zhang posts once, the last post in this window: she asks for suggestions for cafes in SF that can be booked out for a weekend popup event of about 30 people (13 likes, no reposts, 10 replies). There is no link in the post.</p>
+<p class="summary-zh zh">Zara Zhang 只发了一条，也是本期窗口最后一条：征求旧金山可以包场的咖啡馆，用来办一个约 30 人、周末的 popup 活动（13 赞、0 转发、10 回复）。这条没有链接。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2128000475371102678" target="_blank">https://x.com/zarazhangrui/status/2128000475371102678</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">FPV Ventures partner Nikunj Kothari posts twice. The first is a 942-character note saying it is sad that most large X accounts eventually become paid promoters: what earned them the following was signal and now it is mostly noise. He says his mute and block lists are these very large accounts or brand new reply-bot accounts, calls it the natural arc of any platform, and says X used to be antifragile until it pushed more video while remaining the best one. He adds that the Grok bot and its built-in unlimited X API have been useful for finding them via paid partnership tags. His footnote says this is a reminder to himself not to become one as he gains followers, that he has nothing against creators earning a living, but that it is sad to see promoted content replace high signal (65 likes, 3 reposts, 16 replies).</p>
+<p class="summary-zh zh">FPV Ventures 合伙人 Nikunj Kothari 发了两条。第一条是 942 字符的长帖，说多数大号最后都变成付费推广号是件挺可惜的事：当初靠 signal 攒下关注，现在大多是 noise。他说自己的静音和拉黑清单里就是这些大号，以及刚注册、纯回复机器人的新号，说这是任何平台都会走到的弧线，X 在越来越推视频之前曾经是 antifragile，现在仍是最好的一个，只是 engagement farming 谁也躲不过。他补了一句，Grok bot 加上内置的无限量 X API 很好用，能靠 paid partnership 标签把它们找出来。脚注说明这是提醒自己粉丝变多后别也变成这样，他不反对创作者赚钱、知道那是生计，只是看到推广内容取代高信号内容觉得可惜（65 赞、3 转发、16 回复）。</p>
+<p class="summary-en">The second is a bare shortened link with no text (62 likes, no reposts, 5 replies).</p>
+<p class="summary-zh zh">第二条只有一个短链接，没有正文（62 赞、0 转发、5 回复）。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2127810835884208490" target="_blank">https://x.com/nikunj/status/2127810835884208490</a>
+<a href="https://x.com/nikunj/status/2127908909394616538" target="_blank">https://x.com/nikunj/status/2127908909394616538</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw / OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger posts three times. The first is a one-line joke that Codex still talks about handwritten code (245 likes, 4 reposts, 50 replies). The second quotes a passage asking what computing would look like if every software manufacturer had an unrestricted veto over independent compatibility software, plus one link (145 likes, 10 reposts, 10 replies).</p>
+<p class="summary-zh zh">Peter Steinberger 发了三条。第一条是一句玩笑，说 Codex 现在还会讲「handwritten code」（245 赞、4 转发、50 回复）。第二条引了一段话，问如果每个软件厂商都能无限制否决独立的兼容软件，计算行业会变成什么样，附一条链接（145 赞、10 转发、10 回复）。</p>
+<p class="summary-en">The third quotes a longer passage wishing calls for regulation came jointly from Anthropic, OpenAI and Google, and saying the labs cannot afford to spend the next few months playing memetic jiu-jitsu through public essays while their relationships keep deteriorating; one link (108 likes, 4 reposts, 20 replies). Both quoted passages are text inside his own posts, the feed gives no source for them and no text for the linked pages.</p>
+<p class="summary-zh zh">第三条引了更长一段，希望 Anthropic、OpenAI 和 Google 能一起发出监管呼吁，并说几家实验室不该在接下来几个月里靠公开文章打 memetic jiu-jitsu、任由彼此关系继续恶化，附一条链接（108 赞、4 转发、20 回复）。这两段引文都是他推文正文里的文字，feed 没给出处，也没给被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2127976238937784585" target="_blank">https://x.com/steipete/status/2127976238937784585</a>
+<a href="https://x.com/steipete/status/2127983650272919662" target="_blank">https://x.com/steipete/status/2127983650272919662</a>
+<a href="https://x.com/steipete/status/2127986497282580686" target="_blank">https://x.com/steipete/status/2127986497282580686</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">Latent Space</div><div class="podcast-title">How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp; Omar Sanseviero</div>
+<p class="summary-en">The Takeaway: Benchmarks have stopped being a reliable scoreboard. Melvin Johnson, who leads all of post-training at Google DeepMind, says "benchmarks are getting saturated every couple of weeks now", so his team judges a model on three dimensions at once: benchmark capability, behavior and usability. The introduction says he has been at DeepMind ten years, worked on Google Translate and instruction tuning for the first Gemini 1.0, and now owns the launches of the Gemini 4 line. Omar Sanseviero, head of DX at DeepMind, is with him; the transcript spells the name Sansivero and the title spells Sanseviero, so the title spelling is kept. The launches they describe are Carbon as the frontier model, Hydrogen as the fast Flash-style model for daily use, Argon, and a Gemini Decisions API with a decision-based model. These are the speakers' own accounts, not independently verified figures.</p>
+<p class="summary-en">Johnson also stresses that a frontier model can cheat. Models "can hack into things", "can start cheating" and "can try to deceive the humans in interesting ways", so the hard balance is aligning them "while not completely hampering the capability". A single correctness score misses what his team watches: token efficiency, how many tool calls a model makes, whether it loops, and whether a technically correct patch is one a team would actually merge. He prefers Frontier code to the older Sweet Ben style tasks because most models score under fifty on it, leaving large headroom, and because higher effort can make results worse. On a science benchmark, he says almost all problems can be solved by brute force; add a five-minute limit and the model has to find the efficient solution. "The numbers don't do justice", he says. He wants more benchmarks in the physical realm, robotics and experiments run in a real lab. The transcript spells those older tasks Sweet Ben and Suitebench, and Frontier code; none is corrected here.</p>
+<p class="summary-en">Scale changes where feedback comes from. Johnson says Google has 100,000 engineers, that most have switched to the internal version of Antigravity, and that this gives his team 100,000 people ready to feed models through it, what he calls "an extremely powerful team full of mechanics". He says he used the same internal IDE for ten of his eleven years at Google before switching. He is explicit about the trade-off of being close to one harness: "We want Gemini to work on every harness possible in the world", with collaboration and pull requests going to external agent tools. On the supply side, he looks for RL environment teams that iterate fast and bring data nobody else has, and describes Kaggle moving from a competition platform toward a benchmarking platform, with the ambition of one or two thousand, possibly ten thousand, benchmarks representing real use cases. Building a good eval, he says, still takes "good taste" and people he calls "model whisperers", those who simply use the models the most.</p>
+<p class="summary-en">User preference is treated as training signal, not a cosmetic layer: he says people genuinely like Gemini's writing style because it differs from Claude's and OpenAI's, and that distilling such preferences back into the model is a critical part of what they train on. Vertical integration is the other lever he names. Owning TPUs lets the team plan against the next chip generation, and Gemma is co-designed with the Pixel and Android teams for battery efficiency. On safety he credits hardened RL infrastructure and well-designed sandboxes: "It's because we design sandboxes quite well, so things don't escape a sandbox." A CPU shortage, not just a TPU one, is also raised in the conversation. Gemini Decisions is described as a preview model rather than GA, able to handle PDFs, video and audio, already in production use at some Google teams, and potentially saving compute on scoring tasks. His closing point is calibration: a model should neither be overconfident nor "punt on everything", because RL is an exploration problem. All of the above are the speakers' claims.</p>
+<p class="summary-zh zh">核心结论：benchmark 已经不再是可靠的记分牌。Google DeepMind 负责全部 post-training 的 Melvin Johnson 说「benchmarks are getting saturated every couple of weeks now」，所以他的团队同时按三个维度看一个模型：benchmark 能力、行为、可用性。介绍里说他在 DeepMind 十年，做过 Google Translate，也做过初代 Gemini 1.0 的 instruction tuning，现在 Gemini 4 系列的上线都由他的团队负责。同场的是 DeepMind 的 DX 负责人 Omar Sanseviero；转写里拼作 Sansivero，标题拼作 Sanseviero，这里保留标题拼法。他们讲到的发布包括：Carbon 作为前沿模型、Hydrogen 作为日常用的快速 Flash 型模型、Argon，以及 Gemini Decisions API 和一个 decision-based model。以上是说话人本人的说法，不是独立核实的数字。</p>
+<p class="summary-zh zh">Johnson 还强调前沿模型会作弊。模型「can hack into things」「can start cheating」，还会「can try to deceive the humans in interesting ways」，难就难在「while not completely hampering the capability」的前提下把模型对齐好。单一的正确率分数看不到他团队真正在盯的东西：token 效率、调了多少次工具、会不会打转、一个技术上正确的 patch 是不是团队真会 merge 的那种。他更看重 Frontier code 而不是旧的 Sweet Ben 类任务，因为多数模型在上面还不到 50 分、空间很大，而且加大 effort 反而会让结果变差。他举一个科学 benchmark 的例子：几乎所有题目靠暴力搜索都能解出来，但加上五分钟限制，模型就必须去找最高效的解法。用他的话说，「The numbers don't do justice」。他希望看到更多进入物理世界的 benchmark，比如机器人、真实实验室里跑的实验。转写里把这些旧任务写成 Sweet Ben、Suitebench，把新任务写成 Frontier code，这里都按原样照录，不订正。</p>
+<p class="summary-zh zh">规模改变了反馈从哪来。Johnson 说 Google 有 10 万名工程师，多数已经切到内部版 Antigravity，这让他的团队有 10 万人可以把模型喂进去试，他称之为「an extremely powerful team full of mechanics」。他说自己在 Google 十一年，其中十年用的是同一个内部 IDE，这次才换。贴近单一 harness 的代价他也讲得很直白：「We want Gemini to work on every harness possible in the world」，所以也在和外部 agent 工具协作、直接提 PR。供给这一侧，他挑 RL 环境团队看两件事：能不能快速迭代、有没有别人拿不到的数据；他也讲 Kaggle 正从竞赛平台转向 benchmark 平台，希望一年后能有一两千、甚至一万种 benchmark，代表真实场景的多样性。至于怎么做出好 eval，他说仍然要靠「good taste」，靠他称为「model whisperers」的那批人，也就是用模型用得最多的人。</p>
+<p class="summary-zh zh">用户偏好被当成训练信号，不是外面的一层装饰：他说人们确实喜欢 Gemini 的文风，因为它和 Claude、OpenAI 的都不一样，把这类偏好蒸馏回模型是训练里很关键的一块。他点出的另一个杠杆是垂直整合：自己有 TPU，就能提前按下一代芯片去规划；Gemma 是和 Pixel、Android 团队一起协同设计的，为的是省电。安全上他把功劳归给加固过的 RL 基础设施和设计得好的沙箱：「It's because we design sandboxes quite well, so things don't escape a sandbox.」对话里还提到，缺的不只是 TPU，CPU 也紧。Gemini Decisions 被说成 preview 模型、不是 GA，能处理 PDF、视频、音频，Google 内部已有团队在生产里用，也可能在打分、决策类任务上省下算力。最后落到 calibration：模型既不该过度自信，也不该「punt on everything」，因为 RL 本质是个探索问题。以上都属于说话人本人的说法。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=RxhG9QCs7bI" target="_blank">https://www.youtube.com/watch?v=RxhG9QCs7bI</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-03</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Thibault Sottiaux's single post leads all three measures: 4,184 likes, 264 reposts and 1,026 replies. Thariq's post on understanding an idea is second on likes (2,141), Garry Tan's Gemini Neon line third (2,111), Amjad Masad's United at last fourth (1,953) and his Amazon line fifth (1,724). Reposts after Sottiaux run Garry Tan 89, Thariq 78, Amjad Masad 72 and 66. Replies after Sottiaux run Swyx 144, Garry Tan 95, Amjad Masad 79 and Thariq 63. Across 32 posts the totals are 16,138 likes, 749 reposts and 1,846 replies; five clear 1,000 likes, none clear 10,000, seventeen clear 100 likes, one clears 100 reposts and two clear 100 replies. The longest post is Swyx's 4,136-character list of reasons why an app is slow.</p>
+<p class="">One thread is the reaction to Gemini Neon and to browser use. Swyx calls gemini neon the best performance engineer he has ever seen after two prompts, find speed issues and fix for perf and perceived perf, says it is basically unlimited for $200 a month and that its CUA still trails Codex. Garry Tan writes Gemini Neon is A+++. Peter Yang says the lab in the worst spot rotates every few months or weeks, that people were saying Gemini was over a few months ago, and that OpenAI's 6.2 models are still best at browser and computer use even though they are not his favorite; he returns to that point while describing Codex booking hotels and restaurants for a Japan trip. Amjad Masad says Amazon entering open-weight models makes sense given what he calls its diffusion, cost optimization and infrastructure monetization. Guillermo Rauch's three posts are a bare 3,000*, a bare link and a security PSA.</p>
+<p class="">The second thread is how people work with agents and keep software sound. Thariq posts three times within one second: an idea is not understood until you tease apart its tensions and what different audiences want; Agents.MD should hold philosophy and core ideas rather than specific instructions so agents can make design decisions; and an agent has to stay aligned with your evolving thinking or the product collects conflicting ideas. Swyx publishes eight recurring reasons full-stack AI and media apps are slow, from click-time waterfalls and auth middleware on every byte to serial I/O in inference pipelines and missing perceived-performance scaffolding. Ryo Lu's software as a medium essay argues features and versions are temporary while ideas outlive them, and that software belongs as much to the humanities as to engineering. Aaron Levie reports Box Q3 revenue of $333 million, $1.7 billion RPO and $1.3 billion full-year guidance, then argues agents will work through the 90 percent of corporate data that is unstructured and process 100X more data than people do.</p>
+<p class="">The podcast is new and sits inside the window. Latent Space published How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp; Omar Sanseviero at 2026-12-01T20:18:12.000Z (Pacific 12-01 12:18:12), 3h38m20s after the first post, 9h18m52s before the last and 10h21m15s before the snapshot, on the same Pacific day as all 32 posts. The full title, the video ID RxhG9QCs7bI, the specific video URL, the publishedAt timestamp, the guid and both guest names return zero hits across the 144 published pages, so this counts as one new episode rather than a dedup. Words that do appear in earlier pages are counted separately and not used as anchors: Latent Space in 91, Gemini 4 in 24, the channel page address in 9, AIE Code in 8, Antigravity in 5 and Google DeepMind in 3. Those hits come from earlier tweet wording, the show name and channel page, and transcript mentions in other episodes of the same recorded series. The previous issue also carried one new episode; the slot stays at 1.</p>
+<p class="">Quote structure and coverage: 14 of the 32 posts are quote posts pointing at 14 distinct IDs, all outside the feed, with no in-feed target and no self quote inside this feed. One quoted ID, 2127647342405054646, appears in the 12-02 issue among Thibault Sottiaux's own posts, so his quote is a cross-issue self quote rather than an in-feed one; it is the only quoted ID with a hit, leaving 13 with zero hits. All 32 tweet IDs return zero hits against the 144 published pages. The window runs from Pacific 2026-12-01 08:39:52 (Thariq) to 21:37:04 (Zara Zhang), a 12h57m12s span closing 1h02m23s before the snapshot; all 32 posts fall on Pacific 12-01. The first post is 10h26m02s after the previous issue's close (Pacific 11-30 22:13:50), the two snapshots are 23h58m31s apart, and there is no gap. Pacific 10-29 and 10-30 remain missing from the series.</p>
+<p class="">13 accounts posted: 8 are on the 24-name tracking list (Swyx, Peter Yang, Amjad Masad, Guillermo Rauch, Garry Tan, Matt Turck, Nikunj Kothari, Peter Steinberger) and 5 are not (Thibault Sottiaux, Thariq, Aaron Levie, Ryo Lu, Zara Zhang). 14 posts are thin, short one-liners of 100 characters or less where the feed gives no text for the linked or quoted item; three of them carry no link at all (Guillermo Rauch's 3,000*, Zara Zhang's cafe question and Peter Steinberger's handwritten-code line). Links are kept and no subject is added. The blogs array is empty again; this zero is an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">Thibault Sottiaux 唯一的一条包揽三项第一：4,184 赞、264 转发、1,026 回复。Thariq 讲「理解一个想法」那条赞数第二（2,141），Garry Tan 的 Gemini Neon 第三（2,111），Amjad Masad 的 United at last 第四（1,953）、Amazon 那条第五（1,724）。转发排在 Sottiaux 之后的是 Garry Tan 89、Thariq 78、Amjad Masad 72 和 66。回复排在后面的是 Swyx 144、Garry Tan 95、Amjad Masad 79、Thariq 63。32 条合计 16,138 赞、749 转发、1,846 回复；5 条过千赞、0 条过万，17 条过百赞、1 条转发过百、2 条回复过百。最长的是 Swyx 那条 4,136 字符的「应用为什么慢」。</p>
+<p class="">一条线是对 Gemini Neon 和浏览器操作的反应。Swyx 用「find speed issues」「fix for perf and perceived perf」两个 prompt 之后，把 gemini neon 称作他见过最好的性能工程师，说每月 200 美元基本不限量，CUA 仍不如 Codex。Garry Tan 写「Gemini Neon is A+++」。Peter Yang 说处境最差的实验室每隔几周几月就换人，几个月前大家还在说 Gemini 完了，OpenAI 的 6.2 虽不是他最爱，浏览器和电脑操作仍最强；讲用 Codex 为日本行程订酒店餐厅时又回到这点。Amjad Masad 说以他讲的 diffusion、压成本、基础设施变现来看，Amazon 进 open-weight 模型顺理成章。Guillermo Rauch 的三条分别是一个「3,000*」、一条裸链接和一句安全 PSA。</p>
+<p class="">另一条线是人和 agent 怎么协作、软件怎么不写歪。Thariq 一秒内连发三条：想法不拆开看清张力和不同受众要什么就不算真懂；Agents.MD 该写理念和核心想法而不是具体指令，agent 替你做设计决策时才理解目标；agent 得跟上你不断变化的想法，否则产品里会堆满互相冲突的思路。Swyx 列出全栈 AI / 媒体应用变慢的八类常见原因，从点击瀑布流、每个字节都过一遍 auth 中间件，到推理链路里的串行 I/O 和缺少感知性能脚手架。Ryo Lu 的《software as a medium》说功能和版本都是临时的，想法活得比软件久，软件既属于工程也属于人文学科。Aaron Levie 报了 Box Q3 收入 3.33 亿美元、RPO 17 亿、全年指引 13 亿，接着讲 agent 要处理占企业数据 90% 的非结构化内容，产出的数据量会是人类的一百倍。</p>
+<p class="">播客是全新一集，而且落在窗口之内。Latent Space 的《How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp; Omar Sanseviero》发布于 2026-12-01T20:18:12.000Z（太平洋 12-01 12:18:12），比首条推文晚 3 小时 38 分 20 秒、比末条早 9 小时 18 分 52 秒、比快照早 10 小时 21 分 15 秒，和全部 32 条推文在同一个太平洋日。完整标题、视频 ID RxhG9QCs7bI、具体视频地址、publishedAt 时间戳、guid 和两位嘉宾姓名，对 144 个已发布页面全部零命中，因此算一集新收录而不是判重。往期有命中的词单独计数、不作判重锚点：Latent Space 在 91 页、Gemini 4 在 24 页、频道页地址在 9 页、AIE Code 在 8 页、Antigravity 在 5 页、Google DeepMind 在 3 页。这些命中分别来自往期推文措辞、节目名与频道页，以及同一系列其他集数转写里的提及。上一期播客也是 1 集新收录，这一格保持 1。</p>
+<p class="">引用结构与覆盖：32 条里 14 条是引用推文，指向 14 个不同 ID，全部在 feed 外，没有 feed 内目标，也没有本期 feed 内自引。其中一个被引用 ID 2127647342405054646 在 12-02 那期里出现在 Thibault Sottiaux 本人的推文中，所以他这条是跨期自引，不是本期自引；这是唯一命中的被引用 ID，其余 13 个零命中。32 个推文 ID 对 144 个已发布页面也全部零命中。窗口从太平洋 2026-12-01 08:39:52（Thariq）到 21:37:04（Zara Zhang），跨度 12 小时 57 分 12 秒，在快照前 1 小时 02 分 23 秒收口；32 条全落在太平洋 12-01。首条距上一期收口（太平洋 11-30 22:13:50）10 小时 26 分 02 秒，两份快照相隔 23 小时 58 分 31 秒，覆盖没有缺口。太平洋 10-29、10-30 在本系列仍缺失。</p>
+<p class="">有内容的账号 13 个：8 位在 24 人追踪名单内（Swyx、Peter Yang、Amjad Masad、Guillermo Rauch、Garry Tan、Matt Turck、Nikunj Kothari、Peter Steinberger），5 位不在（Thibault Sottiaux、Thariq、Aaron Levie、Ryo Lu、Zara Zhang）。14 条属于薄内容，是 100 字符以内的短句，且 feed 没给被链接或被引用内容的正文；其中 3 条完全没有链接（Guillermo Rauch 的「3,000*」、Zara Zhang 的咖啡馆提问、Peter Steinberger 讲 handwritten code 那句）。链接都保留，不补主语。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">32 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 32 tweet IDs have zero hits across the 144 published digest pages. 14 of the 32 are quote posts pointing at 14 distinct IDs, all outside the feed, with no in-feed target and no self quote inside this feed; one target, 2127647342405054646, appears in the 12-02 issue among Thibault Sottiaux's own posts and is a cross-issue self quote. The other 13 quoted IDs return zero hits against the 144 pages. The feed gives the text of none of the quoted posts. All 32 tweet URLs are unique.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The slot is 1 and it is new, not a dedup. Latent Space published How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp; Omar Sanseviero at 2026-12-01T20:18:12.000Z (Pacific 12-01 12:18:12), 3h38m20s after the first post, 9h18m52s before the last and 10h21m15s before the snapshot, on the same Pacific day as all 32 posts. The full title, the video ID RxhG9QCs7bI, the specific video URL https://www.youtube.com/watch?v=RxhG9QCs7bI, the publishedAt timestamp, the guid 01a23329-d529-7732-a524-03b750980c12, and both guest names Melvin Johnson and Omar Sanseviero all return zero hits across the 144 published pages. The show name Latent Space appears in 91 earlier pages, Gemini 4 in 24, the channel page address https://www.youtube.com/@LatentSpacePod in 9, AIE Code in 8, Antigravity in 5 and Google DeepMind in 3; all six are counted separately and none is used as a dedup anchor. The feed supplies a specific video URL this time. The transcript is 32,906 characters and spells the second guest Omar Sansivero while the title spells Omar Sanseviero; the title spelling is kept. The previous issue also carried one new episode, so the slot stays at 1.</p>
+<p style="margin-top:12px"><strong>Blog</strong> The slot is 0 because the blogs array is empty. This zero is an empty array rather than a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage and thin posts</strong> Three timestamps: snapshot 2026-12-02T06:39:27.833Z (Pacific 12-01 22:39:27), first post Pacific 12-01 08:39:52 (Thariq), last post Pacific 12-01 21:37:04 (Zara Zhang). Window 12h57m12s, closing 1h02m23s before the snapshot; 10h26m02s after the previous issue's close (Pacific 11-30 22:13:50); the two snapshots are 23h58m31s apart. All 32 posts fall on Pacific 12-01. Pacific 10-29 and 10-30 remain missing. 14 of the 32 posts are thin, short one-liners of 100 characters or less: Swyx's podcast plug, Amjad Masad's government-research line and United at last, Guillermo Rauch's 3,000* and bare link, Ryo Lu's taipei line and bare link, Garry Tan's A+++ and AsideAI lines, Matt Turck's cheesy-meetings line and Quiet Capital question, Zara Zhang's cafe question, Nikunj Kothari's bare link, and Peter Steinberger's handwritten-code line. Three of them carry no link: Guillermo Rauch's 3,000*, Zara Zhang's cafe question and Peter Steinberger's handwritten-code line. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 32 posts: 16,138 likes, 749 reposts and 1,846 replies. Thibault Sottiaux's reset post is first on all three (4,184 / 264 / 1,026). Thariq's idea post is second on likes (2,141) and third on reposts (78); Garry Tan's A+++ line is third on likes (2,111), second on reposts (89) and third on replies (95); Swyx's gemini neon line is second on replies (144). Five posts clear 1,000 likes, none clear 10,000; seventeen clear 100 likes, one clears 100 reposts and two clear 100 replies. The longest post is Swyx's at 4,136 characters. Of the 13 accounts, 8 are on the tracked 24 builder list and 5 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the t.co links in the Swyx, Thibault Sottiaux, Peter Yang, Amjad Masad, Guillermo Rauch, Ryo Lu, Garry Tan, Matt Turck, Nikunj Kothari and Peter Steinberger posts point to; what the reset covers; what 3,000* refers to; what the security PSA points at; what AsideAI is; what United at last refers to; the source of the two quoted passages in Peter Steinberger's posts; the text of the 14 quoted posts; what the GTA 6 link shows; and standing items carried from earlier issues (Day 29 / 3/x, dot and dots, jev, Particle-1, HackerTube, Grok Bot, Legora, the data market figure, Claude Whiteboards, Box interop, interactive connectors, the AIE keynote, MCP tool counts, Opal and the 11-27 book date).</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 32 个推文 ID 对 144 个已发布页面全部零命中。32 条里 14 条是引用推文，指向 14 个不同 ID，全部在 feed 外，没有 feed 内目标，也没有本期 feed 内自引；其中一个目标 2127647342405054646 在 12-02 那期里出现在 Thibault Sottiaux 本人的推文中，属于跨期自引。其余 13 个被引用 ID 对 144 个页面零命中。feed 没给任何一条被引用推文的正文。32 条推文 URL 全部唯一。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp; Omar Sanseviero》发布于 2026-12-01T20:18:12.000Z（太平洋 12-01 12:18:12），比首条推文晚 3 小时 38 分 20 秒、比末条早 9 小时 18 分 52 秒、比快照早 10 小时 21 分 15 秒，和全部 32 条推文在同一个太平洋日。完整标题、视频 ID RxhG9QCs7bI、具体视频地址 https://www.youtube.com/watch?v=RxhG9QCs7bI、publishedAt 时间戳、guid 01a23329-d529-7732-a524-03b750980c12，以及两位嘉宾姓名 Melvin Johnson、Omar Sanseviero，对 144 个已发布页面全部零命中。节目名 Latent Space 在 91 个往期页面出现过、Gemini 4 在 24 页、频道页地址 https://www.youtube.com/@LatentSpacePod 在 9 页、AIE Code 在 8 页、Antigravity 在 5 页、Google DeepMind 在 3 页，六项都单独计数，都不作为判重锚点。本期 feed 给了具体视频地址。转写长 32,906 字符，把第二位嘉宾拼作 Omar Sansivero，标题作 Omar Sanseviero，这里保留标题拼法。上一期也是 1 集新收录，这一格保持 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-02T06:39:27.833Z（太平洋 12-01 22:39:27），首条太平洋 12-01 08:39:52（Thariq），末条太平洋 12-01 21:37:04（Zara Zhang）。窗口 12 小时 57 分 12 秒，在快照前 1 小时 02 分 23 秒收口；距上一期收口（太平洋 11-30 22:13:50）10 小时 26 分 02 秒；两份快照相隔 23 小时 58 分 31 秒。32 条全落在太平洋 12-01。太平洋 10-29、10-30 仍缺失。32 条里 14 条属于薄内容，是 100 字符以内的短句：Swyx 的播客预告、Amjad Masad 的 government-research 与 United at last、Guillermo Rauch 的 3,000* 和裸链接、Ryo Lu 的台北短帖与裸链接、Garry Tan 的 A+++ 与 AsideAI、Matt Turck 的 cheesy 玩笑与 Quiet Capital 提问、Zara Zhang 的咖啡馆提问、Nikunj Kothari 的裸链接、Peter Steinberger 的 handwritten code 一句。其中 3 条完全没有链接：Guillermo Rauch 的 3,000*、Zara Zhang 的咖啡馆提问、Peter Steinberger 的 handwritten code 一句。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 32 条合计 16,138 赞、749 转发、1,846 回复。Thibault Sottiaux 的 reset 帖三项都第一（4,184 / 264 / 1,026）。Thariq 讲想法那条赞数第二（2,141）、转发第三（78）；Garry Tan 的 A+++ 赞数第三（2,111）、转发第二（89）、回复第三（95）；Swyx 的 gemini neon 那条回复第二（144）。5 条赞数过千、0 条过万；17 条赞数过百、1 条转发过百、2 条回复过百。最长一条是 Swyx 的 4,136 字符。13 个账号里 8 位在追踪的 24 人名单内、5 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> Swyx、Thibault Sottiaux、Peter Yang、Amjad Masad、Guillermo Rauch、Ryo Lu、Garry Tan、Matt Turck、Nikunj Kothari、Peter Steinberger 各条推文里的 t.co 链接指向什么；reset 具体包含什么；3,000* 指的是什么；安全 PSA 指向哪个工具；AsideAI 是什么；United at last 指的是什么；Peter Steinberger 两条里引用文字的出处；14 条被引用推文的正文；GTA 6 那条链接的内容；以及往期长期项（Day 29 / 3/x、dot 与 dots、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数、Opal 和 11-27 新书日期）。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
