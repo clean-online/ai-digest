@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-04</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-04</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">15</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">26</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-03T06:41:17.053Z (Pacific 2026-12-02 22:41:17). All 26 tweets are rendered across 15 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published its conversation with Sri Kosuri of Octant 15h04m22s after the first post in this window, inside the window. The blogs array is empty. All 26 posts fall on Pacific 12-02. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-03T06:41:17.053Z（太平洋 2026-12-02 22:41:17）。26 条推文全部渲染，分布在 15 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 与 Octant 的 Sri Kosuri 的对谈发布于本期首条推文之后 15 小时 04 分 22 秒，落在窗口之内。blogs 数组为空。26 条全落在太平洋 12-02。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">15 Builders &middot; 26 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts twice. The earlier one is the Torment Nexus joke: once again, he writes, we have built the Torment Nexus from the hit TV show Don't Build the Torment Nexus, with two links (43 likes, no reposts, 35 replies). It is a quote post; the feed gives no text for the quoted item or either linked page.</p>
+<p class="summary-zh zh">Swyx 发了两条。较早的一条是 Torment Nexus 的玩笑：他说我们又把那部热门剧集《Don't Build the Torment Nexus》里的 Torment Nexus 造了出来，附两条链接（43 赞、0 转发、35 回复）。这条是引用推文，feed 没给被引用推文和两条链接页面的正文。</p>
+<p class="summary-en">The later one, and the last post in this window, is a 63-character line presenting the future CEO of Microsoft, with one link (12 likes, no reposts, 2 replies). It quotes the same target as one of Peter Yang's posts; the feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">较晚的一条也是本窗口的最后一条，63 字符，一句话「presenting: the future CEO of Microsoft」，附一条链接（12 赞、0 转发、2 回复）。它和 Peter Yang 的一条推文引用同一个目标，feed 没给被引用推文正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2128126172194373954" target="_blank">https://x.com/swyx/status/2128126172194373954</a>
+<a href="https://x.com/swyx/status/2128377580181233756" target="_blank">https://x.com/swyx/status/2128377580181233756</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs / Gemini app / Google AI Studio</span>
+</div>
+<p class="summary-en">Josh Woodward posts twice in the same second, 12:49:03 Pacific. The first says they are hoping to enable it for Europe next, asks people to say how they are liking it or how it could be better, and carries no link in the text (84 likes, 1 repost, 15 replies). The feed does not say what it refers to.</p>
+<p class="summary-zh zh">Josh Woodward 在同一秒（太平洋 12:49:03）发了两条。第一条说希望接下来能在欧洲开放，请大家反馈用得怎么样、还能怎么改进，正文里没有链接（84 赞、1 转发、15 回复）。feed 没说明句中的 it 指什么。</p>
+<p class="summary-en">The second announces that tasks can now be handed to Gemini for free in 184 more countries. He says the new Gemini models took the count from 6 to 184 countries and territories in the last 15 days, and that most people still treat AI like a question-and-answer machine while a lot of Gemini app users have started learning to hand off tasks so it works as a personal assistant in the background, saving time and money (482 likes, 31 reposts, 64 replies). This post also carries no link in its text. These are his own figures.</p>
+<p class="summary-zh zh">第二条宣布 Gemini 现在可以在另外 184 个国家免费接任务。他说新的 Gemini 模型让覆盖数在过去 15 天里从 6 个国家和地区增加到 184 个，还说多数人仍把 AI 当问答机器，而不少 Gemini app 用户已经开始学着把任务交出去，让它在后台充当个人助理、省下时间和钱（482 赞、31 转发、64 回复）。这条正文里同样没有链接。以上都是他本人给出的数字。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2128229984515006638" target="_blank">https://x.com/joshwoodward/status/2128229984515006638</a>
+<a href="https://x.com/joshwoodward/status/2128229982975689048" target="_blank">https://x.com/joshwoodward/status/2128229982975689048</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts once, and it leads two of the three measures in this feed: 6,852 likes and 1,098 replies, both first. The same post is third on reposts at 211. He addresses the EU and Plus users, says both now have dots and that dots are included in the plan, then adds give it something hard to do, or not, with one link. The feed gives no text for the linked page and does not say what dots are. His post quotes the same target as Sam Altman's; the feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">Thibault Sottiaux 只发了一条，却拿下本期三项里的两项第一：6,852 赞、1,098 回复，都是第一；同一条的转发 211，排第三。他对 EU 和 Plus 用户喊话，说两边现在都有 dots，而且 dots 已包含在套餐里，末了补一句「给它点难事做，或者不给也行」，附一条链接。feed 没给被链接页面正文，也没说明 dots 是什么。这条与 Sam Altman 那条引用同一个目标，feed 没给被引用推文正文。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2128180097371021400" target="_blank">https://x.com/thsottiaux/status/2128180097371021400</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The first is a 49-character line calling this woman a visionary, with one link (747 likes, 15 reposts, 9 replies). It is a quote post and shares its quoted target with one of Swyx's posts; the feed gives no text for the quoted item or the linked page, so who the woman is cannot be established here.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。第一条 49 字符，说「This woman is a visionary」，附一条链接（747 赞、15 转发、9 回复）。这是引用推文，和 Swyx 的一条指向同一个被引用目标；feed 没给被引用推文和被链接页面正文，所以这里无法确定说的是谁。</p>
+<p class="summary-en">The second is a 34-character invitation to interview another account, addressed by an at-handle, with no link anywhere in the post (5 likes, no reposts, no replies). The third is a math joke: third-grade US public school math is 281 + 115 = ?, third-grade Russian math asks for the sum of all the two-digit odd numbers, and Russians do not mess around. It carries no link (18 likes, no reposts, 5 replies).</p>
+<p class="summary-zh zh">第二条 34 字符，用 at 账号名向另一个账号发出采访邀请，整条没有任何链接（5 赞、0 转发、0 回复）。第三条是个数学段子：美国公立学校三年级数学是 281 + 115 = ?，俄罗斯三年级数学问所有两位奇数之和是多少，末了说 Russians don't mess around。这条也没有链接（18 赞、0 转发、5 回复）。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2128277775169814739" target="_blank">https://x.com/petergyang/status/2128277775169814739</a>
+<a href="https://x.com/petergyang/status/2128332484366750082" target="_blank">https://x.com/petergyang/status/2128332484366750082</a>
+<a href="https://x.com/petergyang/status/2128338342727360672" target="_blank">https://x.com/petergyang/status/2128338342727360672</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI, formerly Claude Code at Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts once, calling something a good idea. Beyond the RSI pacing benefits, he writes, having internal models more powerful than public ones has always felt against the spirit of fairness and abundance, though there are still tricky questions to work out with pricing and classifiers (785 likes, 23 reposts, 45 replies). It is a quote post with one link; the feed gives no text for the quoted item or the linked page. Amjad Masad quotes the same target.</p>
+<p class="summary-zh zh">Thariq 只发了一条，说某件事是个好主意。他写道，除了 RSI pacing 方面的好处之外，内部模型比公开模型更强这件事一直让他觉得有违 fairness and abundance 的精神，不过 pricing 和 classifiers 上还有棘手问题要理清（785 赞、23 转发、45 回复）。这是引用推文，附一条链接，feed 没给被引用推文和被链接页面正文。Amjad Masad 引用的是同一个目标。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2128294166715380114" target="_blank">https://x.com/trq212/status/2128294166715380114</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Replit CEO Amjad Masad posts once. His argument is that the best AI safety proposals harness the competitive dynamics of the industry rather than fight them, and he names tying RSI to public deployment as an elegant example (209 likes, 16 reposts, 29 replies). It is a quote post with one link, pointing at the same target as Thariq's; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Replit CEO Amjad Masad 只发了一条。他的观点是，最好的 AI safety 提案是借产业竞争的动态来用劲，而不是跟它对着干；他把把 RSI 与公开发布绑定称为一个漂亮例子（209 赞、16 转发、29 回复）。这是引用推文，附一条链接，与 Thariq 指向同一个目标；feed 没给被引用推文和被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2128279527873028432" target="_blank">https://x.com/amasad/status/2128279527873028432</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Vercel CEO Guillermo Rauch posts twice. The first says they are shipping experimental native Go routes support in Next.js to ease the transition into a more performant and predictable world, and that the compiler is now much faster (575 likes, 16 reposts, 63 replies). It is a quote post with one link; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Vercel CEO Guillermo Rauch 发了两条。第一条说他们正在 Next.js 里上实验性的原生 Go routes 支持，好让迁移到一个性能更强、更可预期的世界更顺一些，编译器现在也快了很多（575 赞、16 转发、63 回复）。这是引用推文，附一条链接，feed 没给被引用推文和被链接页面正文。</p>
+<p class="summary-en">The second says Vercel MCP shipped AI Gateway MCP tools, naming two generate_ai_gateway tools written in the post with mathematical script letters. His example is a coding agent connected to the Vercel MCP to read traces and logs that can now also generate images, and he imagines callbacks on image and video generation and scheduling batch AI inference once MCP Events are widely deployed (166 likes, 6 reposts, 44 replies). This post carries no link in its text.</p>
+<p class="summary-zh zh">第二条说 Vercel MCP 上线了 AI Gateway MCP 工具，推文里用数学花体字母写出两个 generate_ai_gateway 工具名。他举的例子是：一个接了 Vercel MCP、本来只用来读 traces 和 logs 的 coding agent，现在也能生成图片；他还设想等 MCP Events 普及后，可以拿到图片和视频生成的回调、调度批量 AI 推理（166 赞、6 转发、44 回复）。这条正文里没有链接。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2128184275874746566" target="_blank">https://x.com/rauchg/status/2128184275874746566</a>
+<a href="https://x.com/rauchg/status/2128193805446746423" target="_blank">https://x.com/rauchg/status/2128193805446746423</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. The first calls on Asian Americans of New York to organize, saying the same thing that happened to Asian Americans in San Francisco under Chesa Boudin is coming for New York, and adds we organized, and you need to also (1,505 likes, 114 reposts, 75 replies). It is a quote post with one link; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。第一条呼吁纽约的亚裔组织起来，说当年旧金山在 Chesa Boudin 任内发生在亚裔身上的事正要落到纽约，并说他们组织过，你们也需要这样（1,505 赞、114 转发、75 回复）。这是引用推文，附一条链接，feed 没给被引用推文和被链接页面正文。</p>
+<p class="summary-en">The second is a short reply about Codex or whatever code harness, adding that it comes with frontier models unavailable to the public that are several generations farther along (50 likes, no reposts, 17 replies). The third asks how many people on the Forbes Midas List top 10 could also be on the GitHub top 10 open source contributors of the month, and thanks people for using gstack (142 likes, 2 reposts, 15 replies). Both carry one link each and the feed gives no text for the linked pages.</p>
+<p class="summary-zh zh">第二条是一句短回复，讲 Codex 或者随便哪个 code harness，补了一句还配上比公开版本领先好几代、外界拿不到的前沿模型（50 赞、0 转发、17 回复）。第三条问 Forbes Midas List 前十里有多少人也能进 GitHub 当月开源贡献者前十，并感谢大家用 gstack（142 赞、2 转发、15 回复）。两条各带一条链接，feed 没给被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2128295066825625763" target="_blank">https://x.com/garrytan/status/2128295066825625763</a>
+<a href="https://x.com/garrytan/status/2128295393352200618" target="_blank">https://x.com/garrytan/status/2128295393352200618</a>
+<a href="https://x.com/garrytan/status/2128313838764544295" target="_blank">https://x.com/garrytan/status/2128313838764544295</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder</span>
+</div>
+<p class="summary-en">Zara Zhang posts once, a 91-character line presenting a quiz to find out your taste by asking which design era you should live in, with one link (10 likes, no reposts, 5 replies). The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Zara Zhang 只发了一条，91 字符，给出一个测 taste 的小测验，问你该住在哪个设计年代，附一条链接（10 赞、0 转发、5 回复）。feed 没给被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2128364360297005093" target="_blank">https://x.com/zarazhangrui/status/2128364360297005093</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">FPV Ventures partner Nikunj Kothari posts three times. The first thanks a named guest for candid thoughts on all things infra after years of following him, adds that he is even funnier in real life, and carries two links (62 likes, 1 repost, 5 replies). It is a quote post whose target ID 2127051541094002935 appears in the 12-01 issue among Kothari's own posts, so this is a cross-issue self quote rather than an in-feed one. The feed gives no text for the quoted item or the linked pages.</p>
+<p class="summary-zh zh">FPV Ventures 合伙人 Nikunj Kothari 发了三条。第一条感谢一位点名的嘉宾多年来被他关注之后来分享对 infra 的坦率看法，还补了一句本人线下更好笑，附两条链接（62 赞、1 转发、5 回复）。这是引用推文，被引用 ID 2127051541094002935 在 12-01 那期里出现在他本人的推文中，所以属于跨期自引，不是本期 feed 内自引。feed 没给被引用推文和被链接页面正文。</p>
+<p class="summary-en">The second gives founders a tip to ask their VC something before they invest, then says he still cannot believe people do not read their traces, and that there is so much alpha left in reading traces and the raw reasoning of open source models (21 likes, 1 repost, 2 replies). The third is a 46-character line saying e/acc has cooked ecc, with one link (34 likes, 2 reposts, 1 reply). Both are quote posts; the feed gives no text for the quoted items or the linked pages.</p>
+<p class="summary-zh zh">第二条给创始人一个建议：在 VC 投钱之前该问对方某件事；接着说他到现在还是不敢相信有人不看 traces，读 traces、尤其是开源模型的原始推理里还留着很多 alpha（21 赞、1 转发、2 回复）。第三条 46 字符，写 e/acc has cooked ecc，附一条链接（34 赞、2 转发、1 回复）。两条都是引用推文，feed 没给被引用推文和被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2128287792371503303" target="_blank">https://x.com/nikunj/status/2128287792371503303</a>
+<a href="https://x.com/nikunj/status/2128331561821184437" target="_blank">https://x.com/nikunj/status/2128331561821184437</a>
+<a href="https://x.com/nikunj/status/2128367939468587512" target="_blank">https://x.com/nikunj/status/2128367939468587512</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw / OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger posts once, a 41-character line reading nature is healing, with one link (677 likes, 20 reposts, 33 replies). It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Peter Steinberger 只发了一条，41 字符，一句 nature is healing，附一条链接（677 赞、20 转发、33 回复）。这是引用推文，feed 没给被引用推文和被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2128313928493195622" target="_blank">https://x.com/steipete/status/2128313928493195622</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Every CEO Dan Shipper posts the longest item in this feed at 2,336 characters, a write-up of his conversation with Andrew Ambrosino, who helped build the Codex app, at Every's Thesis: 2027 conference (169 likes, 10 reposts, 38 replies). He reports Ambrosino saying the app has too much stuff in it, partly because OpenAI ships the minute something clicks internally and the next model can make a polished feature obsolete, so you have to hold everything loosely; they are now teetering on the edge of needing to delete some stuff.</p>
+<p class="summary-zh zh">Every CEO Dan Shipper 发了本期最长的一条，2,336 字符，写的是他在 Every 的 Thesis: 2027 大会上与参与打造 Codex app 的 Andrew Ambrosino 的对谈（169 赞、10 转发、38 回复）。他转述 Ambrosino 说这个 app 里塞了太多东西，一部分原因是 OpenAI 内部一有人点就发，而下一代模型可能让打磨好的功能直接作废，所以什么都得握得松一点；现在他们正走到「得删掉一些东西」的边缘。</p>
+<p class="summary-en">He says features like plan mode and goal mode are a crutch for a gap a model struggles to cover on its own, that newer models do not need the help, and that building for the 40 million people he says use Codex and ChatGPT Work is hard when the next model may make the form factor outdated. He describes Dot as skeuomorphic on purpose, like the leather-and-paper Notes app on the 2007 iPhone, an agent that comes to you with suggestions instead of an empty box waiting for a question; his own reads meeting transcripts and flags 50/50 decisions. Ambrosino wants the app back to simple and fast, every click under 100 milliseconds, and notes that under OpenAI's bottom-up culture nobody approves every feature, so he sometimes opens the app in production and finds a tab he has never seen. The post ends with a chapter list and one link; the feed gives no text for the linked page. All of these are the speakers' own accounts.</p>
+<p class="summary-zh zh">他写道，plan mode、goal mode 这类功能是模型自己补不上的缺口所依赖的拐杖，新模型已经不需要；替他所说的 4,000 万 Codex 与 ChatGPT Work 用户做产品难就难在下一代模型可能让整个形态过时。他把 Dot 描述成故意做拟物，像 2007 年 iPhone 上皮革加纸张质感的 Notes app，是一个主动带着建议来找你、而不是空盒子等提问的 agent；他自己的那个会读会议记录、标出 50/50 的决策。Ambrosino 想让 app 回到简单和快，每次点击压到 100 毫秒以内；他还提到 OpenAI 自下而上的文化里没人审批每个功能，所以有时在生产环境打开 app 会发现一个从没见过的 tab。帖末附章节时间戳列表和一条链接，feed 没给被链接页面正文。以上都是说话人本人的说法。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2128176755274113260" target="_blank">https://x.com/danshipper/status/2128176755274113260</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC / Co-founder, Bevel Health</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts the first item in this window, at 03:11:02 Pacific: an 80-character welcome to a named account joining SPC as a partner, with one link (36 likes, no reposts, no replies). It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Aditya Agarwal 发了本窗口的第一条，太平洋 03:11:02：80 字符，欢迎一个点名的账号以合伙人身份加入 SPC，附一条链接（36 赞、0 转发、0 回复）。这是引用推文，feed 没给被引用推文和被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2128084519899341085" target="_blank">https://x.com/adityaag/status/2128084519899341085</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman posts once: dots come to Plus today and the EU, alongside a redesign of the ChatGPT app that he says he likes much better, with one link (3,869 likes, 192 reposts, 579 replies). That places him fourth on likes, fourth on reposts and second on replies. It is a quote post sharing its quoted target with Thibault Sottiaux's; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Sam Altman 只发了一条：dots 今天向 Plus 用户和 EU 开放，同时上线一个他说自己更喜欢得多的 ChatGPT app 改版，附一条链接（3,869 赞、192 转发、579 回复）。这让他排在赞数第四、转发第四、回复第二。这是引用推文，与 Thibault Sottiaux 那条指向同一个目标；feed 没给被引用推文和被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2128248766792618217" target="_blank">https://x.com/sama/status/2128248766792618217</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">Claude official account / Anthropic</span>
+</div>
+<p class="summary-en">The Claude official account posts three times. The earliest is a link about the Garvan Institute in Sydney, where it says scientists are working with Claude to understand what causes disease and develop new medicines (4,191 likes, 274 reposts, 217 replies), third on likes and second on reposts. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Claude 官方账号发了三条。最早的一条是关于悉尼 Garvan Institute 的链接，说那里的科学家正用 Claude 理解疾病成因、开发新药（4,191 赞、274 转发、217 回复），赞数第三、转发第二。feed 没给被链接页面正文。</p>
+<p class="summary-en">The second, one second before the third, announces that Claude is now available on premises through AWS AI Factories in approved geographies, so organizations can run Claude in their own data centers with prompts and outputs staying there while AWS builds and runs the infrastructure (5,000 likes, 458 reposts, 233 replies). It leads reposts in this feed and is second on likes and third on replies. The third says new Claude models will be available in AWS Regions as they launch, with availability varying by geography, and carries one link (217 likes, 10 reposts, 11 replies). The feed gives no text for the linked pages.</p>
+<p class="summary-zh zh">第二条比第三条早一秒，宣布 Claude 现在通过 AWS AI Factories 在获批地区提供本地部署，机构可以在自己的数据中心里跑 Claude，prompt 和输出都留在自己的数据中心，基础设施由 AWS 建和运维（5,000 赞、458 转发、233 回复）。这条是本期转发第一，赞数第二、回复第三。第三条说新的 Claude 模型会随发布进入各 AWS Region，可用范围按地区不同，附一条链接（217 赞、10 转发、11 回复）。feed 没给两条被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2128148913991397700" target="_blank">https://x.com/claudeai/status/2128148913991397700</a>
+<a href="https://x.com/claudeai/status/2128280613883162826" target="_blank">https://x.com/claudeai/status/2128280613883162826</a>
+<a href="https://x.com/claudeai/status/2128280617129275698" target="_blank">https://x.com/claudeai/status/2128280617129275698</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">Latent Space</div><div class="podcast-title">🔬 Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant</div>
+<p class="summary-en">The Takeaway: the hard part of drug discovery is choosing the right model, not collecting more data. Sri Kosuri, co-founder and CEO of Octant Bio, says "Drug discovery is bad, not because people are idiots. It's bad because we have bad models." The introduction says he refactored the T7 bacteriophage genome in Drew Endy's lab, worked in George Church's lab, earned tenure at UCLA and then left to start Octant, which was seeded in 2017; it also says Octant has its first drug in clinical trials and that a competition called Open ADMET has data to be released publicly. Asked what bothers him about the way people talk about data, he gives two complaints and says he has forgotten the third. The first is that a model has inputs and predictions but people rarely say why they want the prediction: he asks what would change if an oracle could predict gene expression of any cell type to any perturbation, and says he usually gets no good answer. He reaches for Lewis Carroll's map drawn at the scale of the country, which blocked out the sunlight, and for the physical Mississippi River Delta model built at one-to-two-hundred scale in Ohio during World War II, which had a clear purpose: working out where to build dams to prevent floods. All of the above are the speakers' own accounts.</p>
+<p class="summary-en">Biology, the conversation argues, is more complicated than images or language, and perhaps more complicated than human thought. The framing at the top of the recording is that LLMs and AI may be much better at the scientific method, which is human thought written down, than at understanding biology. Kosuri calls taste in picking the right model "the billion-dollar question". If depression or Alzheimer's existed in a dish, he says, a CRISPR library would have solved it, but the complexity of those diseases is emergent and may sit in a cell, an organ, the whole body or even the environment, and nobody knows which layer matters ahead of time. He points out that a cell membrane holds roughly fifty to a hundred millivolts across about five nanometres, which he works out to ten to twenty megavolts per metre, five to ten times the field needed to ionise air for a lightning bolt, and that this is normal in every living cell. On virtual cells he says predicting one dropout gene expression does not mean you know what the cell is doing. He recalls an old FPGA experiment in which evolved circuits computed beautifully but nobody could work out how, because neighbouring gates affected each other; multiply that by billions of years of evolution and you have a cell. These are the speakers' claims, not independently verified figures.</p>
+<p class="summary-en">His second complaint is about who builds the model: the people who produce the data should build the models, you should not throw things over the line, and being moderately good at both experiment and computation is a superpower, because computational people miss the subtlety of data and experimentalists miss the subtlety of analysis. At Octant he describes controlling the inputs through DNA synthesis, getting them into cells, and multiplexing the readouts with barcodes and sequencing so a single sequencing run can carry a hundred, a thousand or a million experiments; he says no other kind of engineering has an analogy, because you cannot build a million model planes and put them into wind tunnels every couple of days. The company works on small molecule correctors, molecules that fix misfolded proteins, following Vertex's cystic fibrosis drugs. For rhodopsin-associated retinitis pigmentosa he says most disease burden comes from misfolding and mistrafficking variants, that rods make about a thousand rhodopsin molecules a second, and that there is "No AlphaFold for this", because an unfolded protein has no structure and gets degraded in the cell. His platform built about five thousand analogs a week for a year, roughly two hundred and fifty thousand in that campaign, and two or three people now run ten to twenty thousand experiments a week. These are his figures.</p>
+<p class="summary-en">On AI he separates three layers: a program record, an execution layer and a decision layer, and says the decision layer is the scientific process of constantly taking bets, which he thinks LLMs will get good at. His reason to build it in-house is cycles: he says Ginkgo Bioworks and OpenAI ran four design loops while Octant can do about five hundred platform cycles in the same period, and that "if Claude just works, we'll just use it", because none of the current tools really works for those decisions as far as his team can tell. Open ADMET is modelled on the Protein Data Bank plus blinded competitions, which he credits with making the AlphaFold moment measurable. Small molecule safety is a commons problem: nobody wants to release failure data, so the data is adversely selected and the edges needed to predict a manifold in very high dimensional space are missing. The first competition hoped for ten groups and drew four hundred; the PXR competition is still running with more than three hundred groups, a live leaderboard and a Discord community, with UCSF, the Open Molecular Science Foundation and Pat Walters involved. He says roughly one hundred to two hundred proteins can cause big toxicity problems if hit the wrong way, which makes it a solvable problem. Asked for a call to action, he invites people interested in long-latency scientific problems and agentic loops to contact him. The transcript spells the company Ocden, Okta, Octet, Octon and Actant, and the competition OpenEdment, Edment and open admit; none is corrected here, and the title spelling Octant and the introduction's Open ADMET are kept.</p>
+<p class="summary-zh zh">核心结论：药物发现最难的是选对模型，不是攒更多数据。Octant Bio 联合创始人兼 CEO Sri Kosuri 说：「Drug discovery is bad, not because people are idiots. It's bad because we have bad models.」介绍里说他早年在 Drew Endy 实验室重构过 T7 噬菌体基因组，之后在 George Church 实验室工作，在 UCLA 拿到 tenure 后离职创办 Octant，公司 2017 年起步；介绍里还提到 Octant 第一款药已进入临床试验，一个叫 Open ADMET 的竞赛有一批数据即将公开。被问到大家谈 data 的方式哪里让他不舒服，他讲了两点，然后说自己忘了第三点。第一点是：模型有输入、有预测，却很少有人说清为什么要这个预测。他会问，假如真有一个 oracle 能预测任意细胞类型对任意扰动的基因表达，那会改变什么？通常得不到好答案。他搬出 Lewis Carroll 那张和国土一样大、把阳光全挡住的地图，也搬出二战期间在俄亥俄按一到两百分之一比例建起来的密西西比河三角洲实体模型，后者目的很明确：弄清该在哪修坝防洪。以上都是说话人本人的说法。</p>
+<p class="summary-zh zh">对话里的判断是：生物学比图像或语言更复杂，也许比人的思维还复杂。录音开头的说法是，LLM 和 AI 可能先擅长科学方法（写下来的人类思维），而不是先理解生物学。Kosuri 把「挑对模型的 taste」称为 the billion-dollar question。他说，如果抑郁症或阿尔茨海默病能养在培养皿里，做一次 CRISPR library 就解决了，可这些病的复杂性是涌现出来的，可能落在细胞、器官、整个身体，甚至环境这一层，事先没人知道哪一层才关键。他举了个例子：细胞膜大约五纳米上跨着五十到一百毫伏，换算下来是每米十到二十兆伏，是击穿空气形成闪电所需能量场的五到十倍，而每个活细胞都是这样。讲到 virtual cell，他说能预测一个 dropout 的基因表达，不等于知道细胞在做什么。他还回忆早年一个 FPGA 实验：演化出来的电路算得极漂亮，却没人能解释原理，因为相邻门电路会互相影响；把这个乘以几十亿年进化，就是细胞。以上是说话人的说法，不是独立核实的数字。</p>
+<p class="summary-zh zh">第二点讲的是谁来建模型：产数据的人应该自己建模型，不该把东西扔过墙了事；实验和计算两边都能做到中等水平其实是一种 superpower，因为做计算的人看不到数据里的微妙之处，做实验的人也看不到分析里的微妙之处。他描述 Octant 的做法：用 DNA 合成控制输入，把它们送进细胞，再用 barcode 和测序把读出多路复用，于是一次测序 run 里能装下一百、一千、一百万个实验；他说别的工程领域没有对应物，因为你没法每隔几天造一百万架模型飞机送进风洞。公司做的是小分子 correctors，也就是修正错误折叠蛋白的分子，思路接着 Vertex 的囊性纤维化药物。谈到 rhodopsin 相关的视网膜色素变性，他说多数疾病负担来自错误折叠和错误运输的变异，视杆细胞每秒大约产一千个 rhodopsin 分子，还说了句「No AlphaFold for this」：未折叠的蛋白没有结构，在细胞里会被降解掉。他的平台在那轮 hit-to-lead 里一年每周约做五千个类似物，合计约二十五万个；现在两三个人每周能跑一万到两万次实验。这些都是他给出的数字。</p>
+<p class="summary-zh zh">谈到 AI，他分了三层：项目记录、执行层、决策层，说决策层就是科学工作中不断下注的过程，他相信 LLM 会擅长这个。之所以要自己建，理由是循环次数：他说 Ginkgo Bioworks 与 OpenAI 那个项目跑了四轮设计循环，Octant 同一时间能做约五百轮平台循环；他还说「if Claude just works, we'll just use it」，因为据他团队观察，现有工具在这类决策上都不太管用。Open ADMET 的做法参考 Protein Data Bank 加上盲测竞赛，他认为正是这两样让 AlphaFold 时刻变得可衡量。小分子安全性是个公地问题：没人愿意公开失败数据，于是数据本身带逆向选择，预测高维空间里那个流形所需要的边界也就没了。第一届原本希望有十个组参加，最后来了四百个；PXR 那一届还在进行，已有三百多个组，有实时排行榜和 Discord 社区，UCSF、Open Molecular Science Foundation 和 Pat Walters 都参与其中。他说大约一百到两百个蛋白，如果相互作用方式错了就会造成大的毒性问题，所以这是可解的问题。被问到 call to action，他请对长周期科学问题和 agentic loops 感兴趣的人联系他。转写里公司名被拼作 Ocden、Okta、Octet、Octon、Actant，竞赛被拼作 OpenEdment、Edment、open admit，这里一律照录不订正，标题里的 Octant 与介绍里说的 Open ADMET 按原样保留。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=lOqm7UGEbwo" target="_blank">https://www.youtube.com/watch?v=lOqm7UGEbwo</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-04</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Thibault Sottiaux's single post leads two of the three measures: 6,852 likes and 1,098 replies, both first, and it is third on reposts at 211. Claude's on-premises AWS AI Factories announcement leads reposts at 458 and is second on likes at 5,000 and third on replies at 233; Claude's Garvan Institute post is third on likes at 4,191 and second on reposts at 274; Claude's AWS Regions note carries 217 likes, 10 reposts and 11 replies. Sam Altman's dots post is fourth on likes at 3,869, fourth on reposts at 192 and second on replies at 579. Garry Tan's New York organizing post is fifth on likes at 1,505. No single post leads all three measures. Across 26 posts the totals are 25,961 likes, 1,403 reposts and 2,640 replies; five clear 1,000 likes, none clear 10,000, fifteen clear 100 likes, five clear 100 reposts and four clear 100 replies, one of which clears 1,000. The longest post is Dan Shipper's 2,336-character write-up of the Codex app conversation.</p>
+<p class="">One thread is a run of shipping announcements on the same Pacific day. Thibault Sottiaux says the EU and Plus users now have dots, and that dots are included in the plan; Sam Altman writes that dots come to Plus and the EU today, alongside a ChatGPT app redesign he says he likes much better. Josh Woodward says tasks can now be handed to Gemini for free in 184 more countries, that the count went from 6 to 184 countries and territories in the last 15 days, and that most people still treat AI like a question-and-answer machine; a second post at the same second says Europe is hoped for next and asks for feedback. Claude's official account announces on-premises availability through AWS AI Factories in approved geographies, with prompts and outputs staying in the customer's data centers while AWS builds and runs the infrastructure, then adds that new Claude models will arrive in AWS Regions as they launch with geography-dependent availability, and posts a link about the Garvan Institute in Sydney. Guillermo Rauch reports experimental native Go routes support in Next.js and a faster compiler, then says Vercel MCP shipped AI Gateway MCP tools so a coding agent reading traces and logs can also generate images.</p>
+<p class="">The second thread is about internal models, agent tooling and how products get built. Thariq calls an idea good because, beyond the RSI pacing benefits, internal models stronger than public ones have always felt against the spirit of fairness and abundance, while pricing and classifiers remain tricky. Amjad Masad quotes the same target and argues the best AI safety proposals harness the competitive dynamics of the industry rather than fight them, naming tying RSI to public deployment as an elegant example. Garry Tan writes yes to Codex or whatever code harness, but with frontier models unavailable to the public that are several generations farther along. Dan Shipper's long post reports Andrew Ambrosino saying the Codex app has too much stuff in it, that OpenAI ships the minute something clicks internally because the next model can make a polished feature obsolete, that plan mode and goal mode are a crutch for gaps newer models no longer have, that Dot is skeuomorphic on purpose, and that he wants every click under 100 milliseconds. Nikunj Kothari says there is still alpha in reading traces and the raw reasoning of open source models; Peter Steinberger's entire post is the phrase nature is healing.</p>
+<p class="">The podcast is new and sits inside the window. Latent Space published Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant at 2026-12-03T02:15:24.000Z (Pacific 12-02 18:15:24), 15h04m22s after the first post, 4h20m09s before the last and 4h25m53s before the snapshot, on the same Pacific day as all 26 posts. The full title, the video ID lOqm7UGEbwo, the specific video URL, the publishedAt timestamp, the guid, the guest name Sri Kosuri and the organization Octant all return zero hits across the 145 published pages, so this counts as one new episode rather than a dedup. Words that do appear in earlier pages are counted separately and not used as anchors: Latent Space in 92, the channel page address in 10 and Biology in 3; Sri Kosuri, Octant and scientific method each return zero. The previous issue also carried one new episode, so the slot stays at 1.</p>
+<p class="">Quote structure and coverage: 16 of the 26 posts are quote posts pointing at 13 distinct IDs, all outside the feed, with no in-feed target and no self quote inside this feed. Three targets are each cited by two different builders: 2128202307942908195 by Swyx and Peter Yang, 2128136924430991456 by Thibault Sottiaux and Sam Altman, and 2128219050711134683 by Thariq and Amjad Masad. One quoted ID, 2127051541094002935, appears in the 12-01 issue among Nikunj Kothari's own posts, so his quote is a cross-issue self quote; it is the only quoted ID with a hit, leaving 12 with zero hits. All 26 tweet IDs return zero hits against the 145 published pages. The window runs from Pacific 2026-12-02 03:11:02 (Aditya Agarwal) to 22:35:33 (Swyx), a 19h24m31s span closing 5m44s before the snapshot; all 26 posts fall on Pacific 12-02. The first post is 5h33m58s after the previous issue's close (Pacific 12-01 21:37:04) and the two snapshots are 24h01m49s apart, so there is no gap. Pacific 10-29 and 10-30 remain missing, rechecked against the page coverage days and the absent 10-31 and 11-01 directories. 15 accounts posted: 9 are on the 24-name tracking list and 6 are not. 7 posts are thin, short one-liners of 100 characters or less; one of them, Peter Yang's interview invitation, carries no link in its text. Five posts contain no t.co link at all and all 26 still carry their own tweet URL. The blogs array is empty again; this zero is an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">Thibault Sottiaux 唯一一条拿下三项里的两项第一：6,852 赞、1,098 回复，都是第一；同一条转发 211，排第三。Claude 那条 AWS AI Factories 本地部署公告是本期转发第一（458），赞数第二（5,000）、回复第三（233）；Claude 的 Garvan Institute 那条赞数第三（4,191）、转发第二（274）；AWS Regions 那条是 217 赞、10 转发、11 回复。Sam Altman 的 dots 帖赞数第四（3,869）、转发第四（192）、回复第二（579）。Garry Tan 那条纽约组织动员帖赞数第五（1,505）。没有一条同时包揽三项第一。26 条合计 25,961 赞、1,403 转发、2,640 回复；5 条过千赞、0 条过万，15 条过百赞、5 条转发过百、4 条回复过百，其中 1 条回复过千。最长的是 Dan Shipper 那条 2,336 字符的 Codex app 对谈整理。</p>
+<p class="">一条线是同一个太平洋日里连着发出的上线公告。Thibault Sottiaux 说 EU 和 Plus 用户现在都有 dots，dots 已包含在套餐里；Sam Altman 写 dots 今天向 Plus 和 EU 开放，同时上线一个他说自己更喜欢得多的 ChatGPT app 改版。Josh Woodward 说 Gemini 现在可以在另外 184 个国家免费接任务，覆盖数在过去 15 天从 6 个国家和地区增加到 184 个，还说多数人仍把 AI 当问答机器；同一秒发出的另一条说希望接下来能在欧洲开放，请用户给反馈。Claude 官方账号宣布通过 AWS AI Factories 在获批地区提供本地部署，prompt 和输出留在客户自己的数据中心，基础设施由 AWS 建和运维；接着补充新 Claude 模型会随发布进入各 AWS Region，可用范围按地区不同；还发了关于悉尼 Garvan Institute 的链接。Guillermo Rauch 报告 Next.js 上了实验性的原生 Go routes 支持、编译器更快，随后说 Vercel MCP 上线 AI Gateway MCP 工具，读 traces 和 logs 的 coding agent 现在也能生成图片。</p>
+<p class="">另一条线围绕内部模型、agent 工具和产品怎么做出来。Thariq 说某件事是好主意，除了 RSI pacing 的好处之外，内部模型比公开模型更强一直让他觉得有违 fairness and abundance 的精神，pricing 和 classifiers 仍棘手。Amjad Masad 引用同一个目标，主张最好的 AI safety 提案是借产业竞争的动态用劲、而不是跟它对着干，把 RSI 与公开发布绑定称为漂亮例子。Garry Tan 写 Codex 或者随便哪个 code harness 都行，但要配上比公开版本领先好几代、外界拿不到的前沿模型。Dan Shipper 的长帖转述 Andrew Ambrosino 说 Codex app 塞了太多东西、OpenAI 内部一有人点就发因为下一代模型会让打磨好的功能作废、plan mode 和 goal mode 是新模型已不再需要的拐杖、Dot 是故意做拟物，以及他希望每次点击压到 100 毫秒内。Nikunj Kothari 说读 traces 和开源模型的原始推理里还有 alpha；Peter Steinberger 整条就一句 nature is healing。</p>
+<p class="">播客是全新一集，而且落在窗口之内。Latent Space 的《Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant》发布于 2026-12-03T02:15:24.000Z（太平洋 12-02 18:15:24），比首条推文晚 15 小时 04 分 22 秒、比末条早 4 小时 20 分 09 秒、比快照早 4 小时 25 分 53 秒，和全部 26 条推文在同一个太平洋日。完整标题、视频 ID lOqm7UGEbwo、具体视频地址、publishedAt 时间戳、guid、嘉宾姓名 Sri Kosuri 和机构名 Octant，对 145 个已发布页面全部零命中，因此算一集新收录而不是判重。往期有命中的词单独计数、不作判重锚点：Latent Space 在 92 页、频道页地址在 10 页、Biology 在 3 页；Sri Kosuri、Octant、scientific method 三项都是零命中。上一期播客也是 1 集新收录，这一格保持 1。</p>
+<p class="">引用结构与覆盖：26 条里 16 条是引用推文，指向 13 个不同 ID，全部在 feed 外，没有 feed 内目标，也没有本期 feed 内自引。其中 3 个目标各被两位不同 builder 引用：2128202307942908195 被 Swyx 和 Peter Yang 引用，2128136924430991456 被 Thibault Sottiaux 和 Sam Altman 引用，2128219050711134683 被 Thariq 和 Amjad Masad 引用。被引用 ID 2127051541094002935 在 12-01 那期里出现在 Nikunj Kothari 本人的推文中，所以他这条是跨期自引；这是唯一命中的被引用 ID，其余 12 个零命中。26 个推文 ID 对 145 个已发布页面也全部零命中。窗口从太平洋 2026-12-02 03:11:02（Aditya Agarwal）到 22:35:33（Swyx），跨度 19 小时 24 分 31 秒，在快照前 5 分 44 秒收口；26 条全落在太平洋 12-02。首条距上一期收口（太平洋 12-01 21:37:04）5 小时 33 分 58 秒，两份快照相隔 24 小时 01 分 49 秒，覆盖没有缺口。太平洋 10-29、10-30 仍缺失，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。有内容的账号 15 个：9 位在 24 人追踪名单内、6 位不在。7 条属于薄内容，是 100 字符以内的短句；其中 Peter Yang 那条采访邀请正文里没有链接。另有 5 条推文完全没有 t.co 链接，但 26 条都各自带推文地址。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">26 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 26 tweet IDs have zero hits across the 145 published digest pages. 16 of the 26 are quote posts pointing at 13 distinct IDs, all outside the feed, with no in-feed target and no self quote inside this feed. Three targets are shared by two builders each: 2128202307942908195 (Swyx and Peter Yang), 2128136924430991456 (Thibault Sottiaux and Sam Altman) and 2128219050711134683 (Thariq and Amjad Masad). One target, 2127051541094002935, appears in the 12-01 issue among Nikunj Kothari's own posts and is a cross-issue self quote; it is the only quoted ID with a hit, leaving 12 with zero hits. The feed gives the text of none of the quoted posts. All 26 tweet URLs are unique.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The slot is 1 and it is new, not a dedup. Latent Space published Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant at 2026-12-03T02:15:24.000Z (Pacific 12-02 18:15:24), 15h04m22s after the first post, 4h20m09s before the last and 4h25m53s before the snapshot, on the same Pacific day as all 26 posts. The full title, the video ID lOqm7UGEbwo, the specific video URL https://www.youtube.com/watch?v=lOqm7UGEbwo, the publishedAt timestamp, the guid 01a239ac-d265-7df0-b662-80ddbf84da4e, the guest name Sri Kosuri and the organization Octant all return zero hits across the 145 published pages. The show name Latent Space appears in 92 earlier pages, the channel page address https://www.youtube.com/@LatentSpacePod in 10 and Biology in 3; Sri Kosuri, Octant and scientific method each return zero. All of the hit counts are separate and none is used as a dedup anchor. The feed supplies a specific video URL this time. The transcript is 104,439 characters and spells the company Ocden, Okta, Octet, Octon and Actant, and the competition OpenEdment, Edment and open admit; none is corrected here. The title spelling Octant and the introduction's Open ADMET are kept. The previous issue also carried one new episode, so the slot stays at 1.</p>
+<p style="margin-top:12px"><strong>Blog</strong> The slot is 0 because the blogs array is empty. This zero is an empty array rather than a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage and thin posts</strong> Three timestamps: snapshot 2026-12-03T06:41:17.053Z (Pacific 12-02 22:41:17), first post Pacific 12-02 03:11:02 (Aditya Agarwal), last post Pacific 12-02 22:35:33 (Swyx). Window 19h24m31s, closing 5m44s before the snapshot; 5h33m58s after the previous issue's close (Pacific 12-01 21:37:04); the two snapshots are 24h01m49s apart. All 26 posts fall on Pacific 12-02. Pacific 10-29 and 10-30 remain missing; the 10-29 and 10-30 pages cover Pacific 10-27 and 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 7 of the 26 posts are thin, short one-liners of 100 characters or less: Swyx's future CEO line, Peter Yang's visionary line and interview invitation, Zara Zhang's design-era quiz, Nikunj Kothari's e/acc line, Peter Steinberger's nature is healing, and Aditya Agarwal's welcome post. One of them, Peter Yang's interview invitation, carries no link in its text. Five posts contain no t.co link at all: the two Josh Woodward posts, two Peter Yang posts and Guillermo Rauch's AI Gateway MCP post; all five still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 26 posts: 25,961 likes, 1,403 reposts and 2,640 replies. Thibault Sottiaux's dots post is first on likes (6,852) and replies (1,098) and third on reposts (211). Claude's AWS AI Factories post is first on reposts (458), second on likes (5,000) and third on replies (233); Claude's Garvan Institute post is third on likes (4,191) and second on reposts (274). Sam Altman's dots post is second on replies (579), fourth on likes (3,869) and fourth on reposts (192). Garry Tan's New York post is fifth on likes (1,505). No post leads all three. Five posts clear 1,000 likes, none clear 10,000; fifteen clear 100 likes, five clear 100 reposts and four clear 100 replies. The longest post is Dan Shipper's at 2,336 characters. Of the 15 accounts, 9 are on the tracked 24 builder list and 6 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the t.co links in the Swyx, Thibault Sottiaux, Peter Yang, Thariq, Amjad Masad, Guillermo Rauch, Garry Tan, Zara Zhang, Nikunj Kothari, Peter Steinberger, Dan Shipper, Aditya Agarwal, Sam Altman and Claude posts point to; what dots are and what being included in the plan covers; what it refers to in Josh Woodward's Europe post; what the RSI proposal and its pricing and classifier questions contain; who the woman in Peter Yang's visionary line is; what e/acc has cooked ecc refers to; what the design-era quiz returns; the text of the 13 quoted posts; and standing items carried from earlier issues (Day 29 / 3/x, dot and dots, jev, Particle-1, HackerTube, Grok Bot, Legora, the data market figure, Claude Whiteboards, Box interop, interactive connectors, the AIE keynote, MCP tool counts, Opal and the 11-27 book date).</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 26 个推文 ID 对 145 个已发布页面全部零命中。26 条里 16 条是引用推文，指向 13 个不同 ID，全部在 feed 外，没有 feed 内目标，也没有本期 feed 内自引。其中 3 个目标各被两位 builder 引用：2128202307942908195（Swyx 与 Peter Yang）、2128136924430991456（Thibault Sottiaux 与 Sam Altman）、2128219050711134683（Thariq 与 Amjad Masad）。目标 2127051541094002935 在 12-01 那期里出现在 Nikunj Kothari 本人的推文中，属于跨期自引；这是唯一命中的被引用 ID，其余 12 个零命中。feed 没给任何一条被引用推文的正文。26 条推文地址全部唯一。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant》发布于 2026-12-03T02:15:24.000Z（太平洋 12-02 18:15:24），比首条推文晚 15 小时 04 分 22 秒、比末条早 4 小时 20 分 09 秒、比快照早 4 小时 25 分 53 秒，和全部 26 条推文在同一个太平洋日。完整标题、视频 ID lOqm7UGEbwo、具体视频地址 https://www.youtube.com/watch?v=lOqm7UGEbwo、publishedAt 时间戳、guid 01a239ac-d265-7df0-b662-80ddbf84da4e、嘉宾姓名 Sri Kosuri 和机构名 Octant，对 145 个已发布页面全部零命中。节目名 Latent Space 在 92 个往期页面出现过、频道页地址 https://www.youtube.com/@LatentSpacePod 在 10 页、Biology 在 3 页；Sri Kosuri、Octant、scientific method 三项都是零命中。这些命中数分别统计，都不作为判重锚点。本期 feed 给了具体视频地址。转写长 104,439 字符，把公司名拼作 Ocden、Okta、Octet、Octon、Actant，竞赛拼作 OpenEdment、Edment、open admit，一律照录不订正；标题里的 Octant 与介绍里说的 Open ADMET 按原样保留。上一期也是 1 集新收录，这一格保持 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-03T06:41:17.053Z（太平洋 12-02 22:41:17），首条太平洋 12-02 03:11:02（Aditya Agarwal），末条太平洋 12-02 22:35:33（Swyx）。窗口 19 小时 24 分 31 秒，在快照前 5 分 44 秒收口；距上一期收口（太平洋 12-01 21:37:04）5 小时 33 分 58 秒；两份快照相隔 24 小时 01 分 49 秒。26 条全落在太平洋 12-02。太平洋 10-29、10-30 仍缺失：10-29 与 10-30 两期分别覆盖太平洋 10-27 和 10-28，11-02 那期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。26 条里 7 条属于薄内容，是 100 字符以内的短句：Swyx 的 future CEO、Peter Yang 的 visionary 与采访邀请、Zara Zhang 的设计年代测验、Nikunj Kothari 的 e/acc 一句、Peter Steinberger 的 nature is healing、Aditya Agarwal 的欢迎帖。其中 Peter Yang 那条采访邀请正文里没有链接。另有 5 条推文完全没有 t.co 链接：Josh Woodward 两条、Peter Yang 两条、Guillermo Rauch 的 AI Gateway MCP 那条；5 条都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 26 条合计 25,961 赞、1,403 转发、2,640 回复。Thibault Sottiaux 的 dots 帖赞数第一（6,852）、回复第一（1,098）、转发第三（211）。Claude 的 AWS AI Factories 帖转发第一（458）、赞数第二（5,000）、回复第三（233）；Claude 的 Garvan Institute 帖赞数第三（4,191）、转发第二（274）。Sam Altman 的 dots 帖回复第二（579）、赞数第四（3,869）、转发第四（192）。Garry Tan 的纽约帖赞数第五（1,505）。没有一条包揽三项第一。5 条赞数过千、0 条过万；15 条赞数过百、5 条转发过百、4 条回复过百。最长一条是 Dan Shipper 的 2,336 字符。15 个账号里 9 位在追踪的 24 人名单内、6 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> Swyx、Thibault Sottiaux、Peter Yang、Thariq、Amjad Masad、Guillermo Rauch、Garry Tan、Zara Zhang、Nikunj Kothari、Peter Steinberger、Dan Shipper、Aditya Agarwal、Sam Altman、Claude 各条推文里的 t.co 链接指向什么；dots 是什么、包含在套餐里具体指什么；Josh Woodward 那条欧洲帖里的 it 指什么；RSI 提案以及 pricing、classifiers 的问题具体内容；Peter Yang 的 visionary 说的是谁；e/acc has cooked ecc 指什么；设计年代测验返回什么；13 条被引用推文的正文；以及往期长期项（Day 29 / 3/x、dot 与 dots、jev、Particle-1、HackerTube、Grok Bot、Legora、数据市场规模、Claude Whiteboards、Box 互通、interactive connectors、AIE keynote、MCP 工具数、Opal 和 11-27 新书日期）。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
