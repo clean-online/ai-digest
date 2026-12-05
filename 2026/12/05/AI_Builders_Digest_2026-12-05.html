@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-05</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-05</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">14</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">32</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-04T06:29:57.654Z (Pacific 2026-12-03 22:29:57). All 32 tweets are rendered across 14 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published Deep Dive on Grok Bot 1.0 20h39m07s after the first post in this window, inside the window. The blogs array is empty. 30 posts fall on Pacific 12-03 and 2 on Pacific 12-02. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-04T06:29:57.654Z（太平洋 2026-12-03 22:29:57）。32 条推文全部渲染，分布在 14 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《Deep Dive on Grok Bot 1.0》发布于本期首条推文之后 20 小时 39 分 07 秒，落在窗口之内。blogs 数组为空。30 条落在太平洋 12-03，2 条落在 12-02。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">14 Builders &middot; 32 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times. The earliest opens with not true! and says they (mainly @ricmac at @latentspacepod) are hiring fulltime reporters, producers and researchers to cover startups, enterprise, and model/product reviews; a full plan is coming, talented writers are needed, SF is preferred and US remote is ok (29 likes, 2 reposts, 20 replies). It is a quote post with three links; the feed gives no text for the quoted item or the linked pages.</p>
+<p class="summary-zh zh">Swyx 发了三条。最早一条以 not true! 开头，说他们（主要是 @latentspacepod 的 @ricmac）正在招全职记者、制作人和研究员，覆盖 startups、enterprise 和 model/product reviews 三个方向；完整计划稍后公布，需要能写的人，优先旧金山、美国远程也可以（29 赞、2 转发、20 回复）。这是引用推文，附三条链接，feed 没给被引用推文和链接页面的正文。</p>
+<p class="summary-en">The second announces the episode carried in this issue: 🆕 Deep Dive on Grok Bot 1.0. @poteto tells her bot to go talk to a coworker's bot in Slack, figure out the change and come back with a PR; Lauren and @mattyp were at AI Engineer CODE to show what happens when everyone on the team gets a bot. A 19-line chapter list runs from 02:35 Why agents are showing up as bots to 1:01:19 How feedback gets straight to the engineers (123 likes, 15 reposts, 35 replies). The last post in the window is a 39-character line addressing @poteto and @mattyp with one link (4 likes, no reposts, 1 reply). The announcement has no t.co link in its text; the last one does, and the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">第二条宣布的就是本期收录的这一集：🆕 Deep Dive on Grok Bot 1.0。@poteto 让她的 bot 去 Slack 里找同事的 bot 对话、弄清改动再带一个 PR 回来；Lauren 和 @mattyp 在 AI Engineer CODE 上展示团队里人人都有 bot 之后会发生什么。19 行章节清单从 02:35 Why agents are showing up as bots 到 1:01:19 How feedback gets straight to the engineers（123 赞、15 转发、35 回复）。窗口里最后一条是 39 字符、@ 了 @poteto 和 @mattyp 并附一条链接的短句（4 赞、0 转发、1 回复）。公告这条正文里没有 t.co 链接，最后一条有，feed 没给被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2128659841426325550" target="_blank">https://x.com/swyx/status/2128659841426325550</a>
+<a href="https://x.com/swyx/status/2128724609763877013" target="_blank">https://x.com/swyx/status/2128724609763877013</a>
+<a href="https://x.com/swyx/status/2128728823843958893" target="_blank">https://x.com/swyx/status/2128728823843958893</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts twice. The earlier is a 44-character line, My dot just confirmed that the reset is done, with no link in the text (10,642 likes, 241 reposts, 1,933 replies). It leads replies in this feed, sits second on likes and fifth on reposts. The feed does not say what the dot or the reset is. This is one of the two posts in the window that fall on Pacific 12-02.</p>
+<p class="summary-zh zh">Thibault Sottiaux 发了两条。较早一条 44 字符，写 My dot just confirmed that the reset is done，正文里没有链接（10,642 赞、241 转发、1,933 回复）。这条是本期回复第一、赞数第二、转发第五。feed 没说明 dot 和 reset 指什么。这也是本期仅有的两条落在太平洋 12-02 的推文之一。</p>
+<p class="summary-en">The later one reads Actually, make it $1M. See you there. with one link (1,087 likes, 34 reposts, 186 replies). It is a quote post; the feed gives no text for the quoted item or the linked page, so what the $1M refers to is not stated.</p>
+<p class="summary-zh zh">较晚的一条是 Actually, make it $1M. See you there.，附一条链接（1,087 赞、34 转发、186 回复）。这是引用推文，feed 没给被引用推文和链接页面正文，因此没有说明这 100 万美元指什么。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2128395632465576043" target="_blank">https://x.com/thsottiaux/status/2128395632465576043</a>
+<a href="https://x.com/thsottiaux/status/2128718792188703039" target="_blank">https://x.com/thsottiaux/status/2128718792188703039</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The earliest is a 1,475-character essay on how AI is disrupting media the way it disrupted software (17 likes, 1 repost, 15 replies). He gives four takeaways: creators now make content for two users, the person who wants the TL;DR and the agent that will happily read 100+ pages; paywalling has a ceiling because paid subscriptions churn and subscribers are more likely to pay for perks and community than to read the rest of a post; agents are coming for ads and sponsorships too, and nobody has figured out how to monetize agent traffic well; and content should move up Maslow's hierarchy from basic utility to emotions and belonging, a point he credits to @ElenaVerna. He ends by saying real human connection will only become more valuable. There is one link to the full essay; the feed gives no text for the linked page. These are his own arguments and figures.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。最早一条是 1,475 字符的长文，讲 AI 正在像颠覆软件那样颠覆媒体（17 赞、1 转发、15 回复）。他列了四点：创作者现在要为两类用户做内容，要 TL;DR 的人和乐意读 100 页以上的 agent；付费墙有天花板，付费订阅有流失问题，订户更可能为权益和社群付费而不是读完剩下的文章；agent 也会动广告和赞助，整个数字媒体行业靠的是人亲眼看到广告，而人越来越依赖 agent 去总结 newsletter 和播客，目前没人想清楚怎么把这部分流量变现；内容应沿马斯洛需求层次从基本功用走向情感与归属，他把这一点归给 @ElenaVerna。结尾说真实的人际连接只会更值钱。附一条全文链接，feed 没给被链接页面正文。以上都是他本人给出的论点和数字。</p>
+<p class="summary-en">The second says the most surprising thing about @tryramp's list is that OpenAI is 12 spaces behind Anthropic on growth, with two links (29 likes, 2 reposts, 16 replies). The third compares something to the AI slop shorts @YouTube shows his kids, except for adults, and says both are very bad, with one link (57 likes, 2 reposts, 10 replies). Both are quote posts and the feed gives no text for the quoted items or the linked pages; the second shares its quoted target with one of Nikunj Kothari's posts.</p>
+<p class="summary-zh zh">第二条说 @tryramp 的榜单里最让他意外的是 OpenAI 在增长上落后 Anthropic 12 位，附两条链接（29 赞、2 转发、16 回复）。第三条把某样东西比作 @YouTube 给他孩子看的 AI slop 短视频、只是面向成年人，并说两者都很糟，附一条链接（57 赞、2 转发、10 回复）。两条都是引用推文，feed 没给被引用推文和链接页面正文；第二条和 Nikunj Kothari 的一条引用同一个目标。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2128547882261532843" target="_blank">https://x.com/petergyang/status/2128547882261532843</a>
+<a href="https://x.com/petergyang/status/2128634684859097546" target="_blank">https://x.com/petergyang/status/2128634684859097546</a>
+<a href="https://x.com/petergyang/status/2128651430152335718" target="_blank">https://x.com/petergyang/status/2128651430152335718</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu posts three short quote posts, all one line with a single link. They read uh-oh (170 likes, 2 reposts, 12 replies), 3-timer here (57 likes, 1 repost, 8 replies), and Once again Claude learned it from me (9 likes, no reposts, 1 reply). The feed gives no text for any of the quoted items or linked pages.</p>
+<p class="summary-zh zh">Nan Yu 发了三条很短的引用推文，都是一句话加一条链接。分别是 uh-oh（170 赞、2 转发、12 回复）、3-timer here（57 赞、1 转发、8 回复）和 Once again Claude learned it from me（9 赞、0 转发、1 回复）。feed 没给任何一条被引用推文或链接页面的正文。</p>
+<p class="summary-en">The target of the first, 2105704619704029435, appears in the 10-03 issue among his own posts, so that one is a cross-issue self quote. The other two targets have zero hits across the 146 published pages.</p>
+<p class="summary-zh zh">第一条的被引用目标 2105704619704029435 出现在 10-03 那期他本人的推文中，属于跨期自引。另两个目标对 146 个已发布页面零命中。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2128621372033339544" target="_blank">https://x.com/thenanyu/status/2128621372033339544</a>
+<a href="https://x.com/thenanyu/status/2128662615358611567" target="_blank">https://x.com/thenanyu/status/2128662615358611567</a>
+<a href="https://x.com/thenanyu/status/2128665631012872646" target="_blank">https://x.com/thenanyu/status/2128665631012872646</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Google Labs</span>
+<span class="builder-role">Google's home for AI experiments</span>
+</div>
+<p class="summary-en">Google Labs posts three times, all about Pillowfort. The first announces it as a new experimental game creation canvas built with and for game makers, where an idea or your own sketches become playable, remixable 2D and 3D games with hands-on control at every step; it is available for 18+ in supported countries (6,321 likes, 660 reposts, 255 replies). That is third on likes, second on reposts and fourth on replies in this feed.</p>
+<p class="summary-zh zh">Google Labs 发了三条，都围绕 Pillowfort。第一条宣布这是一个面向游戏制作者、和制作者一起做的新实验性游戏创作画布，可以把一个想法或自己的草图变成可玩、可 remix 的 2D 与 3D 游戏，每一步都能手动控制；在支持的国家面向 18 岁以上开放（6,321 赞、660 转发、255 回复）。这条是本期赞数第三、转发第二、回复第四。</p>
+<p class="summary-en">The second sets a challenge to build a game around navigating the holiday chaos, drop the Pillowfort link in the replies, and says they will playtest as many as they can and shoutout some favorites that may get added to the showcase (395 likes, 32 reposts, 28 replies). The third says credits have been reset so people can keep building and iterating on their games, and asks for links (235 likes, 17 reposts, 18 replies). That third post is a quote post whose target is the first Pillowfort announcement in this same feed; it is the only in-feed self quote. All three carry the same t.co link in their text, and the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">第二条出了个题目：围绕 holiday chaos 做一款游戏，把 Pillowfort 链接发在回复里，他们会尽可能多地试玩，并挑一些喜欢的推荐，甚至可能加进 showcase（395 赞、32 转发、28 回复）。第三条说已经重置了额度，方便大家继续搭建和迭代游戏，并请大家发链接（235 赞、17 转发、18 回复）。第三条是引用推文，目标就是本期 feed 里第一条 Pillowfort 公告，属于本期唯一的 feed 内自引。三条正文里都带同一个 t.co 链接，feed 没给被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/GoogleLabs/status/2128554301614420249" target="_blank">https://x.com/GoogleLabs/status/2128554301614420249</a>
+<a href="https://x.com/GoogleLabs/status/2128600927053758801" target="_blank">https://x.com/GoogleLabs/status/2128600927053758801</a>
+<a href="https://x.com/GoogleLabs/status/2128643929201586491" target="_blank">https://x.com/GoogleLabs/status/2128643929201586491</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Replit CEO Amjad Masad posts twice. The first says Replit users are starting to put Agent to work on week-long projects with great success, and that AI now feels like a true teammate, with one link (164 likes, 2 reposts, 98 replies). The second says Replit-hosted apps now come with post-quantum encryption by default, with one link (319 likes, 24 reposts, 43 replies). It is a quote post; the feed gives no text for the quoted item or either linked page.</p>
+<p class="summary-zh zh">Replit CEO Amjad Masad 发了两条。第一条说 Replit 用户开始让 Agent 去跑周级长度的项目并且效果很好，AI 现在像一个真正的队友，附一条链接（164 赞、2 转发、98 回复）。第二条说 Replit 托管的应用现在默认带 post-quantum 加密，附一条链接（319 赞、24 转发、43 回复）。这是引用推文，feed 没给被引用推文和两条链接页面的正文。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2128602747851116555" target="_blank">https://x.com/amasad/status/2128602747851116555</a>
+<a href="https://x.com/amasad/status/2128710373033619560" target="_blank">https://x.com/amasad/status/2128710373033619560</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Vercel CEO Guillermo Rauch posts twice about post-quantum security. The first says he wrote a field guide on surviving this cryptographic apocalypse and its impact on the web, data, auth and cryptocurrencies, and that he built and open sourced a checker for post-quantum web readiness, with two links (1,602 likes, 245 reposts, 104 replies).</p>
+<p class="summary-zh zh">Vercel CEO Guillermo Rauch 发了两条，都讲 post-quantum 安全。第一条说他写了一份如何熬过这场 cryptographic apocalypse 的 field guide，覆盖对 web、data、auth 和 cryptocurrencies 的影响，还做并开源了一个检查 post-quantum web readiness 的工具，附两条链接（1,602 赞、245 转发、104 回复）。</p>
+<p class="summary-en">The second says they are testing the rollout of P-384 certificates on Vercel CDN and that a link in the post now scores 96/100 on another linked page, the most post-quantum-ready you can be today. He defines P-384 as a stronger 384-bit elliptic curve up from P-256 and RSA-2048 that aligns with @NSACyber's interim guidance, and says it is paired with their post-quantum traffic encryption (written in the post with mathematical script letters). The last 4 points are reserved for native post-quantum certificates such as Merkle Tree Certificates, which browsers and CAs are targeting for 2027; he invites replies from anyone who wants to enroll in the experiment (610 likes, 34 reposts, 86 replies). This is the longest of his two posts at 707 characters; the feed gives no text for any of the linked pages. These are his own figures.</p>
+<p class="summary-zh zh">第二条说他们正在 Vercel CDN 上测试 P-384 证书，帖中一个链接指向的页面在另一个链接给出的检查工具上拿到 96/100，是当下能达到的最高 post-quantum-ready 水平。他把 P-384 定义为更强的 384 位椭圆曲线，从 P-256 和 RSA-2048 升上来，符合 @NSACyber 的中期指引，并说配合他们的 post-quantum 流量加密（推文里用数学花体字母写出名称）。剩下 4 分留给原生 post-quantum 证书，例如 Merkle Tree Certificates，浏览器和 CA 的目标时间是 2027 年；他请想参加实验的人在帖下回复（610 赞、34 转发、86 回复）。这条 707 字符，是他两条里较长的一条，feed 没给任何被链接页面正文。以上都是他本人给出的数字。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2128588951602811012" target="_blank">https://x.com/rauchg/status/2128588951602811012</a>
+<a href="https://x.com/rauchg/status/2128619417483592118" target="_blank">https://x.com/rauchg/status/2128619417483592118</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Box CEO Aaron Levie posts twice, and the first is the first post in this window: Every enterprise should assume this is about to be a very big deal. Time to move to post-quantum. (208 likes, 22 reposts, 48 replies). It is a quote post with one link. The later one says lots of work is still left to do but they are accelerating their move to post-quantum security at Box, with one link (76 likes, 5 reposts, 22 replies). It is also a quote post. The feed gives no text for either quoted item or either linked page, so what the first post's this refers to is not stated here.</p>
+<p class="summary-zh zh">Box CEO Aaron Levie 发了两条，第一条也是本期窗口的首条：Every enterprise should assume this is about to be a very big deal. Time to move to post-quantum.（208 赞、22 转发、48 回复）。这是引用推文，附一条链接。较晚一条说还有很多工作要做，但 Box 正在加快向 post-quantum 安全迁移，附一条链接（76 赞、5 转发、22 回复），同样是引用推文。feed 没给两条被引用推文和两条链接页面的正文，因此第一条里的 this 指什么在这里没有说明。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2128393047834816869" target="_blank">https://x.com/levie/status/2128393047834816869</a>
+<a href="https://x.com/levie/status/2128654817367363949" target="_blank">https://x.com/levie/status/2128654817367363949</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts two quote posts, each with one link. The first says Many such stories at YC Demo Day and that there is no more powerful way to raise your seed round than this (134 likes, 5 reposts, 18 replies). The second, 54 characters, reads This is Jackie Fielder's fault (212 likes, 20 reposts, 24 replies). The feed gives no text for either quoted item or either linked page, so no subject or context is added for them.</p>
+<p class="summary-zh zh">Garry Tan 发了两条引用推文，各带一条链接。第一条说 Many such stories at YC Demo Day，并说没有比这更有力的种子轮融资方式（134 赞、5 转发、18 回复）。第二条 54 字符，写 This is Jackie Fielder's fault（212 赞、20 转发、24 回复）。feed 没给两条被引用推文和两条链接页面的正文，因此不补主语、不补背景。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2128558708741525776" target="_blank">https://x.com/garrytan/status/2128558708741525776</a>
+<a href="https://x.com/garrytan/status/2128571248452260234" target="_blank">https://x.com/garrytan/status/2128571248452260234</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital</span>
+</div>
+<p class="summary-en">Matt Turck posts three times. The first is Some quick toughts on Pangram &amp; the investment: with one link (4 likes, no reposts, no replies); the spelling toughts is as in the feed. The second is the 1,339-character chapter list for Google's Comeback, US vs. China &amp; What Happens Next in AI: My conversation with @natolambert, with 25 timestamps from 0:00 Cold open &amp; Intro to 1:07:38 Prediction: a biology breakthrough in 2027 (16 likes, 2 reposts, 3 replies). It carries no link in its text.</p>
+<p class="summary-zh zh">Matt Turck 发了三条。第一条是 Some quick toughts on Pangram &amp; the investment: 加一条链接（4 赞、0 转发、0 回复）；toughts 的拼法按 feed 原样保留。第二条是 1,339 字符的章节清单，标题为 Google's Comeback, US vs. China &amp; What Happens Next in AI: My conversation with @natolambert，25 个时间点从 0:00 Cold open &amp; Intro 到 1:07:38 Prediction: a biology breakthrough in 2027（16 赞、2 转发、3 回复）。这条正文里没有链接。</p>
+<p class="summary-en">One second later he posts that the conversation with @natolambert is also available on Spotify, Apple Podcasts and YouTube, with one link (2 likes, no reposts, no replies). The feed gives no text for any of the linked pages.</p>
+<p class="summary-zh zh">一秒后他又发一条，说这场和 @natolambert 的对谈在 Spotify、Apple Podcasts 和 YouTube 上也能听，附一条链接（2 赞、0 转发、0 回复）。feed 没给任何被链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2128557656373895236" target="_blank">https://x.com/mattturck/status/2128557656373895236</a>
+<a href="https://x.com/mattturck/status/2128599927366300118" target="_blank">https://x.com/mattturck/status/2128599927366300118</a>
+<a href="https://x.com/mattturck/status/2128599929207570455" target="_blank">https://x.com/mattturck/status/2128599929207570455</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">FPV Ventures partner Nikunj Kothari posts three times. The first is the longest post in this feed at 1,899 characters (351 likes, 8 reposts, 41 replies). He runs through repeated conversations with founders: an ARR of xM or xxM turns out to be about 1/50th in last month's bank receipts when he asks about contracted versus live revenue; an 18-month runway becomes 4 months once contracted revenue is set aside and he asks whether the contract guarantees the full amount; and a profitable company turns out to have burned a few hundred K last month, with profit arriving only after removing this, this and this. He says that in an era of everybody annualizing everything, founders are trying to generate sound bites or a position of strength for the next round, the next news article, hiring or unicorn status, but a business has cold hard truths that can be material at closing; his advice is not to make up new definitions when an investor asks about basic health, because capital may be abundant but time and reputation are not, and given the option he would always take the high road. The post carries no link in its text.</p>
+<p class="summary-zh zh">FPV Ventures 合伙人 Nikunj Kothari 发了三条。第一条是本期最长的一条，1,899 字符（351 赞、8 转发、41 回复）。他复盘了几段反复出现的创始人对话：报出 xM 或 xxM 的 ARR，一问上月实际到账、已签约和已实现的区别，答案约为 ARR 数字的 1/50；说还有 18 个月 runway，把 contracted revenue 拿掉后变成 4 个月，再问合同是否保证全额，对方含糊；说公司已盈利，上月却烧了几十万，利润要扣掉 this, this and this 之后才算。他说在人人把一切年化的年代，创始人是为了下一轮、下一篇报道、招人或独角兽估值造金句、摆强势，但企业有些冷硬事实到交割阶段就足够重大、可能让交易做不成；他的建议是投资人问基本经营状况时别发明新定义，因为资本或许充裕，时间和声誉不是，有的选他总走 high road。这条正文里没有链接。</p>
+<p class="summary-en">The second says his DMs are on fire with people sharing their own account, that this is more widespread than he expected, and asks founders to watch a link by @davidweiden that he says he has rent free in his head whenever he looks at numbers (5 likes, no reposts, no replies). The third says it is wild to him that 4% of all businesses using @tryramp (?) use Railway, that next year they get these numbers way way up, and congratulates the team, with two links (19 likes, no reposts, 2 replies). It is a quote post sharing its quoted target with one of Peter Yang's posts; the feed gives no text for the quoted item or any of the linked pages. All of the above are his own figures.</p>
+<p class="summary-zh zh">第二条说私信里全是有人来分享自己的账，情况比他预想得普遍得多，并请创始人去看 @davidweiden 的一条链接，他说自己每次看数字时脑子里都放着它（5 赞、0 转发、0 回复）。第三条说他觉得使用 @tryramp (?) 的企业里有 4% 用 Railway 很不可思议，明年要把这些数字大幅拉上去，并向团队道贺，附两条链接（19 赞、0 转发、2 回复）。这是引用推文，和 Peter Yang 的一条引用同一个目标；feed 没给被引用推文和任何链接页面正文。以上数字都是他本人给出的。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2128534336895111609" target="_blank">https://x.com/nikunj/status/2128534336895111609</a>
+<a href="https://x.com/nikunj/status/2128590123285827765" target="_blank">https://x.com/nikunj/status/2128590123285827765</a>
+<a href="https://x.com/nikunj/status/2128648091540865518" target="_blank">https://x.com/nikunj/status/2128648091540865518</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Every CEO Dan Shipper posts once, a 58-character Come hang!!! It's gonna be awesome with one link (33 likes, 3 reposts, 4 replies). It is a quote post; the feed gives no text for the quoted item or the linked page, so what the invitation is for is not stated.</p>
+<p class="summary-zh zh">Every CEO Dan Shipper 只发了一条，58 字符的 Come hang!!! It's gonna be awesome 加一条链接（33 赞、3 转发、4 回复）。这是引用推文，feed 没给被引用推文和链接页面正文，因此没说明这个邀请是邀请什么。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2128480882994360627" target="_blank">https://x.com/danshipper/status/2128480882994360627</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC / Co-founder, Bevel Health</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts once, saying inference is going to be the biggest market ever created, that @baseten started at @spc back in 2019 back when BERT &amp; GPT-2 still felt like toy demos, and congratulating the team (63 likes, 5 reposts, 5 replies). It is a quote post with one link; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Aditya Agarwal 只发了一条，说 inference 会成为有史以来最大的市场，@baseten 2019 年在 @spc 起步，那时 BERT 和 GPT-2 还像玩具 demo，并向团队道贺（63 赞、5 转发、5 回复）。这是引用推文，附一条链接，feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2128541316476772715" target="_blank">https://x.com/adityaag/status/2128541316476772715</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">Claude official account / Anthropic</span>
+</div>
+<p class="summary-en">Claude's official account posts twice, and the first leads two of the three measures in this feed. Claude is now on Apple Watch: start a voice conversation from your wrist or continue a recent one, available on all plans, with a note to update the Claude app on the iPhone, plus one link (18,740 likes, 1,025 reposts, 705 replies). That is first on likes and reposts and second on replies.</p>
+<p class="summary-zh zh">Claude 官方账号发了两条，第一条拿下本期三项里的两项第一。Claude 现已登陆 Apple Watch，可以从手腕上发起语音对话或接着最近一次对话继续，所有套餐可用，并提示更新 iPhone 上的 Claude app，附一条链接（18,740 赞、1,025 转发、705 回复）。这条赞数第一、转发第一、回复第二。</p>
+<p class="summary-en">The second says Personal Finance in Claude has now rolled out in beta to 100% of Pro, Max, and Ultra users in the US, with one link (8,174 likes, 370 reposts, 383 replies). It is a quote post whose target, 2118403114890137895, appears in the 11-07 issue among Claude's own posts, so this is a cross-issue self quote. The feed gives no text for either linked page.</p>
+<p class="summary-zh zh">第二条说 Personal Finance in Claude 已以 beta 形式向美国 Pro、Max 和 Ultra 用户 100% 开放，附一条链接（8,174 赞、370 转发、383 回复）。这是引用推文，被引用目标 2118403114890137895 出现在 11-07 那期 Claude 本人的推文中，属于跨期自引。feed 没给两条链接页面的正文。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2128507514912407674" target="_blank">https://x.com/claudeai/status/2128507514912407674</a>
+<a href="https://x.com/claudeai/status/2128554320027066723" target="_blank">https://x.com/claudeai/status/2128554320027066723</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">Latent Space</div><div class="podcast-title">Deep Dive on Grok Bot 1.0</div>
+<p class="summary-en">The Takeaway: the bot is being described as a digital coworker with its own computer, and a large pull request count is not a feature count. The host introduces the episode as part of the ongoing AIE code coverage, says GroqBot 1.0 bundles multiplayer teammates, proactive teammates, more computer use, more connections and more production capabilities, and frames a shift from agents to bots as proactive, always-learning teammates that join meetings. The introduction also says the product launched in August alongside a SpaceX acquisition that closed in August for $60 billion, that 400,000 weekly users were announced in September and 800,000 paid weekly users in October, and names Lauren Tan and Matt Palmer from SpaceX SI as the guests. The episode is sponsored by Jira from Atlassian. All of the above are the speakers' own accounts.</p>
+<p class="summary-en">On how to use it, Lauren describes connectors from calendar and Google Sheets to a bank account and X money, plus the Slack integration where colleagues and a bot share a thread. Matt lays out levels of adoption: connect three things and just ask questions; then ask which of your daily tasks you could hire a bot for; then teams of bots hand work to each other. Lauren adds a level four where coding agents go from ideation to code, deployment, monitoring and bug fixes automatically. In the conversation they report 11,000 pull requests shipped last month, with maybe less than 20% going to new features and the rest to polish, bug fixes, reliability, speed and performance, so taste and judgment have not gone away. Lauren's one-sentence skill In Your Own Words asks the agent to repeat what you said in its own words, because the bottleneck has become intent. On skills they say about 100 is the practical maximum, that a front matter field called disable model invocation keeps descriptions out of the default context window, and that a skill easy for a human to read does not necessarily perform better; an eval playbook uses a judge from a different model family because models tend to favor responses from their own family.</p>
+<p class="summary-en">On the shape of the product, one guest says the bot has its own computer and access to a VM with a terminal and browser, can install Linux-compatible software, and that any Cursor plugin is also a GroqBot plugin; every bot having its own VM is given as why it starts to feel more like a colleague. On content, Matt says some of his best-performing content is the lowest fidelity, just him walking down the street with edits on top. On rewriting, the honest answer given is that they are rewriting it constantly, after an earlier comparison between code rewrites and using what was learned from building the first version to build the second differently. Lauren says she felt burnt out at the start of the year and now feels recharged, and wants to bring people along so they are not scared by the technology. The transcript is 75,628 characters, spells the product GroqBot, GrokBot and Groqbot and the company SpaceX SI and Space XSI; none is corrected here. The official title in the feed is Deep Dive on Grok Bot 1.0 and is kept as given.</p>
+<p class="summary-zh zh">核心结论：这一集把 bot 描述成拥有自己电脑的数字同事，而大量 PR 并不等于大量新功能。主持人把本集归到持续的 AIE code 报道里，说 GroqBot 1.0 把 multiplayer teammates、proactive teammates、更多 computer use、更多 connections 和更多生产能力打成一个包，并把 agents 到 bots 的变化讲成会主动做事、持续学习、能进会议的队友。介绍里还说产品在 8 月上线，同期一笔 SpaceX 收购也在 8 月以 600 亿美元完成，9 月宣布 40 万周活、10 月宣布 80 万付费周活；嘉宾是来自 SpaceX SI 的 Lauren Tan 和 Matt Palmer。本集由 Atlassian 的 Jira 赞助。以上都是对话里各位自己给出的说法。</p>
+<p class="summary-zh zh">怎么用：Lauren 讲 connectors，从日历、Google Sheets 到银行账户和 X money，还有 Slack 集成，让同事和一个 bot 在同一条 thread 里协作。Matt 把使用分成几级：先接三个东西、只管问问题；再想日常工作里哪些活可以雇一个 bot 来做；再往后是 bot 团队互相交活。Lauren 补了第四级，coding agent 从构思到写代码、部署、监控、修 bug 全自动。对话里说上月合了 11,000 个 pull request，其中可能不到 20% 是新功能，其余是打磨、修 bug、可靠性、速度和性能，所以团队的品味和判断并没有消失。Lauren 那个只有一句话的 skill 叫 In Your Own Words，让 agent 用自己的话把你说的复述一遍，因为瓶颈已经变成意图是否被理解。关于 skill，他们说 100 个左右是实用上限，一个叫 disable model invocation 的 front matter 字段能让描述不进默认上下文窗口，人读起来顺的 skill 不一定对 agent 效果更好；eval playbook 会换一个不同模型家族的裁判，因为模型往往偏袒自己家族的回答。</p>
+<p class="summary-zh zh">关于产品形态，一位嘉宾说 bot 有自己的电脑和一台 VM，能开终端和浏览器、装 Linux 兼容的软件，任何 Cursor plugin 同时也是 GroqBot plugin；每个 bot 都有自己的 VM，正是它开始像个同事的原因。内容方面，Matt 说他表现最好的一些内容反而保真度最低，就是他边走边拍再加剪辑。关于重写，被问到会怎么重写时给的回答是其实一直在重写；前面还拿代码重写做类比，说第二版是带着做第一版学到的东西才做得不一样。Lauren 说年初她很疲惫，现在重新充了电，希望把更多人带上、别被技术吓到。转写长 75,628 字符，产品名拼作 GroqBot、GrokBot、Groqbot，公司名拼作 SpaceX SI、Space XSI，一律照录不订正；feed 给的官方标题是 Deep Dive on Grok Bot 1.0，按原样保留。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=v5IJwVnTxzg" target="_blank">https://www.youtube.com/watch?v=v5IJwVnTxzg</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-05</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Claude's Apple Watch announcement leads two of the three measures: 18,740 likes and 1,025 reposts, both first, with 705 replies in second place. Thibault Sottiaux's 44-character reset line leads replies at 1,933 and is second on likes at 10,642 and fifth on reposts at 241. Claude's Personal Finance post is third on likes (8,174), third on reposts (370) and third on replies (383); Google Labs' Pillowfort announcement is fourth on likes (6,321), second on reposts (660) and fourth on replies (255); Guillermo Rauch's field guide is fifth on likes (1,602) and fourth on reposts (245). No post leads all three. Across 32 posts the totals are 49,907 likes, 2,779 reposts and 4,124 replies; six clear 1,000 likes, two clear 10,000, seventeen clear 100 likes, five clear 100 reposts and six clear 100 replies. The longest post is Nikunj Kothari's at 1,899 characters.</p>
+<p class="">One thread is post-quantum security, a term with zero hits across the 146 published pages. Guillermo Rauch writes a field guide on the cryptographic apocalypse across the web, data, auth and cryptocurrencies, open sources a readiness checker, and reports testing P-384 certificates on Vercel CDN with a 96/100 score, defining P-384 as a 384-bit elliptic curve up from P-256 and RSA-2048 that aligns with @NSACyber's interim guidance, with the last 4 points reserved for native post-quantum certificates targeting 2027. Amjad Masad says Replit-hosted apps now come with post-quantum encryption by default. Aaron Levie's two posts tell every enterprise to assume this is about to be a very big deal and to move to post-quantum, then say Box is accelerating its own move. The feed gives no text for the quoted or linked pages, so the subject of the first Levie post is not established here.</p>
+<p class="">A second thread is product shipping on the same day. Claude announces the Apple Watch app on all plans and a 100% beta rollout of Personal Finance to US Pro, Max and Ultra users. Google Labs launches Pillowfort, an experimental canvas for playable, remixable 2D and 3D games for 18+ in supported countries, follows with a holiday-chaos playtest challenge, then resets credits; its third post quotes its own first post, the only in-feed self quote. Amjad Masad says Replit users are putting Agent on week-long projects. A third thread is about how the business of content and software is counted: Peter Yang's essay says creators now write for both people and agents, that paywalls have a ceiling and agents are coming for ads; Nikunj Kothari's long post walks through ARR, runway and profitability definitions; Aditya Agarwal says inference is going to be the biggest market ever created; Matt Turck posts a 25-line chapter list for his conversation with @natolambert.</p>
+<p class="">The podcast is new and sits inside the window. Latent Space published Deep Dive on Grok Bot 1.0 at 2026-12-04T04:16:07.000Z (Pacific 12-03 20:16:07), 20h39m07s after the first post, 1h35m09s before the last and 2h13m50s before the snapshot. The full title, the video ID v5IJwVnTxzg, the specific video URL, the publishedAt timestamp, the guid 01a23f3d-c179-714f-b133-e0927c964c0d and Grok Bot 1.0 all return zero hits across the 146 published pages, so this counts as one new episode rather than a dedup. Words that do appear in earlier pages are counted separately and not used as anchors: Claude in 135, Latent Space in 93, reset in 60, Grok in 57, codex in 26, @LatentSpacePod in 11, Personal Finance in 9, poteto in 4, and Apple Watch and Pangram in 1 each. Swyx's announcement post for this episode names 19 chapter timestamps and was published 1h18m24s after the episode's publishedAt.</p>
+<p class="">Quote structure and coverage: 17 of the 32 posts are quote posts pointing at 16 distinct IDs, of which one, 2128554301614420249, is inside this feed and is Google Labs quoting itself. One target, 2128572028538306893, is shared by two builders (Peter Yang and Nikunj Kothari). Two targets hit earlier issues and are both cross-issue self quotes: 2105704619704029435 in the 10-03 issue among Nan Yu's own posts, and 2118403114890137895 in the 11-07 issue among Claude's own posts; the other 13 targets have zero hits. All 32 tweet IDs return zero hits against the 146 published pages. The window runs from Pacific 2026-12-02 23:37:00 (Aaron Levie) to Pacific 2026-12-03 21:51:16 (Swyx), a 22h14m16s span closing 38m41s before the snapshot; 30 posts fall on Pacific 12-03 and 2 on Pacific 12-02. The first post is 1h01m27s after the previous issue's close (Pacific 12-02 22:35:33) and the two snapshots are 23h48m40s apart, so there is no gap. Pacific 10-29 and 10-30 remain missing, rechecked against page coverage days and the absent 10-31 and 11-01 directories. 14 accounts posted: 8 are on the 24-name tracking list and 6 are not. 10 posts are thin one-liners of 100 characters or less; 4 posts contain no t.co link at all and all 32 still carry their own tweet URL. The blogs array is empty again; this zero is an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">Claude 的 Apple Watch 公告拿下三项里的两项第一：18,740 赞、1,025 转发都是第一，705 回复排第二。Thibault Sottiaux 那条 44 字符的 reset 短句回复第一（1,933），赞数第二（10,642），转发第五（241）。Claude 的 Personal Finance 那条赞数第三（8,174）、转发第三（370）、回复第三（383）；Google Labs 的 Pillowfort 公告赞数第四（6,321）、转发第二（660）、回复第四（255）；Guillermo Rauch 的 field guide 赞数第五（1,602）、转发第四（245）。没有一条包揽三项第一。32 条合计 49,907 赞、2,779 转发、4,124 回复；6 条过千赞、2 条过万，17 条过百赞、5 条转发过百、6 条回复过百。最长的是 Nikunj Kothari 的 1,899 字符。</p>
+<p class="">一条线是 post-quantum 安全，这个词对 146 个已发布页面零命中。Guillermo Rauch 写了一份讲 cryptographic apocalypse 对 web、data、auth 和 cryptocurrencies 影响的 field guide，开源了 readiness 检查工具，又报告在 Vercel CDN 上测试 P-384 证书、得分 96/100；他把 P-384 定义为从 P-256 和 RSA-2048 升上来的 384 位椭圆曲线，符合 @NSACyber 的中期指引，剩下 4 分留给目标 2027 年的原生 post-quantum 证书。Amjad Masad 说 Replit 托管应用现在默认带 post-quantum 加密。Aaron Levie 两条先说每家企业都该假定这是件大事、该转向 post-quantum，再说 Box 正在加快自己的迁移。feed 没给被引用推文和链接页面正文，所以 Levie 第一条的主语在这里没有定论。</p>
+<p class="">另一条线是同一天里连着发出的上线公告。Claude 宣布 Apple Watch app 对所有套餐开放、Personal Finance 以 beta 向美国 Pro、Max 和 Ultra 用户 100% 开放。Google Labs 上线 Pillowfort，一个在支持国家面向 18 岁以上、把想法和草图变成可玩可 remix 的 2D 与 3D 游戏的实验画布，随后出了 holiday chaos 试玩题目，又重置了额度；第三条引用自己的第一条，是本期唯一的 feed 内自引。Amjad Masad 说 Replit 用户开始把 Agent 用于周级项目。还有一条线讲内容和软件的账怎么算：Peter Yang 的长文说创作者现在要同时写给人看和给 agent 读、付费墙有天花板、agent 也会动广告；Nikunj Kothari 的长帖逐段拆解 ARR、runway 和盈利的定义；Aditya Agarwal 说 inference 会成为有史以来最大的市场；Matt Turck 贴出与 @natolambert 对谈的 25 行章节清单。</p>
+<p class="">播客是全新一集，而且落在窗口之内。Latent Space 的《Deep Dive on Grok Bot 1.0》发布于 2026-12-04T04:16:07.000Z（太平洋 12-03 20:16:07），比首条推文晚 20 小时 39 分 07 秒、比末条早 1 小时 35 分 09 秒、比快照早 2 小时 13 分 50 秒。完整标题、视频 ID v5IJwVnTxzg、具体视频地址、publishedAt 时间戳、guid 01a23f3d-c179-714f-b133-e0927c964c0d 和 Grok Bot 1.0 对 146 个已发布页面全部零命中，因此算一集新收录而不是判重。往期有命中的词单独计数、不作判重锚点：Claude 135 页、Latent Space 93 页、reset 60 页、Grok 57 页、codex 26 页、@LatentSpacePod 11 页、Personal Finance 9 页、poteto 4 页，Apple Watch 与 Pangram 各 1 页。Swyx 为本集发的公告列出 19 个章节时间点，发布时间比该集 publishedAt 晚 1 小时 18 分 24 秒。</p>
+<p class="">引用结构与覆盖：32 条里 17 条是引用推文，指向 16 个不同 ID，其中 2128554301614420249 在本期 feed 内，是 Google Labs 引用自己。目标 2128572028538306893 由两位 builder 共享（Peter Yang 与 Nikunj Kothari）。另有两个目标命中往期、且都是跨期自引：2105704619704029435 在 10-03 那期出现在 Nan Yu 本人的推文中，2118403114890137895 在 11-07 那期出现在 Claude 本人的推文中，其余 13 个目标零命中。32 个推文 ID 对 146 个已发布页面全部零命中。窗口从太平洋 2026-12-02 23:37:00（Aaron Levie）到 2026-12-03 21:51:16（Swyx），跨度 22 小时 14 分 16 秒，在快照前 38 分 41 秒收口；30 条落在太平洋 12-03，2 条落在 12-02。首条距上一期收口（太平洋 12-02 22:35:33）1 小时 01 分 27 秒，两份快照相隔 23 小时 48 分 40 秒，覆盖没有缺口。太平洋 10-29、10-30 仍缺失，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。有内容的账号 14 个：8 位在 24 人追踪名单内、6 位不在。10 条属于 100 字符以内的薄内容；4 条推文完全没有 t.co 链接，但 32 条都各自带推文地址。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">32 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 32 tweet IDs have zero hits across the 146 published digest pages. 17 of the 32 are quote posts pointing at 16 distinct IDs. One target, 2128554301614420249, is inside this feed: Google Labs' credit-reset post quotes its own Pillowfort announcement, the only in-feed self quote. Another target, 2128572028538306893, is shared by Peter Yang and Nikunj Kothari. Two targets hit earlier issues and are both cross-issue self quotes: 2105704619704029435 in the 10-03 issue among Nan Yu's own posts, and 2118403114890137895 in the 11-07 issue among Claude's own posts. The remaining 13 targets return zero hits. The feed gives the text of none of the quoted posts. All 32 tweet URLs are unique.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The slot is 1 and it is new, not a dedup. Latent Space published Deep Dive on Grok Bot 1.0 at 2026-12-04T04:16:07.000Z (Pacific 12-03 20:16:07), 20h39m07s after the first post, 1h35m09s before the last and 2h13m50s before the snapshot, with 28 posts before it and 4 after it in the window. The full title, the video ID v5IJwVnTxzg, the specific video URL https://www.youtube.com/watch?v=v5IJwVnTxzg, the publishedAt timestamp, the guid 01a23f3d-c179-714f-b133-e0927c964c0d and Grok Bot 1.0 all return zero hits across the 146 published pages; so do post-quantum, Pillowfort, P-384, baseten and AI Engineer CODE. Words that do appear in earlier pages are counted separately and none is used as a dedup anchor: Claude 135 pages, Latent Space 93, reset 60, Grok 57, codex 26, @LatentSpacePod 11, Personal Finance 9, poteto 4, Apple Watch 1 and Pangram 1. The feed supplies a specific video URL. The transcript is 75,628 characters and spells the product GroqBot, GrokBot and Groqbot, and the company SpaceX SI and Space XSI; none is corrected here. Swyx's post announcing this episode carries 19 chapter timestamps and was published 1h18m24s after the episode's publishedAt. The previous issue also carried one new episode, so the slot stays at 1.</p>
+<p style="margin-top:12px"><strong>Blog</strong> The slot is 0 because the blogs array is empty. This zero is an empty array rather than a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage and thin posts</strong> Three timestamps: snapshot 2026-12-04T06:29:57.654Z (Pacific 2026-12-03 22:29:57), first post Pacific 12-02 23:37:00 (Aaron Levie), last post Pacific 12-03 21:51:16 (Swyx). Window 22h14m16s, closing 38m41s before the snapshot; 1h01m27s after the previous issue's close (Pacific 12-02 22:35:33); the two snapshots are 23h48m40s apart. 30 posts fall on Pacific 12-03 and 2 on Pacific 12-02. Pacific 10-29 and 10-30 remain missing; the 10-29 and 10-30 pages cover Pacific 10-27 and 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 10 of the 32 posts are thin, one-liners of 100 characters or less: Thibault Sottiaux's dot line and $1M line, Dan Shipper's come hang, Matt Turck's Pangram line, Garry Tan's Jackie Fielder line, Nan Yu's three lines, Amjad Masad's encryption line, and Swyx's closing at-handles line. One of them, Thibault Sottiaux's dot line, carries no link in its text. Four posts contain no t.co link at all: Swyx's episode announcement, Thibault Sottiaux's dot line, Matt Turck's chapter list and Nikunj Kothari's founder-account essay; all four still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 32 posts: 49,907 likes, 2,779 reposts and 4,124 replies. Claude's Apple Watch post is first on likes (18,740) and reposts (1,025) and second on replies (705). Thibault Sottiaux's reset line is first on replies (1,933), second on likes (10,642) and fifth on reposts (241). Claude's Personal Finance post is third on likes (8,174), reposts (370) and replies (383). Google Labs' Pillowfort announcement is fourth on likes (6,321), second on reposts (660) and fourth on replies (255). Guillermo Rauch's field guide is fifth on likes (1,602) and fourth on reposts (245). No post leads all three. Six posts clear 1,000 likes, two clear 10,000; seventeen clear 100 likes, five clear 100 reposts and six clear 100 replies. The longest post is Nikunj Kothari's at 1,899 characters, followed by Peter Yang's 1,475-character essay, Matt Turck's 1,339-character chapter list and Swyx's 1,194-character episode announcement. Of the 14 accounts, 8 are on the tracked 24 builder list and 6 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 34 t.co link occurrences point to, since the feed gives no page text; the text of the 15 quoted posts outside this feed; what the dot and the reset refer to in Thibault Sottiaux's earlier line; what this is about to be a very big deal refers to in Aaron Levie's first post; what the $1M and See you there refer to; what the @tryramp list showing OpenAI 12 spaces behind Anthropic contains; what the quoted pages behind the two Garry Tan posts and the three Nan Yu one-liners say; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 32 个推文 ID 对 146 个已发布页面全部零命中。32 条里 17 条是引用推文，指向 16 个不同 ID。其中 2128554301614420249 在本期 feed 内：Google Labs 那条重置额度的推文引用了自己的 Pillowfort 公告，是本期唯一的 feed 内自引。目标 2128572028538306893 由 Peter Yang 与 Nikunj Kothari 共同引用。另有两个目标命中往期且都是跨期自引：2105704619704029435 在 10-03 那期出现在 Nan Yu 本人的推文中，2118403114890137895 在 11-07 那期出现在 Claude 本人的推文中。其余 13 个目标零命中。feed 没给任何一条被引用推文的正文。32 条推文地址全部唯一。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《Deep Dive on Grok Bot 1.0》发布于 2026-12-04T04:16:07.000Z（太平洋 12-03 20:16:07），比首条推文晚 20 小时 39 分 07 秒、比末条早 1 小时 35 分 09 秒、比快照早 2 小时 13 分 50 秒；窗口内有 28 条推文早于它、4 条晚于它。完整标题、视频 ID v5IJwVnTxzg、具体视频地址 https://www.youtube.com/watch?v=v5IJwVnTxzg、publishedAt 时间戳、guid 01a23f3d-c179-714f-b133-e0927c964c0d 和 Grok Bot 1.0 对 146 个已发布页面全部零命中；post-quantum、Pillowfort、P-384、baseten、AI Engineer CODE 也都是零命中。往期有命中的词分别计数，都不作为判重锚点：Claude 135 页、Latent Space 93 页、reset 60 页、Grok 57 页、codex 26 页、@LatentSpacePod 11 页、Personal Finance 9 页、poteto 4 页、Apple Watch 与 Pangram 各 1 页。本期 feed 给了具体视频地址。转写长 75,628 字符，产品名拼作 GroqBot、GrokBot、Groqbot，公司名拼作 SpaceX SI、Space XSI，一律照录不订正。Swyx 为本集发的公告列出 19 个章节时间点，发布时间比该集 publishedAt 晚 1 小时 18 分 24 秒。上一期也是 1 集新收录，这一格保持 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-04T06:29:57.654Z（太平洋 2026-12-03 22:29:57），首条太平洋 12-02 23:37:00（Aaron Levie），末条太平洋 12-03 21:51:16（Swyx）。窗口 22 小时 14 分 16 秒，在快照前 38 分 41 秒收口；距上一期收口（太平洋 12-02 22:35:33）1 小时 01 分 27 秒；两份快照相隔 23 小时 48 分 40 秒。30 条落在太平洋 12-03，2 条落在 12-02。太平洋 10-29、10-30 仍缺失：10-29 与 10-30 两期分别覆盖太平洋 10-27 和 10-28，11-02 那期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。32 条里 10 条属于薄内容，是 100 字符以内的短句：Thibault Sottiaux 的 dot 一句和 $1M 一句、Dan Shipper 的 come hang、Matt Turck 的 Pangram 一句、Garry Tan 的 Jackie Fielder 一句、Nan Yu 的三句、Amjad Masad 的加密公告，以及 Swyx 结尾那句 at 账号短句。其中 Thibault Sottiaux 的 dot 一句正文里没有链接。另有 4 条推文完全没有 t.co 链接：Swyx 的节目公告、Thibault Sottiaux 的 dot 一句、Matt Turck 的章节清单、Nikunj Kothari 的创始人账目长帖；4 条都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 32 条合计 49,907 赞、2,779 转发、4,124 回复。Claude 的 Apple Watch 帖赞数第一（18,740）、转发第一（1,025）、回复第二（705）。Thibault Sottiaux 的 reset 短句回复第一（1,933）、赞数第二（10,642）、转发第五（241）。Claude 的 Personal Finance 帖赞数、转发、回复都是第三（8,174、370、383）。Google Labs 的 Pillowfort 公告赞数第四（6,321）、转发第二（660）、回复第四（255）。Guillermo Rauch 的 field guide 赞数第五（1,602）、转发第四（245）。没有一条包揽三项第一。6 条赞数过千、2 条过万；17 条赞数过百、5 条转发过百、6 条回复过百。最长一条是 Nikunj Kothari 的 1,899 字符，其后是 Peter Yang 的 1,475 字符长文、Matt Turck 的 1,339 字符章节清单、Swyx 的 1,194 字符节目公告。14 个账号里 8 位在追踪的 24 人名单内、6 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 34 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 之外那 15 条被引用推文的正文；Thibault Sottiaux 较早那条里的 dot 和 reset 指什么；Aaron Levie 第一条里 this is about to be a very big deal 的 this 指什么；$1M 与 See you there 指什么；显示 OpenAI 落后 Anthropic 12 位的 @tryramp 榜单内容；Garry Tan 两条和 Nan Yu 三条短句背后的被引用页面说了什么；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
