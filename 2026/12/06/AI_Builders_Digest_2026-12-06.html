@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-06</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-06</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">13</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">25</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-05T06:27:45.077Z (Pacific 2026-12-04 22:27:45). All 25 tweets are rendered across 13 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly 2h26m53s after the first post in this window, inside the window. The blogs array is empty. All 25 posts fall on Pacific 12-04. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-05T06:27:45.077Z（太平洋 2026-12-04 22:27:45）。25 条推文全部渲染，分布在 13 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly》发布于本期首条推文之后 2 小时 26 分 53 秒，落在窗口之内。blogs 数组为空。25 条全落在太平洋 12-04。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">13 Builders &middot; 25 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times. The earliest is a 28-character YESS with one link (47 likes, no reposts, 20 replies). It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Swyx 发了三条。最早一条是 28 字符的 YESS，附一条链接（47 赞、0 转发、20 回复）。这是引用推文，feed 没给被引用推文和链接页面的正文。</p>
+<p class="summary-en">The second announces the episode carried in this issue: Forward Deployed Engineering is the fastest growing tech job sector according to @lennysan, and the new FDE @latentspacepod is launched. He says it is the first podcast @OdeDevs with Anthropic has EVER done, revealing the entire story from founding to raising $1.5B from Ant, Blackstone, Hellman &amp; Friedman, Goldman Sachs etc as a team of ~100 people for a SERVICES business, and why quality FDE is both so hard and so valuable; it closes with stay a while and listen! and subscribe ofc (59 likes, 8 reposts, 55 replies). The post is a quote with no t.co link in its text, and the feed gives no text for the quoted item. The last is a 58-character line of three at-handles, @lennysan @latentspacepod @OdeDevs, plus one link (5 likes, no reposts, 3 replies). The announcement came 1h50m49s after the episode's publishedAt.</p>
+<p class="summary-zh zh">第二条宣布的就是本期收录的这一集：按 @lennysan 的说法，Forward Deployed Engineering 是增长最快的技术岗位方向，新的 FDE @latentspacepod 上线。他说这是 @OdeDevs with Anthropic 做过的第一个播客，讲从创立到以约 100 人团队、为一家 SERVICES business 从 Ant、Blackstone、Hellman &amp; Friedman、Goldman Sachs 等处募得 $1.5B 的完整过程，以及为什么高质量的 FDE 既难又值钱；结尾是 stay a while and listen! and subscribe ofc（59 赞、8 转发、55 回复）。这条是引用推文，正文里没有 t.co 链接，feed 没给被引用推文正文。最后一条是 58 字符、@ 了 @lennysan、@latentspacepod、@OdeDevs 三个账号并附一条链接的短句（5 赞、0 转发、3 回复）。这条公告比该集 publishedAt 晚 1 小时 50 分 49 秒。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2128936645152170067" target="_blank">https://x.com/swyx/status/2128936645152170067</a>
+<a href="https://x.com/swyx/status/2128964891298144590" target="_blank">https://x.com/swyx/status/2128964891298144590</a>
+<a href="https://x.com/swyx/status/2128964998018019495" target="_blank">https://x.com/swyx/status/2128964998018019495</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times, opening with a 458-character note on cloud threads (206 likes, 3 reposts, 113 replies; first on replies in this feed). He says he doesn't get the hype around cloud threads for everyday knowledge work: they can't use his main browser or computer, so they struggle with any site he needs to stay signed in to, and a VM login logs him out too often; for video editing and content work he doesn't want to upload multiple GB to the cloud just to make edits. He grants that cloud threads are great for coding and ends with Am I missing something? The post has no t.co link in its text.</p>
+<p class="summary-zh zh">Peter Yang 发了三条，开头是 458 字符谈 cloud threads 的短文（206 赞、3 转发、113 回复，回复数本期第一）。他说自己不理解 cloud threads 在日常知识工作里的热度：它们用不了他的主浏览器或电脑，遇到需要保持登录的网站就难受，在 VM 上登录又经常被登出；做视频剪辑和内容工作，他也不想为了改几处就往云端传好几个 GB。他承认 cloud threads 很适合写代码，最后问 Am I missing something? 这条正文里没有 t.co 链接。</p>
+<p class="summary-en">The second says his work day now is getting his agents to start some ambitious tasks with some vague prompts, then playing a GTA 6 mission while checking in with the agents on his phone (106 likes, no reposts, 35 replies); no t.co link in its text. The last is a newsletter signup for his AI and product guides, saying Join 110,000+ subscribers here: with one link (0 likes, 0 reposts, 0 replies). The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">第二条说他现在的「work day」是用几句模糊的提示让 agents 去跑一些有野心的任务，自己边打一关 GTA 6，边在手机上查进度（106 赞、0 转发、35 回复）；正文里也没有 t.co 链接。最后一条是订阅他的 AI 与产品指南的引流帖，写 Join 110,000+ subscribers here: 并附一条链接（0 赞、0 转发、0 回复）。feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2128900038587998660" target="_blank">https://x.com/petergyang/status/2128900038587998660</a>
+<a href="https://x.com/petergyang/status/2128920435064816074" target="_blank">https://x.com/petergyang/status/2128920435064816074</a>
+<a href="https://x.com/petergyang/status/2129099347719782838" target="_blank">https://x.com/petergyang/status/2129099347719782838</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu posts once: a 75-character line, I'm forever long accomplished WoW and Magic players, with one link (36 likes, no reposts, 7 replies). It is a quote post pointing at 2128897128978067482, the same target as one of Thariq's posts in this issue; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Nan Yu 只发了一条：75 字符的 I'm forever long accomplished WoW and Magic players，附一条链接（36 赞、0 转发、7 回复）。这是引用推文，指向 2128897128978067482，和本期 Thariq 的一条是同一个目标；feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2129013217884270813" target="_blank">https://x.com/thenanyu/status/2129013217884270813</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; formerly Claude Code at Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts twice. The earlier says swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement, with one link (376 likes, 13 reposts, 27 replies); it is a quote post sharing the target 2128897128978067482 with Nan Yu's line, and the feed gives no text for the quoted item or the linked page. The later reads Really glad for all the transparency from AI companies to the public recently. Can’t overstate how much some of these were closely held secrets. (2,547 likes, 37 reposts, 110 replies), first on likes and second on both reposts and replies. It has no t.co link in its text.</p>
+<p class="summary-zh zh">Thariq 发了两条。较早一条说 swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement，附一条链接（376 赞、13 转发、27 回复）；这是引用推文，与 Nan Yu 那条共用目标 2128897128978067482，feed 没给被引用推文和链接页面正文。较晚一条写 Really glad for all the transparency from AI companies to the public recently. Can’t overstate how much some of these were closely held secrets.（2,547 赞、37 转发、110 回复），赞数第一，转发和回复都是第二。正文里没有 t.co 链接。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2128900569637208571" target="_blank">https://x.com/trq212/status/2128900569637208571</a>
+<a href="https://x.com/trq212/status/2128935186499063961" target="_blank">https://x.com/trq212/status/2128935186499063961</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Google Labs</span>
+<span class="builder-role">Google's home for AI experiments</span>
+</div>
+<p class="summary-en">Google Labs posts twice about Project Genie. The earlier says that while building Genie 4 they partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way storytellers think, with a behind-the-scenes link (245 likes, 19 reposts, 32 replies). The later says Project Genie is available for Google AI Ultra subscribers and Google AI Pro members can join the waitlist, adding we're letting more users off as we speak!, with a Try it today link (37 likes, 2 reposts, 3 replies). Neither is a quote post; the feed gives no text for either linked page.</p>
+<p class="summary-zh zh">Google Labs 发了两条，都讲 Project Genie。较早一条说做 Genie 4 期间，他们和 Anand Gandhi（@Memewala）、Will（@BLVCKLIGHTai）这类 filmmakers &amp; artists 合作，把 Project Genie 放到真实的创作想法上去试，做一件按讲故事的人的思路运转的工具，附一条幕后链接（245 赞、19 转发、32 回复）。较晚一条说 Project Genie 已向 Google AI Ultra 订阅者开放，Google AI Pro 会员可以进 waitlist，并补了一句 we're letting more users off as we speak!，附一条 Try it today 链接（37 赞、2 转发、3 回复）。两条都不是引用推文，feed 没给两个链接页面的正文。</p>
+<div class="urls">
+<a href="https://x.com/GoogleLabs/status/2128937977393095009" target="_blank">https://x.com/GoogleLabs/status/2128937977393095009</a>
+<a href="https://x.com/GoogleLabs/status/2128938416318677249" target="_blank">https://x.com/GoogleLabs/status/2128938416318677249</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times. The earliest is a 42-character line, I’ve found the best sushi in San Francisco (203 likes, no reposts, 91 replies; fourth on replies in this feed), with no link in its text. The second reads Free tokens on ▲ AI Gateway / Not ZDR, but it's 🇺🇸 US inference and by a major lab, with one link (79 likes, 2 reposts, 18 replies). It is a quote post and the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条。最早一条是 42 字符的 I’ve found the best sushi in San Francisco（203 赞、0 转发、91 回复，回复数本期第四），正文里没有链接。第二条写 Free tokens on ▲ AI Gateway / Not ZDR, but it's 🇺🇸 US inference and by a major lab，附一条链接（79 赞、2 转发、18 回复）。这是引用推文，feed 没给被引用推文和链接页面正文。</p>
+<p class="summary-en">The last is a 64-character line with 2.0 is beautiful between two links (224 likes, 8 reposts, 13 replies; fifth on likes). The feed gives no text for either linked page, so what 2.0 refers to is not stated here.</p>
+<p class="summary-zh zh">最后一条 64 字符，两条链接中间夹着 2.0 is beautiful（224 赞、8 转发、13 回复，赞数第五）。feed 没给两个链接页面的正文，因此 2.0 指什么在这里没有说明。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2129048868176507177" target="_blank">https://x.com/rauchg/status/2129048868176507177</a>
+<a href="https://x.com/rauchg/status/2129060506384380266" target="_blank">https://x.com/rauchg/status/2129060506384380266</a>
+<a href="https://x.com/rauchg/status/2129077574764732546" target="_blank">https://x.com/rauchg/status/2129077574764732546</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie posts a 1,273-character essay opening with This is increasingly true (47 likes, 5 reposts, 11 replies). He says companies focused on knowledge work, naming software, IT, consulting, design and trading, that get started today have a major leg up on traditional enterprises, because workflows, information management and how outputs and goals are defined all change when agents are the central driver of productivity. He writes that 10 person companies increasingly act like 100 person companies, and 1,000 person companies eventually will operate with the output of 10,000 person companies, that this will change competitive dynamics with new startups and adjacent players entering new categories, and that companies if they choose can totally get ahead of this. It is a quote post with no t.co link in its text; the feed gives no text for the quoted item, so the subject of This is increasingly true is not established here.</p>
+<p class="summary-zh zh">Aaron Levie 发了一条 1,273 字符的长文，开头是 This is increasingly true（47 赞、5 转发、11 回复）。他说今天才起步、主营知识工作的公司（点名 software、IT、consulting、design、trading）比同领域的传统企业有明显优势，因为当 agents 成为生产力的主要驱动时，工作流的跑法、信息怎么管理、甚至怎么定义产出和目标都会大变。他写 10 人的公司越来越像 100 人的公司，1,000 人的公司最终会拿出 10,000 人的产出；这会改变很多行业的竞争格局，新公司会这样从零起步，邻近赛道的玩家也会借 AI 进入新品类；最后说 companies if they choose can totally get ahead of this。这是引用推文，正文里没有 t.co 链接，feed 没给被引用推文正文，所以 This is increasingly true 的主语在这里没有定论。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2129092696388354389" target="_blank">https://x.com/levie/status/2129092696388354389</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts once: Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents, followed by A new era of scale through agentmaxxing is now here and one link (1,403 likes, 61 reposts, 102 replies). The post is first on reposts, second on likes and third on replies. It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Garry Tan 只发了一条：Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents，接着是 A new era of scale through agentmaxxing is now here，附一条链接（1,403 赞、61 转发、102 回复）。这条转发第一、赞数第二、回复第三。是引用推文，feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2128996104624832709" target="_blank">https://x.com/garrytan/status/2128996104624832709</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital</span>
+</div>
+<p class="summary-en">Matt Turck posts one 54-character line, Introducing Temporary Ventures, with one link (114 likes, 3 reposts, 3 replies). It is not a quote post, and the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Matt Turck 只发了一条 54 字符的 Introducing Temporary Ventures，附一条链接（114 赞、3 转发、3 回复）。不是引用推文，feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2128970909243330820" target="_blank">https://x.com/mattturck/status/2128970909243330820</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder; Harvard'17</span>
+</div>
+<p class="summary-en">Zara Zhang posts three times about one event. The earliest announces I'm hosting a pop-up cafe in SF next sat!, aimed at people who want their digital stuff to look good but aren't pro designers, inviting them to give a makeover using a product I've been working on; she says No design skills required!, that pastries, coffee and vibes will be provided, and to drop in any time from 10am to 1:30pm, with an RSVP link (97 likes, 6 reposts, 14 replies).</p>
+<p class="summary-zh zh">Zara Zhang 三条都围绕同一场活动。最早一条宣布 I'm hosting a pop-up cafe in SF next sat!，面向想让自己的数字内容好看、但并非专业设计师的人，欢迎大家用 a product I've been working on 做个改版；她说 No design skills required!，会提供 pastries、coffee 和 vibes，10am 到 1:30pm 随时来，附一条 RSVP 链接（97 赞、6 转发、14 回复）。</p>
+<p class="summary-en">The second is Come redesign your personal website next Sat in SF! with one link (1 like, no reposts, no replies); the third is Update: I found the perfect cafe, it’s happening! with one link (1 like, no reposts, no replies). Both are quote posts pointing at 2128939130004570338, her own first post in this feed. That is the only in-feed self quote in this issue, and the only quoted target shared by two posts.</p>
+<p class="summary-zh zh">第二条是 Come redesign your personal website next Sat in SF!，附一条链接（1 赞、0 转发、0 回复）；第三条是 Update: I found the perfect cafe, it’s happening!，附一条链接（1 赞、0 转发、0 回复）。两条都是引用推文，都指向她在本期 feed 里的第一条 2128939130004570338。这是本期唯一的 feed 内自引，也是唯一一个被两条推文共同指向的目标。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2128939130004570338" target="_blank">https://x.com/zarazhangrui/status/2128939130004570338</a>
+<a href="https://x.com/zarazhangrui/status/2128939420158169112" target="_blank">https://x.com/zarazhangrui/status/2128939420158169112</a>
+<a href="https://x.com/zarazhangrui/status/2128948875327349053" target="_blank">https://x.com/zarazhangrui/status/2128948875327349053</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice. The earlier repeats People are still sleeping on this. three times, then Exhibit A and one link (1 like, no reposts, no replies). It is a quote post and the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条。较早一条把 People are still sleeping on this. 连写三遍，然后是 Exhibit A 和一条链接（1 赞、0 转发、0 回复）。这是引用推文，feed 没给被引用推文和链接页面正文。</p>
+<p class="summary-en">The later is a 1,313-character essay about four (lead) investments in the last two years, all involving serious miles: a 3 hour walk in golden gate park, a 2 hour car drive to tracy to experience the product at multiple locations, an overnight flight to NY showing up at the founders house, and a 90 minute argument on why this company doesn’t work followed by two hours of why it does on the embarcadero. He adds that even the one I did lose involved a 3 hour walk in crane cove park and a rooftop hangout at RH, and concludes that the best partnerships are forged over time, that you can accelerate diligence or market understanding maybe but not the feeling, and that he should ONLY invest if he wants the privilege of spending time with them (and vice versa); he notes there is often no luxury of time under deal heat, but says he will often find a way to extend the same amount of time that day! (54 likes, no reposts, 5 replies). There is no t.co link in its text.</p>
+<p class="summary-zh zh">较晚一条是 1,313 字符的长文，讲过去两年做的四笔（lead）投资都要走不少路：第一次是 golden gate park 里 3 小时的散步，第二次是开 2 小时车去 tracy、在多个地点体验产品，第三次是飞一夜到 NY、直接登门去说服创始人，第四次先在 embarcadero 上争论 90 分钟这家公司为什么不行、又聊两小时为什么行。他补了一句，连那笔没投成的（😢）也是 crane cove park 3 小时散步加 RH 天台小聚；结论是最好的合作关系是时间堆出来的，尽调和市场理解或许可加速，the feeling 不行，而且只有在自己真想花时间和对方相处（vice versa）时才该投；他也承认 deal heat 下常常没这个奢侈，但说 I will often find a way to extend the same amount of time that day!（54 赞、0 转发、5 回复）。正文里没有 t.co 链接。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2128917967144648760" target="_blank">https://x.com/nikunj/status/2128917967144648760</a>
+<a href="https://x.com/nikunj/status/2129012237709004931" target="_blank">https://x.com/nikunj/status/2129012237709004931</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Dan Shipper posts twice. The earlier is a 2,608-character announcement asking What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?, putting the question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. He says Basecamp and Shape Up have defined how great software gets built for 20+ years, and that projects that used to take six weeks can take six days. The listed topics include going all in on AI with HEY rebuilt from scratch as six native apps at the same time in about 10 weeks, support staff submitting PRs for the first time, why SaaSpocalypse is too broad a term with the $79 a month price point and group software as counterpoints, why it's harder than ever to start a software company with the line it’s a lot harder to merge onto the highway these days, Shape Up with smaller appetites against suburban sprawl versus tight city packages, moving from what if to let's find out with just go make it. And then we can look at it together., and designing for two species because agents drown out humans in the activity view. Seven chapter timestamps run from 00:00 Why Jason Fried changed his mind about AI to 52:04 What comes next for AI and work (116 likes, 10 reposts, 32 replies). There is no t.co link in its text.</p>
+<p class="summary-zh zh">Dan Shipper 发了两条。较早一条是 2,608 字符的节目公告，开头问 What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?，把问题抛给 Basecamp 联合创始人兼 CEO Jason Fried（@jasonfried）。他说 20 多年来 Basecamp 和 Shape Up 定义了好软件怎么做，而过去要六周的项目现在六天就能做完。列出的议题包括全面转向 AI、把 HEY 从头重做成六个原生 app 且同时进行、约 10 周完成，支持团队第一次提交 PR；为什么 SaaSpocalypse 是 too broad a term，理由有每月 $79 的价格点和 group software 的不同难度；为什么现在开软件公司比以往更难，原话是 it’s a lot harder to merge onto the highway these days；agent 时代的 Shape Up 里 appetite 更小，要防 suburban sprawl、要 tight city packages；从 what if 走向 let's find out，说法是 just go make it. And then we can look at it together.；以及 designing for two species，因为 agents 在 activity view 里把人淹没了。七个章节时间点从 00:00 Why Jason Fried changed his mind about AI 到 52:04 What comes next for AI and work（116 赞、10 转发、32 回复）。正文里没有 t.co 链接。</p>
+<p class="summary-en">The second says if you're rewriting your prompts by hand every time a new model comes out, try DSPy: you give it examples and a way to score the results and it writes the prompts for you, credits @hammer_mt who runs evals at @every with the ultimate guide, and carries one link (153 likes, 11 reposts, 20 replies). The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">第二条说 if you're rewriting your prompts by hand every time a new model comes out, try DSPy，做法是给它 examples 和一个给结果打分的方式，由它来写 prompts；并说在 @every 负责 evals 的 @hammer_mt 写了 the ultimate guide，附一条链接（153 赞、11 转发、20 回复）。feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2128905274945872095" target="_blank">https://x.com/danshipper/status/2128905274945872095</a>
+<a href="https://x.com/danshipper/status/2128932460205388143" target="_blank">https://x.com/danshipper/status/2128932460205388143</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC / Co-founder, Bevel Health</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts one 33-character line, Proud!!!!, with one link (15 likes, no reposts, no replies). It is a quote post; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Aditya Agarwal 只发了一条 33 字符的 Proud!!!!，附一条链接（15 赞、0 转发、0 回复）。这是引用推文，feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2128900194662277348" target="_blank">https://x.com/adityaag/status/2128900194662277348</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">Latent Space</div><div class="podcast-title">Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly</div>
+<p class="summary-en">The Takeaway: the speakers describe a services business built around tiny elite engineering teams rather than billable headcount. The episode is introduced as Ode's first podcast, covering the entire journey from Fractional to Ode, with Basil also present on the Forward Deployed side. The official title in the feed is Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly; neither of the two names in the title appears in the transcript, which uses Hugh four times and Hughes once. The speakers say they decided they wanted to build the biggest possible business and think the moment allows a trillion-dollar services business, that the legacy services business on one engagement had a team of 30-something people and delivered the source code in Microsoft Word, and that they operated for two and a half years in obscurity. One of them says four of the right people with the right technology and the right initial conditions and buy-in from the client can have a billion-dollar impact on a company in ones of months. All of the above are the speakers' own accounts.</p>
+<p class="summary-en">On the business, they say the earliest thesis was just to get the best engineers in one room and that this was very dumb, because they also needed forward deployed product managers; business is inbound word of mouth, with a principal shaping engagements and FDPMs running them. They describe front-loaded scoping, fixed time windows and a cultural playbook of 10 million little things, and over-delivery as building the thing they need rather than the thing they wanted, with impact measured as close to the P&amp;L as possible; pricing is discussed as charging more, outcome-based pricing or taking an equity stake. On the deal, one speaker says Anthropic and Blackstone approached them, that Blackstone and Hellmann &amp; Friedman assembled a consortium of investors, and that Ode became a joint venture that is an independent company with Anthropic rather than inside it; the name was chosen to be spiritually linked to Anthropic but independent. They mention roughly $4 trillion of assets under management across the PE firms involved and say the capital is there in case we find ways to accelerate it, with M&amp;A probably the top choice. The $1.5B in the title is not spoken as a figure in the transcript; the $1.5B raise and the investor list come from Swyx's announcement post in this issue.</p>
+<p class="summary-en">On engineering, they say they tend to use the term AI engineer rather than forward deployed engineer, that pods are usually really small and for a while were two engineers and a part-time FDPM, and that this wouldn't be possible if CloudCode didn't exist; tiny teams of the right people is given as the thesis. A voice agent framework abstracted out of client work was useful for repeat work and internal interviews, then obsolete about six months later because the technology moved too fast. On agents, their advice at the time was don't think about it too much: they constrain the problem as much as possible and build pipelines of discrete steps, many of them deterministic. A healthcare example describes second review of medical coding, pods where it takes seven years to become really good, pre-drafting rationale so less experienced people perform like the most experienced, and hospitals ending up getting paid billions of dollars more; they also say an agreed success-fee metric turned out mid-engagement to be the wrong metric. On hiring they want exceptional generalist engineers with entrepreneurial backgrounds in San Francisco, New York, North Carolina and Dubai, rotating maybe once every three months, and say the bar is the limit. The transcript is 101,368 characters and carries the spellings Claude code, Cloud Code, cloud code, CloudCode, Hellmann &amp; Friedman and LiveRumper; none is corrected here.</p>
+<p class="summary-zh zh">核心结论：几位说话人把 Ode 讲成一家靠极小精锐工程团队、而不是靠可计费人头的 services business。开场说这是 Ode 的第一个播客，要讲从 Fractional 到 Ode 的完整过程，Forward Deployed 一侧的 Basil 也在场。feed 给的官方标题是 Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly；标题里的两个人名在转写里都没有出现，转写用了 4 次 Hugh、1 次 Hughes。他们说最终决定要建尽可能大的公司，认为当下可以做出一家 trillion-dollar services business；某次接手的项目里，上一家 legacy services business 留了 30 多人的团队，交付源代码用的是 Microsoft Word；而自己这边有两年半是在 obscurity 里干活。其中一人说 four of the right people with the right technology and the right initial conditions and buy-in from the client can have a billion-dollar impact on a company in ones of months。以上都是对话里各位自己给出的说法。</p>
+<p class="summary-zh zh">业务上，他们说最早的设想就是把最好的工程师放在一间屋子里，后来觉得 this was very dumb，因为还需要 forward deployed product manager；客源全是 inbound word of mouth，由 principal 负责 shaping engagement、FDPM 让项目顺利跑起来。他们讲前期把范围定得很细、时间是固定窗口、还有由 10 million little things 堆成的 cultural playbook；over-delivery 指做客户真正需要的东西而不是嘴上说要的东西，影响尽量贴着 P&amp;L 去量；定价方式谈到了直接多收费、outcome-based pricing 和拿股权。关于交易，一位说是 Anthropic 和 Blackstone 先找上门，Blackstone 和 Hellmann &amp; Friedman 组了一个投资人 consortium，Ode 因此成为 joint venture，是一家和 Anthropic 一起、但不在 Anthropic 内部的独立公司；名字要跟 Anthropic 有精神上的联系又保持独立。他们提到参与的 PE 机构合计管理约 $4 trillion 资产，说钱是留着 in case we find ways to accelerate it，M&amp;A 大概是首选。标题里的 $1.5B 在转写里没有作为数字被说出来；$1.5B 募资和投资人名单来自本期 Swyx 的公告帖。</p>
+<p class="summary-zh zh">工程上，他们说更常用 AI engineer 而不是 forward deployed engineer，pod 通常很小，有一段时间几乎是两名工程师加一位兼职 FDPM，而且 if CloudCode didn't exist 就做不到；tiny teams of the right people 是他们反复讲的原则。从客户项目里抽出来的 voice agent framework 曾用于重复场景和内部访谈，约六个月后因为技术迭代太快而过时。谈 agents 时，他们当时的建议是 don't think about it too much：尽量把问题约束住，做成由离散步骤组成的 pipeline，其中很多步是确定性的。医疗案例讲的是 medical coding 的 second review，对方认为要七年才能练出最好的 pod，他们预写改动理由、预标需要复核的地方，让经验浅的人做出最接近老手的水平，医院最终会因此多拿到 billions of dollars；他们也说中途发现按成功指标收费的那个指标其实是错的。招人方面想要 exceptional generalist engineers with entrepreneurial backgrounds，地点点名 San Francisco、New York、North Carolina、Dubai，可能每三个月就轮换一次，并说 the bar is the limit。转写长 101,368 字符，里面的写法有 Claude code、Cloud Code、cloud code、CloudCode、Hellmann &amp; Friedman、LiveRumper，一律照录不订正。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=KpqDOP3YoTo" target="_blank">https://www.youtube.com/watch?v=KpqDOP3YoTo</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-06</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Thariq's transparency post leads likes at 2,547 and is second on reposts (37) and replies (110). Garry Tan's agentmaxxing post leads reposts at 61 and is second on likes (1,403), third on replies (102). Peter Yang's cloud threads post leads replies at 113 and is sixth on likes (206). Three different posts hold the three first places, so no post leads all three. Across 25 posts the totals are 6,172 likes, 188 reposts and 714 replies; two clear 1,000 likes, none clears 10,000, eleven clear 100 likes, none clears 100 reposts and three clear 100 replies. The longest post is Dan Shipper's 2,608-character episode announcement, followed by Nikunj Kothari's 1,313-character essay and Aaron Levie's 1,273-character essay.</p>
+<p class="">One thread is about the people and companies doing applied AI work. Swyx announces a new FDE @latentspacepod and the @OdeDevs with Anthropic story behind it; Thariq and Nan Yu quote the same target while talking about guild leaders and accomplished WoW and Magic players; Garry Tan cites $80M annualized run rate in 7 months from 3 cofounders and a fleet of agents; Aaron Levie writes that 10 person companies increasingly act like 100 person companies; Matt Turck introduces Temporary Ventures; Nikunj Kothari says the best partnerships are forged over time. Dan Shipper's announcement asks what happens to Basecamp when anyone can vibe code a rough version over a weekend, and lists Jason Fried's answers on Shape Up, the SaaSpocalypse and designing for two species. The feed gives no text for the quoted or linked pages, so the subjects of several short lines are not established here.</p>
+<p class="">A second thread is tools and how they are used. Peter Yang argues cloud threads do not fit everyday knowledge work but do fit coding, and describes a work day of giving agents vague prompts and checking in by phone while playing a GTA 6 mission; Dan Shipper recommends DSPy for prompts written by hand on every new model; Google Labs posts twice on Project Genie, from the filmmaker partnerships behind Genie 4 to AI Ultra availability and an AI Pro waitlist; Guillermo Rauch notes free tokens on ▲ AI Gateway as Not ZDR, but it's 🇺🇸 US inference and by a major lab; Zara Zhang's three posts organise one pop-up cafe for redesigning personal websites; Thariq welcomes recent transparency from AI companies. Several terms from this issue return zero hits across the 147 published pages, including Temporary Ventures, DSPy, agentmaxxing, cloud threads, Shape Up, OdeDevs and Ode's full episode title.</p>
+<p class="">The podcast is new and sits inside the window. Latent Space published Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly at 2026-12-04T19:38:29.000Z (Pacific 12-04 11:38:29), 2h26m53s after the first post, 10h45m06s before the last and 10h49m16s before the snapshot. The full title, video ID KpqDOP3YoTo, the specific video URL https://www.youtube.com/watch?v=KpqDOP3YoTo, the publishedAt timestamp, the guid 01a2427a-14b8-79a0-a673-7dbadc6cdc64, Eddie Siegel, Hugh Wimberly, Inside Ode and Anthropic's $1.5B all return zero hits across the 147 published pages, so this counts as one new episode rather than a dedup. Words that do appear in earlier pages are counted separately and not used as anchors: Anthropic 127, Latent Space 94, @LatentSpacePod 12, FDE 12, GTA 6 4, Project Genie 3, Genie 4 2, SaaSpocalypse 1, Ode 1, Forward Deployed Engineering 1, $1.5B 1, Blackstone 1 and guild leaders 1. $4 trillion returns zero hits and is counted with the anchors. Nine posts precede the episode's publishedAt and 16 follow it; Swyx's announcement came 1h50m49s after it.</p>
+<p class="">Quote structure and coverage: 11 of the 25 posts are quote posts pointing at 9 distinct IDs. One, 2128939130004570338, is inside this feed and is Zara Zhang quoting her own pop-up cafe post in two later posts; it is the only in-feed self quote and the only target shared by two posts. Another, 2128897128978067482, is shared by two different builders, Thariq and Nan Yu. The other 8 targets and all 25 tweet IDs return zero hits against the 147 published pages. The window runs from Pacific 2026-12-04 09:11:36 (Peter Yang) to Pacific 2026-12-04 22:23:35 (Peter Yang), a 13h11m59s span closing 4m10s before the snapshot, with all 25 posts on Pacific 12-04. The first post is 11h20m20s after the previous issue's close (Pacific 12-03 21:51:16) and the two snapshots are 23h57m47s apart, so there is no gap. Pacific 10-29 and 10-30 remain missing, rechecked against page coverage days and the absent 10-31 and 11-01 directories. 13 accounts posted: 7 are on the 24-name tracking list and 6 are not. 9 posts are thin one-liners of 100 characters or less, one of them without a link; 8 posts contain no t.co link at all and all 25 still carry their own tweet URL. The blogs array is empty again; this zero is an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">Thariq 那条 transparency 推文赞数第一（2,547），转发第二（37）、回复第二（110）。Garry Tan 的 agentmaxxing 帖转发第一（61）、赞数第二（1,403）、回复第三（102）。Peter Yang 的 cloud threads 帖回复第一（113）、赞数第六（206）。三项第一分属三条不同推文，没有一条包揽三项。25 条合计 6,172 赞、188 转发、714 回复；2 条过千赞、0 条过万，11 条过百赞、0 条转发过百、3 条回复过百。最长的是 Dan Shipper 的 2,608 字符节目公告，其后是 Nikunj Kothari 的 1,313 字符长文和 Aaron Levie 的 1,273 字符长文。</p>
+<p class="">一条线讲做 applied AI 的人和公司怎么组织。Swyx 宣布新的 FDE @latentspacepod 及 @OdeDevs with Anthropic 背后的故事；Thariq 与 Nan Yu 引用同一个目标，分别谈 guild leaders 和 accomplished WoW and Magic players；Garry Tan 举出 3 位联合创始人加一支 fleet of agents 做到 $80M annualized run rate in 7 months；Aaron Levie 写 10 人的公司越来越像 100 人的公司；Matt Turck 推出 Temporary Ventures；Nikunj Kothari 说最好的合作关系是时间堆出来的。Dan Shipper 的公告问的是人人都能用一个周末 vibe code 出粗糙版本时 Basecamp 会怎样，并列出 Jason Fried 关于 Shape Up、SaaSpocalypse 和 designing for two species 的回答。feed 不给被引用推文和链接页面正文，所以几条短句的主语在这里没有定论。</p>
+<p class="">另一条线是工具以及怎么用。Peter Yang 认为 cloud threads 不适合日常知识工作但适合写代码，还描述了自己的 work day：给 agents 几句模糊提示，一边打 GTA 6 一边用手机查进度；Dan Shipper 推荐用 DSPy 免去每次换模型都手改 prompts；Google Labs 两条讲 Project Genie，从 Genie 4 背后的 filmmaker 合作到 AI Ultra 可用、AI Pro 进 waitlist；Guillermo Rauch 说 ▲ AI Gateway 上有 free tokens，是 Not ZDR, but it's 🇺🇸 US inference and by a major lab；Zara Zhang 三条都在组织一场改个人网站的 pop-up cafe；Thariq 欢迎 AI 公司近期的 transparency。本期出现的这些词对 147 个已发布页面零命中： Temporary Ventures、DSPy、agentmaxxing、cloud threads、Shape Up、OdeDevs 和这一集的完整标题。</p>
+<p class="">播客是全新一集，而且落在窗口之内。Latent Space 的《Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly》发布于 2026-12-04T19:38:29.000Z（太平洋 12-04 11:38:29），比首条推文晚 2 小时 26 分 53 秒、比末条早 10 小时 45 分 06 秒、比快照早 10 小时 49 分 16 秒。完整标题、视频 ID KpqDOP3YoTo、具体视频地址 https://www.youtube.com/watch?v=KpqDOP3YoTo、publishedAt 时间戳、guid 01a2427a-14b8-79a0-a673-7dbadc6cdc64、Eddie Siegel、Hugh Wimberly、Inside Ode 和 Anthropic's $1.5B 对 147 个已发布页面全部零命中，因此算一集新收录而不是判重。往期有命中的词单独计数、不作判重锚点：Anthropic 127 页、Latent Space 94 页、@LatentSpacePod 12 页、FDE 12 页、GTA 6 4 页、Project Genie 3 页、Genie 4 2 页、SaaSpocalypse 1 页、Ode 1 页、Forward Deployed Engineering 1 页、$1.5B 1 页、Blackstone 1 页、guild leaders 1 页；$4 trillion 零命中，归入可作锚点的一组。窗口内有 9 条推文早于该集 publishedAt、16 条晚于它；Swyx 的公告比它晚 1 小时 50 分 49 秒。</p>
+<p class="">引用结构与覆盖：25 条里 11 条是引用推文，指向 9 个不同 ID。其中 2128939130004570338 在本期 feed 内，是 Zara Zhang 后两条引用自己的 pop-up cafe 公告，也是本期唯一的 feed 内自引、唯一被两条推文共同指向的目标；另一个目标 2128897128978067482 由两位不同 builder 共享（Thariq 与 Nan Yu）。其余 8 个目标和 25 个推文 ID 对 147 个已发布页面全部零命中。窗口从太平洋 2026-12-04 09:11:36（Peter Yang）到 22:23:35（Peter Yang），跨度 13 小时 11 分 59 秒，在快照前 4 分 10 秒收口，25 条全在太平洋 12-04。首条距上一期收口（太平洋 12-03 21:51:16）11 小时 20 分 20 秒，两份快照相隔 23 小时 57 分 47 秒，覆盖没有缺口。太平洋 10-29、10-30 仍缺失，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。有内容的账号 13 个：7 位在 24 人追踪名单内、6 位不在。9 条属于 100 字符以内的薄内容，其中 1 条不带链接；8 条推文完全没有 t.co 链接，但 25 条都各自带推文地址。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">25 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 25 tweet IDs have zero hits across the 147 published digest pages. 11 of the 25 are quote posts pointing at 9 distinct IDs. One target, 2128939130004570338, is inside this feed: Zara Zhang's two later posts both quote her own pop-up cafe announcement, the only in-feed self quote and the only target shared by two posts. Another target, 2128897128978067482, is shared by two different builders, Thariq and Nan Yu. The other 8 targets have zero hits and the feed gives no text for any quoted item. All 25 tweet URLs are unique. 18 t.co link occurrences appear across 17 posts; 8 posts have no t.co link but all still carry their own tweet URL.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. Latent Space published Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly at 2026-12-04T19:38:29.000Z (Pacific 12-04 11:38:29), 2h26m53s after the first post, 10h45m06s before the last and 10h49m16s before the snapshot; 9 posts precede it and 16 follow it, and all of them share Pacific 12-04 with the episode. The full title, video ID KpqDOP3YoTo, specific URL https://www.youtube.com/watch?v=KpqDOP3YoTo, publishedAt timestamp, guid 01a2427a-14b8-79a0-a673-7dbadc6cdc64, Eddie Siegel, Hugh Wimberly, Inside Ode, Anthropic's $1.5B, OdeDevs, Temporary Ventures, DSPy, agentmaxxing, cloud threads, Shape Up, Basil, Fractional, 37signals and Hellman &amp; Friedman all return zero hits across the 147 published pages. Words with earlier hits are counted separately and not used as anchors: Anthropic 127 pages, Latent Space 94, @LatentSpacePod 12, FDE 12, GTA 6 4, Project Genie 3, Genie 4 2, SaaSpocalypse 1, Ode 1 (the 11-13 page's V.C.S.S speaker list), Forward Deployed Engineering 1 (05-17), $1.5B 1 (06-18, about Sridhar Ramaswamy), Blackstone 1 (09-27) and guild leaders 1 (11-28). The feed gives a specific video URL. The transcript is 101,368 characters; the two names in the official title do not appear in it, while Hugh appears 4 times and Hughes once. The $1.5B figure is not spoken in the transcript; it appears in the official title and in Swyx's announcement post, which lists Ant, Blackstone, Hellman &amp; Friedman, Goldman Sachs etc. The transcript spells Hellmann &amp; Friedman, and that spelling is kept as given. The previous issue also had 1 new episode, so this slot holds at 1. Swyx's announcement post names no chapter timestamps and was published 1h50m49s after the episode's publishedAt.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-05T06:27:45.077Z (Pacific 2026-12-04 22:27:45), first post Pacific 12-04 09:11:36 (Peter Yang), last post Pacific 12-04 22:23:35 (Peter Yang). The window is 13h11m59s and closes 4m10s before the snapshot; it is 11h20m20s after the previous issue's close (Pacific 12-03 21:51:16), and the two snapshots are 23h57m47s apart. All 25 posts fall on Pacific 12-04. Pacific 10-29 and 10-30 remain missing: the 10-29 and 10-30 pages cover Pacific 10-27 and 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 9 of the 25 posts are thin, one-liners of 100 characters or less: Swyx's YESS and three-at-handles lines, Nan Yu's WoW and Magic line, Guillermo Rauch's sushi line and the 2.0 is beautiful line, Matt Turck's Temporary Ventures line, Zara Zhang's two follow-ups, and Aditya Agarwal's Proud!!!! line. One of them, Guillermo Rauch's sushi line, carries no link in its text. 8 posts contain no t.co link at all: Swyx's episode announcement, two of Peter Yang's posts, Thariq's transparency post, Guillermo Rauch's sushi line, Aaron Levie's essay, Nikunj Kothari's investments essay and Dan Shipper's Basecamp announcement; all 8 still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 25 posts: 6,172 likes, 188 reposts and 714 replies. Thariq's transparency post is first on likes (2,547), second on reposts (37) and second on replies (110). Garry Tan's agentmaxxing post is first on reposts (61), second on likes (1,403) and third on replies (102). Peter Yang's cloud threads post is first on replies (113), sixth on likes (206) with 3 reposts. Guillermo Rauch's sushi line is fourth on replies (91). No post leads all three. Two posts clear 1,000 likes, none clears 10,000; eleven clear 100 likes, none clears 100 reposts and three clear 100 replies. The longest post is Dan Shipper's at 2,608 characters, followed by Nikunj Kothari's 1,313-character essay, Aaron Levie's 1,273-character essay and Swyx's 488-character announcement. Of the 13 accounts, 7 are on the tracked 24 builder list and 6 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 18 t.co link occurrences point to, since the feed gives no page text; the text of the 8 quoted posts outside this feed; what YESS is responding to; what 2.0 is beautiful refers to; what Proud!!!! refers to; what the Temporary Ventures link introduces; what This is increasingly true refers to in Aaron Levie's essay; what Exhibit A shows; what the quoted posts behind Garry Tan's $80M line and Guillermo Rauch's AI Gateway line say; what the ▲ AI Gateway link resolves to; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 25 个推文 ID 对 147 个已发布页面全部零命中。25 条里 11 条是引用推文，指向 9 个不同 ID。其中 2128939130004570338 在本期 feed 内：Zara Zhang 后两条都引用自己的 pop-up cafe 公告，是本期唯一的 feed 内自引，也是唯一被两条推文共同指向的目标。另一个目标 2128897128978067482 由两位不同 builder 共享（Thariq 与 Nan Yu）。其余 8 个目标零命中，feed 没给任何一条被引用推文的正文。25 条推文地址全部唯一。18 处 t.co 链接分布在 17 条推文里；8 条推文完全没有 t.co 链接，但都各自带推文地址。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly》发布于 2026-12-04T19:38:29.000Z（太平洋 12-04 11:38:29），比首条推文晚 2 小时 26 分 53 秒、比末条早 10 小时 45 分 06 秒、比快照早 10 小时 49 分 16 秒；窗口内 9 条推文早于它、16 条晚于它，且和它同属太平洋 12-04。完整标题、视频 ID KpqDOP3YoTo、具体视频地址 https://www.youtube.com/watch?v=KpqDOP3YoTo、publishedAt 时间戳、guid 01a2427a-14b8-79a0-a673-7dbadc6cdc64、Eddie Siegel、Hugh Wimberly、Inside Ode、Anthropic's $1.5B、OdeDevs、Temporary Ventures、DSPy、agentmaxxing、cloud threads、Shape Up、Basil、Fractional、37signals 和 Hellman &amp; Friedman 对 147 个已发布页面全部零命中。往期有命中的词分别计数、不作判重锚点：Anthropic 127 页、Latent Space 94 页、@LatentSpacePod 12 页、FDE 12 页、GTA 6 4 页、Project Genie 3 页、Genie 4 2 页、SaaSpocalypse 1 页、Ode 1 页（11-13 那期 V.C.S.S 讲者名单）、Forward Deployed Engineering 1 页（05-17）、$1.5B 1 页（06-18，讲的是 Sridhar Ramaswamy）、Blackstone 1 页（09-27）、guild leaders 1 页（11-28）；$4 trillion 零命中，归入可作锚点的一组。本期 feed 给了具体视频地址。转写长 101,368 字符，官方标题里的两个人名在转写里都没出现，转写用了 4 次 Hugh、1 次 Hughes。$1.5B 这个数字在转写里没有被说出，出现在官方标题和 Swyx 的公告帖里，后者列的是 Ant、Blackstone、Hellman &amp; Friedman、Goldman Sachs etc；转写里拼作 Hellmann &amp; Friedman，按原样保留。上一期也是 1 集新收录，这一格保持 1。Swyx 的公告帖没有列章节时间点，发布时间比该集 publishedAt 晚 1 小时 50 分 49 秒。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-05T06:27:45.077Z（太平洋 2026-12-04 22:27:45），首条太平洋 12-04 09:11:36（Peter Yang），末条太平洋 12-04 22:23:35（Peter Yang）。窗口 13 小时 11 分 59 秒，在快照前 4 分 10 秒收口；距上一期收口（太平洋 12-03 21:51:16）11 小时 20 分 20 秒，两份快照相隔 23 小时 57 分 47 秒。25 条全在太平洋 12-04。太平洋 10-29、10-30 仍缺失：10-29 与 10-30 两期分别覆盖太平洋 10-27 和 10-28，11-02 那期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。25 条里 9 条属于薄内容，是 100 字符以内的短句：Swyx 的 YESS 和三个账号那句、Nan Yu 的 WoW and Magic 一句、Guillermo Rauch 的寿司一句和 2.0 is beautiful 一句、Matt Turck 的 Temporary Ventures 一句、Zara Zhang 的两条后续、Aditya Agarwal 的 Proud!!!!。其中 Guillermo Rauch 的寿司一句正文里没有链接。另有 8 条推文完全没有 t.co 链接：Swyx 的节目公告、Peter Yang 的两条、Thariq 的 transparency 一条、Guillermo Rauch 的寿司一句、Aaron Levie 的长文、Nikunj Kothari 的投资长帖、Dan Shipper 的 Basecamp 公告；8 条都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 25 条合计 6,172 赞、188 转发、714 回复。Thariq 的 transparency 帖赞数第一（2,547）、转发第二（37）、回复第二（110）。Garry Tan 的 agentmaxxing 帖转发第一（61）、赞数第二（1,403）、回复第三（102）。Peter Yang 的 cloud threads 帖回复第一（113）、赞数第六（206）、转发 3 次。Guillermo Rauch 的寿司一句回复第四（91）。没有一条包揽三项第一。2 条赞数过千、0 条过万；11 条赞数过百、0 条转发过百、3 条回复过百。最长一条是 Dan Shipper 的 2,608 字符，其后是 Nikunj Kothari 的 1,313 字符长文、Aaron Levie 的 1,273 字符长文、Swyx 的 488 字符公告。13 个账号里 7 位在追踪的 24 人名单内、6 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 18 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 之外那 8 条被引用推文的正文；YESS 在回应什么；2.0 is beautiful 里的 2.0 指什么；Proud!!!! 指什么；Temporary Ventures 那条链接推出的是什么；Aaron Levie 长文里 This is increasingly true 指什么；Exhibit A 展示的是什么；Garry Tan 的 $80M 一句和 Guillermo Rauch 的 AI Gateway 一句背后的被引用推文说了什么；▲ AI Gateway 那条链接指向哪里；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
