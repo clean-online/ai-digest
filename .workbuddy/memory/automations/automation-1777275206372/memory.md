@@ -1446,3 +1446,12 @@
 - 部署：ISSUES 顶部追加 2026-12-05（meta 14·32·1·0）→ copy 到 2026/12/05/ → commit `71facd3` → push d5db962..71facd3 → Actions run 47466536496 completed/success（23s）→ 线上子路径 HTTP 200、65,976 字节 cmp IDENTICAL、14 卡 / stats 14·32·1·0 / 2 处署名 / 末行注释；根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
 - 记忆：桌面根与项目日志 2026-12-05.md、项目经验库 2026-12-05 条目、全局 EXP-GEN-296 / 297。
 - 下一次：预计 2026-12-06 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 12-03 21:51，太平洋 12-04 会随下一份快照到达。新增：跨日窗口按天分账、feed 内自引与跨期自引分开写、转写拼写逐词实算、feed 实体解码后再转义。
+
+## 2026-12-06 执行摘要
+
+- 结果：成功。feed 13 / 25 / 1 / 0，权威重跑完全一致（快照 2026-12-05T06:27:45.077Z，仅外层 generatedAt 差 7s）。播客《Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly》publishedAt 太平洋 12-04 11:38:29，比首条晚 2h26m53s、比末条早 10h45m06s、比快照早 10h49m16s，完整标题 / 视频 ID KpqDOP3YoTo / 具体 URL / publishedAt / guid / 两位嘉宾名 / Inside Ode / Anthropic's $1.5B 对 147 页零命中 → 全新一集，交付 stats 13 / 25 / 1 / 0。blogs 空数组。生成 64,553 字节（CSS 5893 与 12-05 基线字节级一致）。
+- 关键：25 条全在太平洋 12-04，窗口 13h11m59s，快照前 4m10s 收口，距上期收口 11h20m20s、两份快照相隔 23h57m47s，无缺口。合计 6,172 / 188 / 714；三项第一分属三条推文（Thariq 赞 2,547、Garry Tan 转发 61、Peter Yang 回复 113），无人包揽三项；最长 Dan Shipper 2,608 字符。11 引用 / 9 不同 ID，1 个 feed 内自引且被同人两条引用（Zara Zhang）、1 个由两位 builder 共享（Thariq 与 Nan Yu），其余 8 个与 25 个推文 ID 对 147 页零命中；13 账号 7 在名单、6 不在。官方标题两位嘉宾名在 101,368 字符转写里 0 次出现，$1.5B 数字也未在转写说出，只来自标题与 Swyx 公告帖；转写拼作 Hellmann & Friedman，照录不订正。高频词逐项计数不作锚点（Anthropic 127 / Latent Space 94 / @LatentSpacePod 12 / FDE 12 / GTA 6 4 / Project Genie 3 / Genie 4 2 / 其余单项 1 页），$4 trillion 零命中归锚点。
+- 交付前审查：机械断言首跑 3 FAIL 全为断言写错（播客 URL 实为 6 次、`&amp;\s` 误把合法实体当占位符、not X but Y 正则误命中「do not fit ... but do fit」），修断言后全绿。全文通读返工 4 类：无 t.co 清单漏 Swyx 公告且把 Peter Yang 多算一条（EXP-GEN-298）、`$4 trillion 0` 混进有命中计数串（EXP-GEN-299）、冗余括注改直陈数字、删正文里字面 t.co 地址避免与 18 处链接计数混淆。
+- 部署：ISSUES 顶部追加 2026-12-06（meta 13·25·1·0）→ copy 到 2026/12/06/ → commit `5034f26` → push 71facd3..5034f26 → Actions run 47596926557 首跑 Deploy 报 "Deployment failed, try again later."，`gh run rerun` 后 completed/success（15s）→ 线上子路径 HTTP 200、64,553 字节 cmp IDENTICAL、13 卡 / stats 13·25·1·0 / 2 处署名 / 末行注释；根 index 200 含当日条目且置顶、meta 一致、日期 key 仅 1 条。
+- 记忆：桌面根与项目日志 2026-12-06.md、项目经验库 2026-12-06 条目、全局 EXP-GEN-298 / 299。
+- 下一次：预计 2026-12-07 由 cron 触发；沿用既有 SOP；样式参考 05-05 桌面根文件仍缺失，继续以最近一期为基线。本期已覆盖到太平洋 12-04 22:23，太平洋 12-05 会随下一份快照到达。新增：标题人名与转写逐词实算、无链接清单按 id 对账、零命中与有命中两集合分开渲染。

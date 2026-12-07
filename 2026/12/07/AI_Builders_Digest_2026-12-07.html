@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-07</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-07</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">11</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">22</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-06T06:28:02.738Z (Pacific 2026-12-05 22:28:02). All 22 tweets are rendered across 11 builders, none dropped. The podcast slot is 1 and new to the series: AI &amp; I by Every published Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried 11h44m19s before the first post in this window, outside the window. The blogs array is empty. One post falls on Pacific 12-04 and 21 on 12-05. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-06T06:28:02.738Z（太平洋 2026-12-05 22:28:02）。22 条推文全部渲染，分布在 11 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：AI &amp; I by Every 的《Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried》发布于本期首条推文之前 11 小时 44 分 19 秒，落在窗口之外。blogs 数组为空。1 条落在太平洋 12-04、21 条在 12-05。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">11 Builders &middot; 22 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs / Gemini app / Google AI Studio</span>
+</div>
+<p class="summary-en">Josh Woodward posts once, a 456-character note on a Gemini iOS rewrite (788 likes, 31 reposts, 140 replies; fifth on likes and fourth on replies). The headline is Papercut fixed: faster message loading, smoother animations and better layout precision. He says the iOS chat view controller had ballooned to 64k lines of architectural debt and paper cuts, that one engineer rewrote it to 6k lines for 90% less code, and that Metrics are up across the board; he adds Arm your engineers with the incredible Gemini 4 models! and says multiple rewrites like this are happening across the app right now, with More soon! The post is not a quote and has no t.co link in its text.</p>
+<p class="summary-zh zh">Josh Woodward 只发了一条，是 456 字符讲 Gemini iOS 重写的短文（788 赞、31 转发、140 回复，赞数第五、回复第四）。开头是 Papercut fixed：消息加载更快、动画更顺、布局精度更好。他说 iOS 的 chat view controller 一度膨胀到 64k 行的 architectural debt and paper cuts，一位工程师把它重写成 6k 行，少了 90% 的代码，Metrics are up across the board；接着写 Arm your engineers with the incredible Gemini 4 models!，并说现在 app 里还有多个同类重写在做，More soon! 这条不是引用推文，正文里没有 t.co 链接。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2129386299610267982" target="_blank">https://x.com/joshwoodward/status/2129386299610267982</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times, and none is about AI products or technical work. The earliest is a 54-character line with one link (549 likes, 7 reposts, 24 replies); it is a quote post pointing at 2129076819479437681, and the feed gives no text for the quoted item or the linked page. The second is a 194-character donation appeal with one link (8 likes, 1 repost, 1 reply); the feed gives no text for the linked page. Both are public-affairs or personal posts, and their specific claims are not restated here.</p>
+<p class="summary-zh zh">Peter Yang 发了三条，都与 AI 产品或技术判断无关。最早一条是 54 字符、带一条链接的短句（549 赞、7 转发、24 回复），是引用推文，指向 2129076819479437681；feed 没给被引用推文和链接页面正文。第二条是 194 字符、带一条链接的募捐帖（8 赞、1 转发、1 回复），feed 没给链接页面正文。两条属于公共议题或个人发帖，其中的具体主张本摘要不复述。</p>
+<p class="summary-en">The last is a 763-character public-affairs post headed Common sense steps that the US should take in the short term, closing with a donation link (61 likes, 2 reposts, 10 replies). It is the longest post in this issue. It is a quote post pointing at 2129102952338260449, his own earliest post in this feed, so this is an in-feed self quote. The feed gives no text for the linked page, and the policy claims in the post are not restated here.</p>
+<p class="summary-zh zh">最后一条是 763 字符的公共议题长帖，开头是 Common sense steps that the US should take in the short term，末尾附一个募捐链接（61 赞、2 转发、10 回复），也是本期最长的一条。这是引用推文，指向 2129102952338260449，也就是他本期 feed 里最早那条，属于 feed 内自引。feed 没给链接页面正文，帖中涉及政策判断的主张本摘要不复述。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2129102952338260449" target="_blank">https://x.com/petergyang/status/2129102952338260449</a>
+<a href="https://x.com/petergyang/status/2129229507030831527" target="_blank">https://x.com/petergyang/status/2129229507030831527</a>
+<a href="https://x.com/petergyang/status/2129282978430001171" target="_blank">https://x.com/petergyang/status/2129282978430001171</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amanda Askell</span>
+<span class="builder-role">Philosopher &amp; ethicist &middot; Anthropic</span>
+</div>
+<p class="summary-en">Amanda Askell posts once, a 48-character line, I've been heads down for a bit, what did I miss? (526 likes, 9 reposts, 143 replies; third on replies). It is not a quote post and has no t.co link in its text, so what she is asking about is not stated here.</p>
+<p class="summary-zh zh">Amanda Askell 只发了一条，48 字符的 I've been heads down for a bit, what did I miss?（526 赞、9 转发、143 回复，回复数第三）。不是引用推文，正文里没有 t.co 链接，她在问什么在这里没有说明。</p>
+<div class="urls">
+<a href="https://x.com/AmandaAskell/status/2129255966562722047" target="_blank">https://x.com/AmandaAskell/status/2129255966562722047</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Amjad Masad posts once, a 153-character line on new avatars from Nuance Labs: These new avatars from Nuance Labs seems to have barely crossed the uncanny valley and it's unlocking a new level of AI psychosis, with one link (189 likes, 8 reposts, 37 replies). It is a quote post pointing at 2128704040280219845, and the feed gives no text for the quoted item or the linked page, so the spelling and the subject are kept as given.</p>
+<p class="summary-zh zh">Amjad Masad 只发了一条，153 字符谈 Nuance Labs 的新 avatars：These new avatars from Nuance Labs seems to have barely crossed the uncanny valley and it's unlocking a new level of AI psychosis，附一条链接（189 赞、8 转发、37 回复）。这是引用推文，指向 2128704040280219845；feed 没给被引用推文和链接页面正文，原句写法和所指对象按原样保留、不订正。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2129380162903130561" target="_blank">https://x.com/amasad/status/2129380162903130561</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times. The earliest is an 88-character line, The 𝕏 MCP has been so useful. Gives any agent the ability to ground on what's happening! (830 likes, 15 reposts, 86 replies; fourth on likes). It has no t.co link in its text. The second is a 57-character Cool! Will keep getting faster :) with one link (85 likes, 1 repost, 12 replies); it is a quote post pointing at 2129385294978011247, and the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条。最早一条是 88 字符的 The 𝕏 MCP has been so useful. Gives any agent the ability to ground on what's happening!（830 赞、15 转发、86 回复，赞数第四），正文里没有 t.co 链接。第二条是 57 字符的 Cool! Will keep getting faster :) 加一条链接（85 赞、1 转发、12 回复），是引用推文，指向 2129385294978011247；feed 没给被引用推文和链接页面正文。</p>
+<p class="summary-en">The last is a 268-character note with two links (167 likes, 5 reposts, 54 replies). It says the linked thing has passed 20,000 core tests, out of ~30,000 total verifications for each release, and calls this a compounding investment: the stronger the verification loop, the faster agents can land PRs, the higher the quality of the product. The feed gives no text for either linked page, so what the first link names is not established here.</p>
+<p class="summary-zh zh">最后一条 268 字符、带两条链接（167 赞、5 转发、54 回复）。他说链接所指的东西 has passed 20,000 core tests，而每次发布约有 ~30,000 total verifications，并称之为 compounding investment：the stronger the verification loop, the faster agents can land PRs, the higher the quality of the product。feed 没给两个链接页面的正文，第一条链接指的是什么在这里没有定论。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2129347953827668189" target="_blank">https://x.com/rauchg/status/2129347953827668189</a>
+<a href="https://x.com/rauchg/status/2129391942257746216" target="_blank">https://x.com/rauchg/status/2129391942257746216</a>
+<a href="https://x.com/rauchg/status/2129406860239520128" target="_blank">https://x.com/rauchg/status/2129406860239520128</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts twice. The earlier is a 175-character post on university admissions and academic standards with one link (486 likes, 33 reposts, 26 replies; fourth on reposts). It is a quote post pointing at 2129220754923278436. The later is a 72-character line, I would consider this a real canary for true ASI, with one link (597 likes, 21 reposts, 42 replies), a quote post pointing at 2129017340528660765. The feed gives no text for either quoted item or either linked page, and the policy claim in the earlier post is not restated here.</p>
+<p class="summary-zh zh">Garry Tan 发了两条。较早一条是 175 字符、谈高校招生与学术评价标准并附一条链接的帖子（486 赞、33 转发、26 回复，转发第四），是引用推文，指向 2129220754923278436。较晚一条是 72 字符的 I would consider this a real canary for true ASI 加一条链接（597 赞、21 转发、42 回复），也是引用推文，指向 2129017340528660765。feed 没给两条被引用推文和两个链接页面的正文，较早那条里的政策主张本摘要不复述。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2129401196611793354" target="_blank">https://x.com/garrytan/status/2129401196611793354</a>
+<a href="https://x.com/garrytan/status/2129401771231785389" target="_blank">https://x.com/garrytan/status/2129401771231785389</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital</span>
+</div>
+<p class="summary-en">Matt Turck posts twice. The earlier is a 91-character public-affairs one-liner with one link (76 likes, 4 reposts, 3 replies); the feed gives no text for the linked page and the claim is not restated here. The second is a 113-character quote post naming @natolambert, with two t.co links (4 likes, no reposts, 3 replies). It points at 2128599927366300118, which hits the 12-05 page and is Matt Turck's own earlier post saying the conversation with @natolambert is also on Spotify, Apple Podcasts and YouTube, so this is a cross-issue self quote. The feed gives no text for either linked page.</p>
+<p class="summary-zh zh">Matt Turck 发了两条。较早一条是 91 字符、带一条链接的公共议题短句（76 赞、4 转发、3 回复）；feed 没给链接页面正文，其中主张本摘要不复述。第二条是 113 字符的引用推文，正文点名 @natolambert，带两条 t.co 链接（4 赞、0 转发、3 回复）。它指向 2128599927366300118，该 ID 在 12-05 期页面命中，是 Matt Turck 自己早先那条说这场对谈在 Spotify、Apple Podcasts 和 YouTube 上也能听的推文，属于跨期自引。feed 没给两个链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2129257899452948713" target="_blank">https://x.com/mattturck/status/2129257899452948713</a>
+<a href="https://x.com/mattturck/status/2129334177736904812" target="_blank">https://x.com/mattturck/status/2129334177736904812</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice. The earlier is a 147-character note on Cuernavaca Park in Burlingame, saying If you like basketball, slides, swings and airplanes (wait till the end), no better park than Cuernavaca Park in Burlingame, with one link (63 likes, no reposts, 9 replies). The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条。较早一条是 147 字符谈 Burlingame 的 Cuernavaca Park，写 If you like basketball, slides, swings and airplanes (wait till the end), no better park than Cuernavaca Park in Burlingame，附一条链接（63 赞、0 转发、9 回复）。feed 没给链接页面正文。</p>
+<p class="summary-en">The later is a 59-character Exhibit 34 with two links (7 likes, no reposts, no replies). It is a quote post pointing at 2127908909394616538, which hits the 12-03 page and is Nikunj's own earlier post described there as a bare shortened link with no text, so this is a cross-issue self quote. The feed gives no text for the quoted item or either linked page, so what Exhibit 34 shows is not established here.</p>
+<p class="summary-zh zh">较晚一条是 59 字符的 Exhibit 34，带两条链接（7 赞、0 转发、0 回复）。这是引用推文，指向 2127908909394616538，该 ID 在 12-03 期页面命中，是 Nikunj 自己早先那条、那期描述为只有一个短链接没有正文的推文，属于跨期自引。feed 没给被引用推文和两个链接页面的正文，Exhibit 34 展示的是什么在这里没有定论。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2129290781945213287" target="_blank">https://x.com/nikunj/status/2129290781945213287</a>
+<a href="https://x.com/nikunj/status/2129344905403412983" target="_blank">https://x.com/nikunj/status/2129344905403412983</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw / OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger posts three times. The earliest is a 146-character note, You can share your location to your dot via iMessage, adding that combined with a linked thing his dot now plays dj anytime I go to the gym (263 likes, 20 reposts, 26 replies); the feed gives no text for the linked page. The second is a 51-character line, /r/dot/claw,grokbot or whatever you use these days. (8 likes, 1 repost, 1 reply), with no t.co link in its text.</p>
+<p class="summary-zh zh">Peter Steinberger 发了三条。最早一条 146 字符，说 You can share your location to your dot via iMessage，并说配合链接所指的东西，my dot now plays dj anytime I go to the gym（263 赞、20 转发、26 回复）；feed 没给链接页面正文。第二条是 51 字符的 /r/dot/claw,grokbot or whatever you use these days.（8 赞、1 转发、1 回复），正文里没有 t.co 链接。</p>
+<p class="summary-en">The last is a 142-character quote post, bitter lesson strikes again. Latest gen models don't need my clis anymore, they just crack open sqlite without issues., with one link (1,593 likes, 31 reposts, 82 replies; third on likes). It points at 2129337079465406498, and the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">最后一条是 142 字符的引用推文：bitter lesson strikes again. Latest gen models don't need my clis anymore, they just crack open sqlite without issues.，附一条链接（1,593 赞、31 转发、82 回复，赞数第三）。它指向 2129337079465406498，feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2129331569391550546" target="_blank">https://x.com/steipete/status/2129331569391550546</a>
+<a href="https://x.com/steipete/status/2129332031926800569" target="_blank">https://x.com/steipete/status/2129332031926800569</a>
+<a href="https://x.com/steipete/status/2129344796506657146" target="_blank">https://x.com/steipete/status/2129344796506657146</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC / Co-founder, Bevel Health</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts once, a 203-character question about airline food (347 likes, 40 reposts, 42 replies; third on reposts). He asks why food on Indian airlines (Indigo) is so much better than US airlines, and says It is fresher, more flavorful and feels like a better fit for in-the-air food and The quality difference is huge! It is not a quote post and has no t.co link in its text.</p>
+<p class="summary-zh zh">Aditya Agarwal 只发了一条，203 字符问航空餐食（347 赞、40 转发、42 回复，转发第三）。他问为什么印度航空公司（Indigo）的餐食比美国航空公司好这么多，并说 It is fresher, more flavorful and feels like a better fit for in-the-air food，以及 The quality difference is huge! 不是引用推文，正文里没有 t.co 链接。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2129159307354931521" target="_blank">https://x.com/adityaag/status/2129159307354931521</a>
+</div>
+</article>
+
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman posts three times and holds the top of this issue's engagement table. The earliest is a 65-character line, Very much appreciate this from Anthropic!, with one link (11,306 likes, 384 reposts, 493 replies): first on likes and reposts, second on replies. It is a quote post pointing at 2128932614069444731, and the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Sam Altman 发了三条，包揽本期互动榜的前排。最早一条是 65 字符的 Very much appreciate this from Anthropic! 加一条链接（11,306 赞、384 转发、493 回复），赞数和转发都第一、回复第二。这是引用推文，指向 2128932614069444731；feed 没给被引用推文和链接页面正文。</p>
+<p class="summary-en">The second, 135 seconds later, is a 58-character This is an interesting phenomenon: with one link (4,609 likes, 159 reposts, 569 replies): second on likes and reposts and first on replies. The third is a 50-character The little dot that could: with one link (359 likes, 6 reposts, 59 replies). Neither is a quote post, and the feed gives no text for any of the three linked pages, so what the links show is not established here. No post in this issue leads all three metrics.</p>
+<p class="summary-zh zh">第二条晚 2 分 15 秒，是 58 字符的 This is an interesting phenomenon: 加一条链接（4,609 赞、159 转发、569 回复），赞数和转发第二、回复第一。第三条是 50 字符的 The little dot that could: 加一条链接（359 赞、6 转发、59 回复）。后两条都不是引用推文，feed 没给三条链接页面正文，链接里是什么在这里没有定论。本期没有一条推文包揽三项第一。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2129286759980941733" target="_blank">https://x.com/sama/status/2129286759980941733</a>
+<a href="https://x.com/sama/status/2129287327281508447" target="_blank">https://x.com/sama/status/2129287327281508447</a>
+<a href="https://x.com/sama/status/2129317661616337322" target="_blank">https://x.com/sama/status/2129317661616337322</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast"><div class="podcast-source">AI &amp; I by Every</div><div class="podcast-title">Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried</div>
+<p class="summary-en">The Takeaway: Jason Fried's account of Basecamp in the AI era is that making things got cheap while deciding what belongs got expensive, so the scarce skill is discernment, and the SaaSpocalypse is too broad a term for what his company sees. The introduction frames it against Basecamp being one of the most widely used pieces of software in existence with over 84 million accounts, built for a time when engineering was hard, and notes that agents can basically one-shot a simple version of Basecamp overnight. It also puts the date at November 2026 and recalls that a year earlier, right after Opus 4.5, Fried said they used AI to ask questions and learn documentation but never to write code, while DHH was quoted as saying every time I use AI, I can feel the competence leaking out of my fingers; a year later the line is oh yeah, we're using it all the time. The introduction states the new constraint as: You need ruthless editing in a world where anyone can generate anything. These are the speakers' own accounts.</p>
+<p class="summary-en">On what changed, Fried says he can build things himself again the way he did in the 90s, because the skills now are English and understanding what I want and having a vision for something; a writing tool he had wanted for a decade, called right on or write-on in the transcript, took a weekend, and he says he built that whole thing in four hours. At company scale, he says they are rebuilding Hay, their email tool, from a web app into six native apps on six platforms simultaneously, listing Linux, Mac, Windows, iOS, Android, iPad and Duo, in about 10 weeks, where one at a time would have taken a year plus; people in the support team are submitting PRs for the first time ever. The new Shape Up book was stopped because they are reworking how they work: shaping remains but appetites are much smaller, with six days instead of six weeks, and the pitch process is becoming a demo culture, with the line just go make it. And then we can look at it together. He links that back to their first book Getting Real. He contrasts suburban sprawl with tight city packages and says everything's just let's find out.</p>
+<p class="summary-en">On product design for agents, he says Basecamp and Hay both have CLIs because CLIs are a better way for an agent to work with a product than using the interface, while adding I still am very bullish on humans. The activity view is now dominated by agents, so humans are drowned out and the UI does not work at an agent's pace; a checkbox to hide agent activity is discussed as a first step, but he calls that sweeping the problem under the rug and says they are looking at prototypes instead. He rejects timeless interfaces and says I think you got to stay fluid, more fluid than ever before. On how he works, he avoids long-running processes and wants nothing to take more than two or three minutes at a time, one change at a time, because otherwise there's 80 things that change and now you have 600 things to tweak. The word discernment appears nine times, with a 2009 to 2012 Porsche 997.2 turbo and manual search used as the example of a derived preference that agents miss, and the phrase two species used for humans and agents working at different speeds.</p>
+<p class="summary-en">On the business, Fried says it will be incredibly hard to launch new paid products and that price point matters: $79 a month for Basecamp gives far less incentive to rebuild than $80,000 a month or $12,000 a month for Salesforce, with Basecamp not charging by the seat and allowing unlimited users, plus the line It's a lot harder to merge onto the highway these days. He separates group software from individual software, cites Jira still exists against killer narratives, mentions back office software for dentists and HIPAA requirements as a niche, and says the customer service team should shift from fewer tickets to delight, thank you notes and gifts done 10x. The host's closing predictions include token maxing, work happening inside a chat interface's in-app browser, and talking less about the A.I. did it and more about who is the human or what's the team of human that humans that did it using the A.I.; Fried calls this a post-prediction era. A sponsor read in the transcript covers Gemini 4 Neon, Katie Parrott staying up until midnight writing with it, Mike Taylor handing it 195 reader surveys, and the admission that Neon can be a bit slow. The transcript is 71,373 characters and carries the spellings Hay, right on, write-on, Omachi, Obis 5-5, Fable 5.2, Cloud, GrokBot and Jev; none is corrected here. Jason Fried appears twice in the transcript and the host is called Dan twice.</p>
+<p class="summary-zh zh">核心结论：Jason Fried 讲 AI 时代的 Basecamp，落点是「做东西变便宜了，决定什么该留下变贵了」，稀缺的是 discernment；他也不认为 SaaSpocalypse 这个词能概括公司实际看到的情况。开场把背景放在 Basecamp 是 one of the most widely used pieces of software in existence、平台上有 over 84 million accounts，且诞生于 engineering was hard 的年代，而现在 agents can basically one-shot a simple version of Basecamp overnight。介绍里还点明时间是 November 2026，并回忆一年前 Opus 4.5 刚出时 Fried 说他们用 AI 问问题、看文档，但从不让它写代码，DHH 被引述为 every time I use AI, I can feel the competence leaking out of my fingers；一年后的说法变成 oh yeah, we're using it all the time。介绍里把新约束写成：You need ruthless editing in a world where anyone can generate anything。以上都是各位说话人自己给出的说法。</p>
+<p class="summary-zh zh">说到变化，Fried 说自己像 90 年代那样又能亲手做东西了，因为现在的技能是 English and understanding what I want and having a vision for something；他想做了十年的写作工具（转写里作 right on 或 write-on）用一个周末做出来，他后来说 built that whole thing in four hours。公司层面，他说正把邮件工具 Hay 从 web app 重做成六个原生 app 同时在六个平台上线，点名 Linux、Mac、Windows、iOS、Android、iPad、Duo，约 10 周完成，而按过去一个一个来要 a year plus；support team 的人也第一次提交 PR。新版 Shape Up 书停了下来，因为要重新想清楚怎么工作：shaping 还在，但 appetites 小得多，six days instead of six weeks；pitch 变成 demo culture，原话是 just go make it. And then we can look at it together. 他把这点和第一本书 Getting Real 连起来。他用 suburban sprawl 对比 tight city packages，说现在 everything's just let's find out。</p>
+<p class="summary-zh zh">在面向 agent 的产品设计上，他说 Basecamp 和 Hay 都有 CLIs，因为 CLIs are a better way for an agent to work with a product than using the interface，同时补一句 I still am very bullish on humans。activity view 现在被 agents 占满，人反而 drowned out，UI 在 agent 的节奏下不适用；加一个 hide agent activity 的勾选框被当作第一步讨论，但他称这是 sweeping the problem under the rug，说他们在看若干 prototypes。他不接受 timeless interfaces，说 I think you got to stay fluid, more fluid than ever before。工作方式上他不喜欢长任务，希望 nothing took more than two or three minutes，一次只改一处，否则 there's 80 things that change and now you have 600 things to tweak。discernment 在转写里出现 9 次，例子是找一台 2009 to 2012 Porsche 997.2 turbo and manual 时 agent 推不出他没明说的偏好；人和 agent 节奏不同被说成 two species。</p>
+<p class="summary-zh zh">生意上，Fried 说推出新的付费产品会 incredibly hard，price point matters：Basecamp 每月 $79，自建的动力远小于每月 $80,000 或 $12,000 的 Salesforce；Basecamp 不按席位收费、用户数不限，还有一句 It's a lot harder to merge onto the highway these days。他把 group software 和 individual software 分开，用 Jira still exists 反驳各种 killer 叙事，提到牙医等行业的 back office software 和 HIPAA 要求这类细分机会，并说客服团队要从少接工单转向 delight、感谢卡和礼物，量级做 10x。主持人结尾的预测包括 token maxing、工作更多发生在 chat 界面的 in-app browser 里，以及少讲 the A.I. did it、多讲 who is the human or what's the team of human that humans that did it using the A.I.；Fried 把这称作 post-prediction era。转写里还有一段赞助口播，讲 Gemini 4 Neon、Katie Parrott 用它写到午夜、Mike Taylor 交给它 195 reader surveys，也承认 Neon can be a bit slow。转写长 71,373 字符，写法有 Hay、right on、write-on、Omachi、Obis 5-5、Fable 5.2、Cloud、GrokBot、Jev，一律照录不订正。Jason Fried 在转写里出现 2 次，主持人被叫作 Dan 共 2 次。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=8EVMh017XPk" target="_blank">https://www.youtube.com/watch?v=8EVMh017XPk</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-07</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Two Sam Altman posts hold all three first places between them. His Very much appreciate this from Anthropic! line leads likes at 11,306 and reposts at 384 and is second on replies (493); his This is an interesting phenomenon: line leads replies at 569 and is second on likes (4,609) and reposts (159). No post leads all three. Josh Woodward's Gemini iOS rewrite is fifth on likes (788) and fourth on replies (140) with 31 reposts; Guillermo Rauch's 𝕏 MCP line is fourth on likes (830) with 15 reposts and 86 replies; Peter Steinberger's bitter lesson line is third on likes (1,593) with 31 reposts and 82 replies; Aditya Agarwal's airline food question is third on reposts (40) with 347 likes and 42 replies; Garry Tan's admissions post is fourth on reposts (33) with 486 likes and 26 replies; Amanda Askell's short question is third on replies (143) with 526 likes. Across 22 posts the totals are 22,921 likes, 778 reposts and 1,862 replies; three clear 1,000 likes, one clears 10,000, fourteen clear 100 likes, two clear 100 reposts and four clear 100 replies. The longest post is Peter Yang's 763-character public-affairs post, followed by Josh Woodward's 456-character rewrite note and Guillermo Rauch's 268-character verification note.</p>
+<p class="">One thread is about tools and engineering practice. Josh Woodward reports a 64k-to-6k-line iOS chat view controller rewrite with 90% less code; Peter Steinberger says latest gen models don't need my clis anymore and that a dot can take location over iMessage; Guillermo Rauch says the 𝕏 MCP gives any agent the ability to ground on what's happening, and posts 20,000 core tests out of ~30,000 total verifications for each release as a compounding investment; Amjad Masad comments on Nuance Labs avatars and the uncanny valley; Sam Altman points at a phenomenon and a little dot without the feed naming what either shows. Peter Yang's three posts, Garry Tan's admissions post and Matt Turck's 91-character line are public-affairs or personal posts; their claims are not restated here, and the feed gives no text for the linked pages.</p>
+<p class="">The podcast slot is 1, a new inclusion rather than a dedup. AI &amp; I by Every published Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried at 2026-12-04T18:53:36.000Z (Pacific 12-04 10:53:36), 11h44m19s before the first post in this window, 31h51m56s before the last and 35h34m26s before the snapshot, so the episode arrives outside the window. The full title, video ID 8EVMh017XPk, the specific video URL https://www.youtube.com/watch?v=8EVMh017XPk, the publishedAt timestamp, the guid flightcast:01M8YG05PW7WNP53KK12D62GD3, Is the SaaSpocalypse Real, post-prediction era, ruthless editing, write-on, Omachi, 84 million accounts, 195 reader surveys, Obis 5-5, Getting Real, Jane Jacobs, Robert Moses, sometimes always never, one baton, ShapeUp, HIPAA, Porsche, 37 Signals, SaaS apocalypse, Shape Up book and $80,000 all return zero hits across the 148 published pages. Words that do appear in earlier pages are counted separately and not used as anchors: Every 125, Anthropic 128, Dan Shipper 111, Latent Space 95, Muse 38, Gemini 4 25, Opus 5.5 21, Neon 13, @LatentSpacePod 13, vibe code 11, Opus 4.5 10, CLIs 8, AI &amp; I by Every 6, Fable 5.2 6, HEY 3, Gemini 4 Neon 3, discernment 3, SaaSpocalypse 2, and single-page hits for Jason Fried, Basecamp, Shape Up, 37signals, $79, suburban sprawl, two species, token maxing, activity view, just go make it, designing for two species, tight city packages, right on, Katie Parrott, Mike Taylor and GrokBot. 11 of those 16 single-page hits come from the 12-06 issue, where Dan Shipper's 2,608-character announcement already listed this episode's seven chapter timestamps; that announcement is a tweet, not a podcast inclusion, so the episode itself still counts as new.</p>
+<p class="">Quote structure and coverage: 10 of the 22 posts are quote posts pointing at 10 distinct IDs, with no target shared by two posts. One target, 2129102952338260449, is inside this feed: Peter Yang's 763-character post quotes his own earliest post here, the only in-feed self quote. Two more hit earlier pages and are cross-issue self quotes: 2127908909394616538 on the 12-03 page (Nikunj Kothari's own bare link post) and 2128599927366300118 on the 12-05 page (Matt Turck's own post about the @natolambert conversation). The other 7 targets and all 22 tweet IDs return zero hits against the 148 published pages. The window runs from Pacific 2026-12-04 22:37:55 (Peter Yang) to Pacific 2026-12-05 18:45:32 (Guillermo Rauch), a 20h07m37s span closing 3h42m30s before the snapshot; one post falls on Pacific 12-04 and 21 on 12-05. The first post is only 14m20s after the previous issue's close (Pacific 12-04 22:23:35) and the two snapshots are 24h00m17s apart, so there is no gap. Pacific 10-29 and 10-30 remain missing, rechecked against page coverage days and the absent 10-31 and 11-01 directories. 11 accounts posted: 9 are on the 24-name tracking list and 2 are not. 11 posts are thin one-liners of 100 characters or less, three of them without a link in the text; 5 posts contain no t.co link at all and all 22 still carry their own tweet URL. The blogs array is empty again; this zero is an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">三项第一由 Sam Altman 的两条推文分掉。他那句 Very much appreciate this from Anthropic! 赞数第一（11,306）、转发第一（384）、回复第二（493）；This is an interesting phenomenon: 那条回复第一（569）、赞数第二（4,609）、转发第二（159）。没有一条包揽三项。Josh Woodward 的 Gemini iOS 重写赞数第五（788）、回复第四（140）、转发 31；Guillermo Rauch 的 𝕏 MCP 一句赞数第四（830）、转发 15、回复 86；Peter Steinberger 的 bitter lesson 一句赞数第三（1,593）、转发 31、回复 82；Aditya Agarwal 的航空餐食提问转发第三（40）、赞数 347、回复 42；Garry Tan 的高校招生帖转发第四（33）、赞数 486、回复 26；Amanda Askell 的短问句回复第三（143）、赞数 526。22 条合计 22,921 赞、778 转发、1,862 回复；3 条过千赞、1 条过万，14 条过百赞、2 条转发过百、4 条回复过百。最长的是 Peter Yang 的 763 字符公共议题长帖，其后是 Josh Woodward 的 456 字符重写说明和 Guillermo Rauch 的 268 字符验证说明。</p>
+<p class="">一条线讲工具和工程做法。Josh Woodward 报了 iOS chat view controller 从 64k 行重写到 6k 行、代码少 90%；Peter Steinberger 说 latest gen models don't need my clis anymore，还说 dot 能通过 iMessage 拿到位置；Guillermo Rauch 说 𝕏 MCP 能让任何 agent 接上正在发生的事，又写了每次发布 20,000 core tests、约 ~30,000 total verifications，称这是 compounding investment；Amjad Masad 谈 Nuance Labs 的 avatars 和 uncanny valley；Sam Altman 指向一个 phenomenon 和一个 little dot，feed 没给它们是什么。Peter Yang 的三条、Garry Tan 的高校招生帖、Matt Turck 的 91 字符短句属于公共议题或个人发帖，其中主张本摘要不复述，feed 也没给链接页面正文。</p>
+<p class="">播客这一格是 1，是新收录、不是判重。AI &amp; I by Every 的《Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried》发布于 2026-12-04T18:53:36.000Z（太平洋 12-04 10:53:36），比本期首条推文早 11 小时 44 分 19 秒、比末条早 31 小时 51 分 56 秒、比快照早 35 小时 34 分 26 秒，属于窗口外到达的一集。完整标题、视频 ID 8EVMh017XPk、具体视频地址 https://www.youtube.com/watch?v=8EVMh017XPk、publishedAt 时间戳、guid flightcast:01M8YG05PW7WNP53KK12D62GD3、Is the SaaSpocalypse Real、post-prediction era、ruthless editing、write-on、Omachi、84 million accounts、195 reader surveys、Obis 5-5、Getting Real、Jane Jacobs、Robert Moses、sometimes always never、one baton、ShapeUp、HIPAA、Porsche、37 Signals、SaaS apocalypse、Shape Up book 和 $80,000 对 148 个已发布页面全部零命中。往期有命中的词单独计数、不作锚点：Every 125 页、Anthropic 128 页、Dan Shipper 111 页、Latent Space 95 页、Muse 38 页、Gemini 4 25 页、Opus 5.5 21 页、Neon 13 页、@LatentSpacePod 13 页、vibe code 11 页、Opus 4.5 10 页、CLIs 8 页、AI &amp; I by Every 6 页、Fable 5.2 6 页、HEY 3 页、Gemini 4 Neon 3 页、discernment 3 页、SaaSpocalypse 2 页；另有 Jason Fried、Basecamp、Shape Up、37signals、$79、suburban sprawl、two species、token maxing、activity view、just go make it、designing for two species、tight city packages、right on、Katie Parrott、Mike Taylor、GrokBot 各 1 页。这些各 1 页的 16 个词里有 11 个在 12-06 期页面命中：Dan Shipper 那条 2,608 字符的公告已经列出这一集的七个章节时间点，但那是推文、不是播客收录，所以这一集本身仍算新收录。</p>
+<p class="">引用结构与覆盖：22 条里 10 条是引用推文，指向 10 个不同 ID，没有两条指向同一目标。其中 2129102952338260449 在本期 feed 内：Peter Yang 的 763 字符长帖引用了自己本期最早那条，是唯一的 feed 内自引。另有两个目标命中往期页面且都是跨期自引：2127908909394616538 命中 12-03 期（Nikunj Kothari 自己那条只有短链接的推文），2128599927366300118 命中 12-05 期（Matt Turck 自己那条关于 @natolambert 对谈的推文）。其余 7 个目标和 22 个推文 ID 对 148 个已发布页面全部零命中。窗口从太平洋 2026-12-04 22:37:55（Peter Yang）到 2026-12-05 18:45:32（Guillermo Rauch），跨度 20 小时 07 分 37 秒，在快照前 3 小时 42 分 30 秒收口；1 条在太平洋 12-04、21 条在 12-05。首条距上一期收口（太平洋 12-04 22:23:35）只有 14 分 20 秒，两份快照相隔 24 小时 00 分 17 秒，覆盖没有缺口。太平洋 10-29、10-30 仍缺失，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。有内容的账号 11 个：9 位在 24 人追踪名单内、2 位不在。11 条属于 100 字符以内的薄内容，其中 3 条正文里没有链接；5 条推文完全没有 t.co 链接，但 22 条都各自带推文地址。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">22 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 22 tweet IDs have zero hits across the 148 published digest pages. 10 of the 22 are quote posts pointing at 10 distinct IDs, with no shared target. One target, 2129102952338260449, is inside this feed: Peter Yang's 763-character post quotes his own earliest post here, the only in-feed self quote. Two others hit earlier pages and are cross-issue self quotes: 2127908909394616538 on the 12-03 page (Nikunj Kothari's own bare shortened link post) and 2128599927366300118 on the 12-05 page (Matt Turck's own post about the @natolambert conversation on Spotify, Apple Podcasts and YouTube). The other 7 targets have zero hits and the feed gives no text for any quoted item. All 22 tweet URLs are unique. 20 t.co link occurrences appear across 17 posts; 5 posts have no t.co link but all still carry their own tweet URL.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. AI &amp; I by Every published Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried at 2026-12-04T18:53:36.000Z (Pacific 12-04 10:53:36), 11h44m19s before the first post, 31h51m56s before the last and 35h34m26s before the snapshot; all 22 posts come after it, so the episode arrives outside this window. The full title, video ID 8EVMh017XPk, specific URL https://www.youtube.com/watch?v=8EVMh017XPk, publishedAt timestamp, guid flightcast:01M8YG05PW7WNP53KK12D62GD3, Is the SaaSpocalypse Real, post-prediction era, ruthless editing, write-on, Omachi, 84 million accounts, 195 reader surveys, Obis 5-5, Getting Real, Jane Jacobs, Robert Moses, sometimes always never, one baton, ShapeUp, HIPAA, Porsche, 37 Signals, SaaS apocalypse, Shape Up book and $80,000 all return zero hits across the 148 published pages. Words with earlier hits are counted separately and not used as anchors: Every 125 pages, Anthropic 128, Dan Shipper 111, Latent Space 95, Muse 38, Gemini 4 25, Opus 5.5 21, Neon 13, @LatentSpacePod 13, vibe code 11, Opus 4.5 10, CLIs 8, AI &amp; I by Every 6, Fable 5.2 6, HEY 3, Gemini 4 Neon 3, discernment 3, SaaSpocalypse 2, and one page each for Jason Fried, Basecamp, Shape Up, 37signals, $79, suburban sprawl, two species, token maxing, activity view, just go make it, designing for two species, tight city packages, right on, Katie Parrott, Mike Taylor and GrokBot. 11 of those 16 single-page hits are on the 12-06 page: Dan Shipper's 2,608-character announcement there already lists this episode's seven chapter timestamps, from 00:00 Why Jason Fried changed his mind about AI to 52:04 What comes next for AI and work. That is a tweet rather than a podcast inclusion, so it does not make this episode a dedup. The feed gives a specific video URL. The transcript is 71,373 characters; Jason Fried appears twice in it and the host is called Dan twice, and the spellings Hay, right on, write-on, Omachi, Obis 5-5, Fable 5.2, Cloud, GrokBot and Jev are kept as given. The previous issue also had 1 new episode, so this slot holds at 1.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-06T06:28:02.738Z (Pacific 2026-12-05 22:28:02), first post Pacific 12-04 22:37:55 (Peter Yang), last post Pacific 12-05 18:45:32 (Guillermo Rauch). The window is 20h07m37s and closes 3h42m30s before the snapshot; it opens 14m20s after the previous issue's close (Pacific 12-04 22:23:35), and the two snapshots are 24h00m17s apart. One post falls on Pacific 12-04 and 21 on 12-05. Pacific 10-29 and 10-30 remain missing: the 10-29 and 10-30 pages cover Pacific 10-27 and 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 11 of the 22 posts are thin one-liners of 100 characters or less: Peter Yang's 54-character line, Amanda Askell's question, two of Guillermo Rauch's lines, Garry Tan's ASI line, Matt Turck's 91-character line, Nikunj Kothari's Exhibit 34, Peter Steinberger's 51-character line and three of Sam Altman's lines. Three of them carry no link in their text: Amanda Askell's question, Guillermo Rauch's 𝕏 MCP line and Peter Steinberger's 51-character line. 5 posts contain no t.co link at all: Josh Woodward's rewrite note, Amanda Askell's question, Guillermo Rauch's 𝕏 MCP line, Peter Steinberger's 51-character line and Aditya Agarwal's airline food question; all 5 still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 22 posts: 22,921 likes, 778 reposts and 1,862 replies. Sam Altman's Very much appreciate this from Anthropic! post is first on likes (11,306), first on reposts (384) and second on replies (493). His This is an interesting phenomenon: post is first on replies (569), second on likes (4,609) and second on reposts (159). Peter Steinberger's bitter lesson post is third on likes (1,593) with 31 reposts and 82 replies; Guillermo Rauch's 𝕏 MCP line is fourth on likes (830) with 15 reposts and 86 replies; Josh Woodward's rewrite note is fifth on likes (788), fourth on replies (140) with 31 reposts; Aditya Agarwal's airline food question is third on reposts (40); Garry Tan's admissions post is fourth on reposts (33); Amanda Askell's question is third on replies (143). No post leads all three. Three posts clear 1,000 likes, one clears 10,000; fourteen clear 100 likes, two clear 100 reposts and four clear 100 replies. The longest post is Peter Yang's at 763 characters, followed by Josh Woodward's 456-character rewrite note, Guillermo Rauch's 268-character verification note and Aditya Agarwal's 203-character question. Of the 11 accounts, 9 are on the tracked 24 builder list and 2 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 20 t.co link occurrences point to, since the feed gives no page text; the text of the 7 quoted posts outside this feed that have no earlier hit; what Sam Altman's phenomenon and little dot links show; what the first link in Guillermo Rauch's verification note names; what Very much appreciate this from Anthropic! is responding to; what Exhibit 34 shows; what Cool! Will keep getting faster :) is responding to; what I would consider this a real canary for true ASI refers to; what the 𝕏 MCP post is reacting to; what the quote targets behind Garry Tan's admissions post, Peter Steinberger's bitter lesson post, Amjad Masad's avatars post and Nikunj Kothari's Exhibit 34 say; what Peter Yang's 763-character post is responding to; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 22 个推文 ID 对 148 个已发布页面全部零命中。22 条里 10 条是引用推文，指向 10 个不同 ID，没有共享目标。其中 2129102952338260449 在本期 feed 内：Peter Yang 的 763 字符长帖引用了自己本期最早那条，是唯一的 feed 内自引。另有两个命中往期页面且都属于跨期自引：2127908909394616538 命中 12-03 期（Nikunj Kothari 自己那条只有短链接的推文），2128599927366300118 命中 12-05 期（Matt Turck 自己那条说 @natolambert 对谈在 Spotify、Apple Podcasts 和 YouTube 上也能听的推文）。其余 7 个目标零命中，feed 没给任何一条被引用推文的正文。22 条推文地址全部唯一。20 处 t.co 链接分布在 17 条推文里；5 条推文完全没有 t.co 链接，但都各自带推文地址。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。AI &amp; I by Every 的《Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried》发布于 2026-12-04T18:53:36.000Z（太平洋 12-04 10:53:36），比首条推文早 11 小时 44 分 19 秒、比末条早 31 小时 51 分 56 秒、比快照早 35 小时 34 分 26 秒；22 条推文全都在它之后，所以这一集是在窗口外到达的。完整标题、视频 ID 8EVMh017XPk、具体视频地址 https://www.youtube.com/watch?v=8EVMh017XPk、publishedAt 时间戳、guid flightcast:01M8YG05PW7WNP53KK12D62GD3、Is the SaaSpocalypse Real、post-prediction era、ruthless editing、write-on、Omachi、84 million accounts、195 reader surveys、Obis 5-5、Getting Real、Jane Jacobs、Robert Moses、sometimes always never、one baton、ShapeUp、HIPAA、Porsche、37 Signals、SaaS apocalypse、Shape Up book 和 $80,000 对 148 个已发布页面全部零命中。往期有命中的词分别计数、不作判重锚点：Every 125 页、Anthropic 128 页、Dan Shipper 111 页、Latent Space 95 页、Muse 38 页、Gemini 4 25 页、Opus 5.5 21 页、Neon 13 页、@LatentSpacePod 13 页、vibe code 11 页、Opus 4.5 10 页、CLIs 8 页、AI &amp; I by Every 6 页、Fable 5.2 6 页、HEY 3 页、Gemini 4 Neon 3 页、discernment 3 页、SaaSpocalypse 2 页；Jason Fried、Basecamp、Shape Up、37signals、$79、suburban sprawl、two species、token maxing、activity view、just go make it、designing for two species、tight city packages、right on、Katie Parrott、Mike Taylor、GrokBot 各 1 页。这些各 1 页的 16 个词里有 11 个在 12-06 期页面命中：Dan Shipper 那条 2,608 字符的公告已经列出这一集的七个章节时间点，从 00:00 Why Jason Fried changed his mind about AI 到 52:04 What comes next for AI and work。那是推文、不是播客收录，所以不构成这一集的判重。本期 feed 给了具体视频地址。转写长 71,373 字符，Jason Fried 出现 2 次、主持人被叫作 Dan 共 2 次；Hay、right on、write-on、Omachi、Obis 5-5、Fable 5.2、Cloud、GrokBot、Jev 等写法按原样保留。上一期也是 1 集新收录，这一格保持 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-06T06:28:02.738Z（太平洋 2026-12-05 22:28:02），首条太平洋 12-04 22:37:55（Peter Yang），末条太平洋 12-05 18:45:32（Guillermo Rauch）。窗口 20 小时 07 分 37 秒，在快照前 3 小时 42 分 30 秒收口；距上一期收口（太平洋 12-04 22:23:35）14 分 20 秒，两份快照相隔 24 小时 00 分 17 秒。1 条落在太平洋 12-04、21 条在 12-05。太平洋 10-29、10-30 仍缺失：10-29 与 10-30 两期分别覆盖太平洋 10-27 和 10-28，11-02 那期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。22 条里 11 条属于薄内容，是 100 字符以内的短句：Peter Yang 的 54 字符一句、Amanda Askell 的问句、Guillermo Rauch 的两条、Garry Tan 的 ASI 一句、Matt Turck 的 91 字符一句、Nikunj Kothari 的 Exhibit 34、Peter Steinberger 的 51 字符一句，以及 Sam Altman 的三条。其中 3 条正文里没有链接：Amanda Askell 的问句、Guillermo Rauch 的 𝕏 MCP 一句、Peter Steinberger 的 51 字符一句。另有 5 条推文完全没有 t.co 链接：Josh Woodward 的重写说明、Amanda Askell 的问句、Guillermo Rauch 的 𝕏 MCP 一句、Peter Steinberger 的 51 字符一句、Aditya Agarwal 的航空餐食提问；5 条都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 22 条合计 22,921 赞、778 转发、1,862 回复。Sam Altman 的 Very much appreciate this from Anthropic! 赞数第一（11,306）、转发第一（384）、回复第二（493）；This is an interesting phenomenon: 回复第一（569）、赞数第二（4,609）、转发第二（159）。Peter Steinberger 的 bitter lesson 帖赞数第三（1,593）、转发 31、回复 82；Guillermo Rauch 的 𝕏 MCP 一句赞数第四（830）、转发 15、回复 86；Josh Woodward 的重写说明赞数第五（788）、回复第四（140）、转发 31；Aditya Agarwal 的航空餐食提问转发第三（40）；Garry Tan 的高校招生帖转发第四（33）；Amanda Askell 的问句回复第三（143）。没有一条包揽三项第一。3 条赞数过千、1 条过万；14 条赞数过百、2 条转发过百、4 条回复过百。最长一条是 Peter Yang 的 763 字符，其后是 Josh Woodward 的 456 字符重写说明、Guillermo Rauch 的 268 字符验证说明、Aditya Agarwal 的 203 字符提问。11 个账号里 9 位在追踪的 24 人名单内、2 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 20 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 之外那 7 个零命中被引用推文的正文；Sam Altman 的 phenomenon 和 little dot 两条链接里是什么；Guillermo Rauch 验证说明里第一条链接指的是什么；Very much appreciate this from Anthropic! 在回应什么；Exhibit 34 展示的是什么；Cool! Will keep getting faster :) 在回应什么；I would consider this a real canary for true ASI 指的是什么；𝕏 MCP 那条针对的是什么；Garry Tan 的高校招生帖、Peter Steinberger 的 bitter lesson 帖、Amjad Masad 的 avatars 帖、Nikunj Kothari 的 Exhibit 34 背后被引用推文说了什么；Peter Yang 的 763 字符长帖在回应什么；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
