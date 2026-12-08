@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-08</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-08</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">10</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">19</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-07T06:39:35.422Z (Pacific 2026-12-06 22:39:35). All 19 tweets are rendered across 10 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026 6h23m24s before the first post in this window, outside the window. The blogs array is empty. All 19 posts fall on Pacific 12-06. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-07T06:39:35.422Z（太平洋 2026-12-06 22:39:35）。19 条推文全部渲染，分布在 10 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026》发布于本期首条推文之前 6 小时 23 分 24 秒，落在窗口之外。blogs 数组为空。19 条全部落在太平洋 12-06。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">10 Builders &middot; 19 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times. The earliest is a 67-character line about Australian McDonald's wifi with one t.co link (94 likes, no reposts, 40 replies). The middle one is the longest of his three at 484 characters and it opens 🆕 The Case for AI Systems Engineering, lists five claims (Software is solved, Taste is the bottleneck, Ambition is the bottleneck, Try my skill, it changes everything, Introducing NewModel, our most powerful model yet), calls them fundamentally unserious, and says AI Engineering needs a systems approach, the way ML Engineering has built up a lot of real credibility over time. It also announces a new talk livestreaming at @aiDotEngineer Sydney, carries two t.co links, and is a quote post pointing at 2129713323054886960 (170 likes, 8 reposts, 125 replies; third on replies). The feed gives no text for the quoted item or either linked page.</p>
+<p class="summary-zh zh">Swyx 发了三条。最早一条是 67 字符、讲澳大利亚麦当劳 wifi 的短句，带一条 t.co 链接（94 赞、0 转发、40 回复）。中间一条是三条里最长的 484 字符，开头是 🆕 The Case for AI Systems Engineering，列了五句说法（Software is solved、Taste is the bottleneck、Ambition is the bottleneck、Try my skill, it changes everything、Introducing NewModel, our most powerful model yet），评价为 fundamentally unserious，并说 AI Engineering needs a systems approach, the way ML Engineering has built up a lot of real credibility over time。帖里还宣布新演讲在 @aiDotEngineer Sydney 直播，带两条 t.co 链接，是引用推文，指向 2129713323054886960（170 赞、8 转发、125 回复，回复数第三）。feed 没给被引用推文和两个链接页面的正文。</p>
+<p class="summary-en">The last is a 32-character line, chinese, with one t.co link (1 like, 1 repost, no replies). It is a quote post pointing at 2129787055840665693, and it is both the final post in this window and the lowest-engagement post in the issue. The feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">最后一条是 32 字符的 chinese 加一条 t.co 链接（1 赞、1 转发、0 回复），也是引用推文，指向 2129787055840665693；它既是本期窗口最后一条，也是互动最低的一条。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2129546502762860847" target="_blank">https://x.com/swyx/status/2129546502762860847</a>
+<a href="https://x.com/swyx/status/2129719320594812968" target="_blank">https://x.com/swyx/status/2129719320594812968</a>
+<a href="https://x.com/swyx/status/2129799456371687777" target="_blank">https://x.com/swyx/status/2129799456371687777</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The first is a 203-character note on GTA 6 levels and Michael Jai White voicing a character, with one t.co link (17 likes, no reposts, 6 replies). The second is a 684-character quote post pointing at 2129595521308459268 (20 likes, 1 repost, 20 replies). He asks @jsnnsa at @spawn whether the ROI of spending $3M / month on tokens is worrying; the answer says We track the ROI of every token very carefully, in a way you couldn't do with human labor, and that they are actually more worried about the opportunity cost of not spending enough, because spending conservatively might slow iOS or mean the first big superhuman AI game is not built on Spawn. It closes on how many dollars of tokens we can deploy productively and a link labelled 📌 Watch our full episode here:. The feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。第一条 203 字符，谈 GTA 6 的关卡和 Michael Jai White 配音，带一条 t.co 链接（17 赞、0 转发、6 回复）。第二条 684 字符，是引用推文，指向 2129595521308459268（20 赞、1 转发、20 回复）。他问 @spawn 的 @jsnnsa 是否担心每月花 $3M 买 token 的回报；回答说 We track the ROI of every token very carefully, in a way you couldn't do with human labor，真正更担心的是 the opportunity cost of not spending enough：一旦保守，iOS 可能做不快，或者第一个 superhuman AI game 不长在 Spawn 上。结尾落在 how many dollars of tokens we can deploy productively，并附一条标着 📌 Watch our full episode here: 的链接。feed 没给被引用推文和链接页面正文。</p>
+<p class="summary-en">The last is a 349-character public-affairs post (199 likes, 4 reposts, 34 replies), with no t.co link and not a quote post. It concerns statements by politicians and subway safety; its specific claims are not restated here.</p>
+<p class="summary-zh zh">最后一条是 349 字符的公共议题发帖（199 赞、4 转发、34 回复），正文里没有 t.co 链接，也不是引用推文，涉及政治人物表态与地铁治安；其中具体主张本摘要不复述。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2129739138832408954" target="_blank">https://x.com/petergyang/status/2129739138832408954</a>
+<a href="https://x.com/petergyang/status/2129742732054921540" target="_blank">https://x.com/petergyang/status/2129742732054921540</a>
+<a href="https://x.com/petergyang/status/2129785122526519305" target="_blank">https://x.com/petergyang/status/2129785122526519305</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Amjad Masad posts three times, all quote posts with one t.co link each; the feed gives no text for any quoted item or linked page. The earliest is 102 characters about seeing people in NYC on @infinitemachine bikes, pointing at 2129678073255911799 (79 likes, 1 repost, 20 replies). The second is 246 characters thanking the Anything team and welcoming the Anything community to Replit, pointing at 2129693141112377670 (228 likes, 14 reposts, 19 replies).</p>
+<p class="summary-zh zh">Amjad Masad 发了三条，全是引用推文，各带一条 t.co 链接；feed 没给任何被引用推文和链接页面的正文。最早一条 102 字符，说在纽约看到有人骑 @infinitemachine 的车，指向 2129678073255911799（79 赞、1 转发、20 回复）。第二条 246 字符，感谢 Anything 团队、欢迎 Anything 社区加入 Replit，指向 2129693141112377670（228 赞、14 转发、19 回复）。</p>
+<p class="summary-en">The last is a 47-character line, Self-Improving Software, pointing at 2129521041680839067 (42 likes, 1 repost, 19 replies). Together the three carry 395 characters and three t.co links, with no linked page text in the feed.</p>
+<p class="summary-zh zh">最后一条是 47 字符的 Self-Improving Software，指向 2129521041680839067（42 赞、1 转发、19 回复）。三条合计 395 字符、三条 t.co 链接，feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2129682794674827401" target="_blank">https://x.com/amasad/status/2129682794674827401</a>
+<a href="https://x.com/amasad/status/2129772254515143085" target="_blank">https://x.com/amasad/status/2129772254515143085</a>
+<a href="https://x.com/amasad/status/2129777539749122390" target="_blank">https://x.com/amasad/status/2129777539749122390</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts twice, neither a quote post and neither carrying a t.co link. The earlier is 266 characters about superintelligent agents, abundance, free time and family life (4,001 likes, 282 reposts, 395 replies; second on all three). Its specific social and political claims are not restated here.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了两条，都不是引用推文，正文里也都没有 t.co 链接。较早一条 266 字符，讲 superintelligent agents、充裕、空闲时间和家庭生活（4,001 赞、282 转发、395 回复，三项均第二）；其中涉及社会与政治的具体主张本摘要不复述。</p>
+<p class="summary-en">The later is 268 characters and is about agents and infrastructure: Local vs remote agents is a false dichotomy. Everywhere agents., with 𝚟𝚎𝚛𝚌𝚎𝚕 𝚋𝚘𝚊𝚛𝚍 helping agents coordinate work across local, cloud and hybrid, described as Harness &amp; model agnostic, BYO subscriptions. It ends There will never be *one* agent, model, or factory. Ride the wave. (439 likes, 17 reposts, 120 replies; fifth on likes and fourth on replies).</p>
+<p class="summary-zh zh">较晚一条 268 字符，讲 agent 与基础设施：Local vs remote agents is a false dichotomy. Everywhere agents.，说 𝚟𝚎𝚛𝚌𝚎𝚕 𝚋𝚘𝚊𝚛𝚍 帮 agent 在 local、cloud 和 hybrid 之间协调工作，并称 Harness &amp; model agnostic, BYO subscriptions。结尾是 There will never be *one* agent, model, or factory. Ride the wave.（439 赞、17 转发、120 回复，赞数第五、回复第四）。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2129643931940147708" target="_blank">https://x.com/rauchg/status/2129643931940147708</a>
+<a href="https://x.com/rauchg/status/2129681590657888542" target="_blank">https://x.com/rauchg/status/2129681590657888542</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie posts once, a 1,558-character essay that is the longest post in the issue (723 likes, 54 reposts, 116 replies; fourth on likes, third on reposts and fifth on replies). It is a quote post pointing at 2129196433735884996 and has no t.co link; the feed gives no text for the quoted item. He calls the implementation layer of AI a huge opportunity: almost every enterprise will need help implementing AI agents, rearchitecting workflows and keeping up with updates. His contrast is between thinking about AI as a tool you chat with and a system that helps automate work for you, where one is end users self adopting the tech and the other is reimagining the underlying business outcome.</p>
+<p class="summary-zh zh">Aaron Levie 只发了一条，1,558 字符的长文，是本期最长（723 赞、54 转发、116 回复，赞数第四、转发第三、回复第五）。这是引用推文，指向 2129196433735884996，正文里没有 t.co 链接；feed 没给被引用推文的正文。他把 implementation layer of AI 称作 huge opportunity：几乎每家企业都需要有人帮它落地 AI agent、重排工作流、跟上持续更新。他的对照是把 AI 想成 a tool you chat with 还是 a system that helps automate work for you，前者靠终端用户自己上手提效，后者是重想业务结果本身。</p>
+<p class="summary-en">He says few companies have the talent to fuse technology and process, so there is room for the FDEs and firms that rewire organizations, and it is not a one time thing. Because AI progress is fast, you have to regularly go back and try the thing that didn't work before and constantly re-implement the thing that was working; in other technology categories updates are slower and more linear, which is why this is harder for large enterprises and why the opportunity is there.</p>
+<p class="summary-zh zh">他说能同时打通技术与流程的人很少，所以能帮企业重组组织的 FDE 和公司有空间，而且 it's not a one time thing。因为 AI 进展快，你必须 regularly go back and try the thing that didn't work before，也要 constantly re-implement the thing that was working；别的技术门类更新慢、也更线性，所以大企业更难跟上，机会也在这里。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2129770794431746428" target="_blank">https://x.com/levie/status/2129770794431746428</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts twice, both quote posts with one t.co link each; the feed gives no text for either quoted item or either linked page. The earlier is a 41-character line, Take the red pill, pointing at 2129606874815418547 (158 likes, 12 reposts, 13 replies). The later is 136 characters about college admissions and the University of California system, pointing at 2129636488891761023 (373 likes, 39 reposts, 29 replies; fifth on reposts). It is a public-affairs post and its specific claims are not restated here.</p>
+<p class="summary-zh zh">Garry Tan 发了两条，都是引用推文，各带一条 t.co 链接；feed 没给两条被引用推文和两个链接页面的正文。较早一条是 41 字符的 Take the red pill，指向 2129606874815418547（158 赞、12 转发、13 回复）。较晚一条 136 字符，谈高校招生和加州大学系统，指向 2129636488891761023（373 赞、39 转发、29 回复，转发第五），属于公共议题发帖，具体主张本摘要不复述。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2129646148705276412" target="_blank">https://x.com/garrytan/status/2129646148705276412</a>
+<a href="https://x.com/garrytan/status/2129650315402289607" target="_blank">https://x.com/garrytan/status/2129650315402289607</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital</span>
+</div>
+<p class="summary-en">Matt Turck posts once, a 53-character one-liner, Non-AI founder at a VC event, with one t.co link (755 likes, 29 reposts, 48 replies; third on likes). It is not a quote post. The feed gives no text for the linked page, so what the link shows is not stated here.</p>
+<p class="summary-zh zh">Matt Turck 只发了一条，53 字符的短句 Non-AI founder at a VC event，带一条 t.co 链接（755 赞、29 转发、48 回复，赞数第三）。不是引用推文。feed 没给链接页面正文，链接里是什么在这里没有说明。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2129641116244775281" target="_blank">https://x.com/mattturck/status/2129641116244775281</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder · Harvard ’17</span>
+</div>
+<p class="summary-en">Zara Zhang posts once, 315 characters with no t.co link (76 likes, 2 reposts, 14 replies). She says she does not need AI to do the generation in video because it looks fake; what she wants is enhancement, namely making her hair look good on bad hair days and making lighting and background look good without a professional environment, and And no I don't want an avatar, I still want to be me. It is a quote post pointing at 2127090614806393265, which hits the 12-01 page: that is her own earlier post asking how many people want to make talking videos but keep procrastinating because they are self-conscious on camera, worry about environment and lighting, or think professional equipment is required. This is a cross-issue self quote on the same topic, and the only quote target in this issue with a hit in the published pages.</p>
+<p class="summary-zh zh">Zara Zhang 只发了一条，315 字符、没有 t.co 链接（76 赞、2 转发、14 回复）。她说视频这块自己不需要 AI 做 generation，因为 it looks fake；要的是 enhancement：bad hair days 里把头发弄好、没有专业环境时也把光线和背景弄好，还写 And no I don't want an avatar, I still want to be me。这是引用推文，指向 2127090614806393265，该 ID 在 12-01 期页面命中：是她自己早先那条问有多少人想做出镜视频却一直拖着的推文，原因包括上镜不自在、担心环境和光线、以为需要专业设备。属于同一话题的跨期自引，也是本期唯一在已发布页面命中的引用目标。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2129636669037199598" target="_blank">https://x.com/zarazhangrui/status/2129636669037199598</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice, neither a quote post. The earlier is 798 characters, the second-longest post here, with no t.co link (71 likes, 2 reposts, 5 replies). It opens The greatest antidote to ANY psychosis is to build.. every day, consistently. and lays out a cycle: new model comes out with insane benchmarks, you think it's so over, you build and realize well there are so many shapes it can't do yet, you carry on selling to your audience, then rinse and repeat. The caveat is your ambition needs to continue to be high, with every 3-6 months you're reassessing your ambition and roadmap, which he calls uncomfortable for a LOT of people.</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条，都不是引用推文。较早一条 798 字符，本期第二长，没有 t.co 链接（71 赞、2 转发、5 回复）。开头是 The greatest antidote to ANY psychosis is to build.. every day, consistently.，接着列循环：new model comes out with insane benchmarks、you think it's so over、动手后发现 well there are so many shapes it can't do yet、继续卖给自己的受众、rinse and repeat。补的限定是 your ambition needs to continue to be high，every 3-6 months you're reassessing your ambition and roadmap，他说这对 a LOT of people 并不舒服。</p>
+<p class="summary-en">The later is 560 characters with one t.co link (123 likes, 5 reposts, 10 replies) and (Re) introducing Nock: Drop your deck or memo, get human-like feedback, fully local to your setup. He says he put Neon, Astra and Fable to work because he lacks time to help everyone with pitches and fundraising experts charge an arm and leg, that he spent two weeks grading outputs and having each model continuously neg each other, that it is not perfect by any means, and that early feedback is positive from the six founders he sent it to. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">较晚一条 560 字符、带一条 t.co 链接（123 赞、5 转发、10 回复），内容是 (Re) introducing Nock：Drop your deck or memo, get human-like feedback, fully local to your setup。他说没时间帮每个人看 pitch、又听说融资顾问 charge an arm and leg，于是让 Neon、Astra 和 Fable 一起干活；过去两周 grading a LOT of outputs、having each model continuously neg each other，并说 it's not perfect by any means，但发给六位创始人后 early feedback is positive。feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2129637345133732263" target="_blank">https://x.com/nikunj/status/2129637345133732263</a>
+<a href="https://x.com/nikunj/status/2129725398141542786" target="_blank">https://x.com/nikunj/status/2129725398141542786</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman posts once, a 243-character line with no t.co link and not a quote post, and it leads all three engagement columns: 20,429 likes, 620 reposts and 1,907 replies. It says If you get a plus subscription, and ask your dot to find ways to save you money (cancel unused subscriptions, find eligible refunds, negotiate lower rates, etc) I think you will have a good chance of saving more money than the cost of ChatGPT! No other post in this issue comes close on any of the three figures; the next-highest likes, reposts and replies are 4,001, 282 and 395.</p>
+<p class="summary-zh zh">Sam Altman 只发了一条，243 字符，没有 t.co 链接，也不是引用推文，但三项互动都是第一：20,429 赞、620 转发、1,907 回复。内容是 If you get a plus subscription, and ask your dot to find ways to save you money (cancel unused subscriptions, find eligible refunds, negotiate lower rates, etc) I think you will have a good chance of saving more money than the cost of ChatGPT! 本期没有任何一条在三项上接近它：第二高的赞、转发、回复分别是 4,001、282、395。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2129644484980085159" target="_blank">https://x.com/sama/status/2129644484980085159</a>
+</div>
+</article>
+
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">Latent Space</div>
+<div class="podcast-title">NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026</div>
+<p class="summary-en">The Takeaway: when frontier labs sweep every benchmark and compute gets too expensive for universities, the useful research moves to cheap, specific questions about why methods work, how to run inference faster, and which architectures fit which metric. The alphaXiv team (spelled Alphacive and AlphaCode in the transcript) built its Top 100 Papers of 2026 list from readership on its own platform, then filtered with researchers it respected; the initial list came from public view counts, with certain numbers per category, and about 30 NeurIPS papers were added to the PDF. The host sets the scale: papers up sixteen point seven x over ten years, three thousand more submissions to NeurIPS this year, forty thousand papers on archive in October alone, and thirty thousand people coming to NeurIPS in Sydney. That is why the list exists: when there are forty thousand papers a month, a newcomer cannot tell which topics deserve attention.</p>
+<p class="summary-en">Where academic work still pays is the clearest thread. The argument is that you cannot come in and say you have a new post-training recipe that kills on terminal bench anymore, because the frontier models sweep on all the benchmarks and those runs are too expensive. What replaced the variants of GRPO from last year are papers asking why SFT works and why RL works, plus agent and harness work, architectures, world models and multi-agent research that cost close to nothing to run. The RLM paper is the example: Daniel says the naming is a little bit controversial, but the insight is fine, managing and looking at context as an external variable; he credits it with influencing Prime Agent from Prime Intellect and dynamic workflows in Claude Code, and an Anthropic blog linked to the work directly. Two viral low-compute examples are named, the RLM paper and weights-based programming, and says the compute costs for those are, are close to nothing.</p>
+<p class="summary-en">Fine-tuning with sampling, or SFT works better than you'd expect, is Rehan's pick for favorite paper of the year. The explanation sets it between RL, which is sample inefficient and needs many failed samples, and supervised fine-tuning on expert solutions, which brings catastrophic forgetting. The method gives the base model a written-out math solution, asks it to Write the solution out in your own words, regenerates traces in a Monte Carlo process, and does SFT on the samples: a middle ground between SFT and RL. The blunt line about the hype around self-distillation is there's really no silver bullet right now to like continue learning. Learning a new task better means forgetting previous tasks; distribution shift, biased teachers and shortcuts in reasoning are the price of distillation's efficiency. A paper at number 21, the limits of on-policy self-distillation, is the reply from the same community. The addition is that teachers are often not general, the downstream model may be good at 10 experts and not generalize, and distillation skips some of the better reasoning.</p>
+<p class="summary-en">On systems, the claim is that this year is the first year where agents can really write great kernels, with HawkEye as the named example: give frontier models examples of well-written kernels for different hardwares and they write performant kernels themselves via in-context learning. Eight months earlier the first author had told the speaker agents were just not there right now. dFlash and dSpark put diffusion in the drafter for speculative decoding, with dFlash also handling serving at scale; the host recalls OpenAI cutting prices by like 80% after 56 Sol rewrote its inference stack. The architecture section makes the same point: a loop transformer repeats n layers, which is worse for pre-training perplexity but makes sense for reasoning and memory, so there's no one size fits all. They also discuss V4.1's causal encoder-decoder and KV cache super compression, Mamba 3, Gated DeltaNet, MHC and adaptive loop transformers.</p>
+<p class="summary-en">Interpretability gets the sharpest skepticism. Dead Salmon is called slept on: run sparse autoencoders on a randomly initialized BERT and the results still come out above random, echoing the original dead salmon shown emotions in an MRI. The line is it's so hard for anyone on the outside, honestly myself included, to figure out like which result is super significant, if any, and that if you know what a neuron does, you should be able to tell me what happens when I change the value. Mind Viruses passes an adversarial prompt between agents that store and forward it, tied by the speakers to the Hugging Face incident; stealing reasoning traces got Anthropic to change how it caches state passed along in API calls. Robotics and world models close the list: Pi 0.7 changed priors by showing a general enough model needs no demonstrations, and FastWAM's joint video-and-action prediction gives most of the performance at much lower latency, with 580 millisecond for step-by-step joint modeling and roughly 10% success without video co-training.</p>
+<p class="summary-en">Beyond the papers, Daniel describes open research, a research harness built because Codex and Claude were not the best experience for research, which is super, super long horizon and needs humans to understand what the agent is doing. He mentions The Society of AI Scientists and running auto research on JPEG XL for five, ten percent encoding speed improvements with PRs going upstream. One of the team says the mission has grown more important and more obvious to people because research is going exponential and the audience of people who care about research is going exponential; the team is looking beyond CS to math, bio and chemistry. The transcript is 96,534 characters, uses the spellings Alphacive (7 times), AlphaCode (3), Archive (6) and arxiv (4), with Archive standing in for arXiv, and names Swyx once; none is corrected here. NeurIPS appears 10 times, papers 70, agents 23, inference 29, kernels 8, world models 8, readership 3, silver bullet 3 and Dead Salmon 7.</p>
+<p class="summary-zh zh">核心结论：当前沿模型横扫所有 benchmark、算力贵到高校跑不动时，有价值的研究就转向便宜而具体的问题，比如方法为什么有效、推理怎么更快、什么架构配什么指标。alphaXiv 团队（转写里作 Alphacive、AlphaCode）做这份 Top 100 Papers of 2026 的方法是先按自家平台阅读量取初选名单，再请他们认可的研究者一起筛；初选来自公开的论文浏览量，每个类目保一定数量，PDF 里另加了约 30 篇 NeurIPS 论文。主持人给出的量级是：十年间论文量涨 sixteen point seven x，今年 NeurIPS 投稿多了三千篇，光十月 archive 上就有 forty thousand papers，到悉尼参加 NeurIPS 的有 thirty thousand 人。名单为什么要做，原因就在这里：一个月四万篇论文时，新人根本判断不出哪些方向值得看。</p>
+<p class="summary-zh zh">学术还能从哪里出成果，是这一段的主线。说法是现在不能再拿一套新 post-training 配方讲它 kills on terminal bench，前沿模型把所有 benchmark 都刷了，而且这类实验太贵。去年那一堆 GRPO 变体，换成了追问 why SFT works、why RL works 的论文，以及算力几乎为零的 agent、harness、架构、world models 和多智能体研究。RLM 那篇是代表：Daniel 说命名 the naming is a little bit controversial，但 insight is fine，关键是把 context 当作 managing and looking at context as an external variable；他认为它影响了 Prime Intellect 的 Prime Agent 和 Claude Code 的 dynamic workflows，Anthropic 有篇博客直接链了这项工作。两个几乎不花算力却传播很广的例子是：RLM 论文和 weights-based programming，说 the compute costs for those are, are close to nothing。</p>
+<p class="summary-zh zh">fine-tuning with sampling（SFT works better than you'd expect）是 Rehan 选的年度最喜欢论文。解释把它摆在两端之间：RL 样本效率低、前期要大量失败样本；直接拿专家解答做 SFT 又带来 catastrophic forgetting。做法是给基础模型一份写好的数学解答，让它 Write the solution out in your own words，用 Monte Carlo 式反复采样生成轨迹，再在这些样本上做 SFT，是 SFT 和 RL 之间的中间路线。对 self-distillation 的热度，最直白的一句是：there's really no silver bullet right now to like continue learning。新任务学得更好就会忘掉旧任务；分布偏移、有偏的教师和推理走捷径，是蒸馏换来效率的代价。名单第 21 篇 the limits of on-policy self-distillation 正是同一社群给出的回应。补充的一点是，教师往往不通用，下游模型可能只擅长 10 experts 而不会泛化，蒸馏也会跳掉一部分更好的推理。</p>
+<p class="summary-zh zh">系统这块，说法是今年第一次 agents can really write great kernels，并点名 HawkEye：给前沿模型看不同硬件上写得好 kernel 的例子，它就能靠上下文学习自己写出高性能 kernel；八个月前这篇的第一作者还对说话人说 agents were just not there right now。dFlash 和 dSpark 把 diffusion 放进 speculative decoding 的 drafter，dFlash 还考虑大规模服务；主持人提到 OpenAI 在 56 Sol 重写推理栈后 cut prices by like 80%。架构一节讲同一件事：loop transformer 重复 n 层，对预训练 perplexity 更差，但对推理和显存划算，所以 there's no one size fits all。他们还谈了 V4.1 的 causal encoder-decoder 与 KV cache super compression、Mamba 3、Gated DeltaNet、MHC 和 adaptive loop transformers。</p>
+<p class="summary-zh zh">interpretability 受到的质疑最重。Dead Salmon 被说成被低估：在随机初始化的 BERT 上跑 sparse autoencoders，结果依然 above random，对应原始研究里那条死三文鱼在 MRI 中显示出情绪。原话是 it's so hard for anyone on the outside, honestly myself included, to figure out like which result is super significant, if any，还说 if you know what a neuron does, you should be able to tell me what happens when I change the value。Mind Viruses 让一段对抗性 prompt 在 agent 之间存储并转发，说话人把它和 Hugging Face incident 连起来；stealing reasoning traces 则让 Anthropic 改了 API 调用里传递状态的缓存方式。名单最后是 robotics 与 world models：Pi 0.7 改变了不少人的先验，模型足够通用就不需要 demonstrations；FastWAM 联合预测视频与动作，在更低延迟下保住大部分效果，逐步联合建模是 580 millisecond，没有视频协同训练时成功率大约 10%。</p>
+<p class="summary-zh zh">论文之外，Daniel 讲了 open research：因为 Codex、Claude 这类 harness 做研究体验不好，研究任务 super, super long horizon，而且人必须看懂 agent 在做什么，所以他们自己做了这套研究 harness。他提到 The Society of AI Scientists，以及用 auto research 跑 JPEG XL、拿到 five, ten percent 编码速度提升并往上游提 PR。团队里有人说 the mission has grown more important and more obvious to people，因为 research is going exponential，关心研究的人群也在 exponential；团队正在往 CS 之外的 math、bio、chemistry 看。转写长 96,534 字符，写法有 Alphacive（7 次）、AlphaCode（3 次）、Archive（6 次）、arxiv（4 次），用 Archive 指 arXiv；Swyx 出现 1 次，一律照录不订正。NeurIPS 出现 10 次、papers 70、agents 23、inference 29、kernels 8、world models 8、readership 3、silver bullet 3、Dead Salmon 7。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=w-qJVSKI0zk" target="_blank">https://www.youtube.com/watch?v=w-qJVSKI0zk</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-08</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">One post leads all three engagement columns in this issue. Sam Altman's 243-character plus-subscription line has 20,429 likes, 620 reposts and 1,907 replies; the second-highest in each column is 4,001, 282 and 395, all from Guillermo Rauch's 266-character post about agents and family life. Rauch's 268-character 𝚟𝚎𝚛𝚌𝚎𝚕 𝚋𝚘𝚊𝚛𝚍 post is fifth on likes (439) and fourth on replies (120) with 17 reposts. Matt Turck's 53-character one-liner is third on likes (755) with 29 reposts and 48 replies; Aaron Levie's 1,558-character essay is fourth on likes (723), third on reposts (54) and fifth on replies (116); Swyx's 484-character systems-engineering post is third on replies (125) with 170 likes and 8 reposts; Garry Tan's 136-character admissions post is fifth on reposts (39). Across 19 posts the totals are 27,998 likes, 1,092 reposts and 2,940 replies; one clears 10,000 likes, two clear 1,000, eleven clear 100 likes, two clear 100 reposts and five clear 100 replies. The longest post is Aaron Levie's 1,558-character essay, then Nikunj Kothari's 798-character build cycle, Peter Yang's 684-character token ROI post and Nikunj Kothari's 560-character Nock announcement.</p>
+<p class="">Three threads are worth keeping together. On implementation and systems, Aaron Levie writes about the implementation layer, FDEs and re-implementing what already works; Swyx argues AI Engineering needs a systems approach; Guillermo Rauch calls local vs remote agents a false dichotomy; Nikunj Kothari says the answer to each new model cycle is to keep building and keep raising ambition. On cost and deployment, Peter Yang relays an answer about $3M / month on tokens and the opportunity cost of not spending enough, Amjad Masad welcomes the Anything community to Replit, and Nikunj Kothari introduces Nock with Neon, Astra and Fable grading each other. Zara Zhang wants video enhancement rather than generation and cites her own earlier post on camera shyness. Peter Yang's 349-character post, Garry Tan's admissions post and Guillermo Rauch's family-life post are public-affairs or social posts; their specific claims are not restated here.</p>
+<p class="">The podcast slot is 1, a new inclusion rather than a dedup. Latent Space published NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026 at 2026-12-06T05:37:01.000Z (Pacific 12-05 21:37:01), 6h23m24s before the first post in this window, 23h08m33s before the last and 25h02m34s before the snapshot; all 19 posts come after it, so the episode arrives outside the window. The full title, video ID w-qJVSKI0zk, the specific video URL https://www.youtube.com/watch?v=w-qJVSKI0zk, the publishedAt timestamp, the guid 01a248d3-1efc-7875-82d0-8d4ec80a004c, and the other distinctive strings listed in the notes return zero hits across the 149 published pages. Words that do appear in earlier pages are counted separately and not used as anchors: OpenAI 140, GPT 118, agents 135, Claude 137, Anthropic 129, Dan Shipper 112, Swyx 109, Latent Space 96, harness 71, evals 45, Cursor 38, inference 39, slop 33, Goodfire 23, Gemini 4 26, post-training 13, @LatentSpacePod 14, robotics 11, open models 11, diffusion 14, DeepSeek 7, archive 5, Hugging Face incident 4, TPUs 3, Navier-Stokes 3, Demis 3, GRPO 2, kernels 2, speculative decoding 2, Sydney 2, Composer 2.5 2, and one page each for NeurIPS (11-11), AlphaCode (08-02), RLM paper (07-22), SGLang (09-20), vLLM (09-20), RLVR (11-28), pre-training (11-28), SFT (09-20), Gemma (12-03) and Jalapeno (10-04). Those are topic hits, not evidence of this episode having been included.</p>
+<p class="">Quote structure and coverage: 10 of the 19 posts are quote posts pointing at 10 distinct IDs, with no target shared by two posts and no in-feed self quote. One target hits an earlier page: 2127090614806393265 on the 12-01 page, Zara Zhang's own post about wanting to make talking videos but being self-conscious on camera; this is a cross-issue self quote. The other 9 targets and all 19 tweet IDs return zero hits against the 149 published pages. The window runs from Pacific 2026-12-06 04:00:25 (Swyx) to Pacific 2026-12-06 20:45:34 (Swyx), a 16h45m09s span closing 1h54m01s before the snapshot, with all 19 posts on Pacific 12-06. The first post is 9h14m53s after the previous issue's close and the two snapshots are 24h11m32s apart. Pacific 10-29 and 10-30 remain missing, rechecked against page coverage days and the absent 10-31 and 11-01 directories. 10 accounts posted: 8 are on the 24-name tracking list and 2 are not. 5 posts are thin one-liners of 100 characters or less, all 5 with a link in the text; 7 posts contain no t.co link at all and all 19 still carry their own tweet URL. The blogs array is empty again; this zero is an empty array rather than a dedup hit.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">本期有一条推文包揽三项第一。Sam Altman 那条 243 字符的 plus subscription 短句拿到 20,429 赞、620 转发、1,907 回复；三项的第二名分别是 4,001、282、395，全部来自 Guillermo Rauch 那条 266 字符讲 agent 与家庭生活的帖子。Rauch 另一条 268 字符的 𝚟𝚎𝚛𝚌𝚎𝚕 𝚋𝚘𝚊𝚛𝚍 帖赞数第五（439）、回复第四（120）、转发 17。Matt Turck 的 53 字符短句赞数第三（755）、转发 29、回复 48；Aaron Levie 的 1,558 字符长文赞数第四（723）、转发第三（54）、回复第五（116）；Swyx 484 字符的 systems engineering 帖回复第三（125）、赞 170、转发 8；Garry Tan 的 136 字符招生帖转发第五（39）。19 条合计 27,998 赞、1,092 转发、2,940 回复；1 条过万赞、2 条过千、11 条过百赞、2 条转发过百、5 条回复过百。最长是 Aaron Levie 的 1,558 字符长文，其后是 Nikunj Kothari 的 798 字符 build 循环、Peter Yang 的 684 字符 token 回报帖、Nikunj Kothari 的 560 字符 Nock 公告。</p>
+<p class="">三条线可以放在一组看。落地与系统：Aaron Levie 写 implementation layer、FDE 和把已经跑通的东西重新实现；Swyx 说 AI Engineering needs a systems approach；Guillermo Rauch 称 local vs remote agents 是 false dichotomy；Nikunj Kothari 说每轮新模型之后的答案还是继续 build、继续抬高 ambition。成本与部署：Peter Yang 转述每月 $3M token 与 the opportunity cost of not spending enough，Amjad Masad 欢迎 Anything 社区加入 Replit，Nikunj Kothari 用 Neon、Astra、Fable 互相挑刺做出 Nock。Zara Zhang 要的是视频 enhancement 而非 generation，还引了自己早先那条讲上镜顾虑的推文。Peter Yang 的 349 字符帖、Garry Tan 的招生帖、Guillermo Rauch 的家庭生活帖属于公共议题或社会议题发帖，其中具体主张本摘要不复述，feed 也没给链接页面正文。</p>
+<p class="">播客这一格是 1，是新收录、不是判重。Latent Space 的《NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026》发布于 2026-12-06T05:37:01.000Z（太平洋 12-05 21:37:01），比本期首条推文早 6 小时 23 分 24 秒、比末条早 23 小时 08 分 33 秒、比快照早 25 小时 02 分 34 秒；19 条推文全都在它之后，属于窗口外到达的一集。完整标题、视频 ID w-qJVSKI0zk、具体视频地址 https://www.youtube.com/watch?v=w-qJVSKI0zk、publishedAt 时间戳、guid 01a248d3-1efc-7875-82d0-8d4ec80a004c，以及记录一节列出的其他本集特有字符串，对 149 个已发布页面全部零命中。往期有命中的词单独计数、不作判重锚点：OpenAI 140 页、GPT 118、agents 135、Claude 137、Anthropic 129、Dan Shipper 112、Swyx 109、Latent Space 96、harness 71、evals 45、Cursor 38、inference 39、slop 33、Goodfire 23、Gemini 4 26、post-training 13、@LatentSpacePod 14、robotics 11、open models 11、diffusion 14、DeepSeek 7、archive 5、Hugging Face incident 4、TPUs 3、Navier-Stokes 3、Demis 3、GRPO 2、kernels 2、speculative decoding 2、Sydney 2、Composer 2.5 2；另有 NeurIPS（11-11 期）、AlphaCode（08-02）、RLM paper（07-22）、SGLang（09-20）、vLLM（09-20）、RLVR（11-28）、pre-training（11-28）、SFT（09-20）、Gemma（12-03）、Jalapeno（10-04）各 1 页。这些是话题命中，不是这一集已被收录的证据。</p>
+<p class="">引用结构与覆盖：19 条里 10 条是引用推文，指向 10 个不同 ID，没有两条指向同一目标，也没有 feed 内自引。唯一命中往期页面的是 2127090614806393265（12-01 期），即 Zara Zhang 自己那条问有多少人想做出镜视频、却因上镜不自在而拖着的推文，属于跨期自引；其余 9 个目标和 19 个推文 ID 对 149 个已发布页面全部零命中。窗口从太平洋 2026-12-06 04:00:25（Swyx）到 2026-12-06 20:45:34（Swyx），跨度 16 小时 45 分 09 秒，在快照前 1 小时 54 分 01 秒收口，19 条全在太平洋 12-06。首条距上一期收口 9 小时 14 分 53 秒，两份快照相隔 24 小时 11 分 32 秒。太平洋 10-29、10-30 仍缺失，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。有内容的账号 10 个：8 位在 24 人追踪名单内、2 位不在。5 条属于 100 字符以内的薄内容，5 条正文里都带链接；7 条推文完全没有 t.co 链接，但 19 条都各自带推文地址。blogs 数组本期仍为空，这个 0 是空数组，不是判重命中。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">19 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 19 tweet IDs have zero hits across the 149 published digest pages. 10 of the 19 are quote posts pointing at 10 distinct IDs, with no shared target and no in-feed self quote. One target, 2127090614806393265, hits the 12-01 page: Zara Zhang's own earlier post asking how many people want to make talking videos but procrastinate because they are self-conscious on camera, worry about environment and lighting, or think professional equipment is needed, so this is a cross-issue self quote on the same topic. The other 9 targets have zero hits and the feed gives no text for any quoted item. All 19 tweet URLs are unique. 13 t.co link occurrences appear across 12 posts; 7 posts have no t.co link but all still carry their own tweet URL.</p><p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. Latent Space published NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026 at 2026-12-06T05:37:01.000Z (Pacific 12-05 21:37:01), 6h23m24s before the first post, 23h08m33s before the last and 25h02m34s before the snapshot; all 19 posts come after it, so the episode arrives outside the window. The full title, video ID w-qJVSKI0zk, specific URL https://www.youtube.com/watch?v=w-qJVSKI0zk, publishedAt timestamp, guid 01a248d3-1efc-7875-82d0-8d4ec80a004c, and distinctive strings including alphaXiv, Alphacive, NeurIPS 2026, Top 100 Papers, top hundred, sixteen point seven x, forty thousand papers, fine-tuning with sampling, LeGePA, weights-based programming, Mind Viruses, Dead Salmon, stealing reasoning traces, HawkEye, dSpark, dFlash, loop transformers, Pi 0.7, FastWAM, open research, The Society of AI Scientists, JPEG XL, Prime Agent, flow map language models, Aegis Last Exam, OS World, Xiaomi, MIMO, V4.1, causal encoder-decoder, Gated DeltaNet, Mamba 3, Tri Dao, Dyna Robotics, Cosmo, P equals NP, 3.5 million, 580 millisecond, 56 Sol, recursive language models and one size fits all all return zero hits across the 149 published pages. Words with earlier hits are counted separately and not used as anchors: OpenAI 140, GPT 118, agents 135, Claude 137, Anthropic 129, Dan Shipper 112, Swyx 109, Latent Space 96, harness 71, evals 45, Cursor 38, inference 39, slop 33, Goodfire 23, Gemini 4 26, post-training 13, @LatentSpacePod 14, robotics 11, open models 11, diffusion 14, DeepSeek 7, archive 5, Hugging Face incident 4, TPUs 3, Navier-Stokes 3, Demis 3, GRPO 2, kernels 2, speculative decoding 2, Sydney 2, Composer 2.5 2, and one page each for NeurIPS (11-11), AlphaCode (08-02), RLM paper (07-22), SGLang (09-20), vLLM (09-20), RLVR (11-28), pre-training (11-28), SFT (09-20), Gemma (12-03), Jalapeno (10-04), 97.2 (12-07). The transcript is 96,534 characters; it spells the team Alphacive 7 times and AlphaCode 3 times, Archive 6 times and arxiv 4 times, and names Swyx once. Counts in the transcript: NeurIPS 10, papers 70, inference 29, agents 23, RL 19, kernels 8, world models 8, RLM 6, loop transformers 6, SFT 5, Goodfire 3, readership 3, slop 3, silver bullet 3, Dead Salmon 7, FastWAM 3, Mind Viruses 3, HawkEye 4, dFlash 4, dSpark 2, open research 5, JPEG XL 1, Pi 0.7 1, P equals NP 2, Swyx 1, Rehan 2, Lino 5, Daniel 6, Vibha 1 and Vibhu 1. All spellings are kept as given. The previous issue also had 1 new episode, so this slot holds at 1.</p><p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p><p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-07T06:39:35.422Z (Pacific 2026-12-06 22:39:35), first post Pacific 12-06 04:00:25 (Swyx), last post Pacific 12-06 20:45:34 (Swyx). The window is 16h45m09s and closes 1h54m01s before the snapshot; it opens 9h14m53s after the previous issue's close (Pacific 12-05 18:45:32), and the two snapshots are 24h11m32s apart. All 19 posts fall on Pacific 12-06, so there is no cross-day split this time. Pacific 10-29 and 10-30 remain missing: the 10-29 page covers Pacific 10-27 (29 posts), the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 5 of the 19 posts are thin one-liners of 100 characters or less: Swyx's 67-character wifi line and 32-character chinese line, Matt Turck's 53-character founder line, Garry Tan's 41-character Take the red pill and Amjad Masad's 47-character Self-Improving Software. All 5 carry a t.co link in the text. 7 posts contain no t.co link at all: Zara Zhang's 315-character video post, Nikunj Kothari's 798-character build cycle, Guillermo Rauch's two posts, Sam Altman's plus-subscription line, Aaron Levie's 1,558-character essay and Peter Yang's 349-character public-affairs post; all 7 still carry their own tweet URL. Links are kept and no subject is added.</p><p style="margin-top:12px"><strong>Engagement</strong> Across all 19 posts: 27,998 likes, 1,092 reposts and 2,940 replies. Sam Altman's plus-subscription post is first on all three (20,429 / 620 / 1,907), the only post in this issue to sweep them. Guillermo Rauch's 266-character post is second on all three (4,001 / 282 / 395). Matt Turck's one-liner is third on likes (755) with 29 reposts and 48 replies; Aaron Levie's essay is fourth on likes (723), third on reposts (54) and fifth on replies (116); Guillermo Rauch's board post is fifth on likes (439) and fourth on replies (120) with 17 reposts; Garry Tan's admissions post is fifth on reposts (39); Swyx's systems-engineering post is third on replies (125). One post clears 10,000 likes, two clear 1,000; eleven clear 100 likes, two clear 100 reposts and five clear 100 replies. The longest post is Aaron Levie's at 1,558 characters, followed by Nikunj Kothari's 798-character build cycle, Peter Yang's 684-character token ROI post and Nikunj Kothari's 560-character Nock announcement. Of the 10 accounts, 8 are on the tracked 24 builder list and 2 are not.</p><p style="margin-top:12px"><strong>Not resolved</strong> What the 13 t.co link occurrences point to, since the feed gives no page text; the text of the 9 quoted posts outside this feed with no earlier hit; what the two links in Swyx's systems-engineering post and the link behind chinese show; what Take the red pill, Self-Improving Software and Non-AI founder at a VC event link to; what the quote targets behind Amjad Masad's three posts, Garry Tan's two posts, Aaron Levie's essay, Peter Yang's token ROI post and Swyx's talk announcement say; what 𝚟𝚎𝚛𝚌𝚎𝚕 𝚋𝚘𝚊𝚛𝚍 refers to beyond the post text; what Sam Altman's dot is; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 19 个推文 ID 对 149 个已发布页面全部零命中。19 条里 10 条是引用推文，指向 10 个不同 ID，没有共享目标，也没有 feed 内自引。唯一命中往期页面的是 2127090614806393265（12-01 期）：Zara Zhang 自己早先那条问有多少人想做出镜视频、却因上镜不自在、担心环境光线、以为需要专业设备而一直拖着的推文，因此是同一话题的跨期自引。其余 9 个目标零命中，feed 没给任何一条被引用推文的正文。19 条推文地址全部唯一。13 处 t.co 链接分布在 12 条推文里；7 条推文完全没有 t.co 链接，但都各自带推文地址。</p><p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026》发布于 2026-12-06T05:37:01.000Z（太平洋 12-05 21:37:01），比首条推文早 6 小时 23 分 24 秒、比末条早 23 小时 08 分 33 秒、比快照早 25 小时 02 分 34 秒；19 条推文全都在它之后，所以这一集是在窗口外到达的。完整标题、视频 ID w-qJVSKI0zk、具体视频地址 https://www.youtube.com/watch?v=w-qJVSKI0zk、publishedAt 时间戳、guid 01a248d3-1efc-7875-82d0-8d4ec80a004c，以及 alphaXiv、Alphacive、NeurIPS 2026、Top 100 Papers、top hundred、sixteen point seven x、forty thousand papers、fine-tuning with sampling、LeGePA、weights-based programming、Mind Viruses、Dead Salmon、stealing reasoning traces、HawkEye、dSpark、dFlash、loop transformers、Pi 0.7、FastWAM、open research、The Society of AI Scientists、JPEG XL、Prime Agent、flow map language models、Aegis Last Exam、OS World、Xiaomi、MIMO、V4.1、causal encoder-decoder、Gated DeltaNet、Mamba 3、Tri Dao、Dyna Robotics、Cosmo、P equals NP、3.5 million、580 millisecond、56 Sol、recursive language models、one size fits all 等本集特有字符串，对 149 个已发布页面全部零命中。往期有命中的词分别计数、不作判重锚点：OpenAI 140 页、GPT 118、agents 135、Claude 137、Anthropic 129、Dan Shipper 112、Swyx 109、Latent Space 96、harness 71、evals 45、Cursor 38、inference 39、slop 33、Goodfire 23、Gemini 4 26、post-training 13、@LatentSpacePod 14、robotics 11、open models 11、diffusion 14、DeepSeek 7、archive 5、Hugging Face incident 4、TPUs 3、Navier-Stokes 3、Demis 3、GRPO 2、kernels 2、speculative decoding 2、Sydney 2、Composer 2.5 2；另有 NeurIPS（11-11）、AlphaCode（08-02）、RLM paper（07-22）、SGLang（09-20）、vLLM（09-20）、RLVR（11-28）、pre-training（11-28）、SFT（09-20）、Gemma（12-03）、Jalapeno（10-04）、97.2（12-07）各 1 页。转写长 96,534 字符，把团队写作 Alphacive 7 次、AlphaCode 3 次，Archive 6 次、arxiv 4 次，Swyx 出现 1 次。转写内计数：NeurIPS 10、papers 70、inference 29、agents 23、RL 19、kernels 8、world models 8、RLM 6、loop transformers 6、SFT 5、Goodfire 3、readership 3、slop 3、silver bullet 3、Dead Salmon 7、FastWAM 3、Mind Viruses 3、HawkEye 4、dFlash 4、dSpark 2、open research 5、JPEG XL 1、Pi 0.7 1、P equals NP 2、Rehan 2、Lino 5、Daniel 6、Vibha 1、Vibhu 1，写法一律照录不订正。上一期也是 1 集新收录，这一格保持 1。</p><p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p><p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-07T06:39:35.422Z（太平洋 2026-12-06 22:39:35），首条太平洋 12-06 04:00:25（Swyx），末条太平洋 12-06 20:45:34（Swyx）。窗口 16 小时 45 分 09 秒，在快照前 1 小时 54 分 01 秒收口；距上一期收口（太平洋 12-05 18:45:32）9 小时 14 分 53 秒，两份快照相隔 24 小时 11 分 32 秒。19 条全落在太平洋 12-06，本期没有跨日分账。太平洋 10-29、10-30 仍缺失：10-29 期覆盖太平洋 10-27（29 条），10-30 期覆盖太平洋 10-28，11-02 期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。19 条里 5 条属于 100 字符以内的薄内容：Swyx 的 67 字符 wifi 短句和 32 字符 chinese、Matt Turck 的 53 字符 founder 短句、Garry Tan 的 41 字符 Take the red pill、Amjad Masad 的 47 字符 Self-Improving Software；5 条正文里都带 t.co 链接。完全没有 t.co 链接的是 7 条：Zara Zhang 的 315 字符视频帖、Nikunj Kothari 的 798 字符 build 循环、Guillermo Rauch 的两条、Sam Altman 的 plus subscription 一句、Aaron Levie 的 1,558 字符长文、Peter Yang 的 349 字符公共议题帖；7 条都各自带推文地址。链接都保留，不补主语。</p><p style="margin-top:12px"><strong>互动数据</strong> 19 条合计 27,998 赞、1,092 转发、2,940 回复。Sam Altman 的 plus subscription 帖三项全第一（20,429 / 620 / 1,907），是本期唯一包揽三项的一条。Guillermo Rauch 的 266 字符帖三项全第二（4,001 / 282 / 395）。Matt Turck 的短句赞数第三（755）、转发 29、回复 48；Aaron Levie 的长文赞数第四（723）、转发第三（54）、回复第五（116）；Guillermo Rauch 的 board 帖赞数第五（439）、回复第四（120）、转发 17；Garry Tan 的招生帖转发第五（39）；Swyx 的 systems engineering 帖回复第三（125）。1 条赞数过万、2 条过千；11 条赞数过百、2 条转发过百、5 条回复过百。最长一条是 Aaron Levie 的 1,558 字符，其后是 Nikunj Kothari 的 798 字符 build 循环、Peter Yang 的 684 字符 token 回报帖、Nikunj Kothari 的 560 字符 Nock 公告。10 个账号里 8 位在追踪的 24 人名单内、2 位不在。</p><p style="margin-top:12px"><strong>未解决</strong> 13 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 之外那 9 个零命中被引用推文的正文；Swyx 的 systems engineering 帖里两条链接和 chinese 后面那条链接是什么；Take the red pill、Self-Improving Software、Non-AI founder at a VC event 分别链到什么；Amjad Masad 三条、Garry Tan 两条、Aaron Levie 长文、Peter Yang 的 token 回报帖、Swyx 的演讲公告背后被引用推文说了什么；𝚟𝚎𝚛𝚌𝚎𝚕 𝚋𝚘𝚊𝚛𝚍 在帖文之外具体指什么；Sam Altman 说的 dot 是什么；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
