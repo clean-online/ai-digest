@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-09</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-09</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">12</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">26</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-08T06:29:59.057Z (Pacific 2026-12-07 22:29:59). All 26 tweets are rendered across 12 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published How to Build a Factory for One Patient — Fred Parietti, Multiply Labs 9h20m22s after the first post in this window and inside the window. The blogs array is empty. All 26 posts fall on Pacific 12-07. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-08T06:29:59.057Z（太平洋 2026-12-07 22:29:59）。26 条推文全部渲染，分布在 12 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《How to Build a Factory for One Patient — Fred Parietti, Multiply Labs》发布于本期首条推文之后 9 小时 20 分 22 秒，落在窗口之内。blogs 数组为空。26 条全部落在太平洋 12-07。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">12 Builders &middot; 26 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space / smol ai / Cognition / aidotengineer</span>
+</div>
+<p class="summary-en">Swyx posts three times, all quote posts. The earliest is an 81-character line telling @pangram that his keynote is about 20 mins in to the livestream, with one t.co link (8 likes, 1 repost, 5 replies). It points at 2129719320594812968, his own 484-character The Case for AI Systems Engineering post from the 12-08 issue, so this is a cross-issue self quote; the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Swyx 发了三条，全是引用推文。最早一条 81 字符，告诉 @pangram 他的 keynote 在 livestream 大约 20 分钟处，带一条 t.co 链接（8 赞、1 转发、5 回复）。指向 2129719320594812968，即 12-08 期他自己那条 484 字符的 The Case for AI Systems Engineering，属于跨期自引；feed 没给链接页面正文。</p>
+<p class="summary-en">The 294-character middle post says codex suddenly stopped reporting daily growth numbers one day and nobody complained or missed it, cites a last updated chart from @petergostev, and notes @_mohansolo now reports 5m antigravity users, where Codex was in May (47 likes, 14 reposts, 68 replies, fifth on replies). It carries two t.co links and points at 2076840521574842401. The 90-character last line is basically how @ScottWu46 recruits avengers, with two t.co links (28 likes, 1 repost, 9 replies) and target 2129693994489966965. The feed gives no text for the quoted items or linked pages.</p>
+<p class="summary-zh zh">中间一条 294 字符，说 codex 某天忽然不再公布每日增长数字、也没人在意或想念，引用 @petergostev 的最后更新图表，并提到 @_mohansolo 现在报出 5m antigravity users，那是 Codex 5 月的位置（47 赞、14 转发、68 回复，回复第五）。带两条 t.co 链接，指向 2076840521574842401。最后一条 90 字符，是 basically how @ScottWu46 recruits avengers，带两条 t.co 链接（28 赞、1 转发、9 回复），指向 2129693994489966965。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2130027441737568402" target="_blank">https://x.com/swyx/status/2130027441737568402</a>
+<a href="https://x.com/swyx/status/2130149628951793938" target="_blank">https://x.com/swyx/status/2130149628951793938</a>
+<a href="https://x.com/swyx/status/2130162035245937082" target="_blank">https://x.com/swyx/status/2130162035245937082</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward posts three times. The 70-character Neon has unlocked a new era of coding, and Easter eggs. Fun awaits! :) has no t.co link and is the top post on likes in this issue (1,982 likes, 48 reposts, 96 replies; second on reposts, third on replies).</p>
+<p class="summary-zh zh">Josh Woodward 发了三条。70 字符的 Neon has unlocked a new era of coding, and Easter eggs. Fun awaits! :) 没有 t.co 链接，是本期赞数第一（1,982 赞、48 转发、96 回复；转发第二、回复第三）。</p>
+<p class="summary-en">His 255-character quote post points at 2129999575306187070, the Google Labs Pomelli announcement inside this same feed, making it the only in-feed quote target in the issue. He says most small businesses already have the photos and phone clips, editing is the bottleneck, and Pomelli in @GoogleLabs now turns them into vertical promo videos, highlight reels and looping clips in your brand&#x27;s colors and fonts (200 likes, 10 reposts, 5 replies, one t.co link).</p>
+<p class="summary-zh zh">255 字符那条是引用推文，指向 2129999575306187070，也就是本期 feed 里 Google Labs 的 Pomelli 公告，因此是本期唯一一个 feed 内引用目标。他说多数小企业已经有照片和手机短片，卡点在剪辑，@GoogleLabs 的 Pomelli 现在能把它们做成竖版宣传视频、highlight reels 和 looping clips，并用品牌自己的颜色和字体（200 赞、10 转发、5 回复，一条 t.co 链接）。</p>
+<p class="summary-en">The 282-character Pillowfort post says most creative tools force you to start from zero, while with Pillowfort you create from zero or grab a fun example, hit Remix and spin it into something new; Remix is popular for memes, videos and games today, but we think it&#x27;ll spread to a whole lot more over time (73 likes, 9 reposts, 8 replies). It is a quote post pointing at 2129522032757047450, has no t.co link, and the feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">282 字符的 Pillowfort 帖说多数创作工具都要你从零开始，而 Pillowfort 可以从零开始，也可以拿一个有趣的例子点 Remix 再改成新东西；Remix 现在多用于 memes、视频和游戏，但说法是以后会扩展到更多场景（73 赞、9 转发、8 回复）。这是引用推文，指向 2129522032757047450，没有 t.co 链接，feed 没给被引用推文正文。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2129985085416042684" target="_blank">https://x.com/joshwoodward/status/2129985085416042684</a>
+<a href="https://x.com/joshwoodward/status/2130022205451026576" target="_blank">https://x.com/joshwoodward/status/2130022205451026576</a>
+<a href="https://x.com/joshwoodward/status/2130138895178506438" target="_blank">https://x.com/joshwoodward/status/2130138895178506438</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Google Labs</span>
+<span class="builder-role">Google&#x27;s home for AI experiments</span>
+</div>
+<p class="summary-en">Google Labs posts once: a 256-character announcement that Pomelli is adding THREE new video formats starting today, Multi-scene promo videos, Highlight reels and Hands-on product demos, framed as turning your camera roll into promotional videos for your business. It carries two t.co links, is not a quote post, and leads on reposts (811 likes, 61 reposts, 28 replies; fifth on likes). It is also the quoted target of Josh Woodward&#x27;s post in this feed.</p>
+<p class="summary-zh zh">Google Labs 只发了一条：256 字符公告，说从今天起 Pomelli 新增 THREE new video formats，分别是 Multi-scene promo videos、Highlight reels 和 Hands-on product demos，说法是把你的相册变成企业宣传视频。带两条 t.co 链接，不是引用推文，转发数第一（811 赞、61 转发、28 回复；赞数第五）。它也是本期 Josh Woodward 那条引用推文指向的目标。</p>
+<div class="urls">
+<a href="https://x.com/GoogleLabs/status/2129999575306187070" target="_blank">https://x.com/GoogleLabs/status/2129999575306187070</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times. The 123-character line Every 3 months, Vercel is adding more deployments than the first 10 years of its existence combined has one t.co link and leads on replies (1,078 likes, 34 reposts, 130 replies; second on likes, and his own 174-character post is second on replies at 112).</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条。123 字符的 Every 3 months, Vercel is adding more deployments than the first 10 years of its existence combined 带一条 t.co 链接，回复数第一（1,078 赞、34 转发、130 回复；赞数第二，他自己那条 174 字符帖子以 112 回复排回复第二）。</p>
+<p class="summary-en">A 68-character quote post says Vercel Sandbox can now stream VTA6 at 120fps (172 likes, 8 reposts, 17 replies), with one t.co link and target 2129989495521243378. The 174-character one says he was going to post a request for startups for agents that build autonomous companies, but they&#x27;re already here and the future is happening so fast (878 likes, 39 reposts, 112 replies; fourth on likes, third on reposts, second on replies), pointing at 2129976763845333222. The feed gives no text for either quoted item or the linked pages.</p>
+<p class="summary-zh zh">68 字符的引用推文说 Vercel Sandbox can now stream VTA6 at 120fps（172 赞、8 转发、17 回复），一条 t.co 链接，指向 2129989495521243378。174 字符那条说他本来想发一份给「能建自主公司的 agent」的 request for startups，但它们已经出现了，The future is happening so fast（878 赞、39 转发、112 回复；赞数第四、转发第三、回复第二），指向 2129976763845333222。feed 没给两条被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2129983256737259716" target="_blank">https://x.com/rauchg/status/2129983256737259716</a>
+<a href="https://x.com/rauchg/status/2130002505111400901" target="_blank">https://x.com/rauchg/status/2130002505111400901</a>
+<a href="https://x.com/rauchg/status/2130009338416951585" target="_blank">https://x.com/rauchg/status/2130009338416951585</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie posts once, a 1,419-character essay that is the second-longest post in the issue and the last post in the window (61 likes, 8 reposts, 20 replies). It is a quote post pointing at 2130072868566528382 with no t.co link. His claim is that context is everything for agents: if people need access to right data to be productive, agents need it 100X more, and knowledge management may suddenly become one of the most important categories of enterprise work.</p>
+<p class="summary-zh zh">Aaron Levie 只发了一条，1,419 字符长文，是本期第二长、也是窗口内最后一条（61 赞、8 转发、20 回复）。是引用推文，指向 2130072868566528382，没有 t.co 链接。他的说法是 context is everything for agents：人要拿到对的数据才有效率，agent 需要的程度是 100X，knowledge management 可能忽然变成企业工作里最重要的类别之一。</p>
+<p class="summary-en">He says those projects used to fail because information goes stale, and the upside was at best an hour a day saved on searching; with agents, information can be read and processed at machine speed and essentially infinite scale, so leverage on the right information goes up dramatically and the disasters with the wrong information are proportionally bad. He says the way companies organize, govern and connect enterprise information will all but determine how fast they can go with AI, and that none of it comes organically, it requires real discipline and effort. The feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">他说这类项目过去失败，是因为信息会过时，收益上限也只是每天替员工省下一小时搜索时间；有了 agent，信息第一次能被以机器速度、接近无限规模读取和处理，拿到对的信息，杠杆会大幅上升，拿到错的信息，事故也同比例放大。他说企业怎么组织、治理、连通人与 agent 之间的信息，几乎决定他们用 AI 能跑多快，而且这些都不会自然发生，需要真正的纪律和投入。feed 没给被引用推文正文。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2130181274728046692" target="_blank">https://x.com/levie/status/2130181274728046692</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice, neither a quote post. The 222-character earlier line says the fastest way to get your phone to panic is two overlapping meetings plus agents reading that calendar, and that Muse, Instinct, Wabi, Dots, Poke, Grok Bot all woke up and mass panicked (27 likes, no reposts, 9 replies, one t.co link).</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条，都不是引用推文。较早一条 222 字符，说让手机惊慌最快的方式是两场重叠会议加上读日历的 agent，Muse、Instinct、Wabi、Dots、Poke、Grok Bot 全都醒来一起 panic（27 赞、0 转发、9 回复，一条 t.co 链接）。</p>
+<p class="summary-en">The 2,253-character essay is the longest post in the issue (38 likes, 3 reposts, 9 replies) and has no t.co link. He describes a bifurcated world: people who spent their lives honing a craft, coding or working on problems like Navier-Stokes or the Riemann hypothesis, feeling a loss as AI takes over the work, and people with distribution, sales or domain expertise suddenly unshackled, like a surgeon building their own software or a friend&#x27;s grandma setting up a shop through Muse. He says I&#x27;m by no means saying it&#x27;s done, I don&#x27;t think anybody wins per se, and that abstraction levels keep rising, so the future is about continuing to be more ambitious and it&#x27;s us AND AI.</p>
+<p class="summary-zh zh">2,253 字符的长文是本期最长（38 赞、3 转发、9 回复），没有 t.co 链接。他写一个分叉的世界：一辈子磨一门手艺的人，写代码的人、做 Navier-Stokes 或 Riemann hypothesis 这类问题的人，在 AI 接手后感到失落；另一边是有渠道、销售或领域经验的人忽然被解开束缚，比如自己写软件管全流程的外科医生，或靠 Muse 聊着天就开起店、做起教学工具的朋友的奶奶。他说 I&#x27;m by no means saying it&#x27;s done，也说 I don&#x27;t think anybody wins per se，抽象层级会继续升高，未来是继续更有野心、是 us AND AI。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2129951697485328598" target="_blank">https://x.com/nikunj/status/2129951697485328598</a>
+<a href="https://x.com/nikunj/status/2130134221817802837" target="_blank">https://x.com/nikunj/status/2130134221817802837</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Ryo Lu</span>
+<span class="builder-role">Designed Cursor, Notion, Stripe</span>
+</div>
+<p class="summary-en">Ryo Lu posts three times and opens the window. The 246-character quote post describes a podcast appearance where he shared his life story, how hot pot with @ivanhzhao and Grok @bot led him to Taipei, and a choice between using software to replace humans or unlock a new renaissance, with a YouTube link (364 likes, 19 reposts, 26 replies; target 2129898976619135356).</p>
+<p class="summary-zh zh">Ryo Lu 发了三条，并开启本期窗口。246 字符的引用推文讲一次播客录制：他分享了自己的经历，说与 @ivanhzhao 吃火锅和 Grok @bot 怎么把他带到 Taipei，也讲了现在要选的是用软件替代人，还是解锁一次新的 renaissance，并给了 YouTube 链接（364 赞、19 转发、26 回复；指向 2129898976619135356）。</p>
+<p class="summary-en">The 124-character ryOS post asks how about high density UI… on a phone? and says ryOS now available on the App Store, with two t.co links (290 likes, 13 reposts, 23 replies; target 2118135484463673521). The 71-character works on iPhone, iPad, iPhone Duo / get it here: line has one t.co link and is the only post with no reposts and no replies (5 likes, no reposts, no replies). The feed gives no text for the quoted items or linked pages.</p>
+<p class="summary-zh zh">124 字符的 ryOS 帖问 how about high density UI… on a phone?，并说 ryOS now available on the App Store，带两条 t.co 链接（290 赞、13 转发、23 回复；指向 2118135484463673521）。71 字符的 works on iPhone, iPad, iPhone Duo / get it here: 带一条 t.co 链接，是本期唯一一条 0 转发、0 回复的帖子（5 赞、0 转发、0 回复）。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/ryolu_/status/2129929845006303729" target="_blank">https://x.com/ryolu_/status/2129929845006303729</a>
+<a href="https://x.com/ryolu_/status/2129983077518922230" target="_blank">https://x.com/ryolu_/status/2129983077518922230</a>
+<a href="https://x.com/ryolu_/status/2129983303457579247" target="_blank">https://x.com/ryolu_/status/2129983303457579247</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Amjad Masad posts three times. The 295-character one is not a quote post and has no t.co link (334 likes, 39 reposts, 59 replies; third on reposts). It says that in 1956, the year AI was established as a field, the first major application was an automated theorem prover; Bertrand Russell, who had spent a decade on Principia Mathematica, loved it and predicted that everything in deductive logic can be done by a machine; It only took 70 years.</p>
+<p class="summary-zh zh">Amjad Masad 发了三条。295 字符那条不是引用推文，也没有 t.co 链接（334 赞、39 转发、59 回复；转发第三）。他说 1956 年 AI 成为一个领域的那一年，第一个重要应用是自动定理证明器；花十年写 Principia Mathematica 的 Bertrand Russell 很喜欢它，并预言 everything in deductive logic can be done by a machine；结尾是 It only took 70 years。</p>
+<p class="summary-en">A 123-character quote post says Enterprise Vibe Coding with Replit is #1 business best seller in one of Japan&#x27;s largest bookstores (109 likes, 11 reposts, 25 replies, one t.co link, target 2129398474395582750). The 100-character It&#x27;s great they&#x27;re paying engineers with Repetitive Stress Injury (RSI) well points at 2129986140732379172 (75 likes, 3 reposts, 19 replies, one t.co link). The feed gives no text for either quoted item or the linked pages.</p>
+<p class="summary-zh zh">123 字符的引用推文说 Enterprise Vibe Coding with Replit 成了日本某大书店的商业类畅销第一（109 赞、11 转发、25 回复，一条 t.co 链接，指向 2129398474395582750）。100 字符的 It&#x27;s great they&#x27;re paying engineers with Repetitive Stress Injury (RSI) well 指向 2129986140732379172（75 赞、3 转发、19 回复，一条 t.co 链接）。feed 没给两条被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2129955003079250084" target="_blank">https://x.com/amasad/status/2129955003079250084</a>
+<a href="https://x.com/amasad/status/2130021644710396273" target="_blank">https://x.com/amasad/status/2130021644710396273</a>
+<a href="https://x.com/amasad/status/2130156093502579165" target="_blank">https://x.com/amasad/status/2130156093502579165</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts twice. The 119-character quote post says AI has real world benefits and we are seeing it in healthcare now, Just scratching the surface, with one t.co link (425 likes, 29 reposts, 69 replies; sixth on likes, fourth on replies; target 2128858987504505207).</p>
+<p class="summary-zh zh">Garry Tan 发了两条。119 字符的引用推文说 AI has real world benefits and we are seeing it in healthcare now，Just scratching the surface，带一条 t.co 链接（425 赞、29 转发、69 回复；赞数第六、回复第四；指向 2128858987504505207）。</p>
+<p class="summary-en">The 88-character AI means if you can talk, you can build carries two t.co links and is not a quote post (249 likes, 19 reposts, 64 replies; sixth on replies). The feed gives no text for the linked pages.</p>
+<p class="summary-zh zh">88 字符的 AI means if you can talk, you can build 带两条 t.co 链接，不是引用推文（249 赞、19 转发、64 回复；回复第六）。feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2129937329930518559" target="_blank">https://x.com/garrytan/status/2129937329930518559</a>
+<a href="https://x.com/garrytan/status/2130125584378528197" target="_blank">https://x.com/garrytan/status/2130125584378528197</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials / interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The 67-character @ahuja_karan @grok what are the top 5 questions people want to know is the lowest post on likes (2 likes, no reposts, 2 replies), with no t.co link and no quote. The 407-character quote post quotes @jsnnsa at @spawn saying We will never hire a thousand people, because agents can now do about a thousand people&#x27;s worth of work, recalling a 2024 tweet about a company that IPOs with less than 20 people, and links to a full episode (16 likes, 1 repost, 10 replies; target 2129595521308459268). That same target was quoted by his 684-character post in the 12-08 issue, where the question was the ROI of $3M / month on tokens.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。67 字符的 @ahuja_karan @grok what are the top 5 questions people want to know 是本期赞数最低的一条（2 赞、0 转发、2 回复），没有 t.co 链接，也不是引用推文。407 字符的引用推文引 @spawn 的 @jsnnsa 说 We will never hire a thousand people，因为 agents can now do about a thousand people&#x27;s worth of work，并回忆 2024 年那条「公司 IPO 时可以少于 20 人」的推文，附整期节目链接（16 赞、1 转发、10 回复；指向 2129595521308459268）。同一个目标在 12-08 期他那条 684 字符帖里也被引用过，那一期的问题是每月花 $3M 买 token 的回报。</p>
+<p class="summary-en">The 162-character last post is a public-affairs post with no t.co link and no quote target (1,072 likes, 26 reposts, 60 replies; third on likes); this summary does not restate its claims.</p>
+<p class="summary-zh zh">最后一条 162 字符属于公共议题发帖，没有 t.co 链接，也不是引用推文（1,072 赞、26 转发、60 回复；赞数第三）；本摘要不复述其中主张。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2130101382900510794" target="_blank">https://x.com/petergyang/status/2130101382900510794</a>
+<a href="https://x.com/petergyang/status/2130105107627102466" target="_blank">https://x.com/petergyang/status/2130105107627102466</a>
+<a href="https://x.com/petergyang/status/2130132842059534504" target="_blank">https://x.com/petergyang/status/2130132842059534504</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu posts once, a 72-character quote post saying there&#x27;s a lot of alpha in muting things that pyo, with one t.co link (26 likes, no reposts, 3 replies; target 2129986447142990142). The feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Nan Yu 只发了一条，72 字符的引用推文说 there&#x27;s a lot of alpha in muting things that pyo，带一条 t.co 链接（26 赞、0 转发、3 回复；指向 2129986447142990142）。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2129986998673068457" target="_blank">https://x.com/thenanyu/status/2129986998673068457</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts once, the 61-character Give this kid a Fields Medal already. with one t.co link (137 likes, 5 reposts, 8 replies). It is a quote post pointing at 2130080183470411888; the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Aditya Agarwal 只发了一条，61 字符的 Give this kid a Fields Medal already.，带一条 t.co 链接（137 赞、5 转发、8 回复）。是引用推文，指向 2130080183470411888；feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2130122426575204644" target="_blank">https://x.com/adityaag/status/2130122426575204644</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">Latent Space</div>
+<div class="podcast-title">How to Build a Factory for One Patient — Fred Parietti, Multiply Labs</div>
+<p class="summary-en">The Takeaway: the hard part of an advanced therapy is not discovering it but manufacturing it, and that neglected half is where Multiply Labs builds robots. Fred Parietti, co-founder and CEO of Multiply Labs, argues that a factory for one patient is the unit the next generation of medicine needs. His robots make biological therapies after a drug is discovered, when the product must be sterile, satisfy FDA regulations and GMP compliance, and therefore needs electropolished stainless steel, a sealed clean room and filters everywhere. Tens of billions went into the discovery side for a so-called digital scientist; on the manufacturing side one wrong bacteria grows faster than human cells, and sterilizing afterwards would kill the good cells along with the bad ones.</p>
+<p class="summary-en">The fixed process is an advantage. In discovery you never know which instrument a scientist needs that day; in manufacturing the process is approved and a single reagent change makes it a new process needing reapproval. So Multiply automates only the 10 or 20 most-used instruments in a field, each used for tens of thousands to hundreds of thousands of doses, which pays for the engineering effort. Parietti&#x27;s two mottos are never mess with biology and Humans shouldn&#x27;t be in clean rooms. People are the biggest contamination risk, and the job means no coffee, no bathroom and no natural light. A CAR T process can take 5,000 or 6,000 tasks over two weeks; the price to a patient is 400 to 500K, with manufacturing cost between 100K and 300K.</p>
+<p class="summary-en">Because the biology cannot be sped up, the only lever is parallelism. A system can run about 100 of those processes at once, the incubator is the bottleneck, and the slow module gets cloned: each incubator holds roughly 12 to 18 bioreactors, meaning 12 to 18 individual patients, so 10 incubators give 120 patients in parallel. Parietti says one machine can make between 2,000 and 5,000 therapies a year, about a quarter of global throughput, while fewer than 20,000 CAR-T doses are made worldwide each year and only one in five eligible patients gets one. Ferrari makes about 13,000 cars; his line is Ferraris should be rare. Cell therapy should not be rare.</p>
+<p class="summary-en">On the learning side, teleoperation is very 2025. It is expensive, hard to scale to internet-scale data, and a scientist using a joystick or sensorized gloves is doing something different from the real task, which corrupts the demonstration data. Video demonstration is the frontier: the least information-rich option, but it does not disturb the person, and wearable cameras or glasses make collection easy. Examples needed to learn a single task dropped from 100, sometimes 1,000 to 1 to 10, reasonably 5 to 10; last year it was 500 repetitions. His pitch is, You do what you would do anyways five times, and now you&#x27;ve got a robot that can do the same thing. Everything else is hand-coded and deterministic; imitation learning is reserved for the 5 to 10% of weird long-tail tasks, like squeezing bubbles out of a bag with vision feedback.</p>
+<p class="summary-en">Hardware choices follow the same pragmatism. Inside the clean room, purpose-built robotic arms beat humanoids: four arms now, designs with six or seven, with pinch grippers and bimanual setups for the rare dexterous task. Outside, wheeled humanoids handle loading and unloading, because legs are literally useless in industrial tasks and a flat factory floor has no stairs; he estimates a 75% purpose-built, 25% general-purpose mix. His supply chain team comes entirely from Formula 1, and the hardware is built in Europe where the manufacturing ecosystem still exists. A $75 million Series B funds supply chain and imitation learning, where the scarce resource is not just compute but the few dozen PhDs graduating each year who can do physical AI. His rule of thumb is that every order of magnitude changes your problem completely.</p>
+<p class="summary-en">The obstacle he names is inertia, not the FDA. He calls the FDA historically the most data-driven US government agency and says it loves robots because logs are read-only and trajectories trackable; proving statistical equivalence through a comparability study is a little more data, not a blocker. Parietti says the company publishes results with UCSF and Stanford, never takes exclusivity with any pharma company, and relies on competition to push prices down: cell therapies should cost like a car, like 50K, not like a house, 500K. His closing argument is about timing: If it takes 20 years versus three, it&#x27;s on us. The robots are trained on the scientists already running the approved process, so the smallest bet a pharma company can make is to leave the biology alone and change the factory.</p>
+<p class="summary-zh zh">核心结论：先进疗法最难的一段不是发现它，而是把它造出来，Multiply Labs 做的机器人正是补这段空白。Multiply Labs 联合创始人兼 CEO Fred Parietti 的说法是，下一代药物需要以「一位病人一座工厂」为单位。他们的机器人负责药物被发现之后的生产：产品必须无菌、符合 FDA 规定和 GMP compliance，因此需要 electropolished stainless steel、密封洁净室和到处都是的过滤器。发现那一侧已经投进数百亿量级的资金做所谓的 digital scientist；而生产这一侧，一个杂菌比人类细胞长得快，事后灭菌会把好细胞和坏细胞一起杀掉。</p>
+<p class="summary-zh zh">流程被固定住反而是优势。发现阶段你永远不知道科学家当天要用哪台仪器；生产阶段的工艺是批准过的，换掉哪怕一种试剂就是新工艺、要重新审批。所以 Multiply 只需要自动化某个领域里最常用的 10 到 20 台仪器，而每台会被用上几万到几十万剂，工程投入因此划算。Parietti 的两句口号是 never mess with biology 和 Humans shouldn&#x27;t be in clean rooms。人是最大的污染源，这份工作不能喝咖啡、不能上洗手间、没有自然光。一次 CAR T 流程两周里可能有 5,000 或 6,000 个任务；病人端价格 400 到 500K，制造成本在 100K 到 300K 之间。</p>
+<p class="summary-zh zh">生物学不能提速，唯一的杠杆就是并行。一套系统能同时跑约 100 个流程，瓶颈是 incubator，于是把慢的模块复制：每个 incubator 大约放 12 到 18 个 bioreactor，也就是 12 到 18 位病人，10 台 incubator 就是 120 位并行。Parietti 说一台机器一年能做 2,000 到 5,000 份疗法，约等于全球产能的四分之一；而现在全球一年 CAR-T 不到 20,000 剂，符合条件的病人里只有五分之一拿得到。Ferrari 一年约造 13,000 辆车，他的说法是 Ferraris should be rare. Cell therapy should not be rare。</p>
+<p class="summary-zh zh">学习这一侧，teleoperation 已经 very 2025。它贵、很难扩到互联网规模的数据，而且科学家用摇杆或传感手套做出来的动作和真实任务不一样，会把示范数据弄脏。video demonstration 才是前沿：信息量最少，但不打扰人，可穿戴摄像头或眼镜让采集变得容易。学会一个任务需要的示范数，从 100、有时 1,000 降到 1 to 10、实际上 5 to 10，去年还是 500 次重复。他的说法是 You do what you would do anyways five times, and now you&#x27;ve got a robot that can do the same thing。其余步骤手写代码、确定性执行，imitation learning 只留给 5 到 10% 的奇怪长尾任务，比如靠视觉反馈把袋子里的气泡挤出去。</p>
+<p class="summary-zh zh">硬件选择同样务实。洁净室里 purpose-built 机械臂优于 humanoid：现在四条臂，已有六到七条臂的设计，极少见的精细任务才用 pinch grippers 和双臂配置。洁净室外由带轮 humanoid 负责上下料，因为 legs are literally useless in industrial tasks，平整厂房里没有台阶；他估计合理的配比是 75% 专用、25% 通用。供应链团队全部来自 Formula 1，硬件在还有制造生态的欧洲生产。7500 万美元的 B 轮用于供应链和 imitation learning，稀缺的不只是算力，还有每年毕业、能做 physical AI 的那几十位博士。他的经验法则是 every order of magnitude changes your problem completely。</p>
+<p class="summary-zh zh">他点名的障碍是惯性，不是 FDA。他说 FDA 历来是美国政府里最看数据的机构，也喜欢机器人，因为日志只读、轨迹可追；用 comparability study 证明统计等效只是多交一点数据，不是拦路石。Parietti 说公司与 UCSF、Stanford 发表结果，从不给任何药企独家，靠竞争把价格压下去：细胞疗法应该像车一样 50K，不该像房子一样 500K。收尾讲的是时间：If it takes 20 years versus three, it&#x27;s on us。机器人是照着已经在跑获批工艺的科学家学出来的，所以药企能下的最小赌注，就是不动生物学、只换工厂。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=Ra9R_egIXLQ" target="_blank">https://www.youtube.com/watch?v=Ra9R_egIXLQ</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-09</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Three different posts lead the three engagement columns. Josh Woodward&#x27;s 70-character Neon line takes 1,982 likes, Google Labs&#x27; Pomelli announcement takes 61 reposts, and Guillermo Rauch&#x27;s Every 3 months line takes 130 replies; no post sweeps all three. Across 26 posts the totals are 8,507 likes, 401 reposts and 884 replies. Three posts clear 1,000 likes and none clears 10,000; fourteen clear 100 likes, no post clears 100 reposts and two clear 100 replies. The longest post is Nikunj Kothari&#x27;s 2,253-character essay, followed by Aaron Levie&#x27;s 1,419-character essay.</p>
+<p class="">Four threads are worth keeping together. On context and agents, Aaron Levie writes that knowledge management becomes critical at machine speed and Nikunj Kothari describes a bifurcated world of craft loss and new agency. On small-company leverage, Peter Yang quotes @jsnnsa at @spawn on never hiring a thousand people and Amjad Masad points back to the 1956 automated theorem prover. On shipping, Google Labs and Josh Woodward cover Pomelli and Pillowfort, Guillermo Rauch covers Vercel Sandbox and deployment volume, and Ryo Lu covers ryOS on the App Store. On measurement, Swyx notes codex stopped reporting daily growth numbers while antigravity now reports 5m users.</p>
+<p class="">The podcast slot is 1, a new inclusion rather than a dedup. Latent Space published How to Build a Factory for One Patient — Fred Parietti, Multiply Labs at Pacific 12-07 14:44:03, 9h20m22s after the first post and 7h18m44s before the last, so it arrives inside the window: 15 posts precede it and 11 follow. The full title, video ID Ra9R_egIXLQ, specific URL, publishedAt timestamp and guid all return zero hits across the 150 published pages. The previous issue also had 1 new episode, so this slot holds at 1.</p>
+<p class="">Quote structure and coverage: 16 of the 26 posts are quote posts pointing at 16 distinct IDs, with no shared target. One target, 2129999575306187070, sits inside this feed (Josh Woodward quoting Google Labs); two hit the 12-08 page (Swyx&#x27;s own systems-engineering post and Peter Yang&#x27;s earlier Spawn ROI target); the other 14 have zero hits. All 26 tweet IDs have zero hits across the 150 pages. Of the 12 accounts, 7 are on the tracked 24 builder list and 5 are not. 24 t.co occurrences appear across 19 posts, and 7 posts have no t.co link but still carry their own tweet URL.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">三项互动第一分属三条不同推文。Josh Woodward 那条 70 字符的 Neon 短句拿到 1,982 赞，Google Labs 的 Pomelli 公告 61 转发，Guillermo Rauch 的 Every 3 months 一条 130 回复，没有一条包揽三项。26 条合计 8,507 赞、401 转发、884 回复。3 条赞数过千、没有过万；14 条赞数过百、没有转发过百、2 条回复过百。最长是 Nikunj Kothari 的 2,253 字符长文，其后是 Aaron Levie 的 1,419 字符长文。</p>
+<p class="">四条线可以放在一组看。上下文与 agent：Aaron Levie 写机器速度下 knowledge management 变成关键，Nikunj Kothari 写手艺失落与新能动性并存的分叉世界。小团队杠杆：Peter Yang 引 @spawn 的 @jsnnsa 说永不雇一千人，Amjad Masad 回望 1956 年的自动定理证明器。产品发布：Google Labs 与 Josh Woodward 讲 Pomelli 和 Pillowfort，Guillermo Rauch 讲 Vercel Sandbox 与部署量，Ryo Lu 讲 ryOS 上架。度量：Swyx 提到 codex 不再公布每日增长数字，而 antigravity 现在报 5m 用户。</p>
+<p class="">播客这一格是 1，是新收录、不是判重。Latent Space 的《How to Build a Factory for One Patient — Fred Parietti, Multiply Labs》发布于太平洋 12-07 14:44:03，比首条推文晚 9 小时 20 分 22 秒、比末条早 7 小时 18 分 44 秒，落在窗口之内：15 条推文在它之前、11 条在它之后。完整标题、视频 ID Ra9R_egIXLQ、具体视频地址、publishedAt 时间戳和 guid 对 150 个已发布页面全部零命中。上一期也是 1 集新收录，这一格保持 1。</p>
+<p class="">引用结构与覆盖：26 条里 16 条是引用推文，指向 16 个不同 ID，没有共享目标。一个目标 2129999575306187070 就在本期 feed 内（Josh Woodward 引用 Google Labs）；两个命中 12-08 期页面（Swyx 自己的 systems engineering 帖，以及 Peter Yang 上期引用过的 Spawn ROI 目标）；其余 14 个零命中。26 个推文 ID 对 150 页全部零命中。12 个账号里 7 位在追踪的 24 人名单内、5 位不在。24 处 t.co 链接分布在 19 条推文里；7 条没有 t.co 链接，但都各自带推文地址。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">26 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 26 tweet IDs have zero hits across the 150 published digest pages. 16 of the 26 are quote posts pointing at 16 distinct IDs, with no shared target and exactly one in-feed target: 2129999575306187070, the Google Labs Pomelli announcement quoted by Josh Woodward&#x27;s 255-character post, so the quoted item&#x27;s text is present in this feed. Two other targets hit the 12-08 page: 2129719320594812968, Swyx&#x27;s own 484-character The Case for AI Systems Engineering post, making his 81-character keynote line a cross-issue self quote; and 2129595521308459268, the target of Peter Yang&#x27;s 684-character token-ROI post in the 12-08 issue, quoted again today by his 407-character Spawn post. The other 14 targets have zero hits and the feed gives no text for them. All 26 tweet URLs are unique. 24 t.co link occurrences appear across 19 posts; 7 posts have no t.co link but all still carry their own tweet URL.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. Latent Space published How to Build a Factory for One Patient — Fred Parietti, Multiply Labs at 2026-12-07T22:44:03.000Z (Pacific 12-07 14:44:03), 9h20m22s after the first post, 7h18m44s before the last and 7h45m56s before the snapshot; 15 posts come before it and 11 after, so the episode arrives inside the window and on the same Pacific day as all 26 posts. The full title, video ID Ra9R_egIXLQ, specific URL https://www.youtube.com/watch?v=Ra9R_egIXLQ, publishedAt timestamp, guid 01a252aa-c85c-79b6-b1a5-9ef409bb00d0, and distinctive strings including Multiply Labs, Fred Parietti, physical AI for the factory, never mess with biology, GMP compliance, electropolished stainless steel, teleoperation, video demonstration, imitation learning, CAR T, bioreactor, incubator, Almond Robotics, Unitree, Formula 1, AstraZeneca, 5,000 or 6,000 tasks, vaporized hydrogen peroxide, pinch grippers, fee per batch, digital scientist, comparability study, statistical equivalence, farm to table humanoids, Ferraris should be rare, $75 million and every order of magnitude all return zero hits across the 150 published pages. Words with earlier hits are counted separately and not used as anchors: OpenAI 141, Peter Yang 141, agents 136, Codex 131, Nikunj Kothari 131, Anthropic 130, Vercel 129, Guillermo Rauch 129, Aaron Levie 126, Garry Tan 120, Swyx 110, Google 101, Latent Space 97, Replit 96, Gemini 89, context 84, Aditya Agarwal 81, harness 72, Nan Yu 67, Muse 39, Cognition 39, Cursor 39, Grok Bot 38, robotic 16, Stanford 7, antigravity 3, Fred 2, purpose-built 2, physical AI 2, one in five 1, wearable 1, UCSF 1, autonomous companies 1, Spawn 1 and Pillowfort 1. The transcript is 92,853 characters, spells the guest&#x27;s first name Fred 5 times without ever writing Fred Parietti, names Multiply Labs 2 times, and does not name Swyx. Counts inside the transcript: clean room 24, teleoperation 15, video 18, demonstration 17, physical AI 11, humanoid 36, humanoids 21, CAR T 9, FDA 12, incubator 9, bioreactor 6, Ferrari 8, Formula 1 3, imitation learning 3, 1 to 10 3, five to 10 2, 20,000 2 and 13,000 1. All spellings are kept as given. The previous issue also had 1 new episode, so this slot holds at 1.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-08T06:29:59.057Z (Pacific 2026-12-07 22:29:59), first post Pacific 12-07 05:23:41 (Ryo Lu), last post Pacific 12-07 22:02:47 (Aaron Levie). The window is 16h39m06s and closes 27m12s before the snapshot; it opens 8h38m07s after the previous issue&#x27;s close (Pacific 12-06 20:45:34), and the two snapshots are 23h50m24s apart. All 26 posts fall on Pacific 12-07, so there is no cross-day split this time. Pacific 10-29 and 10-30 remain missing: the 10-29 page covers Pacific 10-27 (29 posts), the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 10 of the 26 posts are thin one-liners of 100 characters or less: Ryo Lu&#x27;s 71-character iPhone Duo line, Josh Woodward&#x27;s 70-character Neon line, Nan Yu&#x27;s 72-character muting line, Guillermo Rauch&#x27;s 68-character VTA6 line, Swyx&#x27;s 81-character keynote line and 90-character avengers line, Peter Yang&#x27;s 67-character top-5-questions line, Aditya Agarwal&#x27;s 61-character Fields Medal line, Garry Tan&#x27;s 88-character if you can talk line and Amjad Masad&#x27;s 100-character RSI line. Nine of the 10 carry a t.co link; Josh Woodward&#x27;s Neon line does not. 7 posts contain no t.co link at all: Amjad Masad&#x27;s 295-character theorem-prover post, Josh Woodward&#x27;s Neon line and 282-character Pillowfort post, Peter Yang&#x27;s 67-character question and 162-character public-affairs post, Nikunj Kothari&#x27;s 2,253-character essay and Aaron Levie&#x27;s 1,419-character essay; all 7 still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 26 posts: 8,507 likes, 401 reposts and 884 replies. Three different posts lead the three columns, so nobody sweeps them: Josh Woodward&#x27;s Neon line is first on likes (1,982), second on reposts (48) and third on replies (96); Google Labs&#x27; Pomelli announcement is first on reposts (61), fifth on likes (811) and has 28 replies; Guillermo Rauch&#x27;s Every 3 months line is first on replies (130), second on likes (1,078) and fifth on reposts (34). His 174-character autonomous-companies post is fourth on likes (878), third on reposts (39) and second on replies (112). Peter Yang&#x27;s 162-character public-affairs post is third on likes (1,072) with 26 reposts and 60 replies; Garry Tan&#x27;s healthcare line is sixth on likes (425) and fourth on replies (69); Swyx&#x27;s growth-numbers post is fifth on replies (68); Amjad Masad&#x27;s theorem-prover post is third on reposts (39). Three posts clear 1,000 likes, none clears 10,000; fourteen clear 100 likes, none clears 100 reposts and two clear 100 replies. The longest post is Nikunj Kothari&#x27;s 2,253-character essay, followed by Aaron Levie&#x27;s 1,419-character essay, Peter Yang&#x27;s 407-character Spawn quote and Amjad Masad&#x27;s 295-character theorem-prover post. Ryo Lu&#x27;s 71-character iPhone Duo line has 5 likes and is the only post with no reposts and no replies. Of the 12 accounts, 7 are on the tracked 24 builder list and 5 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 24 t.co link occurrences point to, since the feed gives no page text; the text of the 14 quoted posts outside this feed with no earlier hit; what the YouTube link in Ryo Lu&#x27;s podcast post, the three links behind ryOS and iPhone Duo, and the two links in Garry Tan&#x27;s if you can talk line lead to; what VTA6, Neon, pyo and @pangram refer to beyond the post text; what the quote targets behind Amjad Masad&#x27;s two quote posts, Guillermo Rauch&#x27;s two quote posts, Swyx&#x27;s three quote posts, Aaron Levie&#x27;s essay, Aditya Agarwal&#x27;s Fields Medal line and Nan Yu&#x27;s muting line say; what the two links in Swyx&#x27;s growth-numbers post show; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 26 个推文 ID 对 150 个已发布页面全部零命中。26 条里 16 条是引用推文，指向 16 个不同 ID，没有共享目标，且恰好一个 feed 内目标：2129999575306187070，即 Google Labs 的 Pomelli 公告，被 Josh Woodward 那条 255 字符帖引用，因此被引用推文正文本期就在 feed 里。另有两个目标命中 12-08 期页面：2129719320594812968 是 Swyx 自己那条 484 字符的 The Case for AI Systems Engineering，所以他 81 字符的 keynote 短句属于跨期自引；2129595521308459268 是 12-08 期 Peter Yang 那条 684 字符 token 回报帖的目标，今天又被他那条 407 字符 Spawn 帖引用。其余 14 个目标零命中，feed 没给被引用推文正文。26 条推文地址全部唯一。24 处 t.co 链接分布在 19 条推文里；7 条推文完全没有 t.co 链接，但都各自带推文地址。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《How to Build a Factory for One Patient — Fred Parietti, Multiply Labs》发布于 2026-12-07T22:44:03.000Z（太平洋 12-07 14:44:03），比首条推文晚 9 小时 20 分 22 秒、比末条早 7 小时 18 分 44 秒、比快照早 7 小时 45 分 56 秒；15 条推文在它之前、11 条在它之后，因此这一集落在窗口内，并与 26 条推文同处一个太平洋日。完整标题、视频 ID Ra9R_egIXLQ、具体视频地址 https://www.youtube.com/watch?v=Ra9R_egIXLQ、publishedAt 时间戳、guid 01a252aa-c85c-79b6-b1a5-9ef409bb00d0，以及 Multiply Labs、Fred Parietti、physical AI for the factory、never mess with biology、GMP compliance、electropolished stainless steel、teleoperation、video demonstration、imitation learning、CAR T、bioreactor、incubator、Almond Robotics、Unitree、Formula 1、AstraZeneca、5,000 or 6,000 tasks、vaporized hydrogen peroxide、pinch grippers、fee per batch、digital scientist、comparability study、statistical equivalence、farm to table humanoids、Ferraris should be rare、$75 million、every order of magnitude 等本集特有字符串，对 150 个已发布页面全部零命中。往期有命中的词分别计数、不作判重锚点：OpenAI 141 页、Peter Yang 141、agents 136、Codex 131、Nikunj Kothari 131、Anthropic 130、Vercel 129、Guillermo Rauch 129、Aaron Levie 126、Garry Tan 120、Swyx 110、Google 101、Latent Space 97、Replit 96、Gemini 89、context 84、Aditya Agarwal 81、harness 72、Nan Yu 67、Muse 39、Cognition 39、Cursor 39、Grok Bot 38、robotic 16、Stanford 7、antigravity 3、Fred 2、purpose-built 2、physical AI 2、one in five 1、wearable 1、UCSF 1、autonomous companies 1、Spawn 1、Pillowfort 1。转写长 92,853 字符，嘉宾名字只写作 Fred 5 次、从未出现 Fred Parietti，Multiply Labs 出现 2 次，没有出现 Swyx。转写内计数：clean room 24、teleoperation 15、video 18、demonstration 17、physical AI 11、humanoid 36、humanoids 21、CAR T 9、FDA 12、incubator 9、bioreactor 6、Ferrari 8、Formula 1 3、imitation learning 3、1 to 10 3、five to 10 2、20,000 2、13,000 1，写法一律照录不订正。上一期也是 1 集新收录，这一格保持 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-08T06:29:59.057Z（太平洋 2026-12-07 22:29:59），首条太平洋 12-07 05:23:41（Ryo Lu），末条太平洋 12-07 22:02:47（Aaron Levie）。窗口 16 小时 39 分 06 秒，在快照前 27 分 12 秒收口；距上一期收口（太平洋 12-06 20:45:34）8 小时 38 分 07 秒，两份快照相隔 23 小时 50 分 24 秒。26 条全落在太平洋 12-07，本期没有跨日分账。太平洋 10-29、10-30 仍缺失：10-29 期覆盖太平洋 10-27（29 条），10-30 期覆盖太平洋 10-28，11-02 期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。26 条里 10 条属于 100 字符以内的薄内容：Ryo Lu 的 71 字符 iPhone Duo 短句、Josh Woodward 的 70 字符 Neon 短句、Nan Yu 的 72 字符 muting 短句、Guillermo Rauch 的 68 字符 VTA6 短句、Swyx 的 81 字符 keynote 和 90 字符 avengers 短句、Peter Yang 的 67 字符提问、Aditya Agarwal 的 61 字符 Fields Medal、Garry Tan 的 88 字符 if you can talk、Amjad Masad 的 100 字符 RSI。10 条里 9 条带 t.co 链接，Josh Woodward 的 Neon 短句没有。完全没有 t.co 链接的是 7 条：Amjad Masad 的 295 字符定理证明器帖、Josh Woodward 的 Neon 短句和 282 字符 Pillowfort 帖、Peter Yang 的 67 字符提问和 162 字符公共议题帖、Nikunj Kothari 的 2,253 字符长文、Aaron Levie 的 1,419 字符长文；7 条都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 26 条合计 8,507 赞、401 转发、884 回复。三项第一分属三条不同推文，无人包揽：Josh Woodward 的 Neon 短句赞数第一（1,982）、转发第二（48）、回复第三（96）；Google Labs 的 Pomelli 公告转发第一（61）、赞数第五（811）、回复 28；Guillermo Rauch 的 Every 3 months 一条回复第一（130）、赞数第二（1,078）、转发第五（34）。他那条 174 字符的 autonomous companies 帖赞数第四（878）、转发第三（39）、回复第二（112）。Peter Yang 的 162 字符公共议题帖赞数第三（1,072），转发 26、回复 60；Garry Tan 的 healthcare 帖赞数第六（425）、回复第四（69）；Swyx 的增长数字帖回复第五（68）；Amjad Masad 的定理证明器帖转发第三（39）。3 条赞数过千、没有过万；14 条赞数过百、没有转发过百、2 条回复过百。最长是 Nikunj Kothari 的 2,253 字符长文，其后是 Aaron Levie 的 1,419 字符长文、Peter Yang 的 407 字符 Spawn 引用帖、Amjad Masad 的 295 字符定理证明器帖。Ryo Lu 的 71 字符 iPhone Duo 短句有 5 赞，是唯一一条 0 转发、0 回复的帖子。12 个账号里 7 位在追踪的 24 人名单内、5 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 24 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 之外那 14 个零命中被引用推文的正文；Ryo Lu 播客帖里的 YouTube 链接、ryOS 和 iPhone Duo 后面的三条链接、Garry Tan 的 if you can talk 帖里两条链接分别链到什么；VTA6、Neon、pyo、@pangram 在帖文之外具体指什么；Amjad Masad 两条、Guillermo Rauch 两条、Swyx 三条引用推文，以及 Aaron Levie 长文、Aditya Agarwal 的 Fields Medal 短句、Nan Yu 的 muting 短句背后被引用推文说了什么；Swyx 增长数字帖里两条链接的内容；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
