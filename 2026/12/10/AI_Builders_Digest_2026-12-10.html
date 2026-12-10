@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-10</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-10</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">11</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">27</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-09T06:36:01.934Z (Pacific 2026-12-08 22:36:01). All 27 tweets are rendered across 11 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published ⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify 8h18m23s after the first post in this window and inside the window. The blogs array is empty. 25 posts fall on Pacific 12-08 and 2 on Pacific 12-07. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-09T06:36:01.934Z（太平洋 2026-12-08 22:36:01）。27 条推文全部渲染，分布在 11 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify》发布于本期首条推文之后 8 小时 18 分 23 秒，落在窗口之内。blogs 数组为空。25 条落在太平洋 12-08、2 条在 12-07。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">11 Builders &middot; 27 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space Host</span>
+</div>
+<p class="summary-en">Swyx posts three times, all quote posts. The earliest is the 54-character notable bench i wasnt aware of, with one t.co link (2 likes, 0 reposts, 4 replies), pointing at 2128631039019057620. The 126-character next line is welcome to stage 5 of the simulation: from virtualized reality to post reality, with two t.co links (18 likes, 1 repost, 23 replies) and target 2130377192735711372.</p>
+<p class="summary-zh zh">Swyx 发了三条，全是引用推文。最早一条 54 字符的 notable bench i wasnt aware of，带一条 t.co 链接（2 赞、0 转发、4 回复），指向 2128631039019057620。下一条 126 字符，写 welcome to stage 5 of the simulation: from virtualized reality to post reality，带两条 t.co 链接（18 赞、1 转发、23 回复），指向 2130377192735711372。</p>
+<p class="summary-en">The last is 47 characters, only two t.co links and no other text (2 likes, no reposts, no replies), pointing at 2130433027503439886. The feed gives no text for any of the quoted items or linked pages.</p>
+<p class="summary-zh zh">最后一条 47 字符，除两条 t.co 链接外没有别的内容（2 赞、0 转发、0 回复），指向 2130433027503439886。feed 没给任何被引用推文和链接页面的正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2130346482004091366" target="_blank">https://x.com/swyx/status/2130346482004091366</a>
+<a href="https://x.com/swyx/status/2130506787489186256" target="_blank">https://x.com/swyx/status/2130506787489186256</a>
+<a href="https://x.com/swyx/status/2130510737986703470" target="_blank">https://x.com/swyx/status/2130510737986703470</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward posts three times. The 237-character Nano Banana 3 x Flow line calls it raw power for creatives and lists the additions to the model: transparency (top request), object segmentation (my fav), font color, style, control, drag-to-move, annotate-to-edit and visual understanding (164 likes, 12 reposts, 9 replies). It is a quote post pointing at 2130357266599797197 and carries one t.co link.</p>
+<p class="summary-zh zh">Josh Woodward 发了三条。237 字符的 Nano Banana 3 x Flow 一条称它 raw power for creatives，并列出模型新增项：transparency（top request）、object segmentation（my fav）、font color, style, control、drag-to-move、annotate-to-edit、visual understanding（164 赞、12 转发、9 回复）。这是引用推文，指向 2130357266599797197，带一条 t.co 链接。</p>
+<p class="summary-en">The 59-character So amazing team up with all of you! has one t.co link (166 likes, 12 reposts, 4 replies) and points at 2130408817766944946. The 74-character An image experience made by people who make images has one t.co link (184 likes, 10 reposts, 12 replies) and is not a quote post. The feed gives no text for the quoted items or linked pages.</p>
+<p class="summary-zh zh">59 字符的 So amazing team up with all of you! 带一条 t.co 链接（166 赞、12 转发、4 回复），指向 2130408817766944946。74 字符的 An image experience made by people who make images 带一条 t.co 链接（184 赞、10 转发、12 回复），不是引用推文。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2130413153288876277" target="_blank">https://x.com/joshwoodward/status/2130413153288876277</a>
+<a href="https://x.com/joshwoodward/status/2130413862252097937" target="_blank">https://x.com/joshwoodward/status/2130413862252097937</a>
+<a href="https://x.com/joshwoodward/status/2130430619574542407" target="_blank">https://x.com/joshwoodward/status/2130430619574542407</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts once, the 40-character Someone said "big" on slack, and I agree, with no t.co link (6,391 likes, 161 reposts, 1,619 replies). It is first on replies, second on likes and second on reposts in this issue, and the feed gives no context for the slack remark.</p>
+<p class="summary-zh zh">Thibault Sottiaux 只发了一条，40 字符的 Someone said "big" on slack, and I agree，没有 t.co 链接（6,391 赞、161 转发、1,619 回复）。本期回复第一、赞数第二、转发第二，feed 没给这句 slack 发言的上下文。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2130209164953841732" target="_blank">https://x.com/thsottiaux/status/2130209164953841732</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials &amp; interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The 168-character Before AI line contrasts too many meetings, too many docs, not enough shipping with agents and teams shipping nonstop, and many leaders have no idea what's going out the door (55 likes, 1 repost, 37 replies). It has no t.co link and is not a quote post.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。168 字符的 Before AI 一条把 too many meetings, too many docs, not enough shipping 与 agents and teams shipping nonstop, and many leaders have no idea what's going out the door 作对照（55 赞、1 转发、37 回复）。没有 t.co 链接，不是引用推文。</p>
+<p class="summary-en">The 714-character middle post is the longest in this issue: a quote post reproducing a tribute to a chef who died, ending with Heartbreaking. Rest in peace Jacky and a broken-heart emoji, with one t.co link (261 likes, 13 reposts, 9 replies). It points at 2130458308578292143. The 106-character last line says Jim is awesome and that Peter Yang loved working with him at Roblox, with one t.co link (21 likes, 0 reposts, 1 reply) and target 2130414008834334789. The feed gives no text for the quoted items or linked pages.</p>
+<p class="summary-zh zh">中间一条 714 字符，是本期最长：一条引用推文，照录了一段对一位去世厨师的悼念文字，结尾是 Heartbreaking. Rest in peace Jacky 加一个心碎表情，带一条 t.co 链接（261 赞、13 转发、9 回复），指向 2130458308578292143。最后一条 106 字符，说 Jim is awesome、自己很喜欢在 Roblox 与他共事，带一条 t.co 链接（21 赞、0 转发、1 回复），指向 2130414008834334789。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2130426069107019928" target="_blank">https://x.com/petergyang/status/2130426069107019928</a>
+<a href="https://x.com/petergyang/status/2130488033212596679" target="_blank">https://x.com/petergyang/status/2130488033212596679</a>
+<a href="https://x.com/petergyang/status/2130494815628644565" target="_blank">https://x.com/petergyang/status/2130494815628644565</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI</span>
+</div>
+<p class="summary-en">Nan Yu posts once, the 158-character line as agents get smarter, software should get dumber. the biggest test of incumbents is whether they are willing to drop features that were loved by legacy users (55 likes, 2 reposts, 12 replies). It has no t.co link and is not a quote post.</p>
+<p class="summary-zh zh">Nan Yu 只发了一条，158 字符的 as agents get smarter, software should get dumber. the biggest test of incumbents is whether they are willing to drop features that were loved by legacy users（55 赞、2 转发、12 回复）。没有 t.co 链接，不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2130479161462673828" target="_blank">https://x.com/thenanyu/status/2130479161462673828</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">Replit CEO</span>
+</div>
+<p class="summary-en">Amjad Masad posts three times. The 511-character Knuth post reproduces a passage about checks for $2.56 for every error reported in his books, how one email carried 17 errors, another 91 and then over two hundred, and how he had to suspend his bounty (533 likes, 42 reposts, 64 replies). It has one t.co link and is not a quote post; fourth on likes, fifth on reposts and fourth on replies.</p>
+<p class="summary-zh zh">Amjad Masad 发了三条。511 字符的 Knuth 一条照录了一段文字：Knuth 为书中每个报错付过 $2.56 的支票，今年 5 月前后邮件忽然变多，一封附 17 个错、另一封 91 个、再后来超过两百个，他只好暂停悬赏（533 赞、42 转发、64 回复）。带一条 t.co 链接，不是引用推文；赞数第四、转发第五、回复第四。</p>
+<p class="summary-en">The 67-character The Mechanical Turk is third on likes, third on reposts and fifth on replies (2,286 likes, 113 reposts, 57 replies), with two t.co links and target 2130080183470411888. That ID appears on the 12-09 page as the target of Aditya Agarwal's Fields Medal line, so this is a cross-issue target shared by two different builders. The 54-character Archives from the singularity: closes his three posts, with one t.co link (274 likes, 5 reposts, 15 replies) and target 2130534978127642777. The feed gives no text for the quoted items or linked pages.</p>
+<p class="summary-zh zh">67 字符的 The Mechanical Turk 赞数第三、转发第三、回复第五（2,286 赞、113 转发、57 回复），带两条 t.co 链接，指向 2130080183470411888。这个 ID 在 12-09 期页面上是 Aditya Agarwal 那条 Fields Medal 短句的目标，属于跨期被两位不同 builder 共用的目标。54 字符的 Archives from the singularity: 是他三条里最后一条，带一条 t.co 链接（274 赞、5 转发、15 回复），指向 2130534978127642777。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2130330124990222784" target="_blank">https://x.com/amasad/status/2130330124990222784</a>
+<a href="https://x.com/amasad/status/2130353443886035236" target="_blank">https://x.com/amasad/status/2130353443886035236</a>
+<a href="https://x.com/amasad/status/2130539216480391326" target="_blank">https://x.com/amasad/status/2130539216480391326</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">Vercel CEO</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times. The 40-character Kimi mogged Kimi has one t.co link (295 likes, 7 reposts, 17 replies) and points at 2130360640661512615. The 37-character Jolly release has one t.co link (159 likes, 6 reposts, 15 replies) and points at 2130381298749620484. Both are quote posts; the feed gives no text for the quoted items or linked pages.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条。40 字符的 Kimi mogged Kimi 带一条 t.co 链接（295 赞、7 转发、17 回复），指向 2130360640661512615。37 字符的 Jolly release 带一条 t.co 链接（159 赞、6 转发、15 回复），指向 2130381298749620484。两条都是引用推文；feed 没给被引用推文和链接页面正文。</p>
+<p class="summary-en">The 187-character last line says The best is yet to come, that the phrase has been heard before because of collective progress over the past 100+ years, and that what's different now is just how much faster the best will come (452 likes, 19 reposts, 46 replies). It has no t.co link and is not a quote post; fifth on likes and sixth on replies.</p>
+<p class="summary-zh zh">最后一条 187 字符，说 The best is yet to come，这句话过去 100+ 年的集体进展里已经听过，不同的是现在 the best 会来得多快（452 赞、19 转发、46 回复）。没有 t.co 链接，不是引用推文；赞数第五、回复第六。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2130362496536260747" target="_blank">https://x.com/rauchg/status/2130362496536260747</a>
+<a href="https://x.com/rauchg/status/2130386270778225064" target="_blank">https://x.com/rauchg/status/2130386270778225064</a>
+<a href="https://x.com/rauchg/status/2130417230668325326" target="_blank">https://x.com/rauchg/status/2130417230668325326</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. The 133-character Time to lock in line says that at the dawn of superintelligence it is a true gift to bring these capabilities to government, with one t.co link (342 likes, 48 reposts, 33 replies) and target 2129943414489686409. It is fourth on reposts and seventh on likes.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。133 字符的 Time to lock in 一条说 at the dawn of superintelligence it is a true gift to bring these capabilities to government，带一条 t.co 链接（342 赞、48 转发、33 回复），指向 2129943414489686409。转发第四、赞数第七。</p>
+<p class="summary-en">The 294-character skillify post is his reply leader: his favorite magic word to his agents is skillify, the agent remembers what he wants done better in its skill file and does it from then on, and in-context learning is the most underrated thing any plain user of AI can use 1000x more (272 likes, 15 reposts, 124 replies). It has one t.co link, is not a quote post and is third on replies. The 99-character So simple and so good line adds PS agent swarms are amazing at building hardware now, with one t.co link (17 likes, 0 reposts, 3 replies).</p>
+<p class="summary-zh zh">294 字符的 skillify 一条是他回复数最高的一条：他现在对 agent 最爱用的词是 skillify，想让 agent 把某件事做得更好，它就记进 skill file、此后照做；in-context learning 是普通 AI 用户最被低估、还能多用 1000 倍的东西（272 赞、15 转发、124 回复）。带一条 t.co 链接，不是引用推文，回复第三。99 字符的 So simple and so good 补了一句 PS agent swarms are amazing at building hardware now，带一条 t.co 链接（17 赞、0 转发、3 回复）。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2130340826526220606" target="_blank">https://x.com/garrytan/status/2130340826526220606</a>
+<a href="https://x.com/garrytan/status/2130360804856004849" target="_blank">https://x.com/garrytan/status/2130360804856004849</a>
+<a href="https://x.com/garrytan/status/2130361115351928932" target="_blank">https://x.com/garrytan/status/2130361115351928932</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder</span>
+</div>
+<p class="summary-en">Zara Zhang posts three times. The 161-character earliest line is addressed at people who create stuff with AI, struggle to make it look not AI slop and struggle to prompt beyond "make it not AI slop", with one t.co link (45 likes, 1 repost, 4 replies). It points at 2128939130004570338, her own pop-up cafe announcement from the 12-06 issue, so this is a cross-issue self quote.</p>
+<p class="summary-zh zh">Zara Zhang 发了三条。最早一条 161 字符，写给用 AI 做东西、想让它 look not AI slop、又不知道怎么把提示词写到 "make it not AI slop" 之外的人，带一条 t.co 链接（45 赞、1 转发、4 回复）。指向 2128939130004570338，即 12-06 期她自己那条 pop-up cafe 公告，属于跨期自引。</p>
+<p class="summary-en">The 308-character middle post asks to talk to friends who are heavy Pinterest users collecting visual inspirations, are not professional designers and want to elevate the looks of what they create with AI, offering her tips for combining pinterest with AI creation workflows (81 likes, 3 reposts, 20 replies). It has no t.co link and is not a quote post. The 303-character last post describes inspirations scattered across Pinterest, Twitter bookmarks, screenshot folder, camera roll and Apple Notes that cannot be found or matched to a task when it is time to make something (26 likes, 1 repost, 12 replies). It has one t.co link and is the only in-feed quote target in this issue: it points at 2130449822192992365, her own middle post above, so the quoted item's text is present in this feed.</p>
+<p class="summary-zh zh">中间一条 308 字符，征集这样的朋友：重度 Pinterest 用户、会在 pinterest/twitter bookmarks 上收集视觉灵感、不是专业设计师、想让 AI 做出来的东西更好看，并说可以分享 pinterest 与 AI 创作流程结合的技巧（81 赞、3 转发、20 回复）。没有 t.co 链接，不是引用推文。最后一条 303 字符，写灵感散落在 Pinterest、Twitter bookmarks、截图文件夹、相册和随手存的 Apple Notes 链接里，真要做东西时找不到、也对不上任务（26 赞、1 转发、12 回复）。带一条 t.co 链接，并且是本期唯一的 feed 内引用目标：它指向 2130449822192992365，也就是上面她自己那条，因此被引用推文正文本期就在 feed 里。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2130206147068223843" target="_blank">https://x.com/zarazhangrui/status/2130206147068223843</a>
+<a href="https://x.com/zarazhangrui/status/2130449822192992365" target="_blank">https://x.com/zarazhangrui/status/2130449822192992365</a>
+<a href="https://x.com/zarazhangrui/status/2130522797474779252" target="_blank">https://x.com/zarazhangrui/status/2130522797474779252</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">Every CEO</span>
+</div>
+<p class="summary-en">Dan Shipper posts twice. The 39-character many such cases has one t.co link (21 likes, 1 repost, 5 replies) and is not a quote post. The 27-character lfg has one t.co link (48 likes, 2 reposts, 2 replies), points at 2130380794904317956 and is a quote post. The feed gives no text for the quoted item or either linked page.</p>
+<p class="summary-zh zh">Dan Shipper 发了两条。39 字符的 many such cases 带一条 t.co 链接（21 赞、1 转发、5 回复），不是引用推文。27 字符的 lfg 带一条 t.co 链接（48 赞、2 转发、2 回复），指向 2130380794904317956，是引用推文。feed 没给被引用推文和两条链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2130285814655660172" target="_blank">https://x.com/danshipper/status/2130285814655660172</a>
+<a href="https://x.com/danshipper/status/2130465841376604569" target="_blank">https://x.com/danshipper/status/2130465841376604569</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">Official account · Anthropic</span>
+</div>
+<p class="summary-en">Claude posts twice, one second apart. The 246-character QuickBooks announcement is the issue's leader on likes and reposts (12,470 likes, 754 reposts, 773 replies; second on replies): QuickBooks in Claude can categorize your business's transactions, reconcile accounts and manage bills, changes are reviewed and approved before they're saved, and it is available on all Claude plans in the US. It has one t.co link and is not a quote post.</p>
+<p class="summary-zh zh">Claude 发了两条，相隔一秒。246 字符的 QuickBooks 公告是本期赞数与转发第一（12,470 赞、754 转发、773 回复；回复第二）：QuickBooks in Claude 现在能给企业交易分类、对账、管理账单，改动保存前由人审阅批准，美国区所有 Claude 套餐可用。带一条 t.co 链接，不是引用推文。</p>
+<p class="summary-en">The 164-character setup post says to set up your QuickBooks account, connect banks and cards, and bring in sales from Shopify, PayPal, Stripe, and Square (451 likes, 26 reposts, 26 replies), with one t.co link and no quote target. It is sixth on likes, sixth on reposts and ninth on replies.</p>
+<p class="summary-zh zh">164 字符的配置说明要求设置 QuickBooks 账户、连接银行和银行卡，并从 Shopify、PayPal、Stripe、Square 导入销售数据（451 赞、26 转发、26 回复），带一条 t.co 链接，没有引用目标。赞数第六、转发第六、回复第九。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2130290328305565878" target="_blank">https://x.com/claudeai/status/2130290328305565878</a>
+<a href="https://x.com/claudeai/status/2130290330486337765" target="_blank">https://x.com/claudeai/status/2130290330486337765</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">Latent Space</div>
+<div class="podcast-title">⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify</div>
+<p class="summary-en">The episode's title names Jan Čurn, CEO of Apify; the transcript spells the name Jan Kern and calls him co-founder and CEO of Apify. The Takeaway: Swyx asks whether the first thing an agent buys is an API call rather than a pair of shoes, then introduces Apify as providing these kinds of services for agents, about 100,000 tools (they call them actors) with a single API key. He opens on a debate about whether agentic payments will be a thing, calls it one of the most divisive bets going into 2027 and '28, cites Alfred Lin's Black Friday remark that people once hesitated to put credit cards on the internet, and frames the conversation as the AIE coverage. Today's sponsor is Jira by Atlassian, at jira.dev.</p>
+<p class="summary-en">The numbers he gives for the marketplace: roughly 100,000 tools, about 5,000 developers building the vast majority of them, maybe 100,000 customers around the world, and almost 100 million ARR, with 80 as the figure he then lands on, growing three times year over year. Apify now pays about $2 million per month to creators, four times as much as last year, and for many of them the marketplace became their primary income. He describes the classic cold-start chicken-and-egg problem and says the current constraint is demand, not supply: with demand it is relatively easy to find people who will build and publish a tool. Some creators have built software factories around their actors and can ship a new idea in one day. Web scraping and web data remain the dominant category, but there is a long tail of small use cases, where even 20 customers paying a few hundred dollars each becomes meaningful income for the person maintaining the connector.</p>
+<p class="summary-en">On agentic payments he says the volume is still not there. People use agents to get things done, but with fixed API keys and a fixed set of services instead of a credit card; he puts the global monthly volume of X for O2 at $1.5 million and MPP, the open protocol from Stripe and Tempo, at $1,500, calling it a prototype state. The status quo is a subscription with a credit card, an API key and monthly aggregated billing, and he says many users come to the UI once, copy-paste the key into their code and never return. What he expects instead is a wallet with pre-filled credits where agents decide how to spend and negotiate their own payments, because longer and more complicated jobs eventually need money and some economic autonomy. He says they announced MPP support just yesterday, then corrects himself to the day before that, and partnered with Stripe on it; his reason is strategic, since their tools have variable billing by event or compute rather than a fixed fee per call, matching that to payment standards was non-trivial and is still not complete, and he does not want to spend half a year rebuilding billing when the market takes off.</p>
+<p class="summary-en">The business logic runs through distribution. The conversation places Apify in the OpenRouter-of-tools category, mentions the OpenRouter acquisition by Stripe this year and describes the marketplace flywheel where more supply draws more demand; when the cost of writing software goes down to zero, he names the network, distribution and compute in the physical world as what is behind it. An innovator dilemma kept them from starting an LLM router or a sandbox business despite running many workloads. Their own billing system was built in-house years ago after Braintree and an early Stripe billing beta did not fit their model; a bug once capped invoices at 1,000 per day and the cap is now 10,000. On security he names an ongoing incident, says they do pen testing and hold SOC 2, that they contacted customers immediately and told them what data might have been exposed, that the impact seems limited but the investigation continues, and that systems in general are impossible to protect now, mentioning Notion and Fireworks in the same exchange.</p>
+<p class="summary-en">For 2027 he says they have worked on AX, the agent experience, for about two years: everything accessible through MCP in plain text without fluff, agent skills, integrations and connector partnerships, most recently Lovable, so a creator publishing a tool sees it available everywhere. His line is that with so much software being created, distribution is actually becoming the real bottleneck, and their marketing tells people to plug Apify into Claude and see. The close turns back to payments: ChatGPT has a wallet, Groq has a wallet, but they are not being used, with creator rewards about the only flow in Groq; the trigger may be native support in Claude or ChatGPT, a checkbox for $5 per conversation, but neither he nor Swyx claims to know when. Swyx adds that the world and agents do need an integration layer like this and that the ChatGPT plugin store has not really done it.</p>
+<p class="summary-zh zh">标题写的是 Jan Čurn, CEO of Apify；转写把名字拼作 Jan Kern，并称他为 Apify 联合创始人兼 CEO。核心结论：Swyx 先问，agent 买下的第一件东西会不会是一次 API 调用、而不是一双鞋，随后把 Apify 介绍成给 agent 提供这类服务的一方，约 100,000 个工具（他们叫 actors），一把 API key 就能进去。他开场讲最近关于 agentic payments 会不会成事的争论，称它是进入 2027、28 年最有分歧的赌注之一，引 Alfred Lin 关于 Black Friday 的说法，说人们当初也不愿把信用卡放到互联网上，并把这期归入 AIE 系列报道。本集赞助是 Jira by Atlassian，地址 jira.dev。</p>
+<p class="summary-zh zh">他给的市场数字：约 100,000 个工具、约 5,000 名开发者做出其中绝大多数、大约 100,000 名客户，以及 almost like 100 million ARR，随后又落到 80 这个数，同比三倍增长。Apify 现在每月付给创作者约 $2 million，是去年的四倍，其中不少人已把这里当成主要收入来源。他讲双边市场典型的冷启动鸡生蛋问题，并说眼下的约束在需求侧而不在供给侧：有需求，找人来做工具、发布工具并赚钱就相对容易。有创作者已经围绕自己的 actors 搭出 software factories，一个想法一天就能做完。web scraping 与 web data 仍占主导，但还有大量小众长尾场景，哪怕只找到 20 个客户、每人付几百美元，对维护这个 connector 的人也是一笔实打实的收入。</p>
+<p class="summary-zh zh">谈到 agentic payments，他说量还没起来。人们确实在用 agent 办事，但给的是固定 API key、一组固定服务，而不是一张信用卡；他把 X for O2 的全球月交易量说成 $1.5 million，把 Stripe 与 Tempo 的开放协议 MPP 说成只有 $1,500，称目前还是原型阶段。现状是信用卡订阅、一把 API key、月底合并出账，他还说不少用户只来 UI 一次、把 key 复制进代码就再也不回来。他预期的是钱包里预存额度、由 agent 自己决定怎么花、自己谈支付，因为任务越做越长、越做越复杂，终究要给它们钱和某种经济自主权。他说 MPP 支持是「昨天」刚宣布的、随即改口成「前一天」，并与 Stripe 合作；给出的理由是战略性的：他们的工具按事件或算力变动计费，不是每次调用固定价格，把计费模型对到支付标准上并不轻松，到现在也没完全做完，他不想等市场起来了再花半年重建 billing。</p>
+<p class="summary-zh zh">整条商业逻辑落在分发上。对谈里把 Apify 归到 OpenRouter of tools 这一类，提到今年 Stripe 收购 OpenRouter，并讲市场飞轮：供给越多、需求越多；当写软件的成本趋近于零，他点出背后的东西是网络、分发和物理世界的算力。他说是 innovator dilemma 让他们没有另起 LLM router 或 sandbox 业务，即便自己的 workload 跑得不少。计费系统是多年前自建的：Braintree 和当时还处于早期 beta 的 Stripe billing 都不合他们的模型；曾有个 bug 让每天最多只能开 1,000 张发票，现在上限是 10,000。安全方面他提到一起仍在调查的事故，说会做 pen testing、持有 SOC 2，知情后立即联系客户、告知可能暴露的数据类型，看起来影响有限但调查还在继续；他还说现在各类系统几乎不可能防住，并在同一段里提到 Notion 和 Fireworks。</p>
+<p class="summary-zh zh">谈到 2027，他说 AX（agent experience）已经做了约两年：一切都能通过 MCP 以纯文本、不带多余内容读到，配 agent skills、集成和 connector 合作，最近上线的是 Lovable，好让创作者发布一个工具就能立刻在各处可用。他的说法是软件被大量造出来之后，分发反而成了真正的瓶颈，市场侧的话术就是让大家把 Apify 插进 Claude 试试。收尾又回到支付：ChatGPT 有钱包、Groq 有钱包，但没被用起来，Groq 那边基本只发创作者奖励；触发点也许是 Claude 或 ChatGPT 原生支持、一个 $5 per conversation 的勾选框，但他和 Swyx 都没说知道会在什么时候。Swyx 补了一句，世界和 agent 确实需要这样一层集成，而 ChatGPT plugin store 并没有真正做到。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=RgKcyG61-3Y" target="_blank">https://www.youtube.com/watch?v=RgKcyG61-3Y</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-10</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">One post takes two of the three engagement columns. Claude's 246-character QuickBooks announcement leads on likes (12,470) and reposts (754) and is second on replies (773), while Thibault Sottiaux's 40-character Someone said "big" on slack, and I agree leads on replies (1,619) and is second on likes (6,391) and reposts (161); no post sweeps all three. Across 27 posts the totals are 25,091 likes, 1,255 reposts and 2,946 replies. Three posts clear 1,000 likes and one clears 10,000; fifteen clear 100 likes, three clear 100 reposts and three clear 100 replies. The longest post is Peter Yang's 714-character tribute quote, followed by Amjad Masad's 511-character Knuth post, Zara Zhang's 308-character call and her 303-character scattered-inspirations post.</p>
+<p class="">Four threads are worth keeping together. On shipping, Claude announces QuickBooks in Claude, Josh Woodward lists the Nano Banana 3 x Flow additions, and Guillermo Rauch posts Jolly release and The best is yet to come. On how people work with agents, Garry Tan writes about skillify and in-context learning, Nan Yu says software should get dumber as agents get smarter, Peter Yang contrasts the before and after AI meeting load, and Zara Zhang writes about AI slop and visual inspirations. On measurement and throwaway lines, Swyx posts a notable bench, Amjad Masad quotes the Knuth bounty, and Thibault Sottiaux's big line draws the issue's largest reply count. On public-affairs and personal posts, Peter Yang shares a tribute and a note about Jim at Roblox, and Garry Tan writes about bringing capabilities to government; links and engagement figures are kept as given.</p>
+<p class="">The podcast slot is 1, a new inclusion rather than a dedup. Latent Space published ⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify at Pacific 12-08 08:00:00, 8h18m23s after the first post and 13h45m07s before the last, so it arrives inside the window: 6 posts precede it and 21 follow. The full title, video ID RgKcyG61-3Y, specific URL, publishedAt timestamp, guid, Jan Čurn and Apify all return zero hits across the 151 published pages. The previous issue also had 1 new episode, so this slot holds at 1.</p>
+<p class="">Quote structure and coverage: 15 of the 27 posts are quote posts pointing at 15 distinct IDs, with no shared target inside this feed and exactly one in-feed target: 2130449822192992365, Zara Zhang's own call, quoted by her scattered-inspirations post. Two other targets hit earlier pages: 2128939130004570338 on the 12-06 page, her pop-up cafe announcement quoted again today, and 2130080183470411888 on the 12-09 page, the target Aditya Agarwal quoted there and Amjad Masad quotes today. The other 12 have zero hits. All 27 tweet IDs have zero hits across the 151 pages. Of the 11 accounts, 5 are on the tracked 24 builder list and 6 are not. 25 t.co occurrences appear across 22 posts, and 5 posts have no t.co link but still carry their own tweet URL.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">有一条帖子拿下了三项互动里的两项。Claude 那条 246 字符的 QuickBooks 公告赞数第一（12,470）、转发第一（754）、回复第二（773）；Thibault Sottiaux 那条 40 字符的 Someone said "big" on slack, and I agree 回复第一（1,619）、赞数第二（6,391）、转发第二（161），没有一条包揽三项。27 条合计 25,091 赞、1,255 转发、2,946 回复。3 条赞数过千、1 条过万；15 条赞数过百、3 条转发过百、3 条回复过百。最长是 Peter Yang 的 714 字符悼念引用帖，其后是 Amjad Masad 的 511 字符 Knuth 帖、Zara Zhang 的 308 字符征集和 303 字符灵感散落帖。</p>
+<p class="">四条线可以放在一组看。产品发布：Claude 公告 QuickBooks in Claude，Josh Woodward 列出 Nano Banana 3 x Flow 的新增项，Guillermo Rauch 发了 Jolly release 和 The best is yet to come。人与 agent 的协作：Garry Tan 写 skillify 和 in-context learning，Nan Yu 说 agent 越聪明、软件该越笨，Peter Yang 对照 AI 前后的会议负担，Zara Zhang 写 AI slop 与视觉灵感。度量与短句：Swyx 提到 notable bench，Amjad Masad 照录 Knuth 悬赏，Thibault Sottiaux 的 big 短句拿到本期最高回复数。公共议题与个人发帖：Peter Yang 转发一段悼念、又写了一句在 Roblox 与 Jim 共事，Garry Tan 写把能力带进政府；链接和互动数字一律照录。</p>
+<p class="">播客这一格是 1，是新收录、不是判重。Latent Space 的《⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify》发布于太平洋 12-08 08:00:00，比首条推文晚 8 小时 18 分 23 秒、比末条早 13 小时 45 分 07 秒，落在窗口之内：6 条推文在它之前、21 条在它之后。完整标题、视频 ID RgKcyG61-3Y、具体视频地址、publishedAt 时间戳、guid、Jan Čurn 和 Apify 对 151 个已发布页面全部零命中。上一期也是 1 集新收录，这一格保持 1。</p>
+<p class="">引用结构与覆盖：27 条里 15 条是引用推文，指向 15 个不同 ID，本期 feed 内没有共享目标，且恰好一个 feed 内目标：2130449822192992365，即 Zara Zhang 自己那条征集，被她的灵感散落帖引用。另有两个目标命中往期页面：2128939130004570338 命中 12-06 期，是她自己的 pop-up cafe 公告今天再被引用；2130080183470411888 命中 12-09 期，是那期 Aditya Agarwal 引用过、今天被 Amjad Masad 引用的同一个目标。其余 12 个零命中。27 个推文 ID 对 151 页全部零命中。11 个账号里 5 位在追踪的 24 人名单内、6 位不在。25 处 t.co 链接分布在 22 条推文里；5 条没有 t.co 链接，但都各自带推文地址。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">27 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 27 tweet IDs have zero hits across the 151 published digest pages. 15 of the 27 are quote posts pointing at 15 distinct IDs, with no target shared by two posts in this feed and exactly one in-feed target: 2130449822192992365, Zara Zhang's 308-character call, quoted by her 303-character scattered-inspirations post, so the quoted item's text is present in this feed. Two other targets hit earlier pages: 2128939130004570338 on the 12-06 page, her own pop-up cafe announcement quoted again today, making the 161-character AI slop line a cross-issue self quote; and 2130080183470411888 on the 12-09 page, the target of Aditya Agarwal's Fields Medal line there and of Amjad Masad's The Mechanical Turk today, a cross-issue target shared by two different builders. The other 12 targets have zero hits and the feed gives no text for them. All 27 tweet URLs are unique. 25 t.co link occurrences appear across 22 posts; 5 posts have no t.co link but all still carry their own tweet URL.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. Latent Space published ⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify at 2026-12-08T16:00:00.000Z (Pacific 12-08 08:00:00), 8h18m23s after the first post, 13h45m07s before the last and 14h36m01s before the snapshot; 6 posts come before it and 21 after, so the episode arrives inside the window and on the same Pacific day as 25 of the 27 posts. The full title, video ID RgKcyG61-3Y, specific URL https://www.youtube.com/watch?v=RgKcyG61-3Y, publishedAt timestamp, guid 01a2562a-96b4-7910-a98f-6cebe16fcc6e, and distinctive strings including Jan Čurn, Apify, 100,000 of tools, 100,000 customers, 5,000 developers, 100 million ARR, $2 million per month, three times year over year, web scraping, Data-as-a-Service, actor marketplace, one API key, OpenRouter of tools, economic autonomy, MPP, X402, $1.5 million, Metronome, Amberflow, Braintree, 1,000 invoices, 10,000 invoices, jira.dev, pen testing, Fireworks, ChatGPT plugin store, agent e-commerce, $5 per conversation, ChatGPT has a wallet, Groq has a wallet, Jan Kern, Alfred Lin, Airbyte, Mac Minis, World Fair, Moscone, Pokémon World Congress, smaller format, distribution is the real bottleneck and AIE world's fair all return zero hits across the 151 published pages. Words with earlier hits are counted separately and not used as anchors: agent 145, OpenAI 142, Peter Yang 142, Claude 138, agents 137, Codex 132, Anthropic 131, Guillermo Rauch 130, Vercel 130, Garry Tan 121, Dan Shipper 113, Swyx 111, Thibault Sottiaux 109, Google 102, Latent Space 98, Amjad Masad 97, Replit 97, Zara Zhang 95, Gemini 90, Nan Yu 68, MCP 61, AI Engineer 44, Josh Woodward 42, AIE 38, Notion 25, agent swarms 25, Stripe 23, superintelligence 14, Nano Banana 13, actors 10, AI slop 8, Tempo 8, Temporal 7, API key 5, Lovable 5, Kimi 4, agentic commerce 3, $1,500 2, Airbnb 2, AX 1, Black Friday 1, Jira by Atlassian 1, Knuth 1, London event 1, SOC 2 1 and agentic payments 1. The transcript is 30,444 characters, spells the guest's name Jan Kern once and Jan twice without ever writing Jan Čurn, has the host's intro as Svik's here instead of naming Swyx, and writes X for O2 three times and MPP twice; spellings are kept as given. Counts inside the transcript: Apify 15, billing 13, agentic 11, API key 8, Open Router 6, Stripe 6, distribution 6, AIE 5, agentic commerce 5, wallet 5, Notion 5, agentic payments 4, ChatGPT 4, web scraping 3, Jira 3, Claude 3, 100,000 6, actors 3, $2 million 2, Moscone 2, Pokémon 2, London 2, 1,000 invoices 1, 10,000 invoices 1, $1.5 million 1, $1,500 1, $5 per conversation 1, SOC 2 1, pen testing 1, Fireworks 1, Lovable 1, Tempo 1, Airbyte 1, Temporal 1, Airbnb 1, Mac Minis 1, Data-as-a-Service 1 and ARR 1. The previous issue also had 1 new episode, so this slot holds at 1.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-09T06:36:01.934Z (Pacific 2026-12-08 22:36:01), first post Pacific 12-07 23:41:37 (Zara Zhang), last post Pacific 12-08 21:45:07 (Amjad Masad). The window is 22h03m30s and closes 50m54s before the snapshot; it opens 1h38m50s after the previous issue's close (Pacific 12-07 22:02:47), and the two snapshots are 24h06m02s apart, so there is no gap. 25 posts fall on Pacific 12-08 and 2 on Pacific 12-07, a cross-day split. Pacific 10-29 and 10-30 remain missing: the 10-29 page covers Pacific 10-27 (29 posts), the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 12 of the 27 posts are thin one-liners of 100 characters or less: Swyx's 47-character two-link line and 54-character notable bench line, Josh Woodward's 74-character image-experience line and 59-character team-up line, Thibault Sottiaux's 40-character big line, Amjad Masad's 54-character Archives line and 67-character Mechanical Turk line, Guillermo Rauch's 37-character Jolly release and 40-character Kimi mogged Kimi, Garry Tan's 99-character So simple and so good, and Dan Shipper's 27-character lfg and 39-character many such cases. 11 of the 12 carry a t.co link; Thibault Sottiaux's big line does not. 5 posts contain no t.co link at all: Thibault Sottiaux's 40-character big line, Peter Yang's 168-character Before AI line, Nan Yu's 158-character line, Guillermo Rauch's 187-character The best is yet to come and Zara Zhang's 308-character call; all 5 still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 27 posts: 25,091 likes, 1,255 reposts and 2,946 replies. Two posts lead the three columns between them, so nobody sweeps them: Claude's 246-character QuickBooks announcement is first on likes (12,470), first on reposts (754) and second on replies (773); Thibault Sottiaux's 40-character big line is first on replies (1,619), second on likes (6,391) and second on reposts (161). Amjad Masad's 67-character The Mechanical Turk is third on likes (2,286), third on reposts (113) and fifth on replies (57); his 511-character Knuth post is fourth on likes (533), fifth on reposts (42) and fourth on replies (64). Claude's 164-character setup post is sixth on likes (451), sixth on reposts (26) and ninth on replies (26); Guillermo Rauch's 187-character The best is yet to come is fifth on likes (452) and sixth on replies (46); Garry Tan's 133-character Time to lock in is seventh on likes (342) and fourth on reposts (48), and his 294-character skillify post is third on replies (124). Three posts clear 1,000 likes and one clears 10,000; fifteen clear 100 likes, three clear 100 reposts and three clear 100 replies. The longest post is Peter Yang's 714-character tribute quote, followed by Amjad Masad's 511-character Knuth post, Zara Zhang's 308-character call and her 303-character scattered-inspirations post. Swyx's 47-character two-link line has 2 likes and is the only post with no reposts and no replies. Of the 11 accounts, 5 are on the tracked 24 builder list and 6 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 25 t.co link occurrences point to, since the feed gives no page text; the text of the 12 quoted posts outside this feed with no earlier hit; what the two links in Swyx's two-link line, the two behind The Mechanical Turk and the two in his stage 5 line lead to; what Nano Banana 3 x Flow, Jolly release, The Mechanical Turk, Kimi mogged Kimi, skillify and notable bench refer to beyond the post text; what the quote targets behind Swyx's three, Josh Woodward's two, Peter Yang's two, Amjad Masad's two, Guillermo Rauch's two, Garry Tan's one, Zara Zhang's two and Dan Shipper's one quote posts say; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 27 个推文 ID 对 151 个已发布页面全部零命中。27 条里 15 条是引用推文，指向 15 个不同 ID，本期 feed 内没有两条指向同一目标，且恰好一个 feed 内目标：2130449822192992365，即 Zara Zhang 那条 308 字符征集，被她 303 字符的灵感散落帖引用，因此被引用推文正文本期就在 feed 里。另有两个目标命中往期页面：2128939130004570338 命中 12-06 期，是她自己的 pop-up cafe 公告今天再被引用，因此 161 字符的 AI slop 一条属于跨期自引；2130080183470411888 命中 12-09 期，是那期 Aditya Agarwal 的 Fields Medal 短句与今天 Amjad Masad 的 The Mechanical Turk 共同指向的目标，属于跨期被两位不同 builder 共用。其余 12 个目标零命中，feed 没给被引用推文正文。27 条推文地址全部唯一。25 处 t.co 链接分布在 22 条推文里；5 条推文完全没有 t.co 链接，但都各自带推文地址。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。Latent Space 的《⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify》发布于 2026-12-08T16:00:00.000Z（太平洋 12-08 08:00:00），比首条推文晚 8 小时 18 分 23 秒、比末条早 13 小时 45 分 07 秒、比快照早 14 小时 36 分 01 秒；6 条推文在它之前、21 条在它之后，因此这一集落在窗口内，并与 27 条中的 25 条同处一个太平洋日。完整标题、视频 ID RgKcyG61-3Y、具体视频地址 https://www.youtube.com/watch?v=RgKcyG61-3Y、publishedAt 时间戳、guid 01a2562a-96b4-7910-a98f-6cebe16fcc6e，以及 Jan Čurn、Apify、100,000 of tools、100,000 customers、5,000 developers、100 million ARR、$2 million per month、three times year over year、web scraping、Data-as-a-Service、actor marketplace、one API key、OpenRouter of tools、economic autonomy、MPP、X402、$1.5 million、Metronome、Amberflow、Braintree、1,000 invoices、10,000 invoices、jira.dev、pen testing、Fireworks、ChatGPT plugin store、agent e-commerce、$5 per conversation、ChatGPT has a wallet、Groq has a wallet、Jan Kern、Alfred Lin、Airbyte、Mac Minis、World Fair、Moscone、Pokémon World Congress、smaller format、distribution is the real bottleneck、AIE world's fair 等本集特有字符串，对 151 个已发布页面全部零命中。往期有命中的词分别计数、不作判重锚点：agent 145 页、OpenAI 142、Peter Yang 142、Claude 138、agents 137、Codex 132、Anthropic 131、Guillermo Rauch 130、Vercel 130、Garry Tan 121、Dan Shipper 113、Swyx 111、Thibault Sottiaux 109、Google 102、Latent Space 98、Amjad Masad 97、Replit 97、Zara Zhang 95、Gemini 90、Nan Yu 68、MCP 61、AI Engineer 44、Josh Woodward 42、AIE 38、Notion 25、agent swarms 25、Stripe 23、superintelligence 14、Nano Banana 13、actors 10、AI slop 8、Tempo 8、Temporal 7、API key 5、Lovable 5、Kimi 4、agentic commerce 3、$1,500 2、Airbnb 2、AX 1、Black Friday 1、Jira by Atlassian 1、Knuth 1、London event 1、SOC 2 1、agentic payments 1。转写长 30,444 字符，嘉宾名字写作 Jan Kern 1 次、Jan 2 次，从未出现 Jan Čurn；主持人开场语写作 Svik's here，没有写出 Swyx；X for O2 出现 3 次、MPP 2 次，写法一律照录不订正。转写内计数：Apify 15、billing 13、agentic 11、API key 8、Open Router 6、Stripe 6、distribution 6、100,000 6、AIE 5、agentic commerce 5、wallet 5、Notion 5、agentic payments 4、ChatGPT 4、web scraping 3、Jira 3、Claude 3、actors 3、$2 million 2、Moscone 2、Pokémon 2、London 2、1,000 invoices 1、10,000 invoices 1、$1.5 million 1、$1,500 1、$5 per conversation 1、SOC 2 1、pen testing 1、Fireworks 1、Lovable 1、Tempo 1、Airbyte 1、Temporal 1、Airbnb 1、Mac Minis 1、Data-as-a-Service 1、ARR 1。上一期也是 1 集新收录，这一格保持 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-09T06:36:01.934Z（太平洋 12-08 22:36:01），首条太平洋 12-07 23:41:37（Zara Zhang），末条太平洋 12-08 21:45:07（Amjad Masad）。窗口 22 小时 03 分 30 秒，在快照前 50 分 54 秒收口；距上一期收口（太平洋 12-07 22:02:47）1 小时 38 分 50 秒，两份快照相隔 24 小时 06 分 02 秒，覆盖没有缺口。25 条落在太平洋 12-08、2 条在 12-07，本期有跨日分账。太平洋 10-29、10-30 仍缺失：10-29 期覆盖太平洋 10-27（29 条），10-30 期覆盖太平洋 10-28，11-02 期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。27 条里 12 条属于 100 字符以内的薄内容：Swyx 的 47 字符纯链接帖和 54 字符 notable bench、Josh Woodward 的 74 字符 image experience 和 59 字符 team up、Thibault Sottiaux 的 40 字符 big、Amjad Masad 的 54 字符 Archives 和 67 字符 The Mechanical Turk、Guillermo Rauch 的 37 字符 Jolly release 和 40 字符 Kimi mogged Kimi、Garry Tan 的 99 字符 So simple and so good、Dan Shipper 的 27 字符 lfg 和 39 字符 many such cases。12 条里 11 条带 t.co 链接，Thibault Sottiaux 的 big 没有。完全没有 t.co 链接的是 5 条：Thibault Sottiaux 的 40 字符 big、Peter Yang 的 168 字符 Before AI、Nan Yu 的 158 字符、Guillermo Rauch 的 187 字符 The best is yet to come、Zara Zhang 的 308 字符征集；5 条都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 27 条合计 25,091 赞、1,255 转发、2,946 回复。三项第一由两条帖子分掉，无人包揽：Claude 的 246 字符 QuickBooks 公告赞数第一（12,470）、转发第一（754）、回复第二（773）；Thibault Sottiaux 的 40 字符 big 短句回复第一（1,619）、赞数第二（6,391）、转发第二（161）。Amjad Masad 的 67 字符 The Mechanical Turk 赞数第三（2,286）、转发第三（113）、回复第五（57）；他那条 511 字符 Knuth 帖赞数第四（533）、转发第五（42）、回复第四（64）。Claude 的 164 字符配置帖赞数第六（451）、转发第六（26）、回复第九（26）；Guillermo Rauch 的 187 字符 The best is yet to come 赞数第五（452）、回复第六（46）；Garry Tan 的 133 字符 Time to lock in 赞数第七（342）、转发第四（48），他那条 294 字符 skillify 回复第三（124）。3 条赞数过千、1 条过万；15 条赞数过百、3 条转发过百、3 条回复过百。最长是 Peter Yang 的 714 字符悼念引用帖，其后是 Amjad Masad 的 511 字符 Knuth 帖、Zara Zhang 的 308 字符征集和 303 字符灵感散落帖。Swyx 的 47 字符纯链接帖有 2 赞，是唯一一条 0 转发、0 回复的帖子。11 个账号里 5 位在追踪的 24 人名单内、6 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 25 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 之外那 12 个零命中被引用推文的正文；Swyx 那条纯链接帖的两条链接、The Mechanical Turk 的两条链接、stage 5 一条里两条链接分别链到什么；Nano Banana 3 x Flow、Jolly release、The Mechanical Turk、Kimi mogged Kimi、skillify、notable bench 在帖文之外具体指什么；Swyx 三条、Josh Woodward 两条、Peter Yang 两条、Amjad Masad 两条、Guillermo Rauch 两条、Garry Tan 一条、Zara Zhang 两条、Dan Shipper 一条引用推文背后被引用推文说了什么；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
