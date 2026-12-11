@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-11</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-11</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">15</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">30</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-10T06:36:18.058Z (Pacific 2026-12-09 22:36:18). All 30 tweets are rendered across 15 builders, none dropped. The podcast slot is 1 and new to the series: AI &amp; I by Every published Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In 9h30m29s after the first post in this window and inside the window. The blogs array is empty. 28 posts fall on Pacific 12-09 and 2 on Pacific 12-08. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-10T06:36:18.058Z（太平洋 2026-12-09 22:36:18）。30 条推文全部渲染，分布在 15 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：AI &amp; I by Every 的《Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In》发布于本期首条推文之后 9 小时 30 分 29 秒，落在窗口之内。blogs 数组为空。28 条落在太平洋 12-09、2 条在 12-08。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">15 Builders &middot; 30 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">Latent Space Host</span>
+</div>
+<p class="summary-en">Swyx posts three times, all quote posts. The earliest is the 901-character Apple Podcasts ranking piece: an algorithm update reranks shows by listening patterns and completion rates, the page prioritizing new follows was taken down, and he names both the cleared-out number one technology podcast and the shows moving up and down, with @latentspacepod on the second page (64 likes, 2 reposts, 69 replies). It has no t.co link and points at 1672306744884887553.</p>
+<p class="summary-zh zh">Swyx 发了三条，全是引用推文。最早一条 901 字符，讲 Apple Podcasts 排行：算法更新按收听模式和完播率重排节目，原本优先展示 new follows 的页面被撤下；他点名了被清掉的原科技类第一名，也列出升降的节目，其中 @latentspacepod 在第二页（64 赞、2 转发、69 回复）。这条没有 t.co 链接，指向 1672306744884887553。</p>
+<p class="summary-en">The 160-character next line calls the ranking kind of a cool ranking but says they don't do as well as they should given their focus on engineers, with three t.co links (1 like, 0 reposts, 0 replies), pointing at 2130650174208786513. The last, 245 characters, says the vision banana examples could make a case for either direction, and more, with two t.co links (189 likes, 3 reposts, 24 replies), pointing at 2130603419153133859. The feed gives no text for the quoted items or the linked pages.</p>
+<p class="summary-zh zh">下一条 160 字符，说这个排名 kind of a cool ranking，但以他们面向工程师的定位，成绩没有应该达到的那么好；带三条 t.co 链接（1 赞、0 转发、0 回复），指向 2130650174208786513。最后一条 245 字符，说 vision banana 的例子可以支持两种方向中的任一种、甚至更多，带两条 t.co 链接（189 赞、3 转发、24 回复），指向 2130603419153133859。feed 没给被引用推文和链接页面的正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2130639720166404205" target="_blank">https://x.com/swyx/status/2130639720166404205</a>
+<a href="https://x.com/swyx/status/2130668728190894114" target="_blank">https://x.com/swyx/status/2130668728190894114</a>
+<a href="https://x.com/swyx/status/2130672517320949942" target="_blank">https://x.com/swyx/status/2130672517320949942</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward posts once, the 37-character This is crazy with one t.co link (247 likes, 6 reposts, 11 replies). It is a quote post pointing at 2130742061485711704, and the feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Josh Woodward 只发了一条，37 字符的 This is crazy，带一条 t.co 链接（247 赞、6 转发、11 回复）。这是引用推文，指向 2130742061485711704，feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2130769342522638603" target="_blank">https://x.com/joshwoodward/status/2130769342522638603</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Boris Cherny</span>
+<span class="builder-role">Claude Code, Anthropic</span>
+</div>
+<p class="summary-en">Boris Cherny posts once, a 313-character note: in 2024 he got Sonnet 3.5 to draw a ham sandwich and a coffee and could not believe it worked, and he wrote about that sandwich, his grandfather's punch cards and where he thinks AI is headed for the New York Times, closing with I'm not sure where this all goes, but I'm hopeful. One t.co link, 1,216 likes (third), 70 reposts (third) and 164 replies (second). It is not a quote post.</p>
+<p class="summary-zh zh">Boris Cherny 只发了一条 313 字符的帖子：2024 年他让 Sonnet 3.5 画一个火腿三明治和一杯咖啡，当时不敢相信居然成了；他说自己把那个三明治、祖父的穿孔卡片以及对 AI 走向的判断写给了 New York Times，结尾是 I'm not sure where this all goes, but I'm hopeful。带一条 t.co 链接，1,216 赞（第三）、70 转发（第三）、164 回复（第二），不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/bcherny/status/2130776914809979363" target="_blank">https://x.com/bcherny/status/2130776914809979363</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials &amp; interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. The 241-character Claude profile page post asks people to star his artifacts and tells Ultra subscribers where to claim a profile handle, with two t.co links (5 likes, 0 reposts, 2 replies). The 843-character list names all five artifacts he built over the weekend, Dynamic slides, 3D greeting card, Year in review, 3D space pinball and Turbo tails kart racer, each with its own link, plus a profile link and a tutorial link, seven t.co links in all (102 likes, 9 reposts, 7 replies); it points at 2130746123317076116.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。241 字符的 Claude profile page 一条请大家给他的 artifacts 点星，并告诉 Ultra 订户去哪里认领 profile handle，带两条 t.co 链接（5 赞、0 转发、2 回复）。843 字符那份清单列出他周末做的五个 artifacts：Dynamic slides、3D greeting card、Year in review、3D space pinball、Turbo tails kart racer，每一项各带链接，外加 profile 与教程链接，共七条 t.co 链接（102 赞、9 转发、7 回复），指向 2130746123317076116。</p>
+<p class="summary-en">The 469-character last post argues the bottleneck for product development now is not code but human attention, says there has been too much focus on shipping 1,000+ PRs and software factories, and lists four hard questions from @karrisaarinen's Orbit keynote: Why was this made, Does it solve anyone's problem, Does it make the product better, How do we know (104 likes, 2 reposts, 25 replies). It has no t.co link and points at 2130790323647631450. The feed gives no text for the two quoted items or the linked pages.</p>
+<p class="summary-zh zh">最后一条 469 字符，认为现在产品开发的瓶颈不是代码而是人的注意力，说外界太盯着 1,000+ PRs 和 software factories；他列出 @karrisaarinen 的 Orbit keynote 里四个没有变容易的问题：Why was this made、Does it solve anyone's problem、Does it make the product better、How do we know（104 赞、2 转发、25 回复）。这条没有 t.co 链接，指向 2130790323647631450。两条被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2130746135551914223" target="_blank">https://x.com/petergyang/status/2130746135551914223</a>
+<a href="https://x.com/petergyang/status/2130769744773132656" target="_blank">https://x.com/petergyang/status/2130769744773132656</a>
+<a href="https://x.com/petergyang/status/2130828048664871185" target="_blank">https://x.com/petergyang/status/2130828048664871185</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Product, Codex at OpenAI</span>
+</div>
+<p class="summary-en">Nan Yu posts once, the 50-character TIL I dont have a real job with one t.co link (55 likes, 0 reposts, 4 replies), a quote post pointing at 2130392767415402779. The feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Nan Yu 只发了一条，50 字符的 TIL I dont have a real job，带一条 t.co 链接（55 赞、0 转发、4 回复），是引用推文，指向 2130392767415402779。feed 没给被引用推文和链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2130568202547839252" target="_blank">https://x.com/thenanyu/status/2130568202547839252</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amanda Askell</span>
+<span class="builder-role">Philosopher &amp; ethicist &middot; Anthropic</span>
+</div>
+<p class="summary-en">Amanda Askell posts once, a 127-character line proposing a joint moratorium on all personal and interpersonal problems until this whole AI thing is sorted. No t.co link, 1,363 likes (second), 69 reposts (fourth) and 109 replies (third). It is not a quote post.</p>
+<p class="summary-zh zh">Amanda Askell 只发了一条 127 字符的短句，提议在 this whole AI thing 搞定之前，大家一起暂停所有个人与人际问题。没有 t.co 链接，1,363 赞（第二）、69 转发（第四）、109 回复（第三），不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/AmandaAskell/status/2130754218630041755" target="_blank">https://x.com/AmandaAskell/status/2130754218630041755</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">Vercel CEO</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times. The 1,337-character Supporting future builders with Vercel AI is the longest post in this issue: employers increasingly care less about static credentials and more about your ability to amplify yourself with AI, to direct a symphony of agents and put tokens to work, which leaves a catch 22 where you cannot get good at using tokens if you have no tokens. He announces $300,000 in AI Gateway and v0 credits to @dearcchq by @clarashih for Gen Z jobseekers, and free AI Gateway Token Pass subscriptions to @hackclub members, whose feedback is meant to improve tools like fx &amp; eve, then recalls being a self-taught kid in Argentina shipping on the web. One t.co link, 235 likes, 12 reposts, 30 replies.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条。1,337 字符的 Supporting future builders with Vercel AI 是本期最长的一条：雇主越来越不在意 static credentials，更在意你能不能用 AI 放大自己、指挥一群 agent、把 token 用起来；于是有了 catch 22，没有 token 就没法练会用 token。他宣布向 @clarashih 的 @dearcchq 捐出 $300,000 的 AI Gateway 与 v0 额度，帮 Gen Z 求职者，并向 @hackclub 会员发放免费的 AI Gateway Token Pass，靠这些青少年的反馈改进 fx &amp; eve 一类工具；结尾回忆自己在阿根廷靠开源工具、自学着往 web 上发东西。带一条 t.co 链接，235 赞、12 转发、30 回复。</p>
+<p class="summary-en">The 243-character partnership post says he is excited to partner with @GoogleAI, asks readers to bring their Google AI Ultra subscription, and gives a curl command plus a /𝚙𝚛𝚘𝚟𝚒𝚍𝚎𝚛 step, with three t.co links (250 likes, 8 reposts, 35 replies) and target 2130796599194317220. The 478-character closing post says Apple has joined Google Chrome in deprecating ECDSA P-256 keys for certificate authorities on a short timeline, Mar 15, 2027, that affected websites and iOS/macOS apps will hit a security error and refuse to connect after that date, and that Vercel is already rolling out P-384 certs automatically, with guidance updated and h/t @MartinShkreli. It has one t.co link, 388 likes, 26 reposts, 42 replies, and is the last post in the window. The feed gives no text for the quoted item or the linked pages.</p>
+<p class="summary-zh zh">243 字符的合作帖说很高兴与 @GoogleAI 合作，让读者带上 Google AI Ultra 订阅，并给出一条 curl 命令和一个 /𝚙𝚛𝚘𝚟𝚒𝚍𝚎𝚛 步骤；带三条 t.co 链接（250 赞、8 转发、35 回复），指向 2130796599194317220。478 字符的收尾帖说 Apple 跟进 Google Chrome，在很短的时间表内弃用证书机构的 ECDSA P-256 密钥，日期是 Mar 15, 2027；此后 Apple 设备访问受影响的网站或从 iOS/macOS app 连接会报安全错误并拒绝连接，Vercel 已在自动铺开 P-384 证书，指引已更新，并注明 h/t @MartinShkreli。带一条 t.co 链接，388 赞、26 转发、42 回复，是本期窗口最后一条。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2130788550509830350" target="_blank">https://x.com/rauchg/status/2130788550509830350</a>
+<a href="https://x.com/rauchg/status/2130797506183467454" target="_blank">https://x.com/rauchg/status/2130797506183467454</a>
+<a href="https://x.com/rauchg/status/2130844732251324793" target="_blank">https://x.com/rauchg/status/2130844732251324793</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Ryo Lu</span>
+<span class="builder-role">Designed Cursor, Notion, Stripe</span>
+</div>
+<p class="summary-en">Ryo Lu posts once, a 269-character quote post saying custom views are now in Notion, that he prototyped them back in 2024 with Cursor and Claude 3.5, and that defining your own views with code was one of the last missing lego blocks in the Notion universe, closing with long overdue, glad it's here. Two t.co links, 469 likes, 8 reposts, 57 replies, pointing at 2130372794101932270.</p>
+<p class="summary-zh zh">Ryo Lu 只发了一条 269 字符的引用推文：custom views 已经进 Notion；他说自己在 2024 年用 Cursor 和 Claude 3.5 做过原型，用代码定义自己的 view 是 Notion 世界里最后缺的几块积木之一，结尾是 long overdue, glad it's here。带两条 t.co 链接，469 赞、8 转发、57 回复，指向 2130372794101932270。</p>
+<div class="urls">
+<a href="https://x.com/ryolu_/status/2130575864945602692" target="_blank">https://x.com/ryolu_/status/2130575864945602692</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. The 285-character public-affairs post carries one t.co link, 977 likes (fifth), 102 reposts (second) and 64 replies (seventh), and is a quote post pointing at 2130729125946298698; this summary gives its link facts and engagement figures but does not restate its claims. The 129-character line says every startup might need to roll on a new skunk works AI team to disrupt its own codebase every 18 months, with one t.co link (415 likes, 12 reposts, 85 replies, fourth on replies) and target 2130762503319871970.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。285 字符那条是公共议题发帖，带一条 t.co 链接，977 赞（第五）、102 转发（第二）、64 回复（第七），是引用推文，指向 2130729125946298698；这里只记链接事实与互动数字，不复述其中主张。129 字符那条说每家创业公司也许都得每 18 个月拉一支新的 skunk works AI 小队来掀自己的代码库，带一条 t.co 链接（415 赞、12 转发、85 回复，回复第四），指向 2130762503319871970。</p>
+<p class="summary-en">The last, 119 characters, reads Make the stakes real: Quantified eval bench on outcomes, cost and latency, with Losing team loses headcount and token budget (12 likes, 0 reposts, 6 replies). It has no t.co link and is not a quote post. The feed gives no text for the two quoted items or the linked pages.</p>
+<p class="summary-zh zh">最后一条 119 字符：Make the stakes real: Quantified eval bench on outcomes, cost and latency，接一句 Losing team loses headcount and token budget（12 赞、0 转发、6 回复）。没有 t.co 链接，也不是引用推文。两条被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2130826530112864439" target="_blank">https://x.com/garrytan/status/2130826530112864439</a>
+<a href="https://x.com/garrytan/status/2130828309609255196" target="_blank">https://x.com/garrytan/status/2130828309609255196</a>
+<a href="https://x.com/garrytan/status/2130828544985149816" target="_blank">https://x.com/garrytan/status/2130828544985149816</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital</span>
+</div>
+<p class="summary-en">Matt Turck posts once, a 197-character disambiguation: Nscale (AI infra) is not buying Anyscale (AI infra), unlike Scale (AI Infra) which was acquired, while Scaleway (AI infra) is European like Nscale, ending with Hope this clears things up!. No t.co link, 51 likes, 4 reposts, 6 replies, not a quote post.</p>
+<p class="summary-zh zh">Matt Turck 只发了一条 197 字符的辨析帖：Nscale（AI infra）并没有收购 Anyscale（AI infra），被收购的是 Scale（AI Infra），而 Scaleway（AI infra）和 Nscale 一样是欧洲公司；结尾 Hope this clears things up!。没有 t.co 链接，51 赞、4 转发、6 回复，不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2130824300663800100" target="_blank">https://x.com/mattturck/status/2130824300663800100</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari opens the window with a 388-character post sharing his favorite prompt for crafting the right text at the end of an essay: read it out aloud, make sure every sentence sings. tell me where it doesn't. He says in his limited evals it works much better than anything else to get the right message across, and finds it absurd to be asking a computer to do it aloud and understand what sings means. No t.co link, 83 likes, 0 reposts, 8 replies, not a quote post.</p>
+<p class="summary-zh zh">Nikunj Kothari 以一条 388 字符的帖子开了本期窗口，分享他给文章收尾用的最爱的 prompt：read it out aloud, make sure every sentence sings. tell me where it doesn't。他说在自己有限的 evals 里，这比别的方法都更能把意思传到位，同时又觉得让一台电脑「出声读」、还要懂 sings 是什么意思挺荒谬。没有 t.co 链接，83 赞、0 转发、8 回复，不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2130565589131477298" target="_blank">https://x.com/nikunj/status/2130565589131477298</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw / OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger posts three times, all quote posts, all with one t.co link. The 115-character line says his agent usually finds and recommends a different vendor and just gets it done, ending with Their loss (501 likes, 12 reposts, 74 replies) and pointing at 2130644943219696071. The 79-character Kudos to the Google AI folks for opening up their sub!! has 1,081 likes (fourth), 45 reposts (fifth) and 51 replies, and points at 2130793311766233305.</p>
+<p class="summary-zh zh">Peter Steinberger 发了三条，全是引用推文，各带一条 t.co 链接。115 字符那条说他的 agent 通常会找上另一家供应商、直接把事办了，结尾是 Their loss（501 赞、12 转发、74 回复），指向 2130644943219696071。79 字符的 Kudos to the Google AI folks for opening up their sub!! 有 1,081 赞（第四）、45 转发（第五）、51 回复，指向 2130793311766233305。</p>
+<p class="summary-en">The 76-character last line reads every AI must be registered with the Turing Registry (359 likes, 23 reposts, 50 replies), pointing at 2130777672460505514. The feed gives no text for the three quoted items or the linked pages.</p>
+<p class="summary-zh zh">最后一条 76 字符：every AI must be registered with the Turing Registry（359 赞、23 转发、50 回复），指向 2130777672460505514。三条被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2130723997281403093" target="_blank">https://x.com/steipete/status/2130723997281403093</a>
+<a href="https://x.com/steipete/status/2130803316179484681" target="_blank">https://x.com/steipete/status/2130803316179484681</a>
+<a href="https://x.com/steipete/status/2130804769379995941" target="_blank">https://x.com/steipete/status/2130804769379995941</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">Every CEO</span>
+</div>
+<p class="summary-en">Dan Shipper posts two new frontier experiment notes. The 326-character one asks Can AI Detect Slop Chop? and defines slop chop as the signature flaw of AI-generated writing where every individual sentence sounds crisp and polished but the sentences do not actually follow from one another; the answer is Yes, with But the method might surprise you and one t.co link (43 likes, 6 reposts, 23 replies). The 419-character one asks Can AI cover its tracks?, says AIs often leak context, the process of getting to an idea, and caveating with irrelevant objections, and reports the answer is Yes, with Jev doing it really well and very fast at 84% accuracy, tied with Sonnet 5.5 performance, with one t.co link (20 likes, 2 reposts, 14 replies). Neither is a quote post; the feed gives no text for the linked pages.</p>
+<p class="summary-zh zh">Dan Shipper 发了两条 new frontier experiment。326 字符那条问 Can AI Detect Slop Chop?，把 slop chop 定义成 AI 生成文字的典型毛病：每一句都干脆漂亮，句子之间却并不相承；答案是可以，并留了 But the method might surprise you，带一条 t.co 链接（43 赞、6 转发、23 回复）。419 字符那条问 Can AI cover its tracks?，说 AI 写作常漏出上下文、得出想法的过程，以及无关 objections 式的事先免责；给出的答案是 Jev 做得又快又好，84% accuracy，与 Sonnet 5.5 performance 打平，带一条 t.co 链接（20 赞、2 转发、14 回复）。两条都不是引用推文，feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2130712074187657332" target="_blank">https://x.com/danshipper/status/2130712074187657332</a>
+<a href="https://x.com/danshipper/status/2130750427490578507" target="_blank">https://x.com/danshipper/status/2130750427490578507</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts three times. The 196-character quote post says Moby is built for job sites. It even wears work boots, credits Wei and the @NobleMachines team with turning dollars into shipped machines in robotics, and signs off Proud supporters @spc, with one t.co link (23 likes, 3 reposts, 1 reply) and target 2130763985330815438. The 67-character @NobleMachines @spc More on why we invested has one t.co link (4 likes, 0 reposts, 0 replies). The 23-character last post is a bare t.co link and nothing else (60 likes, 10 reposts, 1 reply). The feed gives no text for the quoted item or any of the linked pages.</p>
+<p class="summary-zh zh">Aditya Agarwal 发了三条。196 字符的引用推文说 Moby is built for job sites. It even wears work boots，称机器人领域没人比 Wei 和 @NobleMachines 团队更会把钱变成真正交付的机器，落款 Proud supporters @spc；带一条 t.co 链接（23 赞、3 转发、1 回复），指向 2130763985330815438。67 字符的 @NobleMachines @spc More on why we invested 带一条 t.co 链接（4 赞、0 转发、0 回复）。最后一条 23 字符，除一条 t.co 链接外没有别的内容（60 赞、10 转发、1 回复）。被引用推文和各链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2130778387258159545" target="_blank">https://x.com/adityaag/status/2130778387258159545</a>
+<a href="https://x.com/adityaag/status/2130778831598325805" target="_blank">https://x.com/adityaag/status/2130778831598325805</a>
+<a href="https://x.com/adityaag/status/2130787575648710656" target="_blank">https://x.com/adityaag/status/2130787575648710656</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">Anthropic AI Assistant</span>
+</div>
+<p class="summary-en">The Claude account posts three times at 18:55:57Z and 18:55:58Z, all on Explore. The 290-character post says the public page has ideas from Anthropic and other creators, like a card your whole team can sign or a garden that grows when a teammate gets a shout-out in Slack, that you can browse without logging in, and that it is not available in the EU or UK; two t.co links, 850 likes (sixth), 28 reposts (sixth), 53 replies (ninth). The 262-character Introducing Explore, a new page in Claude for finding artifacts people share and making your own version says Team and Enterprise plans get their own Explore page, anyone can browse a public one, and it is in beta on web and desktop; one t.co link and 18,878 likes, 1,354 reposts and 764 replies, first on all three columns.</p>
+<p class="summary-zh zh">Claude 官方账号在 18:55:57Z 与 18:55:58Z 连发三条，都讲 Explore。290 字符那条说公开页面上有 Anthropic 和其他创作者的想法，比如全队可以签名的卡片、或同事在 Slack 被点名时会长一截的花园，可以免登录浏览，但 EU 与 UK 用不了；带两条 t.co 链接，850 赞（第六）、28 转发（第六）、53 回复（第九）。262 字符的 Introducing Explore, a new page in Claude for finding artifacts people share and making your own version 说 Team 与 Enterprise 方案各有自己的 Explore 页面，任何人都能浏览公开页面，目前在 web 和桌面端 beta；带一条 t.co 链接，18,878 赞、1,354 转发、764 回复，三项都是第一。</p>
+<p class="summary-en">The 274-character setup post says to show an artifact on your company's Explore page, make sure Show on Explore is on, that on Enterprise plans Explore is off until an owner turns it on, and that on the Ultra plan you can claim a username and make your profile public in supported regions, with a Read more link; one t.co link, 364 likes, 14 reposts, 13 replies. None of the three is a quote post; the feed gives no text for the linked pages.</p>
+<p class="summary-zh zh">274 字符的配置帖说，想让 artifact 出现在公司的 Explore 页面上要把 Show on Explore 打开，Enterprise 方案下 Explore 默认关闭、要等 owner 开启，Ultra 方案可以在支持的地区认领用户名并把 profile 设为公开，另附 Read more 链接；带一条 t.co 链接，364 赞、14 转发、13 回复。三条都不是引用推文，feed 没给链接页面正文。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2130738238063354047" target="_blank">https://x.com/claudeai/status/2130738238063354047</a>
+<a href="https://x.com/claudeai/status/2130738235211129256" target="_blank">https://x.com/claudeai/status/2130738235211129256</a>
+<a href="https://x.com/claudeai/status/2130738241930481735" target="_blank">https://x.com/claudeai/status/2130738241930481735</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">AI &amp; I by Every</div>
+<div class="podcast-title">Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In</div>
+<p class="summary-en">The Takeaway: the question opening this conversation is where the return on 3.5% of GDP of AI build-out actually accrues. Natalia Quintero opens the Every Podcast with that figure from Will England, who runs an $18 billion hedge fund called Walleye Capital and says we expect to spend 3.5% of GDP over the next five years on this build-out, more than we spent on highways and electricity. She says she asked him and Sequoia's Lauren Reeder at Thesis where the return on all that spending is coming from. The intro uses the name Vol for the view that AI is close to solving math and code but that this does not necessarily mean it will then solve the markets, and says Lauren thinks it might be exactly how AI gets into the real world. Lauren is a partner at Sequoia Capital investing in early stage and seed, previously in product leadership at Segment and Twilio, and has worked with companies from their first check to later rounds including Anthropic. Will is CEO and chief investment officer at Walleye, which funds about 100 strategies; the intro calls him one of the most AI-filled people they have worked with.</p>
+<p class="summary-en">Will England's frame is the distribution of outcomes, not a spot estimate. A mathematician by background, he says I'm really glad I'm not a venture capitalist, because that business works with almost binary claims, whereas in the real world of actual prices moving up and down every day you have to think in distributions. He calls himself very AI-pilled, both very bullish and optimistic and pretty skeptical of a lot of stuff that's out there, agrees that we are almost certainly in a bubble but says it's not evenly distributed. He notes the NASDAQ is down 5% right now, that you can be right in terms of what's going to happen in the real world and still lose a lot of money in financial assets if you get the timing wrong, and that public-market investing is a lot of game theory. Walleye has about 500 people; part of his argument is making them AI native and looking at which human fundamental-driven processes can be replaced by a robot now that corporate information is machine readable. Lauren Reeder's method is to invest very early in founders who have lived in a problem, on a 10-year journey where you trust them to make a thousand right decisions; she cites Sale Research in the inference market, whose founder Neil Mova grew up with a mother at Intel, worked at NVIDIA every college summer, was one of the first hires at Together, and started the company last fall to build infrastructure specially purposed for agents, because It's not just chat anymore.</p>
+<p class="summary-en">The disagreement is about what transfers. Will says we basically just bulk solve math, and that math and coding are a closed system, very different from an open game like the real world: when you're trading in markets, it's an open game where your participation in the game actually changes the output of the game. He calls extending coding progress to everything intellectually lazy, says biology is really hard, that the timelines are probably longer than people think, and offers flying cars and radiologists as examples: his wife and mother are radiologists, people have predicted their disappearance for 30 years, and it's not a technical problem, there's this immune system that doesn't want that to actually happen. Lauren agrees that models get better much faster on verifiable tasks but argues the ability to write code and control software applies outside traditional software: a team that started early in DeepMind robotics took about six months to get its first robotic arm right a couple of years ago, while at their new startup the same setup took two weeks because the models filled in the control-system parameters. Will grants the use case but points to manufacturing and physical constraints, and the exchange lands on a robot picking fruit from a tree as a delicate, hard problem that may not make economic sense even once solved.</p>
+<p class="summary-en">The money question stays open. Asked about terminal value, Will says he likes businesses that make money, with something tangible and asset-based, and models out whether something is a real business; Lauren says We think less about terminal value and more about market opportunity, and size of the TAN, citing a seed investment in Nvidia about 25 years ago that no one could have valued at the time. On the diffusion gap she names Harvey, Pace, Serval and Profound as companies working from the customer back, asking how do you build the glove that's intuitive for each of these customers. Will returns to the macro: 3.5% of GDP on the build-out over the next five years is larger than the internet and larger than highways, electricity and canals, with most of the returns currently going to hardware makers and people with access to compute. He describes what the transcript calls the computer aid trade as buying machines at one rate and renting them out at about five, six times inflation, and asks whether that adds to total factor productivity in society, calling it a big unknown question; he puts the scale as 3%, 4% of GDP is a massive number. On capital-intensive businesses he distinguishes SpaceX and Starbase, where the difficulty is worth a lot, from data-center construction where prefab slabs and walls are basically worth nothing and what's worth a lot is the electricity contracts and the fact that you're allowed to do that.</p>
+<p class="summary-en">On whether the demand is real, Will describes owning fancy liquid cool data center space with foot diameter pipes, and people coming to him for that space and asking him to buy GPUs; he calls it a license to print money that gets simplified down into a WeWorking model for VC-backed startups. He expects some near-term buyers to go away, but says real corporate America is very early and worried about cybersecurity and IP, noting most people have used ChatDpt or Claude a little bit; he cites the fiber build-out where All of the fiber did eventually get used, but a lot of companies died before they were profitable. Lauren says users of companies like Harvey or Pace are getting a lot of value from tokens today and that We're already running limits; the exchange also puts signs of compute constraint at least through next year, probably 2028. Asked about the Anthropic S1 she says she cannot talk about it; Will says it's going public, that Anthropics is under-owned by institutions, and answers So is the IPO gonna work or not? with Maybe, I don't know. The closing rapid-fire question asks for one bet that is a surefire way to lose money in AI; Lauren answers that they spend their time on finding founders and It was worth taking the shot most times, and Will says I don't know if I can answer that question, actually.</p>
+<p class="summary-zh zh">核心结论：开场抛出的问题是，相当于 3.5% GDP 的这场 AI 建设，回报究竟落在哪里。Natalia Quintero 在 Every Podcast 开场就报出 Will England 的这句话：未来五年这场建设预计要花掉 GDP 的 3.5%，比修公路和电气化花得还多。她说在 Thesis 上问了他和 Sequoia 的 Lauren Reeder，这笔钱的回报从哪来。开场用 Vol 指代「AI 快要解出数学和代码、但这未必意味着能解出市场」这个看法，并说 Lauren 反而认为这可能正是 AI 进入现实世界的方式。Lauren 是 Sequoia Capital 的合伙人，投早期和种子轮，此前在 Segment、Twilio 做产品负责人，从第一张支票到后续轮次都跟过，其中包括 Anthropic。Will 是 Walleye Capital 的 CEO 兼首席投资官，该基金规模 $18 billion、资助约 100 条策略；开场称他是我们合作过的最 AI-filled 的人之一。</p>
+<p class="summary-zh zh">Will England 的框架是结果的分布，而不是一个点估计。他数学出身，说 I'm really glad I'm not a venture capitalist，因为那门生意要面对近乎二元的断言，而在真实价格每天上下跳动的世界里，只能按分布思考。他自称 very AI-pilled，同时既非常看多乐观、又对市面上很多东西相当怀疑；他同意 almost certainly in a bubble，但补一句 it's not evenly distributed。他提到 NASDAQ 此刻跌 5%，说即便你对现实世界的走向判断对了，时机错了照样会在金融资产上亏很多，公开市场投资里有 a lot of game theory。Walleye 约 500 人，他的部分思路是让这些人 AI native，并看哪些人类基本面驱动流程能被 robot 取代，因为企业信息现在已经 machine readable。Lauren Reeder 的方法是：很早期就投那些 lived in a problem 的创始人，按 10-year journey 走，要 trust them to make a thousand right decisions；她举 inference 市场的 Sale Research 为例，创始人 Neil Mova 母亲在 Intel 工作、从小桌上都是芯片，大学每个暑假都在 NVIDIA，后来是 Together 最早的员工之一，去年秋天创业做专门面向 agent 的基础设施，理由是 It's not just chat anymore。</p>
+<p class="summary-zh zh">分歧在于能力能不能迁移。Will 说 math 基本上已经被 bulk solve，数学和编程是 closed system，和现实世界这种 open game 很不一样：在 markets 里交易，你参与游戏本身就会改变游戏的结果。把编程进展外推到一切，他称之为 intellectually lazy；biology is really hard，时间线大概率比人们想的更长。他举飞行汽车和放射科医生：妻子和母亲都是放射科医生，人们预测这个职业消失已经 30 年，而这 it's not a technical problem，是 there's this immune system that doesn't want that to actually happen。Lauren 同意在可验证任务上模型进步更快，但认为写代码、控制软件的能力能跨出传统软件：一支很早就在 DeepMind 机器人团队里的人，几年前调好第一只机械臂花了约六个月，而在他们新办的公司里同样的活用了两周，因为模型补齐了控制系统的参数。Will 承认这个用例，却把话题拉到制造和物理约束；两人最后落到从树上摘水果的机器人，说这是容错很小的精细难题，就算解决了也未必经济上划算。</p>
+<p class="summary-zh zh">钱的问题没有结论。被问到 terminal value，Will 说他偏好真能赚钱、有实物和资产基底的生意，会反复建模判断这是不是一门真生意；Lauren 则说 We think less about terminal value and more about market opportunity, and size of the TAN，并拿约 25 年前投 Nvidia 种子轮举例，当时没人算得出今天的终值。谈到 diffusion gap，她点名 Harvey、Pace、Serval、Profound 这类从客户往回做公司的人，问的是 how do you build the glove that's intuitive for each of these customers。Will 回到宏观：未来五年 3.5% of GDP 的投入比互联网大，也比 highways, electricity, canals 大，眼下回报大多流向硬件厂商和握有算力的人。他描述转写里叫 computer aid 的这门生意是按一个价买入机器、再按约 five, six times inflation 的价租出去，追问这是否真能提升 total factor productivity in society，称它是 big unknown question，并用 3%, 4% of GDP 这个量级形容这笔钱很大。谈资本密集型生意时他把 SpaceX、Starbase 这种「难」本身值钱的例子，与数据中心建设分开：预制板墙基本不值钱，值钱的是电力合同和「你被允许这么做」这件事。</p>
+<p class="summary-zh zh">需求真不真，也没定论。Will 说自己手里有带 foot diameter pipes 的 fancy liquid cool 数据中心空间，常有人来要这块空间、还请他代买 GPU；他称这是 license to print money，往下层层简化就成了面向 VC 支持初创的 WeWorking model。他认为部分近期买家会退场，但真实的企业美国还很早，且担心网络安全和 IP，说多数人只是把 ChatDpt 或 Claude 用了一点；他拿光纤作类比：All of the fiber did eventually get used, but a lot of companies died before they were profitable。Lauren 说 Harvey、Pace 这类公司的用户今天已经从 token 上拿到很多价值，并说 We're already running limits；对谈里还给出至少到明年、可能到 2028 年仍会算力紧张的迹象。被问到 Anthropic S1，她说不能谈；Will 说 it's going public、Anthropics is under-owned by institutions，对 So is the IPO gonna work or not? 的回答是 Maybe, I don't know。最后的快问要两人说一个 surefire way to lose money in AI，Lauren 答他们更花时间找创始人，且 It was worth taking the shot most times；Will 说 I don't know if I can answer that question, actually。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=qnMXWDf4_lQ" target="_blank">https://www.youtube.com/watch?v=qnMXWDf4_lQ</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-11</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">One post sweeps all three engagement columns. Claude's 262-character Introducing Explore announcement takes 18,878 likes, 1,354 reposts and 764 replies, first on each, and the runners-up are 1,363 likes, 102 reposts and 164 replies. Across 30 posts the totals are 28,409 likes, 1,830 reposts and 1,792 replies. Four posts clear 1,000 likes and one clears 10,000; eighteen clear 100 likes, two clear 100 reposts and three clear 100 replies. The longest post is Guillermo Rauch's 1,337-character Vercel AI note, followed by Swyx's 901-character Apple Podcasts piece, Peter Yang's 843-character artifact list, Guillermo Rauch's 478-character certificate post and Peter Yang's 469-character attention post.</p>
+<p class="">Four threads are worth keeping together. On shipping, Claude rolls out Explore with two follow-up setup posts, Peter Yang lists five Claude artifacts and a profile page, Guillermo Rauch announces the @GoogleAI partnership and the P-384 certificate rollout, and Ryo Lu says custom views are now in Notion. On how people work with agents, Peter Yang argues the bottleneck is human attention rather than code, Nikunj Kothari shares an essay-ending prompt, Garry Tan proposes a skunk works team on an 18-month cycle plus a quantified eval bench, and Peter Steinberger writes about his agent choosing a different vendor. On measurement and throwaway lines, Dan Shipper posts two frontier experiments, Swyx dissects a podcast ranking, Matt Turck disambiguates four similarly named infra companies, and Amanda Askell's moratorium line takes second on likes. On public-affairs and personal posts, Garry Tan's 285-character post is the second-most-reposted here, Boris Cherny writes about a 2024 ham sandwich and his grandfather's punch cards, and Aditya Agarwal posts about Moby and @NobleMachines; links and engagement figures are kept as given.</p>
+<p class="">The podcast slot is 1, a new inclusion rather than a dedup. AI &amp; I by Every published Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In at Pacific 12-09 09:00:24, 9h30m29s after the first post and 8h58m44s before the last, so it arrives inside the window: 6 posts precede it and 24 follow, and it shares a Pacific day with 28 of the 30 posts. The full title, video ID qnMXWDf4_lQ, specific URL, publishedAt timestamp, guid, Will England, Lauren Reeder and Walleye Capital all return zero hits across the 152 published pages. The previous issue also had 1 new episode, so this slot holds at 1.</p>
+<p class="">Quote structure and coverage: 15 of the 30 posts are quote posts pointing at 15 distinct IDs, with no shared target, no in-feed target and zero hits for every quoted ID across the 152 pages, so the feed gives no text for any quoted item. All 30 tweet IDs have zero hits. Of the 15 accounts, 8 are on the tracked 24 builder list and 7 are not. 38 t.co occurrences appear across 24 posts, and 6 posts have no t.co link but still carry their own tweet URL. The window runs Pacific 12-08 23:29:55 to 12-09 17:59:08, 18h29m13s, closing 4h37m10s before the snapshot, with 28 posts on Pacific 12-09 and 2 on 12-08.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">有一条帖子包揽三项互动第一。Claude 那条 262 字符的 Introducing Explore 公告拿到 18,878 赞、1,354 转发、764 回复，三项都是第一，各列第二名分别是 1,363 赞、102 转发、164 回复。30 条合计 28,409 赞、1,830 转发、1,792 回复。4 条赞数过千、1 条过万；18 条赞数过百、2 条转发过百、3 条回复过百。最长是 Guillermo Rauch 的 1,337 字符 Vercel AI 长帖，其后是 Swyx 的 901 字符 Apple Podcasts 排行、Peter Yang 的 843 字符 artifacts 清单、Guillermo Rauch 的 478 字符证书帖和 Peter Yang 的 469 字符注意力帖。</p>
+<p class="">四条线可以放在一组看。产品发布：Claude 推出 Explore 并跟了两条配置说明，Peter Yang 列出五个 Claude artifacts 和 profile 页，Guillermo Rauch 宣布与 @GoogleAI 合作以及 P-384 证书铺开，Ryo Lu 说 custom views 进了 Notion。人与 agent 的协作：Peter Yang 认为瓶颈是人的注意力而非代码，Nikunj Kothari 分享收尾用的 prompt，Garry Tan 提出 18 个月一轮的 skunk works 小队和量化 eval bench，Peter Steinberger 写他的 agent 会改选供应商。度量与短句：Dan Shipper 发了两个 frontier experiment，Swyx 拆解播客排行，Matt Turck 辨析四家名字相近的 infra 公司，Amanda Askell 的 moratorium 短句赞数第二。公共议题与个人发帖：Garry Tan 那条 285 字符的帖子是本期转发第二，Boris Cherny 写 2024 年的火腿三明治和祖父的穿孔卡片，Aditya Agarwal 发 Moby 与 @NobleMachines；链接和互动数字一律照录。</p>
+<p class="">播客这一格是 1，是新收录、不是判重。AI &amp; I by Every 的《Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In》发布于太平洋 12-09 09:00:24，比首条推文晚 9 小时 30 分 29 秒、比末条早 8 小时 58 分 44 秒，落在窗口之内：6 条推文在它之前、24 条在它之后，并与 30 条中的 28 条同处一个太平洋日。完整标题、视频 ID qnMXWDf4_lQ、具体视频地址、publishedAt 时间戳、guid、Will England、Lauren Reeder 和 Walleye Capital 对 152 个已发布页面全部零命中。上一期也是 1 集新收录，这一格保持 1。</p>
+<p class="">引用结构与覆盖：30 条里 15 条是引用推文，指向 15 个不同 ID，没有共享目标、没有 feed 内目标，15 个被引用 ID 对 152 页也全部零命中，因此 feed 没给任何被引用推文正文。30 个推文 ID 全部零命中。15 个账号里 8 位在追踪的 24 人名单内、7 位不在。38 处 t.co 链接分布在 24 条推文里；6 条没有 t.co 链接，但都各自带推文地址。窗口是太平洋 12-08 23:29:55 到 12-09 17:59:08，跨度 18 小时 29 分 13 秒，在快照前 4 小时 37 分 10 秒收口；28 条落在太平洋 12-09、2 条在 12-08。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">30 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 30 tweet IDs have zero hits across the 152 published digest pages, and all 30 tweet URLs are unique. 15 of the 30 are quote posts pointing at 15 distinct IDs, with no target shared by two posts in this feed and no in-feed target: none of the 15 quoted IDs appears among this issue's 30 tweet IDs. Those 15 quoted IDs also return zero hits across the 152 pages, so the feed gives no text for any quoted item. 38 t.co link occurrences appear across 24 posts; 6 posts have no t.co link but all still carry their own tweet URL: Swyx's 901-character Apple Podcasts piece, Peter Yang's 469-character attention post, Amanda Askell's 127-character moratorium line, Garry Tan's 119-character eval bench line, Matt Turck's 197-character infra disambiguation and Nikunj Kothari's 388-character prompt post.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. AI &amp; I by Every published Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In at 2026-12-09T17:00:24.000Z (Pacific 12-09 09:00:24), 9h30m29s after the first post, 8h58m44s before the last and 13h35m54s before the snapshot; 6 posts come before it and 24 after, so the episode arrives inside the window and on the same Pacific day as 28 of the 30 posts. The full title, video ID qnMXWDf4_lQ, specific URL https://www.youtube.com/watch?v=qnMXWDf4_lQ, publishedAt timestamp, guid flightcast:01M9B9FC696D85JJPWTMWJDJBH, and distinctive strings including Walleye Capital; Will England; Lauren Reeder; 3.5% of GDP; $18 billion; AI-filled; distribution of outcomes; outlandish, almost binary claims; almost certainly in a bubble; NASDAQ is down 5%; relative value books; 500 people; machine readable; Sail Research; Sale Research; Neil Mova; open game; stable distributions; bulk solve math; flying cars; radiologist; terminal value; 25 years ago; Pace; Harvey, Pace, Serval, Profound; diffusion gap; larger than the internet; highways, electricity, canals; Chief of Anand; total factor productivity; five, six times inflation; Starbase; electricity contracts; Anthropic S1; under-owned by institutions; WeWorking model; liquid cool; foot diameter pipes; license to print money; guppy level deaf; surefire way to lose money; fold my laundry; apple pickers; skunk works; AI bubble; hedge fund CEO; DeepMind robotics; fruit from a tree; 100 strategies; 10-year journey; a thousand right decisions; $800 billion; Anthropoc and ChatDpt all return zero hits across the 152 published pages. Words with earlier hits are counted separately and not used as anchors: AI 152, agent 146, OpenAI 143, Peter Yang 143, Claude 139, agents 138, Anthropic 132, Guillermo Rauch 131, Vercel 131, Every 129, Garry Tan 122, Dan Shipper 114, Swyx 112, coding 105, Google 103, compute 102, Latent Space 99, token 98, tokens 75, five 58, Linear 50, math 43, inference 40, artifact 39, Apple 34, Sonnet 5.5 27, Notion 26, Jev 25, Stripe 24, artifacts 22, IPO 21, Instinct 18, GPUs 16, SpaceX 16, diffusion 15, robotics 12, Nvidia 8, form factor 8, data centers 8, GDP 6, API key 6, AI &amp; I by Every 6, hedge fund 5, humanoids 4, Natalia Quintero 4, Profound 4, bubble 3, Turing 3, highways 3, Sequoia 2, punch cards 2, Harvey 2, P-256 1, P-384 1, Explore 1, fiber 1, New York Times 1, Orbit 1, electricity 1 and Serval 1. The transcript is 35,459 characters. Counts inside the transcript: Walleye 3, Will England 2, Lauren 10, Reeder 2, Natalia 1, AI bubble 1, bubble 2, 3.5% 2, GDP 3, $18 billion 2, Sequoia 4, hedge fund 3, distribution of outcomes 2, game theory 2, NASDAQ 1, Sail Research 1, Sale Research 1, Neil Mova 1, Instinct 1, flying cars 2, radiologist 4, radiologists 1, terminal value 4, TAN 1, Nvidia 1, Anthropic 5, Anthropoc 1, SpaceX 3, Starbase 1, fiber 3, humanoids 3, Neon 2, WeWorking 1, ChatDpt 1, Claude 1, agent 3, agents 3, tokens 2, compute 10, GPU 2, GPUs 2, data center 4, data centers 2, $800 billion 1, Harvey 2, Pace 2, Serval 1, Profound 1, form factor 3, six months 1, two weeks 1, DeepMind 2, robotics 6, AI-pilled 3, AI-filled 1, real world 9, physical world 3, math 7, code 3, coding 2, biology 2, 100 strategies 1 and 500 people 1; ASR spellings such as Anthropoc, ChatDpt, Sale Research alongside Sail Research, Vol and computer aid are kept as given. The previous issue also had 1 new episode, so this slot holds at 1.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-10T06:36:18.058Z (Pacific 12-09 22:36:18), first post Pacific 12-08 23:29:55 (Nikunj Kothari), last post Pacific 12-09 17:59:08 (Guillermo Rauch). The window is 18h29m13s and closes 4h37m10s before the snapshot; it opens 1h44m48s after the previous issue's close (Pacific 12-08 21:45:07), and the two snapshots are 24h00m16s apart, so there is no gap. 28 posts fall on Pacific 12-09 and 2 on Pacific 12-08, a cross-day split. Pacific 10-29 and 10-30 remain missing: the 10-29 page covers Pacific 10-27 (29 posts), the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 6 of the 30 posts are thin one-liners of 100 characters or less: Josh Woodward's 37-character This is crazy, Nan Yu's 50-character TIL I dont have a real job, Peter Steinberger's 76-character Turing Registry line and 79-character Kudos line, Aditya Agarwal's 23-character bare-link post and 67-character More on why we invested. All 6 carry a t.co link. 6 posts contain no t.co link at all and are listed under Tweets; all 6 still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 30 posts: 28,409 likes, 1,830 reposts and 1,792 replies. One post sweeps the three columns: Claude's 262-character Introducing Explore announcement is first on likes (18,878), first on reposts (1,354) and first on replies (764). Amanda Askell's 127-character moratorium line is second on likes (1,363), fourth on reposts (69) and third on replies (109); Boris Cherny's 313-character ham sandwich post is third on likes (1,216), third on reposts (70) and second on replies (164); Peter Steinberger's 79-character Kudos line is fourth on likes (1,081) and fifth on reposts (45). Garry Tan's 285-character public-affairs post is fifth on likes (977), second on reposts (102) and seventh on replies (64), and his 129-character skunk works line is fourth on replies (85). Claude's 290-character public-page post is sixth on likes (850), sixth on reposts (28) and ninth on replies (53). Four posts clear 1,000 likes and one clears 10,000; eighteen clear 100 likes, two clear 100 reposts and three clear 100 replies. The longest post is Guillermo Rauch's 1,337-character Vercel AI note, followed by Swyx's 901-character Apple Podcasts piece, Peter Yang's 843-character artifact list, Guillermo Rauch's 478-character certificate post and Peter Yang's 469-character attention post. Two posts have no reposts and no replies: Swyx's 160-character ranking line (1 like) and Aditya Agarwal's 67-character More on why we invested (4 likes). Of the 15 accounts, 8 are on the tracked 24 builder list and 7 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 38 t.co link occurrences point to, since the feed gives no page text; the text of all 15 quoted posts, none of which is in this feed or in earlier pages; what the three links in Swyx's 160-character kind of a cool ranking line, the two in his vision banana line, the seven in Peter Yang's artifact list, the three in Guillermo Rauch's partnership post and the bare link in Aditya Agarwal's 23-character post lead to; what the Turing Registry, the vision banana examples, Moby, Slop Chop, skunk works and the Orbit keynote refer to beyond the post text; what the quoted items behind Swyx's three, Josh Woodward's one, Peter Yang's two, Nan Yu's one, Guillermo Rauch's one, Ryo Lu's one, Garry Tan's two, Peter Steinberger's three and Aditya Agarwal's one quote posts say; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 30 个推文 ID 对 152 个已发布页面全部零命中，30 条推文地址全部唯一。30 条里 15 条是引用推文，指向 15 个不同 ID，本期 feed 内没有两条指向同一目标，也没有 feed 内目标：15 个被引用 ID 都不在本期 30 个推文 ID 里。这 15 个被引用 ID 对 152 页同样全部零命中，因此 feed 没给任何被引用推文正文。38 处 t.co 链接分布在 24 条推文里；6 条完全没有 t.co 链接，但都各自带推文地址：Swyx 的 901 字符 Apple Podcasts 排行、Peter Yang 的 469 字符注意力帖、Amanda Askell 的 127 字符 moratorium 短句、Garry Tan 的 119 字符 eval bench 短帖、Matt Turck 的 197 字符 infra 辨析、Nikunj Kothari 的 388 字符 prompt 帖。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。AI &amp; I by Every 的《Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In》发布于 2026-12-09T17:00:24.000Z（太平洋 12-09 09:00:24），比首条推文晚 9 小时 30 分 29 秒、比末条早 8 小时 58 分 44 秒、比快照早 13 小时 35 分 54 秒；6 条推文在它之前、24 条在它之后，因此这一集落在窗口内，并与 30 条中的 28 条同处一个太平洋日。完整标题、视频 ID qnMXWDf4_lQ、具体视频地址 https://www.youtube.com/watch?v=qnMXWDf4_lQ、publishedAt 时间戳、guid flightcast:01M9B9FC696D85JJPWTMWJDJBH，以及 Walleye Capital; Will England; Lauren Reeder; 3.5% of GDP; $18 billion; AI-filled; distribution of outcomes; outlandish, almost binary claims; almost certainly in a bubble; NASDAQ is down 5%; relative value books; 500 people; machine readable; Sail Research; Sale Research; Neil Mova; open game; stable distributions; bulk solve math; flying cars; radiologist; terminal value; 25 years ago; Pace; Harvey, Pace, Serval, Profound; diffusion gap; larger than the internet; highways, electricity, canals; Chief of Anand; total factor productivity; five, six times inflation; Starbase; electricity contracts; Anthropic S1; under-owned by institutions; WeWorking model; liquid cool; foot diameter pipes; license to print money; guppy level deaf; surefire way to lose money; fold my laundry; apple pickers; skunk works; AI bubble; hedge fund CEO; DeepMind robotics; fruit from a tree; 100 strategies; 10-year journey; a thousand right decisions; $800 billion; Anthropoc and ChatDpt 等本集特有字符串，对 152 个已发布页面全部零命中。往期有命中的词分别计数、不作判重锚点：AI 152 页、agent 146、OpenAI 143、Peter Yang 143、Claude 139、agents 138、Anthropic 132、Guillermo Rauch 131、Vercel 131、Every 129、Garry Tan 122、Dan Shipper 114、Swyx 112、coding 105、Google 103、compute 102、Latent Space 99、token 98、tokens 75、five 58、Linear 50、math 43、inference 40、artifact 39、Apple 34、Sonnet 5.5 27、Notion 26、Jev 25、Stripe 24、artifacts 22、IPO 21、Instinct 18、GPUs 16、SpaceX 16、diffusion 15、robotics 12、Nvidia 8、form factor 8、data centers 8、GDP 6、API key 6、AI &amp; I by Every 6、hedge fund 5、humanoids 4、Natalia Quintero 4、Profound 4、bubble 3、Turing 3、highways 3、Sequoia 2、punch cards 2、Harvey 2、P-256 1、P-384 1、Explore 1、fiber 1、New York Times 1、Orbit 1、electricity 1、Serval 1。转写长 35,459 字符。转写内计数：Walleye 3、Will England 2、Lauren 10、Reeder 2、Natalia 1、AI bubble 1、bubble 2、3.5% 2、GDP 3、$18 billion 2、Sequoia 4、hedge fund 3、distribution of outcomes 2、game theory 2、NASDAQ 1、Sail Research 1、Sale Research 1、Neil Mova 1、Instinct 1、flying cars 2、radiologist 4、radiologists 1、terminal value 4、TAN 1、Nvidia 1、Anthropic 5、Anthropoc 1、SpaceX 3、Starbase 1、fiber 3、humanoids 3、Neon 2、WeWorking 1、ChatDpt 1、Claude 1、agent 3、agents 3、tokens 2、compute 10、GPU 2、GPUs 2、data center 4、data centers 2、$800 billion 1、Harvey 2、Pace 2、Serval 1、Profound 1、form factor 3、six months 1、two weeks 1、DeepMind 2、robotics 6、AI-pilled 3、AI-filled 1、real world 9、physical world 3、math 7、code 3、coding 2、biology 2、100 strategies 1、500 people 1；Anthropoc、ChatDpt、与 Sail Research 并存的 Sale Research、Vol、computer aid 这类转写拼法一律照录不订正。上一期也是 1 集新收录，这一格保持 1。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-10T06:36:18.058Z（太平洋 12-09 22:36:18），首条太平洋 12-08 23:29:55（Nikunj Kothari），末条太平洋 12-09 17:59:08（Guillermo Rauch）。窗口 18 小时 29 分 13 秒，在快照前 4 小时 37 分 10 秒收口；距上一期收口（太平洋 12-08 21:45:07）1 小时 44 分 48 秒，两份快照相隔 24 小时 00 分 16 秒，覆盖没有缺口。28 条落在太平洋 12-09、2 条在 12-08，本期有跨日分账。太平洋 10-29、10-30 仍缺失：10-29 期覆盖太平洋 10-27（29 条），10-30 期覆盖太平洋 10-28，11-02 期直接覆盖太平洋 10-31，而 10-31、11-01 目录不存在。30 条里 6 条属于 100 字符以内的薄内容：Josh Woodward 的 37 字符 This is crazy、Nan Yu 的 50 字符 TIL I dont have a real job、Peter Steinberger 的 76 字符 Turing Registry 与 79 字符 Kudos、Aditya Agarwal 的 23 字符纯链接帖与 67 字符 More on why we invested。6 条都带 t.co 链接。完全没有 t.co 链接的也是 6 条，已在推文一节列出，都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 30 条合计 28,409 赞、1,830 转发、1,792 回复。有一条包揽三项第一：Claude 的 262 字符 Introducing Explore 公告赞数第一（18,878）、转发第一（1,354）、回复第一（764）。Amanda Askell 的 127 字符 moratorium 短句赞数第二（1,363）、转发第四（69）、回复第三（109）；Boris Cherny 的 313 字符 ham sandwich 帖赞数第三（1,216）、转发第三（70）、回复第二（164）；Peter Steinberger 的 79 字符 Kudos 帖赞数第四（1,081）、转发第五（45）。Garry Tan 的 285 字符公共议题帖赞数第五（977）、转发第二（102）、回复第七（64），他那条 129 字符 skunk works 回复第四（85）。Claude 的 290 字符公开页面帖赞数第六（850）、转发第六（28）、回复第九（53）。4 条赞数过千、1 条过万；18 条赞数过百、2 条转发过百、3 条回复过百。最长是 Guillermo Rauch 的 1,337 字符 Vercel AI 长帖，其后是 Swyx 的 901 字符 Apple Podcasts 排行、Peter Yang 的 843 字符 artifacts 清单、Guillermo Rauch 的 478 字符证书帖、Peter Yang 的 469 字符注意力帖。有两条 0 转发、0 回复：Swyx 的 160 字符排名短帖（1 赞）和 Aditya Agarwal 的 67 字符 More on why we invested（4 赞）。15 个账号里 8 位在追踪的 24 人名单内、7 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 38 处 t.co 链接指向什么（feed 不给页面正文）；15 个被引用推文的正文，它们既不在本期 feed 里、也不在往期页面里；Swyx 那条 160 字符 kind of a cool ranking 的三条链接、vision banana 帖的两条链接、Peter Yang artifacts 清单的七条链接、Guillermo Rauch 合作帖的三条链接、Aditya Agarwal 那条 23 字符纯链接帖分别链到什么；Turing Registry、vision banana examples、Moby、Slop Chop、skunk works、Orbit keynote 在帖文之外具体指什么；Swyx 三条、Josh Woodward 一条、Peter Yang 两条、Nan Yu 一条、Guillermo Rauch 一条、Ryo Lu 一条、Garry Tan 两条、Peter Steinberger 三条、Aditya Agarwal 一条引用推文背后被引用推文说了什么；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
