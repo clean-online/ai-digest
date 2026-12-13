@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-13</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-13</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">18</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">38</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-12T06:32:30.036Z (Pacific 2026-12-11 22:32:30). All 38 tweets are rendered across 18 builders, none dropped. The podcast slot is 1 and new to the series: The MAD Podcast with Matt Turck published Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory) 1d04h13m42s before the first post in this window, so the episode arrives outside the window. The blogs array is empty. All 38 posts fall on Pacific 12-11. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-12T06:32:30.036Z（太平洋 2026-12-11 22:32:30）。38 条推文全部渲染，分布在 18 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：The MAD Podcast with Matt Turck 的《Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)》发布于本期首条推文之前 1d04h13m42s，因此这一集落在窗口之外。blogs 数组为空。38 条全落在太平洋 12-11。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">18 Builders &middot; 38 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">smol.ai / Cognition / Latent Space</span>
+</div>
+<p class="summary-en">Swyx posts three times, all in the low single digits on engagement. The 46-character our ai tracker is here line carries one t.co link (3 likes, 0 reposts, 1 reply) and is not a quote post. The 36-character review drive line carries one t.co link (1 like, 0 reposts, 1 reply) and is a quote post pointing at 2131519170579980312.</p>
+<p class="summary-zh zh">Swyx 发了三条，互动都在个位数。46 字符的 our ai tracker is here 带一条 t.co 链接（3 赞、0 转发、1 回复），不是引用推文。36 字符的 review drive 带一条 t.co 链接（1 赞、0 转发、1 回复），是引用推文，指向 2131519170579980312。</p>
+<p class="summary-en">The 172-character @pangram line says few more takes, mostly slop, lists three t.co links and closes with slop has always existed, the game is finding the signal; it points at 2131396044621816061 and takes 2 likes, 0 reposts and 2 replies. The feed gives no text for the two quoted items or any of the linked pages.</p>
+<p class="summary-zh zh">172 字符的 @pangram 帖说 few more takes, mostly slop，列了三条 t.co 链接，收在 slop has always existed, the game is finding the signal；指向 2131396044621816061，2 赞、0 转发、2 回复。两条被引用推文以及所有链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2131522834652692482" target="_blank">https://x.com/swyx/status/2131522834652692482</a>
+<a href="https://x.com/swyx/status/2131536328760393744" target="_blank">https://x.com/swyx/status/2131536328760393744</a>
+<a href="https://x.com/swyx/status/2131621015105294557" target="_blank">https://x.com/swyx/status/2131621015105294557</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts three times, and his 252-character 3X usage line sweeps all three engagement columns with 16,953 likes, 931 reposts and 1,858 replies, each first in the issue. It says 3X usage for GPT-6.3 Astra means that the resets hit 3X harder, notes today is OpenAI's 11th birthday on December 11 with a tweet out at 11:11, says Reset lands by 8pm PST, and carries one t.co link; it is not a quote post.</p>
+<p class="summary-zh zh">Thibault Sottiaux 发了三条，其中 252 字符的 3X usage 帖包揽三项互动第一：16,953 赞、931 转发、1,858 回复。帖里说 3X usage for GPT-6.3 Astra 意味着 the resets hit 3X harder，又提到今天是 OpenAI 的 11 岁生日、12 月 11 日、推文发于 11:11，并说 Reset lands by 8pm PST；带一条 t.co 链接，不是引用推文。</p>
+<p class="summary-en">The 86-character Happy GPT-6.3 Astra day. Reset landed. line is a quote post pointing at 2131494304573215049, the only quoted ID that is also one of this issue's own 38 tweet IDs, so the quoted text is the 252-character post above; it has two t.co links and takes 6,182 likes (third), 286 reposts (second) and 1,024 replies (second). The 200-character closing line says GPT-6.3 Astra answers well to time-based constraints and suggests telling it Quick, I need this in 2 mins or You can take 20 mins on this, no problem it's not urgent and I prefer it to be very polished; no t.co link, 1,423 likes (fifth), 90 reposts (fifth), 209 replies (fifth), not a quote post, and the last post in the window.</p>
+<p class="summary-zh zh">86 字符的 Happy GPT-6.3 Astra day. Reset landed. 是引用推文，指向 2131494304573215049；这是 17 个被引用 ID 里唯一同时属于本期 38 条推文的，所以被引用正文就是上面那条 252 字符帖。它带两条 t.co 链接，拿到 6,182 赞（第三）、286 转发（第二）、1,024 回复（第二）。收尾的 200 字符帖说 GPT-6.3 Astra answers well to time-based constraints，建议对它说 Quick, I need this in 2 mins，或者说 You can take 20 mins on this, no problem it's not urgent and I prefer it to be very polished；没有 t.co 链接，1,423 赞（第五）、90 转发（第五）、209 回复（第五），不是引用推文，也是本期窗口最后一条。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2131494304573215049" target="_blank">https://x.com/thsottiaux/status/2131494304573215049</a>
+<a href="https://x.com/thsottiaux/status/2131602423676641488" target="_blank">https://x.com/thsottiaux/status/2131602423676641488</a>
+<a href="https://x.com/thsottiaux/status/2131634402371518654" target="_blank">https://x.com/thsottiaux/status/2131634402371518654</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials &amp; interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times, none with a t.co link. The 328-character one is a quote post pointing at 2131497622548730023: it says 99% of these generations don't turn into any real playable games or things that last, and asks why nobody invests in making that game good, publishes it in the App Store or Steam and makes it fun, or whether that is too much effort beyond a 20s twitter tech demo (133 likes, 3 reposts, 52 replies).</p>
+<p class="summary-zh zh">Peter Yang 发了三条，都没有 t.co 链接。328 字符那条是引用推文，指向 2131497622548730023：他说 99% of these generations don't turn into any real playable games or things that last，追问如果 OMGZZZ I made GTA 7 是真的，为什么没人继续把它做好、发到 App Store 或 Steam，或者这是否 too much effort beyond a 20s twitter tech demo（133 赞、3 转发、52 回复）。</p>
+<p class="summary-en">The 245-character next says I finally made $2M with my virtual gf Lucia and am ready to finish GTA6 tonight, then says AI will not be as good as 5,000+ people spending 10+ years working on every corner of this masterpiece (84 likes, 0 reposts, 12 replies). The 338-character third says he asked Astra 6.3 to recreate 4 scenes from the GTA 6 trailer using threeJS and Blender, pointed it to the video trailer itself, set it to extra high and gave it 5 revision attempts; he calls the side by side collage decent but I was expecting better and asks Any tips? Am I doing something wrong? (171 likes, 2 reposts, 76 replies). Neither is a quote post, and the feed gives no text for the quoted item.</p>
+<p class="summary-zh zh">下一条 245 字符，说 I finally made $2M with my virtual gf Lucia and am ready to finish GTA6 tonight，接着说 AI 再好也比不上 5,000+ people spending 10+ years 打磨 this masterpiece 的每个角落（84 赞、0 转发、12 回复）。第三条 338 字符，说他让 Astra 6.3 用 threeJS 和 Blender 复刻 GTA 6 预告片里的 4 个场景，把预告片本身指给它、设为 extra high、给了 5 revision attempts；他说 side by side collage 是 decent but I was expecting better，并问 Any tips? Am I doing something wrong?（171 赞、2 转发、76 回复）。这两条都不是引用推文，被引用推文的正文 feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2131563954426290339" target="_blank">https://x.com/petergyang/status/2131563954426290339</a>
+<a href="https://x.com/petergyang/status/2131576138317336586" target="_blank">https://x.com/petergyang/status/2131576138317336586</a>
+<a href="https://x.com/petergyang/status/2131582821026369825" target="_blank">https://x.com/petergyang/status/2131582821026369825</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Codex, OpenAI · prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu posts twice, both quote posts. The 53-character old gf and new gf are friends line points at 2131495109216842142, has one t.co link and takes 114 likes, 0 reposts and 4 replies. The 450-character one points at 2131467777986945381 and says the model is good enough that the most effective way to distribute single-player software is to send someone a pretty complete specification and have their codex build it on their machine, then prompt a couple of times to customize it; he calls this the real malleable software, not a bucket of parts that you stick together and it never fits quite right. It has no t.co link, 91 likes, 1 repost and 15 replies. The feed gives no text for either quoted item.</p>
+<p class="summary-zh zh">Nan Yu 发了两条，都是引用推文。53 字符的 old gf and new gf are friends 指向 2131495109216842142，带一条 t.co 链接，114 赞、0 转发、4 回复。450 字符那条指向 2131467777986945381，说模型已经好到「分发单机软件最有效的方式，是给人一份相当完整的 specification，让他本机的 codex 直接构建出来」，不满意就再 prompt 几次定制；他称这才是 the real malleable software，而不是 a bucket of parts 拼起来总是对不上。没有 t.co 链接，91 赞、1 转发、15 回复。两条被引用推文的正文 feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2131495587371712803" target="_blank">https://x.com/thenanyu/status/2131495587371712803</a>
+<a href="https://x.com/thenanyu/status/2131499527731589212" target="_blank">https://x.com/thenanyu/status/2131499527731589212</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Madhu Guru</span>
+<span class="builder-role">Sr Director, AI at Meta</span>
+</div>
+<p class="summary-en">Madhu Guru posts once, a 391-character How to write docs in 2026: satire in two columns. The Based column dumps your thoughts into AI, kicks off multiple parallel agents, gives increasingly nitpicky feedback, gives up 3 days and 50 versions later and writes the doc yourself, then tells everyone a fleet of agents did the heavy lifting. The Cringe column opens an empty doc, stares at it, writes every word yourself, feels stuck, fights through it, finishes in a day and gets called a boomer. No t.co link, 121 likes, 5 reposts, 13 replies, not a quote post.</p>
+<p class="summary-zh zh">Madhu Guru 只发了一条，391 字符的 How to write docs in 2026：两栏对照的调侃。Based 那栏是把想法倒给 AI、开多个并行 agent、给出越来越挑剔的反馈，3 days and 50 versions later 放弃、自己把文档写完，然后告诉大家 a fleet of agents did the heavy lifting。Cringe 那栏是打开空白文档、盯着它、每个字自己写、卡住、硬撑过去、一天写完，然后 get called a boomer。没有 t.co 链接，121 赞、5 转发、13 回复，不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/realmadhuguru/status/2131527015643902347" target="_blank">https://x.com/realmadhuguru/status/2131527015643902347</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI · formerly Claude Code, Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts three times, two of them one second apart at Pacific 14:52:50 and 14:52:51. The 274-character one says this definitely exists in SF but is centered towards very specific communities, that he would love to see more diversity of people serving more diverse causes and communities, and asks readers to encourage and back friends who would be excellent at this (39 likes, 0 reposts, 3 replies). The 245-character companion says millennials and zoomers see nonprofits and NGOs as forms of grifting, which is why measuring utility of them is so important, calls that imo more of a measure of decline of these instiutions, and ends Good non-profits are possible and important! (35 likes, 0 reposts, 8 replies). Both are public-affairs lines kept here as neutral classifications with their figures unchanged, and neither has a t.co link.</p>
+<p class="summary-zh zh">Thariq 发了三条，其中两条只差一秒（太平洋 14:52:50 与 14:52:51）。274 字符那条说 this definitely exists in SF，但集中在 very specific communities，他希望看到更多不同背景的人服务更多不同群体和事业，并请大家鼓励、支持身边适合做这件事的朋友（39 赞、0 转发、3 回复）。245 字符那条说 millennials and zoomers 把 nonprofits 和 NGOs 看作 forms of grifting，所以衡量这些机构的效用很重要，但他说这 imo more of a measure of decline of these instiutions，收在 Good non-profits are possible and important!（35 赞、0 转发、8 回复）。两条都是公共议题类发帖，这里只做中性归类、数字照录，且都没有 t.co 链接。</p>
+<p class="summary-en">The 51-character you have to start somewhere line has one t.co link and takes 662 likes (eighth), 14 reposts and 34 replies. None of the three is a quote post; the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">51 字符的 you have to start somewhere 带一条 t.co 链接，662 赞（第八）、14 转发、34 回复。三条都不是引用推文；链接页面正文 feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2131522628024488300" target="_blank">https://x.com/trq212/status/2131522628024488300</a>
+<a href="https://x.com/trq212/status/2131522629748375631" target="_blank">https://x.com/trq212/status/2131522629748375631</a>
+<a href="https://x.com/trq212/status/2131588023511032238" target="_blank">https://x.com/trq212/status/2131588023511032238</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Google Labs</span>
+<span class="builder-role">Google's home for AI tools and experiments</span>
+</div>
+<p class="summary-en">Google Labs posts once, a 333-character note saying anyone can experience Project Genie live with No subscription or invite required!: sign in, drop into a live session and help steer events in real time alongside others, while Google AI Ultra subscribers can pick from the livestream apps and go live today. One t.co link, 165 likes, 14 reposts, 9 replies, not a quote post; the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Google Labs 只发了一条，333 字符：任何人都能体验 Project Genie live，No subscription or invite required!，登录后进入 live session，和其他人一起实时引导事件走向；Google AI Ultra 订阅者可以从 livestream apps 里挑选、今天就能开播。带一条 t.co 链接，165 赞、14 转发、9 回复，不是引用推文；链接页面正文 feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/GoogleLabs/status/2131529602875174973" target="_blank">https://x.com/GoogleLabs/status/2131529602875174973</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">Replit CEO</span>
+</div>
+<p class="summary-en">Amjad Masad posts twice, both quote posts with one t.co link. The 162-character one says an ML project hit a plateau, the models from the last 3 generations made no progress, but 6.3 Astra finally broke through!, and points at 2131519143082144073 (279 likes, 8 reposts, 40 replies). The 104-character one says We're always working to find our customers the best token at the cheapest price, points at 2131540089201181101 and takes 61 likes, 2 reposts, 19 replies. The feed gives no text for either quoted item or the linked pages.</p>
+<p class="summary-zh zh">Amjad Masad 发了两条，都是引用推文，各带一条 t.co 链接。162 字符那条说有个 ML 项目卡在平台期，过去 3 代模型都没进展，但 6.3 Astra finally broke through!，指向 2131519143082144073（279 赞、8 转发、40 回复）。104 字符那条说 We're always working to find our customers the best token at the cheapest price，指向 2131540089201181101，61 赞、2 转发、19 回复。两条被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2131534965041205721" target="_blank">https://x.com/amasad/status/2131534965041205721</a>
+<a href="https://x.com/amasad/status/2131551171441827898" target="_blank">https://x.com/amasad/status/2131551171441827898</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">Vercel CEO</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts twice. The 225-character one says the shipping acceleration at Vercel is genuinely astonishing, that the more they use Vercel to build Vercel, the faster they get, and recalls people questioning whether AI for coding was was worth it with Pepperidge farm remembers…; no t.co link, 426 likes, 10 reposts, 95 replies (seventh on replies), not a quote post.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了两条。225 字符那条说 Vercel 的 shipping acceleration genuinely astonishing，越是用 Vercel 来造 Vercel 就越快，还回想起当初有人质疑 whether AI for coding was was worth it，末句 Pepperidge farm remembers…；没有 t.co 链接，426 赞、10 转发、95 回复（回复第七），不是引用推文。</p>
+<p class="summary-en">The 306-character one says he made a Vercel store demo based on Neural Deformable Optimizer (NeDO) by @nvidia &amp; Dalian University, calls it an absolutely incredible open research contribution by @AnkaHeChen and says she solved cloth physics and that it runs beautifully in the browser. Two t.co links, 376 likes, 20 reposts, 42 replies, not a quote post; the feed gives no text for the linked pages.</p>
+<p class="summary-zh zh">306 字符那条说他基于 @nvidia &amp; Dalian University 的 Neural Deformable Optimizer (NeDO) 做了一个 Vercel store demo，称这是 @AnkaHeChen 的 absolutely incredible open research contribution，还说她「解决」了布料物理（原句用引号打趣 get it?!），而且 it runs beautifully in the browser。带两条 t.co 链接，376 赞、20 转发、42 回复，不是引用推文；链接页面正文 feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2131440812827525386" target="_blank">https://x.com/rauchg/status/2131440812827525386</a>
+<a href="https://x.com/rauchg/status/2131560563985756662" target="_blank">https://x.com/rauchg/status/2131560563985756662</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Alex Albert</span>
+<span class="builder-role">Research, Anthropic</span>
+</div>
+<p class="summary-en">Alex Albert posts twice at the same Pacific 08:43:42, which opens this window. The 79-character listen to the first episodes wherever you get your pods carries one t.co link and takes 15 likes, 2 reposts and 2 replies; it is not a quote post. The 236-character companion says They let me host a podcast, asks If you could ask anyone at Anthropic one question, what would it be? Hard ones welcome, and invites replies or a voice note to podcast at anthropic dot com with a chance to end up on the show. One t.co link, 440 likes (tenth), 26 reposts (ninth), 159 replies (sixth), a quote post pointing at 2131398848014888976. The feed gives no text for the quoted item or the linked pages.</p>
+<p class="summary-zh zh">Alex Albert 在同一时间（太平洋 08:43:42）发了两条，也是本期窗口的开头。79 字符的 listen to the first episodes wherever you get your pods 带一条 t.co 链接，15 赞、2 转发、2 回复，不是引用推文。236 字符的配套帖说 They let me host a podcast，问 If you could ask anyone at Anthropic one question, what would it be? Hard ones welcome，并欢迎大家直接回复或把语音发到 podcast at anthropic dot com，可能因此上节目。带一条 t.co 链接，440 赞（第十）、26 转发（第九）、159 回复（第六），是引用推文，指向 2131398848014888976。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/alexalbert__/status/2131429732638142839" target="_blank">https://x.com/alexalbert__/status/2131429732638142839</a>
+<a href="https://x.com/alexalbert__/status/2131429731061146017" target="_blank">https://x.com/alexalbert__/status/2131429731061146017</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">Box CEO</span>
+</div>
+<p class="summary-en">Aaron Levie posts twice, both quote posts with no t.co link. The 636-character one calls GPT-6.3 Astra another insane jump in model progress and says the biggest implication is that anything adjacent to coding is going to be in for a major step up in acceleration: coding bleeds into design, cyber, manufacturing, life sciences, architecture and other fields, and as agents can use computers, leverage any tool or write code to solve a problem, they bring automation to a wider variety of tasks. It points at 2131466959531442389 and takes 262 likes, 19 reposts, 55 replies.</p>
+<p class="summary-zh zh">Aaron Levie 发了两条，都是引用推文，都没有 t.co 链接。636 字符那条称 GPT-6.3 Astra 是 another insane jump in model progress，最大的影响是 anything adjacent to coding 都会迎来一轮明显加速：coding 会渗进设计、网络安全、制造、生命科学、建筑等领域；当 agent 能用电脑、调用任何工具或写代码解题，自动化就能覆盖更多任务。指向 2131466959531442389，262 赞、19 转发、55 回复。</p>
+<p class="summary-en">The 1,181-character one is the longest post in this issue. He writes that each quarter you remove more of what you built up to make agents even barely effective while expanding the surrounding systems they can safely work with: earlier you had to bubble wrap the AI models and give highly precise workflows and rules, but now that scaffolding is in the way of agents doing their best work. Agent product management now goes on safely supporting a growing set of skills, sandboxes, broader tool use and hill climbing on tasks with evals; the final end state may be letting the model handle almost everything, with the work in defining the domain, UX, security, compute, data access and tools. It points at 2131431915831881941 and takes 93 likes, 5 reposts, 37 replies. The feed gives no text for either quoted item.</p>
+<p class="summary-zh zh">1,181 字符那条是本期最长的帖子。他写的是：每过一个季度，都在删掉当初为了让 agent 勉强可用而堆起来的东西，同时扩大 agent 能安全协作的周边系统；早前得给模型 bubble wrap、给出极其精确的工作流和规则，现在这些反而挡住了 agent 发挥。agent 产品管理的工作重心，变成安全地支持更多技能、sandbox、更广的工具使用，再用 evals 在任务上 hill climbing；终点也许是让模型几乎包办一切，人的工作落在定义领域、UX、安全、算力、数据访问和工具上。指向 2131431915831881941，93 赞、5 转发、37 回复。两条被引用推文的正文 feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2131487204321202420" target="_blank">https://x.com/levie/status/2131487204321202420</a>
+<a href="https://x.com/levie/status/2131605029044044078" target="_blank">https://x.com/levie/status/2131605029044044078</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. The 28-character ghardwarestack is coming :-) line has no t.co link and takes 10 likes, 0 reposts and 0 replies, the only post in the issue with zeros in both columns; it is not a quote post. The 134-character Protect general purpose technologies against monopoly capture, and every American wins line is a public-affairs quote post pointing at 2131478789310083093, with two t.co links, 298 likes, 34 reposts (seventh) and 9 replies; it is kept here as a neutral classification with its links and figures unchanged.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。28 字符的 ghardwarestack is coming :-) 没有 t.co 链接，10 赞、0 转发、0 回复，是本期唯一转发和回复同时为 0 的一条；不是引用推文。134 字符的 Protect general purpose technologies against monopoly capture, and every American wins 是公共议题类引用推文，指向 2131478789310083093，带两条 t.co 链接，298 赞、34 转发（第七）、9 回复；这里只做中性归类，链接与数字照录。</p>
+<p class="summary-en">The 176-character line says Capy Captains changed the way I even understand how my software factory can work and calls it almost certainly SOTA for what it can do for your agentic coding; one t.co link, 94 likes, 8 reposts, 12 replies, a quote post pointing at 2131523494227890394. The feed gives no text for the two quoted items or the linked pages.</p>
+<p class="summary-zh zh">176 字符的帖说 Capy Captains changed the way I even understand how my software factory can work，并称它 almost certainly SOTA for what it can do for your agentic coding；带一条 t.co 链接，94 赞、8 转发、12 回复，是引用推文，指向 2131523494227890394。两条被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2131531131057213619" target="_blank">https://x.com/garrytan/status/2131531131057213619</a>
+<a href="https://x.com/garrytan/status/2131531718616400305" target="_blank">https://x.com/garrytan/status/2131531718616400305</a>
+<a href="https://x.com/garrytan/status/2131598959835853265" target="_blank">https://x.com/garrytan/status/2131598959835853265</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital · MAD Podcast</span>
+</div>
+<p class="summary-en">Matt Turck posts once, an 84-character line: New level of success in tech unlocked: are you even adorable. It carries one t.co link, takes 1,195 likes (sixth), 34 reposts (eighth) and 13 replies, and is not a quote post; the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Matt Turck 只发了一条，84 字符：New level of success in tech unlocked: are you even adorable。带一条 t.co 链接，1,195 赞（第六）、34 转发（第八）、13 回复，不是引用推文；链接页面正文 feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2131484834409111726" target="_blank">https://x.com/mattturck/status/2131484834409111726</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder</span>
+</div>
+<p class="summary-en">Zara Zhang posts twice, both with one t.co link. The 127-character one says AI is turning everyone into sameness and People need a better way to express their individuality and taste, a quote post pointing at 2131410704720892208 (165 likes, 10 reposts, 26 replies). The 63-character latest exploration for personal website line is not a quote post and takes 60 likes, 1 repost, 4 replies. The feed gives no text for the quoted item or either linked page.</p>
+<p class="summary-zh zh">Zara Zhang 发了两条，各带一条 t.co 链接。127 字符那条说 AI is turning everyone into sameness，People need a better way to express their individuality and taste，是引用推文，指向 2131410704720892208（165 赞、10 转发、26 回复）。63 字符的 latest exploration for personal website 不是引用推文，60 赞、1 转发、4 回复。被引用推文和两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2131493777907003718" target="_blank">https://x.com/zarazhangrui/status/2131493777907003718</a>
+<a href="https://x.com/zarazhangrui/status/2131510289493622913" target="_blank">https://x.com/zarazhangrui/status/2131510289493622913</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts once, a 255-character note saying I'm excited for 6.3 Astra but asking @OpenAI what in the model picker is going on here.. and What's default vs latest vs 6.3 Astra?; he adds that even someone like me that spends 3 hours+ a day on models can no longer understand what to use for what. One t.co link, 19 likes, 0 reposts, 5 replies, not a quote post; the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Nikunj Kothari 只发了一条，255 字符：他说 I'm excited for 6.3 Astra，但问 @OpenAI what in the model picker is going on here..，What's default vs latest vs 6.3 Astra?，还补了一句即便是 spends 3 hours+ a day on models 的人，也 can no longer understand what to use for what。带一条 t.co 链接，19 赞、0 转发、5 回复，不是引用推文；链接页面正文 feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2131605451796275568" target="_blank">https://x.com/nikunj/status/2131605451796275568</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw · OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger posts once, a 69-character line: persistent reasoning is way better than /goal. It is a quote post pointing at 2131480908494741941, carries one t.co link and takes 1,183 likes (seventh), 37 reposts (sixth) and 70 replies (ninth). The feed gives no text for the quoted item or the linked page.</p>
+<p class="summary-zh zh">Peter Steinberger 只发了一条，69 字符：persistent reasoning is way better than /goal。是引用推文，指向 2131480908494741941，带一条 t.co 链接，1,183 赞（第七）、37 转发（第六）、70 回复（第九）。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2131510053069087090" target="_blank">https://x.com/steipete/status/2131510053069087090</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">Every CEO</span>
+</div>
+<p class="summary-en">Dan Shipper posts three times. The 79-character really interesting perspective on Astra 6.3 from Katie: line is a quote post pointing at 2131467795992842345 with one t.co link (51 likes, 2 reposts, 1 reply). The 348-character next describes a chart of here's how Astra 6.3 writes vs other frontier models: each line is a sentence as long as its word count, when a new sentence starts the line turns right, grey is meta commentary; he reads Astra as short sentences and short answers, calls its concision is its strenght and its weakness, and says you can also see why people love Neon, its shapes are just fresh. No t.co link, 370 likes, 7 reposts, 18 replies, not a quote post.</p>
+<p class="summary-zh zh">Dan Shipper 发了三条。79 字符的 really interesting perspective on Astra 6.3 from Katie: 是引用推文，指向 2131467795992842345，带一条 t.co 链接（51 赞、2 转发、1 回复）。下一条 348 字符讲一张 here's how Astra 6.3 writes vs other frontier models 的图：每行是一个句子，长度等于词数，换句时线条右转，灰色是 meta commentary；他读出 Astra 的句子短、回答也短，说 its concision is its strenght and its weakness，又说 you can also see why people love Neon，its shapes are just fresh。没有 t.co 链接，370 赞、7 转发、18 回复，不是引用推文。</p>
+<p class="summary-en">The 226-character third says Astra 6.3 seems to have more casual and relatable writing patterns than 6.2 and every other frontier model, tending to use you and talk about concrete things in the world much more than other models; one t.co link, 96 likes, 4 reposts, 14 replies, not a quote post. The feed gives no text for the quoted item or the linked pages.</p>
+<p class="summary-zh zh">第三条 226 字符，说 Astra 6.3 seems to have more casual and relatable writing patterns than 6.2 and every other frontier model，更常用 you，也更常谈 concrete things in the world；带一条 t.co 链接，96 赞、4 转发、14 回复，不是引用推文。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2131469106389905879" target="_blank">https://x.com/danshipper/status/2131469106389905879</a>
+<a href="https://x.com/danshipper/status/2131471022029160857" target="_blank">https://x.com/danshipper/status/2131471022029160857</a>
+<a href="https://x.com/danshipper/status/2131471281119977977" target="_blank">https://x.com/danshipper/status/2131471281119977977</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman posts three times. The 42-character i love to see this line is a quote post pointing at 2131517223546114160 with one t.co link and takes 3,625 likes (fourth), 128 reposts (fourth) and 287 replies (fourth). The 36-character GPT-5.2 launched a year ago today 🫡 line has no t.co link and takes 7,776 likes (second), 262 reposts (third) and 456 replies (third); it is not a quote post.</p>
+<p class="summary-zh zh">Sam Altman 发了三条。42 字符的 i love to see this 是引用推文，指向 2131517223546114160，带一条 t.co 链接，3,625 赞（第四）、128 转发（第四）、287 回复（第四）。36 字符的 GPT-5.2 launched a year ago today 🫡 没有 t.co 链接，7,776 赞（第二）、262 转发（第三）、456 回复（第三），不是引用推文。</p>
+<p class="summary-en">The 58-character check out its wave simulation lol line has one t.co link and takes 590 likes (ninth), 11 reposts and 54 replies; not a quote post. The feed gives no text for the quoted item or the linked pages.</p>
+<p class="summary-zh zh">58 字符的 check out its wave simulation lol 带一条 t.co 链接，590 赞（第九）、11 转发、54 回复，不是引用推文。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2131546209353634026" target="_blank">https://x.com/sama/status/2131546209353634026</a>
+<a href="https://x.com/sama/status/2131569901655429287" target="_blank">https://x.com/sama/status/2131569901655429287</a>
+<a href="https://x.com/sama/status/2131570395572842785" target="_blank">https://x.com/sama/status/2131570395572842785</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">The MAD Podcast with Matt Turck</div>
+<div class="podcast-title">Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)</div>
+<p class="summary-en">The Takeaway: coding was actually never the hard part of software development, so the barrier to enterprise ROI is the architecture of context and information rather than model capability. Matan Grinberg, co-founder and CEO of Factory, spent a decade in theoretical physics including quantum physics before building AI agents that write software; the intro says that in three years Factory has become a $5,000,000,000 company. The host opens on a Wednesday statement from the US government that discoveries made by AI companies affected most forms of the encryption that we use today, with an upgrade to what people call post quantum standards. Asked whether companies should worry, he answers yes, while separating healthily worried from panic, and repeats a mocking tweet by Teresa on his team, we're a PLG company, panic led growth. He says it seems like there is a proof that p equals BQP, that it might be a matter of months before the changes are needed, that this is not a case of RSA being broken with everything crumbling within weeks, and that many of the changes will live in the providers; for non-software companies, standard good practice and encrypted messaging tools like WhatsApp or Signal for sensitive conversations are enough. Factory put out an open source skill called migrate post quantum within twenty four hours: a skill is a set of guidelines and instructions that arms an agent with domain insight, and this one scans a codebase for existing cryptographic methods such as RSA and Diffie Hellman, which make use of elliptic curves, then submits a PR to fix the weak points.</p>
+<p class="summary-en">His larger claim is about cycle time. Over the next six to twelve months, every piece of software will probably need to be rewritten, and after that every piece of software will need to be continuously rewritten every time a new frontier model comes out, because a new model may find new vulnerabilities. He argues that model releases will need phasing: red team critical infrastructure before public release, and decide who counts as critical infrastructure and gets early warning, while noting that even leaking the existence of a vulnerable package could help adversaries. Software factories are his answer. The spec, PRD, software factory, linters and tests define the silhouette of the software, while the code underneath becomes dynamic and ever evolving, reversing a world where that information was solidified into the code and the PRD was archaic; he reaches for you can never walk into the same river twice. Whether you know it or not, you already have a software factory, he says, just as every day of your life has a schedule even if it is unplanned, and the work is to automate it and raise throughput from the point where a ticket is created out of a customer support request, a bug report or a Datadog outage. Human engineers used to build software. Now human engineers will build the factories that build their software.</p>
+<p class="summary-en">He is bearish on counting agents. A year ago people had one agent, now they brag about 10 or 50, but he doubts anyone will talk about 1,320,000 agents three years from now; the unit of an agent does not make sense, and the useful unit is the work stream, a concrete task like optimizing an onboarding workflow, with agents flaring out and back in as needed. The teammate paradigm inherits the user's permissions and creates a shadow organization, which he calls short term gain, but long term pain, and says will trap us in a local minimum; the factory starts from first principles, although the trade off is you have to have an opinion. The IDE is not dead, he says, it's just not the future. Responding to a Harvard study of 655 companies that the host cites, where agents raised pull requests 36%, finished work only 14% and review time rose 56%, he says everyone in the industry should take a one on one a one on one on fluid dynamics: widening one part of a pipe does not increase throughput, and coding was actually never the hard part of software development. Codifying tribal knowledge into a design system, deterministic validators, linters, pre commit hooks and tests is the new engineering job, because just because you can stuff everything into context does not mean you should. The last month and a half of starting points have all been cyber, then modernizations and migrations of decades-old COBOL estates where two years becomes two months, then product development cycle automation from ticket to merged PR; a model router that picks by task, language, code size and context makes some remediation 10 x more cost efficient than the competition.</p>
+<p class="summary-en">On harnesses, his claim is that needing to support OpenAI, Anthropic, Google, Grok and open models makes the harness strictly more performant than overfitting to one: data is to the model what models are to the harness, which the host calls the bitter lesson of harnesses. The host also says Droid one dot o scored higher than ClaudeCode while using the same Anthropic model. Asked about his July prediction that 90% of tokens within twelve months would be open source, he says it is not quite at 90% yet but way into the double digits and above 50% in many customers, with token share not the same as dollar share since open model tokens are cheaper. In parts of Factory's own codebase, 70% is fully factory generated, and he says the engineers are having more fun than ever because people became engineers to solve problems and own things end to end. What separates companies that succeed with agents, in his view, is a two x mentality rather than 10% incremental improvement. He ends on a quote from Albert Camus, something to the effect of one must live every moment to the point of tears. The intro identifies the host as I'm Matt Turk, and this is the MAD podcast, and the closing asks for a subscription or positive review; the transcript's intro spells the guest Matin Greenberg and later lines use Maton and Mutan, while the official episode title gives Matan Grinberg.</p>
+<p class="summary-zh zh">核心结论：coding was actually never the hard part of software development，所以企业里挡住 AI 回报的，是 context 与信息的架构，不是模型能力。Factory 联合创始人兼 CEO Matan Grinberg 做了十年理论物理（包括量子物理），之后转去做写软件的 AI agent；开场说三年间 Factory 已成一家 $5,000,000,000 公司。开场提问的背景，是录制当周周三美国政府表示 AI 公司的发现影响了今天使用的大多数加密形式，需要升级到 post quantum 标准。被问企业该不该担心，他说应该，但把 healthily worried 和 panic 分开，并引用团队里 Teresa 一条带嘲讽的推文 we're a PLG company, panic led growth。他说 seems like there is a proof that p equals BQP，这些改动可能是几个月后才需要做，眼下并不是 RSA 被破、一切在几周内崩塌的局面，很多改动会落在服务提供方；非软件公司按 standard good practice 处理即可，谈敏感内容时可用 WhatsApp 或 Signal 这类加密消息工具。Factory 在公告后二十四小时内放出一个叫 migrate post quantum 的开源 skill：skill 就是给 agent 装上某个领域洞察的一组指引和指令，这个 skill 会扫过 codebase 找 RSA、Diffie Hellman 这类现有加密方法（它们用到了 elliptic curves），再提一个 PR 去修薄弱点。</p>
+<p class="summary-zh zh">他更大的判断是周期时间。未来六到十二个月，every piece of software will probably need to be rewritten，此后每出一个新的前沿模型，every piece of software will need to be continuously rewritten，因为新模型可能找到新的漏洞。他认为模型发布得分阶段：公开发布前先对关键基础设施做 red team，还要定谁算关键基础设施、谁能拿到预警，同时提醒光是泄露某个包有漏洞，就可能让对手抢在补丁之前利用它。他给的答案是 software factories：spec、PRD、工厂本身、linters 和 tests 定义软件的轮廓，底下的代码变成动态、持续演化的东西；这和过去信息固化在代码里、PRD 变成陈旧文档的局面正好反过来，他借了 you can never walk into the same river twice 的比喻。他说 whether you know it or not, you already have a software factory，就像人每天都有 schedule，只是可能很没规划；要做的是把它自动化、提高吞吐，起点是工单怎么从客服请求、bug 报告或 Datadog 告警生成。Human engineers used to build software. Now human engineers will build the factories that build their software.</p>
+<p class="summary-zh zh">他不看好数 agent 的个数。一年前大家有一个 agent，现在有人炫耀有 10 个、50 个，但他不信三年后还会有人讲 1,320,000 agents；the unit of an agent 不成立，真正该挂在嘴边的是 work stream，比如优化 onboarding 流程这样一个具体任务，agent 按需要扩出去、再收回来。teammate 范式会继承用户权限、造出一个 shadow organization，他称之为 short term gain, but long term pain，也说这会困在 local minimum；工厂从第一性原理出发，代价是 you have to have an opinion。他说 IDE 没有死（It's not dead），只是 it's just not the future。主持人引了一项 655 家公司的 Harvard study：agent 让 pull request 增加 36%、完成的工作只增 14%、review time 上升 56%；他回应说 everyone in the industry should take a one on one a one on one on fluid dynamics，把管道一段加宽不等于吞吐提高，coding was actually never the hard part of software development。把 tribal knowledge 固化进 design system、deterministic validators、linters、pre commit hooks 和 tests 成了工程师的新工作，因为 just because you can stuff everything into context does not mean you should。最近一个半月的落地起点全是 cyber，其次是几十年 COBOL 老系统的 modernizations and migrations（两年变两个月），再是从工单到合并 PR 的产品开发周期自动化；按任务、语言、代码量和上下文动态选模型的 model router，让部分漏洞修复比竞品 10 x more cost efficient。</p>
+<p class="summary-zh zh">关于 harness，他主张必须同时支持 OpenAI、Anthropic、Google、Grok 和开源模型，反而比只为一个模型过拟合更强：data is to the model what models are to the harness，主持人称之为 the bitter lesson of harnesses；主持人还提到 Droid one dot o 用同一个 Anthropic 模型跑出了高于 ClaudeCode 的成绩。被问到七月那次「十二个月内 90% 的 token 会来自开源」的预测，他说 not quite at 90% yet，但已经 way into the double digits，很多客户超过 50%，并强调 token share 不等于 dollar share，因为开源模型的 token 便宜得多。Factory 自身代码库的部分区域有 70% 是 fully factory generated，他说工程师反而 having more fun than ever，因为很多人当初做工程师是为了解决问题、端到端地负责一件事，而不是为了写代码。企业用 agent 能否成，在他看来取决于 two x mentality，而非 10% 的渐进改进。结尾他引了 Albert Camus，说大意是 one must live every moment to the point of tears。开场自报 I'm Matt Turk, and this is the MAD podcast，收尾请听众订阅或给好评；转写开场把嘉宾写成 Matin Greenberg，后面对话里出现 Maton、Mutan，而官方节目标题写的是 Matan Grinberg。</p>
+<div class="urls">
+<a href="https://www.youtube.com/@DataDrivenNYC/videos" target="_blank">https://www.youtube.com/@DataDrivenNYC/videos</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-13</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">One post sweeps all three engagement columns. Thibault Sottiaux's 252-character 3X usage line leads with 16,953 likes, 931 reposts and 1,858 replies; positions two to four in every column are held by the same three posts in different orders: his 86-character reset line (6,182 / 286 / 1,024), Sam Altman's 36-character GPT-5.2 line (7,776 / 262 / 456) and his 42-character i love to see this line (3,625 / 128 / 287). Across 38 posts the totals are 43,663 likes, 1,976 reposts and 4,739 replies. Seven posts clear 1,000 likes and one clears 10,000; 22 clear 100 likes, four clear 100 reposts and six clear 100 replies. The longest post is Aaron Levie's 1,181-character agent product management piece, followed by his 636-character Astra post, Nan Yu's 450-character specification post, Madhu Guru's 391-character docs satire and Dan Shipper's 348-character writing chart.</p>
+<p class="">Two threads hold most of the issue together. On the GPT-6.3 Astra reset, Thibault Sottiaux lands the announcement, Aaron Levie reads it as acceleration in everything adjacent to coding, Amjad Masad reports an ML plateau finally breaking, Dan Shipper charts its short sentences and casual writing, Nikunj Kothari asks what the model picker means and Thibault Sottiaux closes with time-based constraints. On what the models can and cannot actually produce, Peter Yang tests GTA 6 trailer scenes and asks why demos never become games, Guillermo Rauch shows a NeDO store demo, Zara Zhang asks for a way to express individuality, Madhu Guru satirizes agent-written docs, Nan Yu proposes distributing software as a specification and Google Labs opens Project Genie live sessions. Short lines, public-affairs and personal posts are kept with their links and figures as given: Swyx's tracker and slop lines, Thariq's three, Garry Tan's three, Sam Altman's wave simulation, Matt Turck's adorable line, Alex Albert's podcast invitation and Peter Steinberger's persistent reasoning note.</p>
+<p class="">The podcast slot is 1, a new inclusion rather than a dedup. The MAD Podcast with Matt Turck published Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory) at Pacific 12-10 04:30:00, 1d04h13m42s before the first post in this window, 1d17h47m00s before the last and 1d18h02m30s before the snapshot; all 38 posts come after it, so the episode arrives outside the window, 18h05m26s before the previous snapshot as well. The full title, publishedAt timestamp, guid and 67 distinctive strings return zero hits across the 154 published pages. The show name has 14 page hits and the channel URL 7, and the previous issue's 1,366-character Matt Turck chapter list already announced this conversation's topics; those are topic-level hits, not inclusion anchors. The previous issue also carried 1 new episode, so this slot holds at 1.</p>
+<p class="">Quote structure and coverage: 17 of the 38 posts are quote posts pointing at 17 distinct IDs, with one in-feed self-quote (2131494304573215049, Thibault Sottiaux quoting his own 252-character post), no shared target and zero hits for the other 16 quoted IDs across the 154 pages. All 38 tweet IDs have zero hits. Of the 18 accounts, 9 are on the tracked 24 builder list and 9 are not. 29 t.co occurrences appear across 24 posts, and 14 posts have no t.co link but still carry their own tweet URL. All 38 posts fall on Pacific 12-11. The window runs Pacific 12-11 08:43:42 to 22:17:00, 13h33m18s, closing 0h15m30s before the snapshot, opening 10h21m26s after the previous issue's close, with the two snapshots 23h57m03s apart, so there is no gap.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">有一条帖子包揽三项互动第一。Thibault Sottiaux 那条 252 字符的 3X usage 帖以 16,953 赞、931 转发、1,858 回复居首；三项的第二到第四位都是同样三条，只是顺序不同：他 86 字符的 reset 帖（6,182 / 286 / 1,024）、Sam Altman 的 36 字符 GPT-5.2 帖（7,776 / 262 / 456）和 42 字符 i love to see this 帖（3,625 / 128 / 287）。38 条合计 43,663 赞、1,976 转发、4,739 回复。7 条赞数过千、1 条过万；22 条赞数过百、4 条转发过百、6 条回复过百。最长是 Aaron Levie 的 1,181 字符 agent 产品管理长帖，其后是他 636 字符的 Astra 帖、Nan Yu 450 字符的 specification 帖、Madhu Guru 391 字符的文档调侃，以及 Dan Shipper 348 字符的写作图表。</p>
+<p class="">两条线能串起大半期。GPT-6.3 Astra 的 reset：Thibault Sottiaux 发出公告，Aaron Levie 把它读成 coding 邻近领域的加速，Amjad Masad 说卡住的 ML 项目终于突破，Dan Shipper 用图看它的短句和口语化写法，Nikunj Kothari 问 model picker 到底怎么分，Thibault Sottiaux 收在 time-based constraints。模型实际能产出什么：Peter Yang 拿 GTA 6 预告片场景做测试并追问 demo 为什么没变成游戏，Guillermo Rauch 展示 NeDO store demo，Zara Zhang 要一种表达个性的方式，Madhu Guru 调侃 agent 写文档，Nan Yu 提出按 specification 分发软件，Google Labs 开放 Project Genie live session。短句、公共议题与个人发帖一律照录链接和互动数字：Swyx 的 tracker 与 slop、Thariq 三条、Garry Tan 三条、Sam Altman 的 wave simulation、Matt Turck 的 adorable、Alex Albert 的播客征集和 Peter Steinberger 的 persistent reasoning。</p>
+<p class="">播客这一格是 1，是新收录、不是判重。The MAD Podcast with Matt Turck 的《Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)》发布于太平洋 12-10 04:30:00，比本期首条推文早 1d04h13m42s、比末条早 1d17h47m00s、比快照早 1d18h02m30s；38 条推文全在它之后，因此这一集落在窗口之外，也比上一份快照早 18h05m26s。完整标题、publishedAt 时间戳、guid 和 67 个本集特有字符串，对 154 个已发布页面全部零命中。节目名有 14 页命中、频道地址有 7 页命中，且上一期 Matt Turck 那条 1,366 字符章节清单已经预告了这场对话的题目；这些属于话题命中，不是收录判重锚点。上一期同样是 1 集新收录，这一格保持 1。</p>
+<p class="">引用结构与覆盖：38 条里 17 条是引用推文，指向 17 个不同 ID，其中 1 个是 feed 内自引（2131494304573215049，Thibault Sottiaux 引用自己那条 252 字符帖），没有共享目标，其余 16 个被引用 ID 对 154 页全部零命中。38 个推文 ID 全部零命中。18 个账号里 9 位在追踪的 24 人名单内、9 位不在。29 处 t.co 链接分布在 24 条推文里；14 条没有 t.co 链接，但都各自带推文地址。38 条全落在太平洋 12-11。窗口是太平洋 12-11 08:43:42 到 22:17:00，跨度 13h33m18s，在快照前 0h15m30s 收口，距上一期收口 10h21m26s，两份快照相隔 23h57m03s，覆盖没有缺口。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">38 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 38 tweet IDs have zero hits across the 154 published digest pages, and all 38 tweet URLs are unique. 17 of the 38 are quote posts pointing at 17 distinct IDs: one target, 2131494304573215049, is this issue's own 252-character Thibault Sottiaux post quoted by his own 86-character reset line, and it is the only quoted ID that appears among the 38 tweet IDs. The other 16 quoted IDs return zero hits across the 154 pages, so the feed gives no text for those quoted items. 29 t.co link occurrences appear across 24 posts; 14 posts have no t.co link but all still carry their own tweet URL: Guillermo Rauch 225 characters, Peter Yang 328, 245 and 338 characters, Nan Yu 450 characters, Madhu Guru 391 characters, Thariq 274 and 245 characters, Dan Shipper 348 characters, Aaron Levie 636 and 1,181 characters, Garry Tan 28 characters, Sam Altman 36 characters and Thibault Sottiaux 200 characters.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. The MAD Podcast with Matt Turck published Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory) at 2026-12-10T12:30:00.000Z (Pacific 12-10 04:30:00), 1d04h13m42s before the first post, 1d17h47m00s before the last and 1d18h02m30s before the snapshot; all 38 posts come after it, so the episode arrives outside this window and also precedes the previous snapshot by 18h05m26s. The full title, publishedAt timestamp, guid 664241e5-5137-4306-9d54-a794ceb0a546, and 67 distinctive strings (Matin Greenberg; Maton; Mutan; post quantum; migrate post quantum; p equals BQP; elliptic curves; Diffie Hellman; Teresa; panic led growth; haul ass; warning shot; you can never walk into the same river twice; fluid dynamics; coding was actually never the hard part; Harvard study; 655 companies; 36%; 14%; 56%; Droid; Droid one dot o; work streams; deterministic validators; pre commit hooks; just because you can stuff everything into context does not mean you should; data is to the model what models are to the harness; the bitter lesson of harnesses; shadow organization; short term gain, but long term pain; local minimum; Jack Dorsey; 10 x more cost efficient; token share; dollar share; Nematron; Ergo; AWS re:Invent; Chemistry; Albert Camus; one must live every moment to the point of tears; two x mentality; 10,000 engineers; Midwest software company; AGI pilled; CISO; AirConnector; bubble wrap; AB test; 1,320,000 agents; 1,000,000,000 tokens; Matin; $5,000,000,000; Camus; Frenchman; vision models; quality control; concentric circles; pricing pressure; optionality; S curve; s curve; double digits; above 50%; US Open Models; coding use cases; absorption) all return zero hits across the 154 published pages. The show name The MAD Podcast with Matt Turck has 14 page hits, the channel URL https://www.youtube.com/@DataDrivenNYC/videos has 7, and the 12-12 issue's 1,366-character Matt Turck chapter list already carried this conversation's chapter titles and @matanSF; these are topic-level hits, not inclusion anchors, so the channel URL and show name are not used as de-dup anchors. Words with earlier hits are counted separately in pages and not used as anchors: agent 148, Peter Yang 145, OpenAI 145, Claude 141, agents 140, Codex 135, Nikunj Kothari 134, Anthropic 134, Vercel 133, Guillermo Rauch 133, Every 131, Aaron Levie 128, Garry Tan 124, Dan Shipper 116, Swyx 114, Thibault Sottiaux 111, Latent Space 101, Replit 99, Amjad Masad 99, Zara Zhang 96, Thariq 93, Matt Turck 93, Gemini 93, eval 92, Peter Steinberger 88, enterprise 85, Sam Altman 76, harness 74, Nan Yu 71, MCP 62, Linear 52, Google Labs 52, evals 48, sandbox 44, Madhu Guru 44, Fable 38, Astra 38, CI 37, Hugging Face 33, Slack 32, CTO 25, harnesses 24, AGI 22, tests 21, AI &amp; I by Every 21, orchestration 18, Neon 18, Alex Albert 18, 90% 18, vibe coding 17, diffusion 17, Nano Banana 15, Muse Wonder 14, open models 12, exponential 12, Opus 4.5 12, Cloudflare 12, world models 10, Jensen Huang 10, software factory 9, regulator 8, Lovable 7, Jira 7, Factory 7, 70% 6, glass 4, Thinking Machines 4, Project Genie 4, NIMBY 4, Berkeley 4, model router 3, frontier team 3, context rot 3, Yann LeCun 3, Starlink 3, Reflection 3, NeurIPS 3, Missions 3, Datadog 3, ClickHouse 3, Chinese models 3, linters 2, larp 2, RSA 2, PRD 2, Figma 2, Deepgram 2, Capy Captains 2, COBOL 2, CIO 2, $13B 2.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-12T06:32:30.036Z (Pacific 12-11 22:32:30), first post Pacific 12-11 08:43:42 (Alex Albert, two posts at the same second), last post Pacific 12-11 22:17:00 (Thibault Sottiaux). The window is 13h33m18s and closes 0h15m30s before the snapshot; it opens 10h21m26s after the previous issue's close (Pacific 12-10 22:22:16), and the two snapshots are 23h57m03s apart, so there is no gap. All 38 posts fall on Pacific 12-11, with no cross-day split. Pacific 10-29 and 10-30 remain missing: the 10-29 page covers Pacific 10-27, the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist. 14 of the 38 posts are thin one-liners of 100 characters or less: Garry Tan 28, Swyx 36 and 46, Sam Altman 36, 42 and 58, Thariq 51, Nan Yu 53, Zara Zhang 63, Peter Steinberger 69, Alex Albert 79, Dan Shipper 79, Matt Turck 84 and Thibault Sottiaux 86 characters. 12 of the 14 carry a t.co link; Garry Tan's 28-character line and Sam Altman's 36-character line do not. 14 posts contain no t.co link at all and are listed under Tweets; all still carry their own tweet URL. Links are kept and no subject is added.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 38 posts: 43,663 likes, 1,976 reposts and 4,739 replies. One post sweeps the three columns: Thibault Sottiaux's 252-character line is first on likes (16,953), reposts (931) and replies (1,858). His 86-character reset line is third on likes (6,182), second on reposts (286) and second on replies (1,024); Sam Altman's 36-character GPT-5.2 line is second on likes (7,776), third on reposts (262) and third on replies (456), and his 42-character line is fourth on all three (3,625 / 128 / 287). Thibault Sottiaux's 200-character time-constraint line is fifth on all three (1,423 / 90 / 209); Matt Turck's 84-character line is sixth on likes (1,195) and eighth on reposts (34), Peter Steinberger's 69-character line is seventh on likes (1,183) and sixth on reposts (37), and Thariq's 51-character line is eighth on likes (662). Seven posts clear 1,000 likes and one clears 10,000; 22 clear 100 likes, four clear 100 reposts and six clear 100 replies. The longest post is Aaron Levie's 1,181-character piece, followed by his 636-character post, Nan Yu's 450-character post, Madhu Guru's 391-character post and Dan Shipper's 348-character post. One post has no reposts and no replies: Garry Tan's 28-character ghardwarestack line (10 likes). Of the 18 accounts, 9 are on the tracked 24 builder list and 9 are not.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 29 t.co link occurrences point to, since the feed gives no page text; the text of the 16 quoted posts that are not in this feed or in earlier pages; the specific destinations behind Swyx's three linking lines, Alex Albert's two podcast links, Amjad Masad's two links, Guillermo Rauch's two NeDO links, Garry Tan's Capy Captains and monopoly lines, Peter Steinberger's persistent reasoning link and Sam Altman's wave simulation; what Capy Captains, ghardwarestack, the slop takes, the virtual gf Lucia, /goal, NeDO, Project Genie livestream apps and the model picker refer to beyond the post text; what the quoted items behind the 17 quote posts say, split by builder as Swyx 2, Thibault Sottiaux 1, Peter Yang 1, Nan Yu 2, Thariq 0, Google Labs 0, Amjad Masad 2, Guillermo Rauch 0, Madhu Guru 0, Alex Albert 1, Aaron Levie 2, Garry Tan 2, Matt Turck 0, Zara Zhang 1, Nikunj Kothari 0, Peter Steinberger 1, Dan Shipper 1 and Sam Altman 1; the specific video URL for the podcast, since the feed's url field is a channel page; and the long-standing coverage gap for Pacific 10-29 and 10-30, rechecked against page coverage days and the absent 10-31 and 11-01 directories.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 38 个推文 ID 对 154 个已发布页面全部零命中，38 条推文地址全部唯一。38 条里 17 条是引用推文，指向 17 个不同 ID：其中 2131494304573215049 就是本期 Thibault Sottiaux 那条 252 字符帖，被他自己 86 字符的 reset 帖引用，也是 17 个被引用 ID 里唯一出现在本期 38 条推文里的。其余 16 个被引用 ID 对 154 页同样全部零命中，因此 feed 没给这些被引用推文正文。29 处 t.co 链接分布在 24 条推文里；14 条完全没有 t.co 链接，但都各自带推文地址：Guillermo Rauch 225 字符、Peter Yang 328、245、338 字符、Nan Yu 450 字符、Madhu Guru 391 字符、Thariq 274 与 245 字符、Dan Shipper 348 字符、Aaron Levie 636 与 1,181 字符、Garry Tan 28 字符、Sam Altman 36 字符、Thibault Sottiaux 200 字符。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。The MAD Podcast with Matt Turck 的《Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)》发布于 2026-12-10T12:30:00.000Z（太平洋 12-10 04:30:00），比首条推文早 1d04h13m42s、比末条早 1d17h47m00s、比快照早 1d18h02m30s；38 条推文全在它之后，所以这一集落在窗口之外，也比上一份快照早 18h05m26s。完整标题、publishedAt 时间戳、guid 664241e5-5137-4306-9d54-a794ceb0a546，以及 67 个本集特有字符串（Matin Greenberg; Maton; Mutan; post quantum; migrate post quantum; p equals BQP; elliptic curves; Diffie Hellman; Teresa; panic led growth; haul ass; warning shot; you can never walk into the same river twice; fluid dynamics; coding was actually never the hard part; Harvard study; 655 companies; 36%; 14%; 56%; Droid; Droid one dot o; work streams; deterministic validators; pre commit hooks; just because you can stuff everything into context does not mean you should; data is to the model what models are to the harness; the bitter lesson of harnesses; shadow organization; short term gain, but long term pain; local minimum; Jack Dorsey; 10 x more cost efficient; token share; dollar share; Nematron; Ergo; AWS re:Invent; Chemistry; Albert Camus; one must live every moment to the point of tears; two x mentality; 10,000 engineers; Midwest software company; AGI pilled; CISO; AirConnector; bubble wrap; AB test; 1,320,000 agents; 1,000,000,000 tokens; Matin; $5,000,000,000; Camus; Frenchman; vision models; quality control; concentric circles; pricing pressure; optionality; S curve; s curve; double digits; above 50%; US Open Models; coding use cases; absorption），对 154 个已发布页面全部零命中。节目名 The MAD Podcast with Matt Turck 有 14 页命中、频道地址 https://www.youtube.com/@DataDrivenNYC/videos 有 7 页命中，12-12 期 Matt Turck 那条 1,366 字符章节清单也已列出这场对话的章节名和 @matanSF；这些属于话题命中而非收录锚点，因此频道地址和节目名都不作判重锚点。往期有命中的词按页分别计数、不作判重锚点：agent 148 页、Peter Yang 145 页、OpenAI 145 页、Claude 141 页、agents 140 页、Codex 135 页、Nikunj Kothari 134 页、Anthropic 134 页、Vercel 133 页、Guillermo Rauch 133 页、Every 131 页、Aaron Levie 128 页、Garry Tan 124 页、Dan Shipper 116 页、Swyx 114 页、Thibault Sottiaux 111 页、Latent Space 101 页、Replit 99 页、Amjad Masad 99 页、Zara Zhang 96 页、Thariq 93 页、Matt Turck 93 页、Gemini 93 页、eval 92 页、Peter Steinberger 88 页、enterprise 85 页、Sam Altman 76 页、harness 74 页、Nan Yu 71 页、MCP 62 页、Linear 52 页、Google Labs 52 页、evals 48 页、sandbox 44 页、Madhu Guru 44 页、Fable 38 页、Astra 38 页、CI 37 页、Hugging Face 33 页、Slack 32 页、CTO 25 页、harnesses 24 页、AGI 22 页、tests 21 页、AI &amp; I by Every 21 页、orchestration 18 页、Neon 18 页、Alex Albert 18 页、90% 18 页、vibe coding 17 页、diffusion 17 页、Nano Banana 15 页、Muse Wonder 14 页、open models 12 页、exponential 12 页、Opus 4.5 12 页、Cloudflare 12 页、world models 10 页、Jensen Huang 10 页、software factory 9 页、regulator 8 页、Lovable 7 页、Jira 7 页、Factory 7 页、70% 6 页、glass 4 页、Thinking Machines 4 页、Project Genie 4 页、NIMBY 4 页、Berkeley 4 页、model router 3 页、frontier team 3 页、context rot 3 页、Yann LeCun 3 页、Starlink 3 页、Reflection 3 页、NeurIPS 3 页、Missions 3 页、Datadog 3 页、ClickHouse 3 页、Chinese models 3 页、linters 2 页、larp 2 页、RSA 2 页、PRD 2 页、Figma 2 页、Deepgram 2 页、Capy Captains 2 页、COBOL 2 页、CIO 2 页、$13B 2 页。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-12T06:32:30.036Z（太平洋 12-11 22:32:30），首条太平洋 12-11 08:43:42（Alex Albert，同一秒发了两条），末条太平洋 12-11 22:17:00（Thibault Sottiaux）。窗口 13h33m18s，在快照前 0h15m30s 收口；距上一期收口（太平洋 12-10 22:22:16）10h21m26s，两份快照相隔 23h57m03s，覆盖没有缺口。38 条全落在太平洋 12-11，本期没有跨日分账。太平洋 10-29、10-30 仍缺失：10-29 期覆盖太平洋 10-27，10-30 期覆盖太平洋 10-28，11-02 期覆盖太平洋 10-31，而 10-31、11-01 目录不存在。38 条里 14 条属于 100 字符以内的薄内容：Garry Tan 28、Swyx 36 与 46、Sam Altman 36、42、58、Thariq 51、Nan Yu 53、Zara Zhang 63、Peter Steinberger 69、Alex Albert 79、Dan Shipper 79、Matt Turck 84、Thibault Sottiaux 86 字符；其中 12 条带 t.co 链接，Garry Tan 的 28 字符和 Sam Altman 的 36 字符两条不带。完全没有 t.co 链接的也是 14 条，已在推文一节列出，都各自带推文地址。链接都保留，不补主语。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 38 条合计 43,663 赞、1,976 转发、4,739 回复。有一条包揽三项第一：Thibault Sottiaux 的 252 字符帖赞（16,953）、转发（931）、回复（1,858）都列第一。他 86 字符的 reset 帖赞第三（6,182）、转发第二（286）、回复第二（1,024）；Sam Altman 的 36 字符 GPT-5.2 帖赞第二（7,776）、转发第三（262）、回复第三（456），42 字符帖三项都是第四（3,625 / 128 / 287）。Thibault Sottiaux 200 字符的时限帖三项都是第五（1,423 / 90 / 209）；Matt Turck 84 字符帖赞第六（1,195）、转发第八（34），Peter Steinberger 69 字符帖赞第七（1,183）、转发第六（37），Thariq 51 字符帖赞第八（662）。7 条赞数过千、1 条过万；22 条赞数过百、4 条转发过百、6 条回复过百。最长是 Aaron Levie 的 1,181 字符长帖，其后是他 636 字符、Nan Yu 450 字符、Madhu Guru 391 字符、Dan Shipper 348 字符。有一条 0 转发、0 回复：Garry Tan 那条 28 字符的 ghardwarestack（10 赞）。18 个账号里 9 位在追踪的 24 人名单内、9 位不在。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 29 处 t.co 链接指向什么（feed 不给页面正文）；16 条既不在本期 feed、也不在往期页面里的被引用推文正文；Swyx 三条带链接短帖、Alex Albert 两条播客链接、Amjad Masad 两条、Guillermo Rauch 两条 NeDO 链接、Garry Tan 的 Capy Captains 与 monopoly 帖、Peter Steinberger 的 persistent reasoning 链接、Sam Altman 的 wave simulation 分别链到什么；Capy Captains、ghardwarestack、slop takes、virtual gf Lucia、/goal、NeDO、Project Genie 的 livestream apps、model picker 在帖文之外具体指什么；17 条引用推文背后被引用推文说了什么，按人分别是 Swyx 2、Thibault Sottiaux 1、Peter Yang 1、Nan Yu 2、Thariq 0、Google Labs 0、Amjad Masad 2、Guillermo Rauch 0、Madhu Guru 0、Alex Albert 1、Aaron Levie 2、Garry Tan 2、Matt Turck 0、Zara Zhang 1、Nikunj Kothari 0、Peter Steinberger 1、Dan Shipper 1、Sam Altman 1；播客的具体视频地址，因为 feed 的 url 字段是频道页；以及太平洋 10-29、10-30 的长期覆盖缺口，本期按页面覆盖日和 10-31、11-01 目录不存在重新核实后沿用。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
