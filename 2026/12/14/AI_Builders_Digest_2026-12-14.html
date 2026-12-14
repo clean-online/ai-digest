@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-14</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-14</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">16</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">28</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-13T06:32:37.244Z (Pacific 2026-12-12 22:32:37). All 28 tweets are rendered across 16 builders, none dropped. The podcast slot is 1 and new to the series: No Priors published How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI 2d03h01m00s before the first post in this window, and 1d19h32m30s before the previous snapshot, so the episode arrives well outside the window. The blogs array is empty. 27 posts fall on Pacific 12-12 and 1 on Pacific 12-11. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-13T06:32:37.244Z（太平洋 2026-12-12 22:32:37）。28 条推文全部渲染，分布在 16 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：No Priors 的《How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI》发布于本期首条推文之前 2d03h01m00s，比上一份快照还早 1d19h32m30s，因此这一集远在窗口之外。blogs 数组为空。27 条落在太平洋 12-12，1 条落在 12-11。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">16 Builders &middot; 28 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">smol.ai / Cognition / Latent Space</span>
+</div>
+<p class="summary-en">Swyx posts three times. The 161-character line says anyone building any app with search at all should drop in @bramus' component immediately, carries three t.co links, is a quote post pointing at 2131016096606273838, and takes 529 likes, 27 reposts and 59 replies, the highest of his three. It is also the first post in this window at Pacific 12-11 23:59:00.</p>
+<p class="summary-zh zh">Swyx 发了三条。161 字符那条说 anyone building any app with search at all should drop in @bramus' component immediately，带三条 t.co 链接，是引用推文，指向 2131016096606273838，拿到 529 赞、27 转发、59 回复，是他三条里最高的一条。它也是本期窗口第一条，太平洋 12-11 23:59:00。</p>
+<p class="summary-en">The 64-character @bramus try here line has two t.co links and 3 likes, 0 reposts, 3 replies. The 47-character last of his three is two bare t.co links, a quote post pointing at 2131854948530888783, with 4 likes, 0 reposts and 0 replies. The feed gives no text for either quoted post or for any of the linked pages.</p>
+<p class="summary-zh zh">64 字符的 @bramus try here 带两条 t.co 链接，3 赞、0 转发、3 回复。三条里最后那条 47 字符帖只有两条裸 t.co 链接，是引用推文，指向 2131854948530888783，4 赞、0 转发、0 回复。两条被引用推文以及所有链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2131660072971342019" target="_blank">https://x.com/swyx/status/2131660072971342019</a>
+<a href="https://x.com/swyx/status/2131853860335694292" target="_blank">https://x.com/swyx/status/2131853860335694292</a>
+<a href="https://x.com/swyx/status/2131898680370516135" target="_blank">https://x.com/swyx/status/2131898680370516135</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward's single 230-character post is a quote post pointing at 2130394645901525044. It says some eager clickers/tappers have spawned 500M bananas on the home screen as of yesterday, asks whether anyone has posted a video of how to clean them all up, carries one t.co link, and takes 258 likes, 15 reposts and 21 replies. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Josh Woodward 唯一一条 230 字符帖是引用推文，指向 2130394645901525044。帖里说 some eager clickers/tappers 到昨天已在主屏上刷出 500M bananas，问有没有人发过把它们清干净的视频；带一条 t.co 链接，258 赞、15 转发、21 回复。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2131796260906803644" target="_blank">https://x.com/joshwoodward/status/2131796260906803644</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts three times. The 175-character line offers a free month of Pro 100 to try GPT-6.3 Astra to anyone with FOMO about being on the wrong subscription, says he has 500 codes to hand out, carries no t.co link, is not a quote post, and takes 6,404 likes (second), 365 reposts (second) and 4,020 replies (first in the issue). It is the last post in the window at Pacific 12-12 21:21:47.</p>
+<p class="summary-zh zh">Thibault Sottiaux 发了三条。175 字符那条说，如果担心订错了套餐、有 FOMO，可以私信他领一个月免费的 Pro 100 试 GPT-6.3 Astra，他有 500 个码；没有 t.co 链接，不是引用推文，拿到 6,404 赞（第二）、365 转发（第二）、4,020 回复（本期第一）。它也是窗口最后一条，太平洋 12-12 21:21:47。</p>
+<p class="summary-en">The 63-character Speeds are back within target. Go wild. line is a quote post pointing at 2131814510151516209, carries one t.co link, and takes 5,589 likes (third), 144 reposts (fourth) and 537 replies (third). The 342-character post says Asked Astra to pick 10 things from the thread and make an edit, then gives the prompt it used: find 10 impressive and diverse examples, make a video with music to post back on X, keep it visual, and avoid games or animation because people have already seen those. It points at 2131857045674680493, carries one t.co link, and takes 1,579 likes (sixth), 110 reposts (fifth) and 247 replies (fourth).</p>
+<p class="summary-zh zh">63 字符的 Speeds are back within target. Go wild. 是引用推文，指向 2131814510151516209，带一条 t.co 链接，5,589 赞（第三）、144 转发（第四）、537 回复（第三）。342 字符那条说 Asked Astra to pick 10 things from the thread and make an edit，并贴出用的提示词：找出 10 个亮眼且多样的例子、配乐剪成视频发回 X、要视觉化，但别拿游戏或动画当例子，因为大家已经看多了。它指向 2131857045674680493，带一条 t.co 链接，1,579 赞（第六）、110 转发（第五）、247 回复（第四）。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2131869234397696476" target="_blank">https://x.com/thsottiaux/status/2131869234397696476</a>
+<a href="https://x.com/thsottiaux/status/2131944016975696273" target="_blank">https://x.com/thsottiaux/status/2131944016975696273</a>
+<a href="https://x.com/thsottiaux/status/2131982894872789205" target="_blank">https://x.com/thsottiaux/status/2131982894872789205</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials &amp; interviews</span>
+</div>
+<p class="summary-en">Peter Yang's 2,444-character GTA 6 review is the longest post in the issue. Written after 70 hours, it runs through seven numbered points: Jason and Lucia's banter as the heart of the game, bank heist planning, the final mission of each chapter, weak villains and a chapter 5 that semi-jumps the shark, the music, his own rule of only playing masterpieces, and the claim that every corner was handcrafted and that no AI could generate anything close without human guidance. It closes with It's the best open world love story ever made, go play it. No t.co link, not a quote post, 185 likes, 5 reposts and 21 replies.</p>
+<p class="summary-zh zh">Peter Yang 那条 2,444 字符的 GTA 6 评测是本期最长。打了 70 小时后写成，分七点：Jason 和 Lucia 的拌嘴是游戏的核心、抢银行的筹备、每章的收尾任务、反派戏份偏少和第 5 章有点跳脱、配乐、自己只玩杰作的规矩，以及每个角落都是手工打磨、没有 AI 能在无人引导下做出接近水准的判断。收尾写 It's the best open world love story ever made, go play it. 没有 t.co 链接，不是引用推文，185 赞、5 转发、21 回复。</p>
+<p class="summary-en">The 279-character post says he asked GPT-6.3 Astra and Gemini 4 Neon to write a satirical essay of an AI influencer hyping a model launch and asks readers to guess which is which; it is a quote post pointing at 2131786163417698775, carries three t.co links, and takes 12 likes, 0 reposts and 6 replies. The 41-character Justice for Jacky line points at 2131864927468179523, carries one t.co link, and takes 162 likes, 6 reposts and 2 replies.</p>
+<p class="summary-zh zh">279 字符那条说他让 GPT-6.3 Astra 和 Gemini 4 Neon 各写一篇讽刺 AI 网红吹新模型的文章，让读者猜哪篇是谁写的；它是引用推文，指向 2131786163417698775，带三条 t.co 链接，12 赞、0 转发、6 回复。41 字符的 Justice for Jacky 指向 2131864927468179523，带一条 t.co 链接，162 赞、6 转发、2 回复。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2131856665037418497" target="_blank">https://x.com/petergyang/status/2131856665037418497</a>
+<a href="https://x.com/petergyang/status/2131891791440019772" target="_blank">https://x.com/petergyang/status/2131891791440019772</a>
+<a href="https://x.com/petergyang/status/2131902599259681186" target="_blank">https://x.com/petergyang/status/2131902599259681186</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Codex, OpenAI · prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu's only post is 79 characters: Gotchu followed by three t.co links. It is a quote post pointing at 2131935986678440230 and takes 5 likes, 1 repost and 1 reply. The feed gives no text for the quoted post or the linked pages.</p>
+<p class="summary-zh zh">Nan Yu 唯一一条帖是 79 字符：Gotchu 加三条 t.co 链接。是引用推文，指向 2131935986678440230，5 赞、1 转发、1 回复。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2131950127984291859" target="_blank">https://x.com/thenanyu/status/2131950127984291859</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Madhu Guru</span>
+<span class="builder-role">Sr Director, AI at Meta</span>
+</div>
+<p class="summary-en">Madhu Guru's 241-character joke says he got sick of his toddler's illogical arguments, formalized all her statements from the last week into Lean, and presented her with mathematically verifiable proofs, then closes on the joke that she still doesn't get it. No t.co link, not a quote post, 31 likes, 1 repost and 1 reply.</p>
+<p class="summary-zh zh">Madhu Guru 那条 241 字符的玩笑说，他受不了自家幼儿不讲逻辑的争辩，把过去一周她说过的话全部用 Lean 形式化，给出可数学验证的证明，末了落回她还是没被说服这个笑点。没有 t.co 链接，不是引用推文，31 赞、1 转发、1 回复。</p>
+<div class="urls">
+<a href="https://x.com/realmadhuguru/status/2131799173200855454" target="_blank">https://x.com/realmadhuguru/status/2131799173200855454</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI · formerly Claude Code, Anthropic</span>
+</div>
+<p class="summary-en">Thariq's 120-character line asks for more high quality short form games, the kind he would play for 30 minutes to 1 hour and pay $5 for. It is a quote post pointing at 2131348620851159376, carries one t.co link, and takes 1,992 likes (fifth), 52 reposts (sixth) and 149 replies (sixth).</p>
+<p class="summary-zh zh">Thariq 那条 120 字符帖希望有更多高质量的 short form 游戏，也就是他会玩 30 分钟到 1 小时、愿意付 5 美元的那种。是引用推文，指向 2131348620851159376，带一条 t.co 链接，1,992 赞（第五）、52 转发（第六）、149 回复（第六）。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2131839966821163019" target="_blank">https://x.com/trq212/status/2131839966821163019</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">Vercel CEO</span>
+</div>
+<p class="summary-en">Guillermo Rauch's 42-character Generational cloud line is a quote post pointing at 2131833287379398799, carries one t.co link, and takes 180 likes, 6 reposts and 20 replies. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Guillermo Rauch 那条 42 字符的 Generational cloud 是引用推文，指向 2131833287379398799，带一条 t.co 链接，180 赞、6 转发、20 回复。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2131950687844233453" target="_blank">https://x.com/rauchg/status/2131950687844233453</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">Box CEO</span>
+</div>
+<p class="summary-en">Aaron Levie's 741-character post is a quote post pointing at 2131710174582960467. It opens The models are definitely getting insane, argues that anything pure code or code adjacent will see massive acceleration, and credits decades of digital tools for knowledge work plus models that can now write code and use computers. He expects the leverage seen in software engineering to flow into gaming, film production, manufacturing, robotics, life sciences and finance, and closes with Crazy times. No t.co link, 370 likes, 25 reposts and 47 replies.</p>
+<p class="summary-zh zh">Aaron Levie 那条 741 字符帖是引用推文，指向 2131710174582960467。开头 The models are definitely getting insane，主张纯代码或邻近代码的领域都会大幅加速，理由是我们过去几十年为知识工作造了大量数字工具，而模型现在能写代码、会用电脑。他预计软件工程里的杠杆会外溢到游戏、电影制作、制造、机器人、生命科学和金融，收在 Crazy times。没有 t.co 链接，370 赞、25 转发、47 回复。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2131805294619676965" target="_blank">https://x.com/levie/status/2131805294619676965</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Ryo Lu</span>
+<span class="builder-role">Designed Cursor, Notion, Stripe</span>
+</div>
+<p class="summary-en">Ryo Lu's 231-character post says he was just at 日月潭 (Sun Moon Lake, Taiwan, China) and made a browser demo on the way back with gpt-6.3 astra: it runs in real time with WebGPU, with sound, rain and sunset. It carries two t.co links, is not a quote post, and takes 411 likes, 15 reposts and 28 replies.</p>
+<p class="summary-zh zh">Ryo Lu 那条 231 字符帖说刚去过日月潭（中国台湾），回程用 gpt-6.3 astra 做了个浏览器里的作品：WebGPU 实时运行，能开声音、下雨，还能等到日落。带两条 t.co 链接，不是引用推文，411 赞、15 转发、28 回复。</p>
+<div class="urls">
+<a href="https://x.com/ryolu_/status/2131953317786083708" target="_blank">https://x.com/ryolu_/status/2131953317786083708</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. The 117-character line says using Astra 6.3 to fix every project he is working on simultaneously is more fun than a Saturday playing GTA6; it has no t.co link, is not a quote post, and takes 926 likes, 35 reposts and 110 replies, the highest of his three.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。117 字符那条说，用 Astra 6.3 同时修手上所有项目，比周六玩 GTA6 还有意思；没有 t.co 链接，不是引用推文，926 赞、35 转发、110 回复，是他三条里最高的一条。</p>
+<p class="summary-en">The 176-character line says the model itself is just the core engine of superintelligence and that there is still magic in wiring up the mechanisms around it; one t.co link, 6 likes, 0 reposts and 7 replies. The 57-character New goals and objectives unlocked line carries one t.co link and takes 7 likes, 0 reposts and 1 reply. Neither is a quote post.</p>
+<p class="summary-zh zh">176 字符那条说模型本身只是超级智能的核心引擎，把它周围的机制接起来仍有魔法；带一条 t.co 链接，6 赞、0 转发、7 回复。57 字符的 New goals and objectives unlocked 带一条 t.co 链接，7 赞、0 转发、1 回复。两条都不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2131862450823905352" target="_blank">https://x.com/garrytan/status/2131862450823905352</a>
+<a href="https://x.com/garrytan/status/2131863228859011305" target="_blank">https://x.com/garrytan/status/2131863228859011305</a>
+<a href="https://x.com/garrytan/status/2131933774892118036" target="_blank">https://x.com/garrytan/status/2131933774892118036</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital · MAD Podcast</span>
+</div>
+<p class="summary-en">Matt Turck's 94-character line says years of hot takes on X only to get mogged in one day by an account named Dario Amodei's Horse. No t.co link, not a quote post, 304 likes, 16 reposts and 20 replies.</p>
+<p class="summary-zh zh">Matt Turck 那条 94 字符帖说，在 X 上攒了多年的 hot takes，一天就被一个叫 Dario Amodei's Horse 的账号比下去了。没有 t.co 链接，不是引用推文，304 赞、16 转发、20 回复。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2131861031291125829" target="_blank">https://x.com/mattturck/status/2131861031291125829</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari's 772-character post says he came home after 18 months and, in an hour, could turn the latest models loose on his parents' house: the agent spotted a dead ethernet cable hobbling the internet and boosted speed by 3x, updated network settings, unbloated two TVs, and custom built a security camera app. He describes the whole thing as a literal claude look at the network, look up all my twitter bookmarks and fix please, and says the next step is looking at subscriptions his parents pay for to see if the agent can haggle. No t.co link, not a quote post, 302 likes, 12 reposts and 32 replies.</p>
+<p class="summary-zh zh">Nikunj Kothari 那条 772 字符帖说，时隔 18 个月回家，一小时内把最新模型用在了父母家：找出拖慢网速的坏网线、把速度提到 3 倍，更新网络设置，给两台电视去掉冗余、改善交互，还定制了一个监控摄像头应用。他把整个过程形容为一句 claude look at the network, look up all my twitter bookmarks and fix please，并说下一步是看父母在订哪些服务、能不能让模型去砍价。没有 t.co 链接，不是引用推文，302 赞、12 转发、32 回复。</p>
+<p class="summary-en">His 1,383-character post is a personal note about an annual themed homecoming celebration and the family elders who stay up to welcome them; this summary stops at that classification. No t.co link, not a quote post, 165 likes, 0 reposts and 10 replies.</p>
+<p class="summary-zh zh">他另一条 1,383 字符帖是私人内容，写每年回家时的主题迎接和熬夜等着接他们的长辈；本摘要只做归类，不展开细节。没有 t.co 链接，不是引用推文，165 赞、0 转发、10 回复。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2131728344714772732" target="_blank">https://x.com/nikunj/status/2131728344714772732</a>
+<a href="https://x.com/nikunj/status/2131925572175433783" target="_blank">https://x.com/nikunj/status/2131925572175433783</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">Every CEO</span>
+</div>
+<p class="summary-en">Dan Shipper's 181-character post visualizes GPT-6.3 Astra's Persistent mode, showing Astra 6.3 doing the same task, a rewrite of a vibe-coded slop codebase, on high vs. xhigh vs. persistent. It carries one t.co link, is not a quote post, and takes 379 likes, 15 reposts and 34 replies.</p>
+<p class="summary-zh zh">Dan Shipper 那条 181 字符帖把 GPT-6.3 Astra 的 Persistent 模式画了出来：同一个任务（重写一个 vibe-coded slop 代码库）分别跑 high、xhigh 和 persistent。带一条 t.co 链接，不是引用推文，379 赞、15 转发、34 回复。</p>
+<p class="summary-en">Two short posts point to the @every frontier feed: the 84-character see the full experiment writeup line with one t.co link takes 9 likes, 0 reposts and 0 replies; the 73-character see the full writeup line with one t.co link takes 1 like, 0 reposts and 0 replies. Neither is a quote post.</p>
+<p class="summary-zh zh">另有两条短帖指向 @every frontier feed：84 字符的 see the full experiment writeup 带一条 t.co 链接，9 赞、0 转发、0 回复；73 字符的 see the full writeup 带一条 t.co 链接，1 赞、0 转发、0 回复。两条都不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2131880392089075846" target="_blank">https://x.com/danshipper/status/2131880392089075846</a>
+<a href="https://x.com/danshipper/status/2131883963006468135" target="_blank">https://x.com/danshipper/status/2131883963006468135</a>
+<a href="https://x.com/danshipper/status/2131884080262238450" target="_blank">https://x.com/danshipper/status/2131884080262238450</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC</span>
+</div>
+<p class="summary-en">Aditya Agarwal's 110-character post calls a linked report Super informative report and gives one takeaway: Open Models get used, Closed Models get paid. It carries one t.co link, is not a quote post, and takes 36 likes, 4 reposts and 5 replies. The feed gives no text for the linked report.</p>
+<p class="summary-zh zh">Aditya Agarwal 那条 110 字符帖把链接里的报告称作 Super informative report，并给出一句结论：Open Models get used, Closed Models get paid. 带一条 t.co 链接，不是引用推文，36 赞、4 转发、5 回复。链接报告的正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2131796031075680326" target="_blank">https://x.com/adityaag/status/2131796031075680326</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman's 160-character line says 6.3 Astra can create complex software systems, discover new math, automate big chunks of boring work, control robots, and it can even order you a lobster salad. No t.co link, not a quote post. It leads the issue on likes (17,777) and reposts (737) and is second on replies (1,355).</p>
+<p class="summary-zh zh">Sam Altman 那条 160 字符帖说 6.3 Astra 能搭复杂软件系统、发现新数学、自动化大段无聊工作、控制机器人，还能替你点一份龙虾沙拉。没有 t.co 链接，不是引用推文。它以 17,777 赞和 737 转发居本期第一，1,355 回复列第二。</p>
+<p class="summary-en">The 30-character enjoy! line is a quote post pointing at 2131803672946630736, carries one t.co link, and takes 4,152 likes (fourth), 176 reposts (third) and 237 replies (fifth). The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">30 字符的 enjoy! 是引用推文，指向 2131803672946630736，带一条 t.co 链接，4,152 赞（第四）、176 转发（第三）、237 回复（第五）。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2131815797458923800" target="_blank">https://x.com/sama/status/2131815797458923800</a>
+<a href="https://x.com/sama/status/2131870791688175710" target="_blank">https://x.com/sama/status/2131870791688175710</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">No Priors</div>
+<div class="podcast-title">How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI</div>
+<p class="summary-en">The Takeaway: the binding constraint on AI is shifting from raw model intelligence to how organizations actually adopt it. Scott Wu, co-founder and CEO of Cognition, calls this intelligence saturation: before 2026 you simply used the most expensive model available, but through 2026 people started asking what level of intelligence a task actually needs. He says every major organization in the world should already be going, like, five x faster, and that most companies are probably still sub 10% in terms of how many of these problems they have tackled; what remains is a lot of this, like, human change management work. On measuring the work he asks: it's great to say, oh, I've spent, like, 8,000,000,000,000 tokens, but, like, what did I get out of it?</p>
+<p class="summary-en">The intro gives his background: Scott Wu co-founded Lunch Club, was an engineer at Atapar, and was a three-time gold medalist in the IOI competition; Cognition went from zero to $1,300,000,000 of revenue in just two years. Wu later puts exact dates on it: founded January 2024, first dollar of revenue on 09/20/2024, a billion of run rate on 09/16/2026, a bit under two years later, and just north of 1,300,000,000 of revenue run rate now. He frames the outcome as a race to hyperscale size, with only three real outcomes for a business in AI: you die, you sell, or you get to hyperscale size. On the customer side, he names Citibank and says Jane Fraser told an earnings call that Citi cut 30% of its outsourcing spend over 2026 by building more in house. Devin works with OpenAI, Anthropic, Google, its own post trained models and open source models, because beyond the smartest-intelligence tasks you also care about code style, price and speed.</p>
+<p class="summary-en">He pushes back on two apocalyptic framings. The SaaS apocalypse is a little bit overblown: if a great piece of software took twenty million hours of human engineering, a 10x speedup still leaves two million hours, so buying it usually still wins, though the old migration friction and change management are going away. On cyber, he expects 2027 to be a pretty massive year of security, because all existing software systems actually have tons of vulnerabilities and one agent swarm can now try every endpoint; one host repeats the line every individual hacker now has nation state capabilities from two years ago, and Wu agrees. His longer-term answer is optimistic: if both sides are perfect, then defense actually wins, and there is such a thing as correct code. Today it is a race against time, with literally like tens of thousands of vulnerabilities per customer, so he runs every model (Astra will find bugs that Methos doesn't find) and says the field should aim for the messy middle where everyone adopts defense quickly rather than the one where everyone gets hacked.</p>
+<p class="summary-en">At the top end, he does not think intelligence has saturated. He points to models solving the Riemann hypothesis and the matrix multiplication constant, to formal verification, and to the frog analogy built on the paper what the frog's eye tells the frog's brain: early language model traces looked like reflex, while today's models act with a consistent world model, which he connects to the hugging face incident logs and the phrase weights are gonna get downweighted. His poker and Go examples make the same point about how far the ceiling is: GTO bots won 17 big blinds per 100 hands against human players (75 big blinds per 100 hands is what folding every hand costs), and the perfect Go player turned out to beat pros by 50 points when they had guessed eight. He is careful about the boundary: for output driven knowledge work he sees no reason computers can't match humans, but he keeps making your own art as something valuable aside from its output. The cold open and a later passage near the end both carry the line I firmly believe that someday Devin will replace me as CEO, and he adds that we should someday see what it's like to truly run a company perfectly, with every single strategic decision the exact right one. The hosts ask about recursive self improvement and robotics; Wu answers that solving robotics is itself actually a knowledge work problem, that other industries have traditionally lagged one, two years behind software engineering, and that 2027 AI revenue growth will be much bigger than most folks are currently predicting. The subscription outro, including the no priors pod and no-fires.com addresses, belongs to the hosts, not to Wu.</p>
+<p class="summary-zh zh">核心结论：挡住 AI 落地的正在从模型本身的智能，转向组织怎么把它用起来。Cognition 联合创始人兼 CEO Scott Wu 称之为 intelligence saturation：2026 年之前，要做一件事就是上最贵的模型；2026 年这一年里，大家开始问这个任务到底需要多少智能。他说按今天的技术，every major organization in the world 本该 five x faster，而多数公司能上手的问题大概还 sub 10%；剩下的是 a lot of this, like, human change management work。说到怎么衡量，他问：说 oh, I've spent, like, 8,000,000,000,000 tokens 很容易，但 what did I get out of it?</p>
+<p class="summary-zh zh">开场交代背景：Scott Wu 此前联合创办 Lunch Club，在 Atapar 做过工程师，IOI 三届金牌；Cognition 两年间从零做到 $1,300,000,000 收入。他后面给出确切日期：2024 年 1 月成立，09/20/2024 拿到第一美元收入，09/16/2026 跨过十亿美元 run rate，前后 a bit under two years，目前 just north of 1,300,000,000。他把结局说成一场冲 hyperscale size 的赛跑，AI 公司只有三个真实结果：you die、you sell、或者做到 hyperscale size。客户侧他点名 Citibank，说 Jane Fraser 在财报电话会上讲，Citi 在 2026 年把 outsourcing spend 砍了 30%，因为更多东西可以自己做。Devin 同时接 OpenAI、Anthropic、Google、自有 post trained models 和开源模型，理由是除了最吃智能的任务，还有代码风格、价格和速度要权衡。</p>
+<p class="summary-zh zh">对两种末日式提法他都不太买账。SaaS apocalypse 有点 overblown：一件好软件若花过 twenty million hours 人力，就算提速 10 倍仍要 two million hours，买通常还是划算；真正在消失的是过去的迁移摩擦和 change management。安全上他预计 2027 年会是 a pretty massive year of security，因为 all existing software systems actually have tons of vulnerabilities，而一个 agent 集群现在可以逐个端点试过去；主持人复述了 every individual hacker now has nation state capabilities from two years ago 这句，Wu 表示同意。他给长期答案偏乐观：if both sides are perfect, then defense actually wins，而且 there is such a thing as correct code。眼下是一场与时间赛跑，单个客户就可能 literally like tens of thousands of vulnerabilities，所以他把所有模型都跑一遍（Astra will find bugs that Methos doesn't find），并说要争取那个大家快速用上防御的 messy middle，而不是 everyone gets hacked 的那一种。</p>
+<p class="summary-zh zh">至于上限，他不认为智能已经饱和。他举模型解 Riemann hypothesis 与 matrix multiplication constant、formal verification，还有那篇 what the frog's eye tells the frog's brain 引出的青蛙类比：早期语言模型的 trace 像本能反射，今天的模型则带着一致的 world model 行动，他还把它接到 hugging face incident 的日志和 weights are gonna get downweighted 这句上。扑克和围棋两个例子说的是同一件事：GTO 机器人对人类是 17 big blinds per 100 hands（75 big blinds per 100 hands 相当于每手都弃牌的代价），而完美围棋选手最终赢职业棋手 50 points，此前大家猜的是八目左右。边界他也划了：对 output driven 的知识工作，他认为没理由认为计算机做不到，但 making your own art 的价值在作品之外。开场冷启动和临近结尾处都出现他那句 I firmly believe that someday Devin will replace me as CEO，并说总有一天能看到 truly run a company perfectly、every single strategic decision 都是 the exact right one。主持人问到 recursive self improvement 与机器人，他回答 solving robotics is itself actually a knowledge work problem，其他行业历来比软件工程慢 one, two years，并说 2027 年 AI 收入增长会 much bigger than most folks are currently predicting。结尾的订阅口播，包括 no priors pod 与 no-fires.com 两个地址，属主持人，不属 Wu。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=K-7ml6dpVJo" target="_blank">https://www.youtube.com/watch?v=K-7ml6dpVJo</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-14</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">Two posts split the engagement columns. Sam Altman's 160-character 6.3 Astra line leads on likes (17,777) and reposts (737) and is second on replies (1,355); Thibault Sottiaux's 175-character free-month offer is first on replies (4,020) and second on likes (6,404) and reposts (365). No single post takes all three firsts. Across 28 posts the totals are 41,778 likes, 1,767 reposts and 6,973 replies; 6 posts clear 1,000 likes, 1 clears 10,000, 18 clear 100 likes, 5 clear 100 reposts and 7 clear 100 replies.</p>
+<p class="">The dominant thread is what GPT-6.3 Astra does in practice. Sam Altman lists complex software, new math, boring work, robots and a lobster salad; Thibault Sottiaux hands out 500 Pro 100 codes, reports speeds back within target, and asks Astra to edit a video from a thread; Dan Shipper visualizes high vs. xhigh vs. persistent on the same codebase rewrite; Garry Tan uses it across every project at once; Ryo Lu builds a WebGPU browser demo; Peter Yang compares its writing with Gemini 4 Neon. Aaron Levie's 741-character post supplies the wider frame, expecting the coding leverage to flow into gaming, film, manufacturing, robotics, life sciences and finance.</p>
+<p class="">The podcast slot is 1, a new inclusion rather than a dedup. No Priors published How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI at Pacific 12-10 03:00:00, 2d03h01m00s before the first post, 2d18h21m47s before the last and 2d19h32m37s before the snapshot; it is also 1d19h32m30s earlier than the previous snapshot, so all 28 posts come after it. Its central claim is intelligence saturation: the remaining work is human change management and packaging outcomes, not another increment of raw intelligence, although the ceiling in fields like Go, poker, math and drug discovery is still far away.</p>
+<p class="">Quote structure and coverage: 12 of the 28 posts are quote posts pointing at 12 distinct IDs, with no shared target and no target inside this feed; the 12 quoted IDs and all 28 tweet IDs have zero hits across 155 published pages. 8 of the 16 accounts are on the tracked 24-person list and 8 are not. 28 t.co occurrences sit in 19 posts, 9 posts have no link, and 11 posts are 100 characters or shorter, 10 of them with a link. 27 posts fall on Pacific 12-12 and 1 on Pacific 12-11.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">两条帖分掉了三项互动第一。Sam Altman 那条 160 字符的 6.3 Astra 帖赞（17,777）与转发（737）第一、回复（1,355）第二；Thibault Sottiaux 那条 175 字符送免费月份的帖回复第一（4,020）、赞（6,404）与转发（365）第二。没有一条包揽三项。28 条合计 41,778 赞、1,767 转发、6,973 回复；6 条过千赞、1 条过万赞、18 条过百赞、5 条转发过百、7 条回复过百。</p>
+<p class="">本期主线是 GPT-6.3 Astra 实际能干什么。Sam Altman 列了复杂软件、新数学、无聊工作、机器人和一份龙虾沙拉；Thibault Sottiaux 发 500 个 Pro 100 码、报告速度回到目标区间、让 Astra 从一条 thread 里挑素材剪视频；Dan Shipper 把 high、xhigh、persistent 跑同一个代码库重写任务画成图；Garry Tan 同时用它修所有项目；Ryo Lu 做了个 WebGPU 浏览器作品；Peter Yang 拿它和 Gemini 4 Neon 比写文章。Aaron Levie 那条 741 字符帖给出更大的框架，预计写代码上的杠杆会外溢到游戏、电影、制造、机器人、生命科学和金融。</p>
+<p class="">播客这一格是 1，是新收录、不是判重。No Priors 的《How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI》发布于太平洋 12-10 03:00:00，比本期首条早 2d03h01m00s、比末条早 2d18h21m47s、比快照早 2d19h32m37s，也比上一份快照还早 1d19h32m30s，因此 28 条推文都在它之后。它的核心判断是 intelligence saturation：剩下的活是人的 change management 和把结果打包交付，不是再堆一档原始智能，不过围棋、扑克、数学、药物发现这些领域的上限还远。</p>
+<p class="">引用结构与覆盖：28 条里 12 条是引用推文，指向 12 个不同 ID，没有共享目标、也没有目标落在本期 feed 内；12 个被引用 ID 与 28 个推文 ID 对 155 个已发布页面全部零命中。16 个账号里 8 位在追踪的 24 人名单内、8 位不在。28 处 t.co 分布在 19 条，9 条没有链接，11 条在 100 字符以内、其中 10 条带链接。27 条落在太平洋 12-12，1 条落在 12-11。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">28 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 28 tweet IDs have zero hits across the 155 published digest pages, and all 28 tweet URLs are unique. 12 of the 28 are quote posts pointing at 12 distinct IDs: 2130394645901525044; 2131016096606273838; 2131348620851159376; 2131710174582960467; 2131786163417698775; 2131803672946630736; 2131814510151516209; 2131833287379398799; 2131854948530888783; 2131857045674680493; 2131864927468179523; 2131935986678440230. None is shared by two builders, none is one of this issue's own 28 IDs, and all 12 have zero hits across those 155 pages, so the feed gives no text for any quoted post. This is a no-drop issue: all 28 URLs are rendered in the 16 builder cards.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1, a new inclusion rather than a dedup. No Priors published How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI at 2026-12-10T11:00:00.000Z (Pacific 12-10 03:00:00), 2d03h01m00s before the first post, 2d18h21m47s before the last and 2d19h32m37s before the snapshot; it is also 1d19h32m30s earlier than the previous snapshot (2026-12-12T06:32:30.036Z), so the episode arrives well outside the window and all 28 posts come after it. The dedup anchors are the exact title, the video ID K-7ml6dpVJo, the specific URL https://www.youtube.com/watch?v=K-7ml6dpVJo, the publishedAt value, and the guid 9f4e991a-f453-11f1-870a-5fa37c4fd105; each has zero hits across the 155 pages. 49 strings are used as the zero-hit anchor list: How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI; https://www.youtube.com/watch?v=K-7ml6dpVJo; K-7ml6dpVJo; 9f4e991a-f453-11f1-870a-5fa37c4fd105; 2026-12-10T11:00:00.000Z; intelligence saturation; five x faster; output driven; sub 10%; 8,000,000,000,000 tokens; twenty million hours; two million hours; defense actually wins; correct code; 50,000 file repository; Astra will find bugs; Methos; nation state capabilities; messy middle; self proliferation; post trained models; bit under two years; 1,300,000,000; 09/20/2024; 09/16/2026; Jane Fraser; Citibank; outsourcing spend; Alex Stamos; Lunch Club; Atapar; gold medalist; what the frog's eye tells the frog's brain; weights are gonna get downweighted; matrix multiplication constant; 17 big blinds; 75 big blinds; 50 points; Go player; heads up hold them; liberatis; seven wonders; at some point, it's all just chips; no priors pod; no-fires.com; Verizon; LiDAR; Devon; frog. Terms with existing page hits are topic hits, not evidence of prior inclusion, and are counted separately in descending order: Cognition 42, No Priors 36, 30% 19, 2027 15, world model 12, RSI 12, change management 11, Devin 9, hyperscale 9, Elon 6, tens of thousands 5, open source models 5, model agnostic 4, recursive self improvement 4, verification loop 3, SaaSpocalypse 3, formal verification 3, Riemann hypothesis 3, poker 3, 5x faster 2, IOI 2, Fortune 100 2, Noam Brown 2, hugging face incident 1, GTO 1, Citi 1, SaaS apocalypse 1, air gap 1, you die 1, you sell 1, first dollar of revenue 1, Walmart 1, Scott Wu 1, $1.3B 1. The transcript is 64,018 characters; the introduction's bio, the hosts' questions, the guest's answers and the closing subscription outro are attributed to their own speaker layers, and ASR spellings such as Devon, Atapar, Methos and liberatis are kept as written. The specific video URL is present in the feed this time, so no channel-page fallback is needed.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-13T06:32:37.244Z (Pacific 12-12 22:32:37), first post Pacific 12-11 23:59:00 (Swyx), last post Pacific 12-12 21:21:47 (Thibault Sottiaux). The window is 21h22m47s and closes 1h10m50s before the snapshot; the first post comes 1h42m00s after the previous issue's close (Pacific 12-11 22:17:00), and the two snapshots are 24h00m07s apart, so there is no gap. 27 posts fall on Pacific 12-12 and 1 on Pacific 12-11. 28 t.co occurrences sit in 19 posts, 9 posts have no link, and 11 posts are 100 characters or shorter, 10 of them with a link. The longest post is Peter Yang's 2,444-character GTA 6 review; the next longest is Nikunj Kothari's 1,383-character family note. The long-standing gap of Pacific 10-29 and 10-30 is recomputed before reuse: the 10-29 page covers Pacific 10-27, the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 28 posts: 41,778 likes, 1,767 reposts and 6,973 replies. No post sweeps the three columns. Sam Altman's 160-character 6.3 Astra line is first on likes (17,777) and reposts (737) and second on replies (1,355); Thibault Sottiaux's 175-character free-month line is first on replies (4,020) and second on likes (6,404) and reposts (365). Third on likes is his 63-character speeds line (5,589 / 144 / 537), fourth is Sam Altman's 30-character enjoy! line (4,152 / 176 / 237), fifth is Thariq's 120-character short form games line (1,992 / 52 / 149) and sixth is Thibault Sottiaux's 342-character Astra edit line (1,579 / 110 / 247). 6 posts clear 1,000 likes, 1 clears 10,000, 18 clear 100 likes, 5 clear 100 reposts and 7 clear 100 replies. 8 of the 16 accounts are on the tracked 24-person list (Swyx, Peter Yang, Guillermo Rauch, Garry Tan, Matt Turck, Nikunj Kothari, Aditya Agarwal, Sam Altman) and 8 are not (Josh Woodward, Thibault Sottiaux, Nan Yu, Madhu Guru, Thariq, Aaron Levie, Ryo Lu, Dan Shipper).</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 28 t.co link occurrences point to, since the feed gives no page text; the text of all 12 quoted posts; the content of Aditya Agarwal's linked report; the identity of the account named Dario Amodei's Horse in Matt Turck's post beyond the name itself; and the family details in Nikunj Kothari's 1,383-character note, which this summary classifies without retelling. Link-bearing short posts are kept in full: Swyx's 47-character and 64-character lines (2 links each) and 161-character line (3 links), Josh Woodward (1), Thibault Sottiaux's 63-character (1) and 342-character (1) lines, Peter Yang's 41-character (1) and 279-character (3) lines, Nan Yu (3), Thariq (1), Guillermo Rauch (1), Ryo Lu (2), Garry Tan's 57-character and 176-character lines (1 each), Dan Shipper's 73-, 84- and 181-character lines (1 each), Aditya Agarwal (1) and Sam Altman's 30-character line (1). That sums to 28 occurrences in 19 posts.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 28 个推文 ID 对 155 个已发布页面全部零命中，28 条推文地址全部唯一。28 条里 12 条是引用推文，指向 12 个不同 ID：2130394645901525044；2131016096606273838；2131348620851159376；2131710174582960467；2131786163417698775；2131803672946630736；2131814510151516209；2131833287379398799；2131854948530888783；2131857045674680493；2131864927468179523；2131935986678440230。没有共享目标，也没有目标属于本期 28 条，12 个被引用 ID 对 155 页全部零命中，因此所有被引用推文正文都拿不到。本期不删条目：28 条地址全部出现在 16 张 builder 卡里。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是新收录、不是判重。No Priors 的《How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI》发布于 2026-12-10T11:00:00.000Z（太平洋 12-10 03:00:00），比本期首条早 2d03h01m00s、比末条早 2d18h21m47s、比快照早 2d19h32m37s，也比上一份快照（2026-12-12T06:32:30.036Z）早 1d19h32m30s，因此这一集远在窗口之外到达，28 条推文都在它之后。判重锚点是完整标题、视频 ID K-7ml6dpVJo、具体地址 https://www.youtube.com/watch?v=K-7ml6dpVJo、publishedAt 与 guid 9f4e991a-f453-11f1-870a-5fa37c4fd105，对 155 页逐一零命中。另有 49 项本集特有字符串组成零命中锚点清单：How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI; https://www.youtube.com/watch?v=K-7ml6dpVJo; K-7ml6dpVJo; 9f4e991a-f453-11f1-870a-5fa37c4fd105; 2026-12-10T11:00:00.000Z; intelligence saturation; five x faster; output driven; sub 10%; 8,000,000,000,000 tokens; twenty million hours; two million hours; defense actually wins; correct code; 50,000 file repository; Astra will find bugs; Methos; nation state capabilities; messy middle; self proliferation; post trained models; bit under two years; 1,300,000,000; 09/20/2024; 09/16/2026; Jane Fraser; Citibank; outsourcing spend; Alex Stamos; Lunch Club; Atapar; gold medalist; what the frog's eye tells the frog's brain; weights are gonna get downweighted; matrix multiplication constant; 17 big blinds; 75 big blinds; 50 points; Go player; heads up hold them; liberatis; seven wonders; at some point, it's all just chips; no priors pod; no-fires.com; Verizon; LiDAR; Devon; frog。有命中的词属话题命中，不是收录判重证据，按页计数降序单列：Cognition 42, No Priors 36, 30% 19, 2027 15, world model 12, RSI 12, change management 11, Devin 9, hyperscale 9, Elon 6, tens of thousands 5, open source models 5, model agnostic 4, recursive self improvement 4, verification loop 3, SaaSpocalypse 3, formal verification 3, Riemann hypothesis 3, poker 3, 5x faster 2, IOI 2, Fortune 100 2, Noam Brown 2, hugging face incident 1, GTO 1, Citi 1, SaaS apocalypse 1, air gap 1, you die 1, you sell 1, first dollar of revenue 1, Walmart 1, Scott Wu 1, $1.3B 1。转写 64,018 字符；开场的人物介绍、主持人的提问、嘉宾的回答、结尾订阅口播按各自说话人层归属，Devon、Atapar、Methos、liberatis 这类 ASR 拼法照录。feed 这次给了具体视频地址，不需要退回频道页。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-13T06:32:37.244Z（太平洋 12-12 22:32:37），首条太平洋 12-11 23:59:00（Swyx），末条太平洋 12-12 21:21:47（Thibault Sottiaux）。窗口 21h22m47s，在快照前 1h10m50s 收口；首条距上一期收口（太平洋 12-11 22:17:00）1h42m00s，两份快照相隔 24h00m07s，无缺口。27 条在太平洋 12-12、1 条在 12-11。28 处 t.co 分布在 19 条，9 条没有链接，11 条在 100 字符以内、其中 10 条带链接。最长是 Peter Yang 的 2,444 字符 GTA 6 评测，次长是 Nikunj Kothari 的 1,383 字符家庭帖。长期缺口「太平洋 10-29、10-30」照抄前复算：10-29 页覆盖太平洋 10-27，10-30 页覆盖 10-28，11-02 页覆盖 10-31，10-31 与 11-01 目录不存在。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 28 条合计 41,778 赞、1,767 转发、6,973 回复。没有一条包揽三项第一。Sam Altman 那条 160 字符的 6.3 Astra 帖赞（17,777）与转发（737）第一、回复（1,355）第二；Thibault Sottiaux 那条 175 字符送免费月份的帖回复第一（4,020）、赞（6,404）与转发（365）第二。赞第三是他 63 字符的 speeds 帖（5,589 / 144 / 537），第四是 Sam Altman 30 字符的 enjoy! 帖（4,152 / 176 / 237），第五是 Thariq 120 字符的 short form 游戏帖（1,992 / 52 / 149），第六是 Thibault Sottiaux 342 字符的 Astra 剪辑帖（1,579 / 110 / 247）。6 条过千赞、1 条过万赞、18 条过百赞、5 条转发过百、7 条回复过百。16 个账号里 8 位在追踪的 24 人名单内（Swyx、Peter Yang、Guillermo Rauch、Garry Tan、Matt Turck、Nikunj Kothari、Aditya Agarwal、Sam Altman），8 位不在（Josh Woodward、Thibault Sottiaux、Nan Yu、Madhu Guru、Thariq、Aaron Levie、Ryo Lu、Dan Shipper）。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 28 处 t.co 链接指向什么（feed 不给页面正文）；12 条被引用推文的正文；Aditya Agarwal 链接的那份报告内容；Matt Turck 帖里 Dario Amodei's Horse 这个账号除名字以外的信息；Nikunj Kothari 那条 1,383 字符帖的家庭细节，本摘要只做归类、不复述。带链接的短帖全部保留：Swyx 的 47 字符与 64 字符帖（各 2 条）及 161 字符帖（3 条）、Josh Woodward（1）、Thibault Sottiaux 的 63 字符（1）与 342 字符（1）、Peter Yang 的 41 字符（1）与 279 字符（3）、Nan Yu（3）、Thariq（1）、Guillermo Rauch（1）、Ryo Lu（2）、Garry Tan 的 57 字符与 176 字符（各 1）、Dan Shipper 的 73/84/181 字符（各 1）、Aditya Agarwal（1）、Sam Altman 的 30 字符（1），合计 28 处、19 条。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
