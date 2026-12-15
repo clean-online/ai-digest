@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-15</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-15</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">12</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">28</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-14T06:46:08.295Z (Pacific 2026-12-13 22:46:08). All 28 tweets are rendered across 12 builders, none dropped. The podcast slot is 1 but this is a repeat: AI &amp; I by Every published Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried at Pacific 12-04 10:53:36, 8d15h37m34s before the first post in this window, and all five dedup anchors hit the 2026-12-07 issue. The blogs array is empty. All 28 posts fall on Pacific 12-13. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-14T06:46:08.295Z（太平洋 12-13 22:46:08）。28 条推文全部渲染，分布在 12 位 builder，一条没删。播客这一格是 1，但属重放：AI &amp; I by Every 的《Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried》发布于太平洋 12-04 10:53:36，比本期首条早 8d15h37m34s，五个判重锚点全部命中 12-07 期。blogs 数组为空。28 条全部落在太平洋 12-13。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">12 Builders &middot; 28 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">smol_ai &middot; Cognition &middot; Latent Space</span>
+</div>
+<p class="summary-en">Swyx posts three times. His 415-character line looks back at writing @coding_career six years ago and says he accidentally wrote the perfect book about what still remains if you assume that coding is solved; the book and audiobook are entirely free, human written and narrated online, with print versions at cost on Amazon, synced, ported and formatted by GPT6 Astra but otherwise all his own work. It is a quote post pointing at 2132020016723697894 and takes 331 likes, 18 reposts and 84 replies, the highest of his three.</p>
+<p class="summary-zh zh">Swyx 发了三条。415 字符那条回看六年前写 @coding_career，说他无意中写出了一本「假设 coding 已被解决，还剩下什么」的书；书和有声书完全免费、由人写作并朗读、在线提供，纸质版在 Amazon 按成本价出售，同步、移植和排版由 GPT6 Astra 完成，其余都是他本人做的。这是引用推文，指向 2132020016723697894，拿到 331 赞、18 转发、84 回复，是他三条里最高的一条。</p>
+<p class="summary-en">The 83-character weekends are for spilling tea line carries two t.co links, is a quote post pointing at 2132242644831187451, and takes 24 likes, 0 reposts and 11 replies. The 103-character @Coding_Career line says they even reference the How to Create Luck chapter in today's pod, carries one t.co link, points at the same 2132242644831187451, and takes 4 likes, 0 reposts and 1 reply. 2132242644831187451 is the only quote target shared by two posts in this issue, both his; the feed gives no text for it or for any of the linked pages.</p>
+<p class="summary-zh zh">83 字符那条 weekends are for spilling tea 带两条 t.co 链接，是引用推文，指向 2132242644831187451，24 赞、0 转发、11 回复。103 字符的 @Coding_Career 帖说 they even reference the How to Create Luck chapter in today's pod，带一条 t.co 链接，指向同一个 2132242644831187451，4 赞、0 转发、1 回复。2132242644831187451 是本期唯一被两条帖共用的引用目标，两条都是他的；feed 没给它的正文，也没给任何链接页面的正文。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2132179190464340183" target="_blank">https://x.com/swyx/status/2132179190464340183</a>
+<a href="https://x.com/swyx/status/2132242849362326011" target="_blank">https://x.com/swyx/status/2132242849362326011</a>
+<a href="https://x.com/swyx/status/2132243492831424561" target="_blank">https://x.com/swyx/status/2132243492831424561</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts three times. His 134-character line says he is doing this again with DMs fully open because that wasn't fair otherwise, and has another 500 codes to hand out. It carries one t.co link, is a quote post pointing at 2131982894872789205, and takes 11,840 likes, 898 reposts and 4,772 replies, first in all three columns across this issue. That quoted ID is his own 175-character, 500-codes post rendered in the 12-14 issue, so this is a cross-period self-quote; today's feed gives no text for the quoted post.</p>
+<p class="summary-zh zh">Thibault Sottiaux 发了三条。134 字符那条说这次重来一遍、DM 全开，因为之前那样不公平，他还有 500 个码可以发；带一条 t.co 链接，是引用推文，指向 2131982894872789205，拿到 11,840 赞、898 转发、4,772 回复，本期三项互动都是第一。这个被引用 ID 正是他自己在 12-14 期收录的那条 175 字符、发 500 个码的帖，属跨期自引；本期 feed 没给被引用推文正文。</p>
+<p class="summary-en">The 45-character follow-up says Will select randomly from DMs over next hour. and takes 2,551 likes, 109 reposts and 819 replies, third on likes, third on reposts and second on replies. The 60-character Some fun things people said or tried line carries one t.co link and takes 501 likes, 10 reposts and 133 replies. The feed gives no text for either linked page.</p>
+<p class="summary-zh zh">45 字符的后续那条写 Will select randomly from DMs over next hour.，2,551 赞、109 转发、819 回复，赞第三、转发第三、回复第二。60 字符的 Some fun things people said or tried 带一条 t.co 链接，501 赞、10 转发、133 回复。两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2132270030339580035" target="_blank">https://x.com/thsottiaux/status/2132270030339580035</a>
+<a href="https://x.com/thsottiaux/status/2132339476580172101" target="_blank">https://x.com/thsottiaux/status/2132339476580172101</a>
+<a href="https://x.com/thsottiaux/status/2132339597275463889" target="_blank">https://x.com/thsottiaux/status/2132339597275463889</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials and interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. His 414-character post says he ran GPT-6.3 Astra Ultra in persistent mode to recreate four shots from the GTA 6 trailer, with the original on top and Astra's version below; he thinks it did way better this time, says the people in the car still look a little stiff and calls it pretty good for an hour of work, using only 3% of his Pro limit. It links to a full Astra vs. Neon comparison, is a quote post pointing at 2131582821026369825, and takes 27 likes, 1 repost and 13 replies. That quoted ID is his own 338-character Astra 6.3, threeJS and Blender post rendered in the 12-13 issue, so this is a cross-period self-quote; today's feed gives no text for the quoted post.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。414 字符那条说他这次用 GPT-6.3 Astra Ultra 的 persistent mode 重做 GTA 6 预告片里的四个镜头，上排是原片、下排是 Astra 版本；他觉得这次好得多，车里的人还有点僵，但一小时的工作量算不错，只用了 3% 的 Pro 额度。帖里链到完整的 Astra vs. Neon 对比，是引用推文，指向 2131582821026369825，27 赞、1 转发、13 回复。这个被引用 ID 正是他自己在 12-13 期收录的那条 338 字符、用 Astra 6.3 加 threeJS 和 Blender 的帖，属跨期自引；本期 feed 没给被引用推文正文。</p>
+<p class="summary-en">His 839-character post quotes Linear CEO @karrisaarinen on people running a lot of agents but ending the day wondering what they actually accomplished, and on a workbench that holds all the project context, creates issues and collects the work so the day has a visible result; it links to the full interview, is a quote post pointing at 2132132212191777050, and takes 17 likes, 0 reposts and 14 replies. The 129-character line says a 16 year old made a better speech about Jacky and what's going on than any politician, carries one t.co link, and takes 108 likes, 12 reposts and 7 replies; the linked content is not in the feed. The feed gives no text for either quoted post or the linked pages.</p>
+<p class="summary-zh zh">839 字符那条引了 Linear CEO @karrisaarinen 的话：人们跑了很多 agent，一天结束却疑惑「我到底做成了什么」；他的办法是把在做的项目放进 workbench，让所有上下文影响与 agent 的协作，它还会建 issue、把做过的工作收拢起来，于是当天做了什么看得见。帖里链到完整访谈，是引用推文，指向 2132132212191777050，17 赞、0 转发、14 回复。129 字符那条说一个 16 岁少年关于 Jacky 和眼下局势的演讲比任何政客都好，带一条 t.co 链接，108 赞、12 转发、7 回复；链接内容不在 feed 里。两条被引用推文以及各链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2132254033054498842" target="_blank">https://x.com/petergyang/status/2132254033054498842</a>
+<a href="https://x.com/petergyang/status/2132279447936254228" target="_blank">https://x.com/petergyang/status/2132279447936254228</a>
+<a href="https://x.com/petergyang/status/2132331120750735799" target="_blank">https://x.com/petergyang/status/2132331120750735799</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Codex, OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu's single 73-character post says You're not talking to someone who woke up a loser, carries one t.co link, is a quote post pointing at 2132156558264221880, and takes 30 likes, 0 reposts and 2 replies. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Nan Yu 唯一一条 73 字符帖写 You're not talking to someone who woke up a loser，带一条 t.co 链接，是引用推文，指向 2132156558264221880，30 赞、0 转发、2 回复。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2132298488021229931" target="_blank">https://x.com/thenanyu/status/2132298488021229931</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; formerly Claude Code, Anthropic</span>
+</div>
+<p class="summary-en">Thariq posts three times about streaming and vibecoding. The 44-character gonna need to build streamer mode into Codex line takes 6,556 likes, 104 reposts and 214 replies, second on likes, fourth on reposts and third on replies.</p>
+<p class="summary-zh zh">Thariq 发了三条，都和 streaming、vibecoding 有关。44 字符那条 gonna need to build streamer mode into Codex 拿到 6,556 赞、104 转发、214 回复，赞第二、转发第四、回复第三。</p>
+<p class="summary-en">The 56-character Anti-vibe coding vibecoding club line carries one t.co link and takes 1,502 likes, 47 reposts and 53 replies. The 67-character line says just trying to mess around with streaming and vibecoding with Codex, and takes 129 likes, 1 repost and 8 replies. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">56 字符的 Anti-vibe coding vibecoding club 带一条 t.co 链接，1,502 赞、47 转发、53 回复。67 字符那条说 just trying to mess around with streaming and vibecoding with Codex，129 赞、1 转发、8 回复。链接页面的正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2132281813284602212" target="_blank">https://x.com/trq212/status/2132281813284602212</a>
+<a href="https://x.com/trq212/status/2132287860523118694" target="_blank">https://x.com/trq212/status/2132287860523118694</a>
+<a href="https://x.com/trq212/status/2132288181903212677" target="_blank">https://x.com/trq212/status/2132288181903212677</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Amjad Masad posts twice. His 304-character post says much of the world's critical infrastructure runs on aging software because modernizing it was economically infeasible, that AI is changing software economics and tilting the balance of power toward cyber defenders, and that he wrote about the era of self-healing software in Semafor; it carries one t.co link and takes 207 likes, 27 reposts and 61 replies.</p>
+<p class="summary-zh zh">Amjad Masad 发了两条。304 字符那条说世界上大量关键基础设施跑在老软件上，因为过去做现代化在经济上不划算；AI 正在改变软件的经济账，最终把力量对比推向网络防守方；他把这个 self-healing software 的时代写在了 Semafor。帖里带一条 t.co 链接，207 赞、27 转发、61 回复。</p>
+<p class="summary-en">The 25-character post is a fire emoji plus one t.co link, a quote post pointing at 2131957480917967020, with 211 likes, 8 reposts and 12 replies; it is the first post in this window at Pacific 12-13 02:31:10. The feed gives no text for the quoted post or either linked page.</p>
+<p class="summary-zh zh">25 字符那条是一个火焰 emoji 加一条 t.co 链接，是引用推文，指向 2131957480917967020，211 赞、8 转发、12 回复；它也是本期窗口第一条，太平洋 12-13 02:31:10。被引用推文和两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2132060753838608810" target="_blank">https://x.com/amasad/status/2132060753838608810</a>
+<a href="https://x.com/amasad/status/2132195021084610570" target="_blank">https://x.com/amasad/status/2132195021084610570</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts twice. His 942-character post says people who have never touched code are already building mind-blowing things and that this will make some experts extremely mad, adding that many of those outspoken people never got it anyways. He uses Steve Jobs building the iPhone by focusing on end-user experience and working backwards to engineering as a parallel, contrasts engineers focused on the end to end system works and delivers what the customer wants with those writing a test that 𝚊𝚍𝚍(𝟸, 𝟸) is still 𝟺, and calls this the true birth of software engineering, closing with Focus on shipping. It takes 1,677 likes, 139 reposts and 181 replies, second on reposts and fourth on replies.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了两条。942 字符那条说从没碰过代码的人已经在做让人惊叹的东西，以后只会更多，这会让某些 experts 非常恼火，而那些声音大的人其实一直没搞明白。他拿 Steve Jobs 从终端用户体验倒推工程、做出 iPhone 作类比，又把关注 the end to end system works and delivers what the customer wants 的工程师，和写一条 𝚊𝚍𝚍(𝟸, 𝟸) is still 𝟺 测试的人对照，称当下是 true birth of software engineering，收在 Focus on shipping。这条 1,677 赞、139 转发、181 回复，转发第二、回复第四。</p>
+<p class="summary-en">His 202-character post calls the X auto-translate feature genius and says it is bringing the world together, letting him find exceptional and original content from Japanese and Chinese posters he would have been oblivious to in the past; it takes 1,394 likes, 41 reposts and 104 replies.</p>
+<p class="summary-zh zh">202 字符那条称 X 的自动翻译功能很妙，说它正在把世界连起来，让他看到过去完全会错过的日本和中国用户发的原创内容；1,394 赞、41 转发、104 回复。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2132198167341109454" target="_blank">https://x.com/rauchg/status/2132198167341109454</a>
+<a href="https://x.com/rauchg/status/2132268668138688620" target="_blank">https://x.com/rauchg/status/2132268668138688620</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie's single 2,200-character post argues that gaming, animation, film, architecture, physical product design, marketing and other creative industries are about to undergo massive transformation because of what agents can do, with the highest quality content at a fraction of the cost and in a fraction of the time. He lists five lessons carried over from software: every inkling of an idea prototyped instantly, hundreds of variants iterated and storyboarding 10X faster and 10X richer; quality able to go up 10X trivially because every shot in a film and every scene in a game is a trade-off on time and resources; a strong moment for indie producers assuming distribution, since a project may now take just a couple of people instead of 10s or 100s; new genres as niche ideas become possible and some become mainstream; and experts with taste still getting ahead most while tons of slop fades once the novelty subsides. It is a quote post pointing at 2132062028676112460, takes 89 likes, 12 reposts and 36 replies, and is the longest post in this issue and the last in the window at Pacific 12-13 21:25:03. The feed gives no text for the quoted post.</p>
+<p class="summary-zh zh">Aaron Levie 唯一一条 2,200 字符帖的判断是：游戏、动画、电影、建筑、实体产品设计、营销等创意行业，会因为 agent 现在能做的事而剧变，最高质量的内容能以成本和时间的一小部分做出来。他列了五条从软件行业搬过来的经验：每个念头都能立刻做成原型、迭代上百个变体，storyboarding 快 10 倍且质量丰富 10 倍；因为电影每一帧、游戏每一场都是时间与资源的取舍，质量现在轻易就能上去 10 倍；只要拿得到分发，独立制作人正赶上好时候，过去一个项目要几十上百人，现在可能两个人就够；会出现新的媒介与内容品类，过去没法试的小众点子变得可行，其中一些会变成主流；有品味的专家仍然最占优势，大量 slop 会在新鲜感退去后消失。这是引用推文，指向 2132062028676112460，89 赞、12 转发、36 回复，是本期最长的一条，也是窗口最后一条，太平洋 12-13 21:25:03。被引用推文正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2132346105824502059" target="_blank">https://x.com/levie/status/2132346105824502059</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. His 281-character line says This is a real thing, then lists the moats that remain: your taste, your agency, your personal and company brain, your own skill files and your own deterministic tests for agent output; it says you really should be making your own gstack and using gbrain, carries one t.co link, is a quote post pointing at 2131856039742144753, and takes 2,400 likes, 98 reposts and 180 replies.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。281 字符那条先说 This is a real thing，接着列还剩下的护城河：你的品味、你的主动性、你和公司的 brain、自己的 skill files、自己给 agent 输出写的确定性测试；他说应该做自己的 gstack、用 gbrain，带一条 t.co 链接，是引用推文，指向 2131856039742144753，2,400 赞、98 转发、180 回复。</p>
+<p class="summary-en">The 114-character line offers self hostable open source that works with your existing agents whatever it is, with one t.co link, and takes 43 likes, 1 repost and 4 replies. The 96-character line says one address is hosted or you can self-host the open source, carries two t.co links, and takes 56 likes, 1 repost and 9 replies. The feed gives no text for the quoted post or the linked pages.</p>
+<p class="summary-zh zh">114 字符那条给出可自托管的开源方案，说能配你现有的任何 agent，带一条 t.co 链接，43 赞、1 转发、4 回复。96 字符那条说某个地址是托管版，或者可以自托管这份开源，带两条 t.co 链接，56 赞、1 转发、9 回复。被引用推文和各链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2132154384587100174" target="_blank">https://x.com/garrytan/status/2132154384587100174</a>
+<a href="https://x.com/garrytan/status/2132175412239483178" target="_blank">https://x.com/garrytan/status/2132175412239483178</a>
+<a href="https://x.com/garrytan/status/2132175574269607979" target="_blank">https://x.com/garrytan/status/2132175574269607979</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder</span>
+</div>
+<p class="summary-en">Zara Zhang posts twice. The 55-character Two best books I read this year line carries one t.co link and takes 72 likes, 0 reposts and 6 replies. The 191-character line notes that the number of computer science majors at Harvard has dropped 25% between 2025 and 2026 while the number of philosophy majors is growing, credits Harvard Magazine, carries one t.co link, and takes 73 likes, 2 reposts and 8 replies. The feed gives no text for either linked page.</p>
+<p class="summary-zh zh">Zara Zhang 发了两条。55 字符的 Two best books I read this year 带一条 t.co 链接，72 赞、0 转发、6 回复。191 字符那条说哈佛计算机专业人数在 2025 到 2026 年间降了 25%，哲学专业人数在增加，注明来自 Harvard Magazine，带一条 t.co 链接，73 赞、2 转发、8 回复。两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2132219377592483942" target="_blank">https://x.com/zarazhangrui/status/2132219377592483942</a>
+<a href="https://x.com/zarazhangrui/status/2132319249083588905" target="_blank">https://x.com/zarazhangrui/status/2132319249083588905</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures (seed/A)</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice. His 383-character line predicts 2027 is going to be the year where mankind will start using tokens to rewrite every single fundamental building block of technical architecture written by humans, while simultaneously using a LOT of tokens to protect and patch companies from bad actors as a stop gap; he thinks the market understands this given events of the last few months but hasn't truly priced it in yet. It takes 51 likes, 2 reposts and 5 replies.</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条。383 字符那条预测 2027 年人类会开始用 token 重写人所写下的每一项技术架构基础模块，同时用大量 token 临时给公司做防护和补丁、挡住 bad actors；他认为经过近几个月的事件，市场已经理解这一点，但还没有真正把它计入定价。这条 51 赞、2 转发、5 回复。</p>
+<p class="summary-en">The 76-character line asks what image model produced parents-backyard-001, carries one t.co link, and takes 96 likes, 0 reposts and 6 replies. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">76 字符那条问 parents-backyard-001 是哪个图像模型做的，带一条 t.co 链接，96 赞、0 转发、6 回复。链接页面的正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2132128800985203068" target="_blank">https://x.com/nikunj/status/2132128800985203068</a>
+<a href="https://x.com/nikunj/status/2132287124024303811" target="_blank">https://x.com/nikunj/status/2132287124024303811</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Dan Shipper posts three times, all short and link-bearing. The 75-character line points to experiment details on the @every frontier feed and takes 4 likes, 0 reposts and 0 replies. The 39-character many such cases line is a quote post pointing at 2132161690695561278 and takes 10 likes, 1 repost and 1 reply. The other 39-character line calls something an evergreen tweet, is a quote post pointing at 2041835699700187475, and takes 63 likes, 4 reposts and 6 replies. The feed gives no text for either quoted post or any of the three linked pages.</p>
+<p class="summary-zh zh">Dan Shipper 发了三条，都是带链接的短帖。75 字符那条指向 @every frontier feed 上的实验细节，4 赞、0 转发、0 回复。39 字符的 many such cases 是引用推文，指向 2132161690695561278，10 赞、1 转发、1 回复。另一条 39 字符帖把某条内容称为 evergreen tweet，是引用推文，指向 2041835699700187475，63 赞、4 转发、6 回复。两条被引用推文和三条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2132241730577506409" target="_blank">https://x.com/danshipper/status/2132241730577506409</a>
+<a href="https://x.com/danshipper/status/2132242478661062772" target="_blank">https://x.com/danshipper/status/2132242478661062772</a>
+<a href="https://x.com/danshipper/status/2132290190366613710" target="_blank">https://x.com/danshipper/status/2132290190366613710</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; Repeat</span></div>
+<div class="podcast">
+<div class="podcast-source">AI &amp; I by Every</div>
+<div class="podcast-title">Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried</div>
+<p class="summary-en">The Takeaway: the podcast slot is 1, but this is not a new episode. The feed returns AI &amp; I by Every's Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried, published at 2026-12-04T18:53:36.000Z (Pacific 12-04 10:53:36), which was already covered in full in the 2026-12-07 issue. The exact title, video ID 8EVMh017XPk, specific URL, publishedAt value and guid flightcast:01M8YG05PW7WNP53KK12D62GD3 each hit exactly one of the 156 published pages, that 12-07 issue. The transcript in this feed is 71,373 characters, the same length recorded in that issue, and its distinctive phrases match the earlier summary. No new episode is added here.</p>
+<p class="summary-en">For context, the 12-07 summary reads Jason Fried's account as making things got cheap while deciding what belongs got expensive, so discernment becomes the scarce skill, with the rebuilding of Hay into six native apps in about 10 weeks, six days instead of six weeks for shaping, and CLIs as a better way for agents to work with a product. Those details come from that earlier issue rather than from a second transcript; this issue records the repeat and keeps the specific video link.</p>
+<p class="summary-zh zh">核心结论：播客这一格是 1，但不是新一集。feed 返回的是 AI &amp; I by Every 的《Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried》，发布于 2026-12-04T18:53:36.000Z（太平洋 12-04 10:53:36），12-07 期已经完整收录过。完整标题、视频 ID 8EVMh017XPk、具体地址、publishedAt 和 guid flightcast:01M8YG05PW7WNP53KK12D62GD3 各自都只命中 156 个已发布页面里的一个，即 12-07 期。本期 feed 的转写 71,373 字符，与那一期记录的长度一致，特有措辞也和当时的摘要对得上。本期没有新增剧集。</p>
+<p class="summary-zh zh">作为背景，12-07 期的摘要把 Jason Fried 的说法读作：做东西变便宜了，决定什么该留下变贵了，于是 discernment 成了稀缺能力；其中还有把 Hay 在约 10 周内重做成六个原生 app、shaping 从六周压到六天，以及 CLIs 比直接用界面更适合 agent 操作产品这几处。这些细节来自那一期的收录，不是从第二份转写里读出来的；本期只记录这次重放，并保留具体视频地址。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=8EVMh017XPk" target="_blank">https://www.youtube.com/watch?v=8EVMh017XPk</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-15</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">One post takes all three firsts. Thibault Sottiaux's 134-character second round of 500 codes takes 11,840 likes, 898 reposts and 4,772 replies; his 45-character follow-up is third on likes (2,551), third on reposts (109) and second on replies (819), and Thariq's 44-character streamer mode line is second on likes (6,556). Across 28 posts the totals are 30,066 likes, 1,536 reposts and 6,750 replies; 7 posts clear 1,000 likes, 1 clears 10,000, 13 clear 100 likes, 4 clear 100 reposts and 7 clear 100 replies.</p>
+<p class="">The substantive thread is what agents change about making things. Aaron Levie's 2,200-character post extends software's lessons into gaming, animation, film, architecture, product design and marketing, with 10X faster storyboarding and indie producers needing only a couple of people; Guillermo Rauch calls this the true birth of software engineering and says to focus on shipping; Garry Tan lists the moats left in taste, agency, skill files and deterministic tests; Amjad Masad writes about self-healing software tilting the balance toward cyber defenders, and Nikunj Kothari expects 2027 tokens to rewrite technical architecture while also patching bad-actor risk. On the tool side, Thariq wants streamer mode in Codex, Peter Yang recreates four GTA 6 trailer shots with GPT-6.3 Astra Ultra in persistent mode at 3% of his Pro limit, and his longer post quotes Linear CEO @karrisaarinen on a workbench that makes agent work visible.</p>
+<p class="">The podcast slot is 1 and is a dedup hit, not a new inclusion. AI &amp; I by Every published Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried at Pacific 12-04 10:53:36, 8d15h37m34s before the first post, 9d10h31m27s before the last and 9d11h52m32s before the snapshot; it is 8d11h39m01s earlier than the previous snapshot, and all 28 posts come after it. Its five dedup anchors each hit the 2026-12-07 issue, so this issue records the repeat instead of presenting a second episode.</p>
+<p class="">Quote structure and coverage: 12 of the 28 posts are quote posts pointing at 11 distinct IDs. One ID is shared (Swyx's two short posts), two are cross-period self-quotes (Peter Yang's target is his own post in 12-13, Thibault Sottiaux's is his own in 12-14), and none is one of this issue's own 28 IDs; all 28 tweet IDs have zero hits across 156 published pages. 6 of the 12 accounts are on the tracked 24-person list and 6 are not. 22 t.co occurrences sit in 20 posts, 8 posts have no link, and 14 posts are 100 characters or shorter, 11 of them with a link. All 28 posts fall on Pacific 12-13.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">一条帖包揽三项第一。Thibault Sottiaux 那条 134 字符、再发 500 个码的帖拿到 11,840 赞、898 转发、4,772 回复；他 45 字符的后续帖赞（2,551）第三、转发（109）第三、回复（819）第二，Thariq 44 字符的 streamer mode 帖赞第二（6,556）。28 条合计 30,066 赞、1,536 转发、6,750 回复；7 条过千赞、1 条过万赞、13 条过百赞、4 条转发过百、7 条回复过百。</p>
+<p class="">本期有实质内容的线是 agent 改变了「做东西」这件事。Aaron Levie 那条 2,200 字符帖把软件的经验搬到游戏、动画、电影、建筑、产品设计和营销，说 storyboarding 快 10 倍、独立制作人只要两个人；Guillermo Rauch 称当下是 true birth of software engineering，让人 Focus on shipping；Garry Tan 列了品味、主动性、skill files 和确定性测试这些还在的护城河；Amjad Masad 写 self-healing software 把天平推向网络防守方，Nikunj Kothari 预计 2027 年的 token 一面重写技术架构、一面补 bad actor 风险。工具侧，Thariq 要给 Codex 加 streamer mode，Peter Yang 用 GPT-6.3 Astra Ultra 的 persistent mode 重做 GTA 6 预告片四个镜头、只花 3% 的 Pro 额度，他另一条长帖引 Linear CEO @karrisaarinen 讲用 workbench 让 agent 的工作看得见。</p>
+<p class="">播客这一格是 1，属判重命中，不是新收录。AI &amp; I by Every 的《Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried》发布于太平洋 12-04 10:53:36，比本期首条早 8d15h37m34s、比末条早 9d10h31m27s、比快照早 9d11h52m32s，也比上一份快照还早 8d11h39m01s，28 条推文都在它之后。五个判重锚点各自命中 12-07 期，因此本期只记录这次重放，不再当成新一集来写。</p>
+<p class="">引用结构与覆盖：28 条里 12 条是引用推文，指向 11 个不同 ID。其中 1 个被两条帖共用（Swyx 的两条短帖），2 个属跨期自引（Peter Yang 的目标是自己在 12-13 期的帖，Thibault Sottiaux 的是自己在 12-14 期的帖），没有目标属于本期 28 条；28 个推文 ID 对 156 个已发布页面全部零命中。12 个账号里 6 位在追踪的 24 人名单内、6 位不在。22 处 t.co 分布在 20 条，8 条没有链接，14 条在 100 字符以内、其中 11 条带链接。28 条全部落在太平洋 12-13。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">28 Zero &middot; 1 Repeat &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 28 tweet IDs have zero hits across the 156 published digest pages, and all 28 tweet URLs are unique. 12 of the 28 are quote posts pointing at 11 distinct IDs: 2041835699700187475; 2131582821026369825; 2131856039742144753; 2131957480917967020; 2131982894872789205; 2132020016723697894; 2132062028676112460; 2132132212191777050; 2132156558264221880; 2132161690695561278; 2132242644831187451. 2132242644831187451 is shared by Swyx's two short posts. Two are cross-period self-quotes: 2131582821026369825 is Peter Yang's own 338-character Astra 6.3 post rendered in the 12-13 issue, and 2131982894872789205 is Thibault Sottiaux's own 175-character codes post rendered in the 12-14 issue; each ID appears once in those pages. The other 9 IDs, and all 28 tweet IDs, have zero hits across those 156 pages, so today's feed gives no text for any quoted post. This is a no-drop issue: all 28 URLs are rendered in the 12 builder cards.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1 and is a dedup hit, not a new inclusion. AI &amp; I by Every published Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried at 2026-12-04T18:53:36.000Z (Pacific 12-04 10:53:36), 8d15h37m34s before the first post, 9d10h31m27s before the last, 9d11h52m32s before the snapshot, and 8d11h39m01s before the previous snapshot (2026-12-13T06:32:37.244Z); all 28 posts come after it. The five dedup anchors are the exact title, the video ID 8EVMh017XPk, the specific URL https://www.youtube.com/watch?v=8EVMh017XPk, the publishedAt value, and the guid flightcast:01M8YG05PW7WNP53KK12D62GD3; each has exactly one hit across the 156 pages, the 2026-12-07 issue, whose summary is of a 71,373-character transcript, the same length as the transcript in this feed. Episode-specific strings confirm the same page: 84 million accounts, ruthless editing, Porsche 997.2, post-prediction era, six days instead of six weeks, 195 reader surveys, HIPAA, Jira still exists, write-on, Getting Real, $80,000 and demo culture each hit 1 page. Terms with wider page hits are topic hits rather than inclusion evidence, counted in descending order: AI &amp; I by Every 22, Opus 4.5 13, CLIs 9, Gemini 4 Neon 5, discernment 4, SaaSpocalypse 4, DHH 3, two species 2, token maxing 2, suburban sprawl 2, activity view 2, Shape Up 2, Jason Fried 2, Basecamp 2, $79 2. The feed supplies the specific video URL, so no channel-page fallback is needed, and no second transcript is being summarized.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-14T06:46:08.295Z (Pacific 12-13 22:46:08), first post Pacific 12-13 02:31:10 (Amjad Masad), last post Pacific 12-13 21:25:03 (Aaron Levie). The window is 18h53m53s and closes 1h21m05s before the snapshot; the first post comes 5h09m23s after the previous issue's close (Pacific 12-12 21:21:47), and the two snapshots are 24h13m31s apart, so there is no gap and no cross-day split: all 28 posts fall on Pacific 12-13. 22 t.co occurrences sit in 20 posts, 8 posts have no link, and 14 posts are 100 characters or shorter, 11 of them with a link. The longest post is Aaron Levie's 2,200-character creative industries essay; the next longest is Guillermo Rauch's 942-character post and then Peter Yang's 839-character quote. The long-standing gap of Pacific 10-29 and 10-30 is recomputed before reuse: the 10-29 page covers Pacific 10-27, the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 28 posts: 30,066 likes, 1,536 reposts and 6,750 replies. One post sweeps the three columns: Thibault Sottiaux's 134-character second round of 500 codes takes 11,840 likes, 898 reposts and 4,772 replies. Second on likes is Thariq's 44-character streamer mode line (6,556 / 104 / 214), third is Thibault Sottiaux's 45-character selection note (2,551 / 109 / 819), fourth is Garry Tan's 281-character moats post (2,400 / 98 / 180), and fifth is Guillermo Rauch's 942-character post (1,677 / 139 / 181). Second on reposts is Guillermo Rauch's 942-character post (139), and second on replies is Thibault Sottiaux's 45-character note (819). 7 posts clear 1,000 likes, 1 clears 10,000, 13 clear 100 likes, 4 clear 100 reposts and 7 clear 100 replies. 6 of the 12 accounts are on the tracked 24-person list (Swyx, Peter Yang, Amjad Masad, Guillermo Rauch, Garry Tan, Nikunj Kothari) and 6 are not (Thibault Sottiaux, Nan Yu, Thariq, Aaron Levie, Zara Zhang, Dan Shipper).</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 22 t.co link occurrences point to, since the feed gives no page text; the text of all 12 quoted posts in today's feed (11 distinct IDs; two are earlier issues' own posts, summarized there but with no body text in this feed); the content of the Semafor article, the Harvard Magazine item, the two books, the Astra vs. Neon comparison, the full Linear interview and the @every frontier feed experiment; and the details of the 16-year-old's speech in Peter Yang's 129-character post, which this summary classifies without retelling. Link-bearing short posts are kept in full: Amjad Masad's 25-character line (1), Nikunj Kothari's 76-character line (1), Garry Tan's 96-character line (2), Zara Zhang's 55-character line (1), Dan Shipper's 75-character line (1), Dan Shipper's 39-character line (1), Swyx's 83-character line (2), Thibault Sottiaux's 60-character line (1), Thariq's 56-character line (1), Dan Shipper's 39-character line (1), Nan Yu's 73-character line (1). That sums to 11 short posts with links, and 22 occurrences across 20 posts overall.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 28 个推文 ID 对 156 个已发布页面全部零命中，28 条推文地址全部唯一。28 条里 12 条是引用推文，指向 11 个不同 ID：2041835699700187475；2131582821026369825；2131856039742144753；2131957480917967020；2131982894872789205；2132020016723697894；2132062028676112460；2132132212191777050；2132156558264221880；2132161690695561278；2132242644831187451。2132242644831187451 被 Swyx 的两条短帖共用。两个属跨期自引：2131582821026369825 是 Peter Yang 自己在 12-13 期收录的那条 338 字符 Astra 6.3 帖，2131982894872789205 是 Thibault Sottiaux 自己在 12-14 期收录的那条 175 字符送码帖，两个 ID 各自只在那两期出现一次。其余 9 个 ID 和 28 个推文 ID 对 156 页全部零命中，因此本期 feed 拿不到任何被引用推文正文。本期不删条目：28 条地址全部出现在 12 张 builder 卡里。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，属判重命中，不是新收录。AI &amp; I by Every 的《Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried》发布于 2026-12-04T18:53:36.000Z（太平洋 12-04 10:53:36），比本期首条早 8d15h37m34s、比末条早 9d10h31m27s、比快照早 9d11h52m32s，也比上一份快照（2026-12-13T06:32:37.244Z）早 8d11h39m01s，28 条推文都在它之后。判重锚点是完整标题、视频 ID 8EVMh017XPk、具体地址 https://www.youtube.com/watch?v=8EVMh017XPk、publishedAt 与 guid flightcast:01M8YG05PW7WNP53KK12D62GD3；对 156 页逐一检查，五个锚点各自只命中 12-07 期一页，那一期摘要所依据的转写是 71,373 字符，与本期 feed 的转写长度一致。本集特有字符串也指向同一页：84 million accounts、ruthless editing、Porsche 997.2、post-prediction era、six days instead of six weeks、195 reader surveys、HIPAA、Jira still exists、write-on、Getting Real、$80,000、demo culture 各命中 1 页。命中面更广的词属话题命中，不是收录判重证据，按页计数降序单列：AI &amp; I by Every 22、Opus 4.5 13、CLIs 9、Gemini 4 Neon 5、discernment 4、SaaSpocalypse 4、DHH 3、two species 2、token maxing 2、suburban sprawl 2、activity view 2、Shape Up 2、Jason Fried 2、Basecamp 2、$79 2。feed 这次给了具体视频地址，不需要退回频道页；本期也不对第二份转写做摘要。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-14T06:46:08.295Z（太平洋 12-13 22:46:08），首条太平洋 12-13 02:31:10（Amjad Masad），末条太平洋 12-13 21:25:03（Aaron Levie）。窗口 18h53m53s，在快照前 1h21m05s 收口；首条距上一期收口（太平洋 12-12 21:21:47）5h09m23s，两份快照相隔 24h13m31s，无缺口，也不必跨日分账：28 条全部落在太平洋 12-13。22 处 t.co 分布在 20 条，8 条没有链接，14 条在 100 字符以内、其中 11 条带链接。最长是 Aaron Levie 的 2,200 字符创意行业长帖，其次 Guillermo Rauch 的 942 字符帖、Peter Yang 的 839 字符引句帖。长期缺口「太平洋 10-29、10-30」照抄前复算：10-29 页覆盖太平洋 10-27，10-30 页覆盖 10-28，11-02 页覆盖 10-31，10-31 与 11-01 目录不存在。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 28 条合计 30,066 赞、1,536 转发、6,750 回复。有一条包揽三项第一：Thibault Sottiaux 那条 134 字符、再发 500 个码的帖，11,840 赞、898 转发、4,772 回复。赞第二是 Thariq 的 44 字符 streamer mode 帖（6,556 / 104 / 214），第三是 Thibault Sottiaux 45 字符的抽取说明（2,551 / 109 / 819），第四是 Garry Tan 281 字符的护城河帖（2,400 / 98 / 180），第五是 Guillermo Rauch 942 字符帖（1,677 / 139 / 181）。转发第二是 Guillermo Rauch 那条 942 字符帖（139），回复第二是 Thibault Sottiaux 那条 45 字符说明（819）。7 条过千赞、1 条过万赞、13 条过百赞、4 条转发过百、7 条回复过百。12 个账号里 6 位在追踪的 24 人名单内（Swyx、Peter Yang、Amjad Masad、Guillermo Rauch、Garry Tan、Nikunj Kothari），6 位不在（Thibault Sottiaux、Nan Yu、Thariq、Aaron Levie、Zara Zhang、Dan Shipper）。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 22 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 里 12 条被引用推文的正文（11 个不同 ID；其中两个是往期收录过的本人帖，那一期有摘要，本期 feed 仍不给正文）；Semafor 那篇文章、Harvard Magazine 那条、两本书、Astra vs. Neon 对比、Linear 完整访谈和 @every frontier feed 实验的内容；以及 Peter Yang 那条 129 字符帖所提 16 岁少年演讲的细节，本摘要只做归类、不复述。带链接的短帖全部保留：Amjad Masad 25 字符（1 条）、Nikunj Kothari 76 字符（1 条）、Garry Tan 96 字符（2 条）、Zara Zhang 55 字符（1 条）、Dan Shipper 75 字符（1 条）、Dan Shipper 39 字符（1 条）、Swyx 83 字符（2 条）、Thibault Sottiaux 60 字符（1 条）、Thariq 56 字符（1 条）、Dan Shipper 39 字符（1 条）、Nan Yu 73 字符（1 条）。合计 11 条带链接短帖；全期 22 处、20 条。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
