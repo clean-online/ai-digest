@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-16</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-16</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">18</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">36</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-15T06:35:40.457Z (Pacific 2026-12-14 22:35:40). All 36 tweets are rendered across 18 builders, none dropped. The podcast slot is 1 and new to the series: Unsupervised Learning published Ep 99: What’s Next for AI Training Data: Synthetic Data, RL &amp; Owning Your Model 47m46s before the first post in this window and 7h09m00s after the previous snapshot, so the episode falls inside the window. The blogs array is empty. All 36 posts fall on Pacific 12-14. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-15T06:35:40.457Z（太平洋 12-14 22:35:40）。36 条推文全部渲染，分布在 18 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Unsupervised Learning 的《Ep 99: What’s Next for AI Training Data: Synthetic Data, RL &amp; Owning Your Model》发布于本期首条推文之前 47m46s、上一份快照之后 7h09m00s，因此这一集落在窗口内。blogs 数组为空。36 条全部落在太平洋 12-14。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">18 Builders &middot; 36 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">smol_ai · Cognition · Latent Space</span>
+</div>
+<p class="summary-en">Swyx posts three times, all quote posts. His 139-character line says that 6 months ago computer use was regarded as "so slow" that a new training paradigm was needed; it carries two t.co links, points at 2132580140375040288, and takes 140 likes, 2 reposts and 63 replies, the highest of his three in all three columns.</p>
+<p class="summary-zh zh">Swyx 发了三条，都是引用推文。139 字符那条说六个月前 computer use 还被看成 "so slow"，以至于需要新的训练范式；带两条 t.co 链接，指向 2132580140375040288，140 赞、2 转发、63 回复，三项都是他三条里最高的。</p>
+<p class="summary-en">The 32-character @pangram line carries one t.co link, points at 2132277375010533646, and takes 2 likes, 1 repost and 1 reply. The 131-character line addressed to @trq212, @thsottiaux and @xQc says it was more complicated than a simple switch and that the strengths differ; it carries one t.co link, points at 2131718074302640347, and takes 5 likes, 0 reposts and 0 replies. The feed gives no text for any quoted post or linked page.</p>
+<p class="summary-zh zh">32 字符的 @pangram 帖带一条 t.co 链接，指向 2132277375010533646，2 赞、1 转发、1 回复。131 字符那条发给 @trq212、@thsottiaux 和 @xQc，说事情比一个简单的切换复杂、不同方案各有强弱；带一条 t.co 链接，指向 2131718074302640347，5 赞、0 转发、0 回复。三条被引用推文和各链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2132549247279218938" target="_blank">https://x.com/swyx/status/2132549247279218938</a>
+<a href="https://x.com/swyx/status/2132584322570076506" target="_blank">https://x.com/swyx/status/2132584322570076506</a>
+<a href="https://x.com/swyx/status/2132643502832169199" target="_blank">https://x.com/swyx/status/2132643502832169199</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward's single 665-character post announces LAUNCH DAY for the new Gemini agent: one continuous thread, like texting a trusted assistant for quick questions and background errands, free and starting to roll out that day across the US, Canada, Australia and South Korea. He says internal and trusted-tester use crossed a threshold last week when it was temporarily turned off and people complained and wanted it back; normal chats are not going anywhere and remain the best place for writing, coding and deep work, and an upgraded chat harness matching today's new agentic harness is already in internal testing. It has no t.co link and takes 4,321 likes, 379 reposts and 504 replies.</p>
+<p class="summary-zh zh">Josh Woodward 唯一一条 665 字符帖宣布 LAUNCH DAY：新的 Gemini agent 是一条连续的 thread，像给信得过的助理发消息，处理快问快答和后台跑腿，免费，当天开始在美国、加拿大、澳大利亚和韩国推出。他说内部和受信任测试者已经用了一阵，上周临时关掉时大家抱怨并想要回来，这是一个门槛；普通聊天不会取消，仍是写作、写代码和深度工作的最佳位置，内部已在测试一个与今天新的 agentic harness 对齐的升级版 chat harness。这条没有 t.co 链接，4,321 赞、379 转发、504 回复。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2132521071551402326" target="_blank">https://x.com/joshwoodward/status/2132521071551402326</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts three times. His 89-character line reads 48 days later and Narrator: It turns out, they indeed had locked in. It carries one t.co link, is a quote post pointing at 2106610099720720811, and takes 5,815 likes, 104 reposts and 931 replies, fifth on likes and fourth on replies. That ID is his own post rendered in the 10-05 issue, whose card opens with All right, we're locking in, so this is a cross-period self-quote; today's feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Thibault Sottiaux 发了三条。89 字符那条写 48 days later 和 Narrator: It turns out, they indeed had locked in.，带一条 t.co 链接，是引用推文，指向 2106610099720720811，5,815 赞、104 转发、931 回复，赞第五、回复第四。这个 ID 是他自己在 10-05 期收录的一条帖，那一期卡片开篇是 All right, we're locking in，属跨期自引；本期 feed 不给被引用推文和链接页面的正文。</p>
+<p class="summary-en">The 171-character line says it is available on all Pro &amp; Business 100 plans, that some plus plans will get access over the holidays, that it is quite compute intensive, and that it starts on MacOS with Windows to follow; it takes 2,081 likes, 38 reposts and 316 replies. The 23-character post is a single t.co link and takes 1,505 likes, 85 reposts and 219 replies. The feed gives no text for that linked page.</p>
+<p class="summary-zh zh">171 字符那条说已向所有 Pro &amp; Business 100 档位开放，假期里会给一部分 plus 档位开放，并说它 quite compute intensive；先在 MacOS 上，Windows 随后。这条 2,081 赞、38 转发、316 回复。23 字符那条只有一条 t.co 链接，1,505 赞、85 转发、219 回复。链接页面的正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2132557741764010469" target="_blank">https://x.com/thsottiaux/status/2132557741764010469</a>
+<a href="https://x.com/thsottiaux/status/2132558049995010532" target="_blank">https://x.com/thsottiaux/status/2132558049995010532</a>
+<a href="https://x.com/thsottiaux/status/2132579380165849579" target="_blank">https://x.com/thsottiaux/status/2132579380165849579</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials and interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times about Skydive. His 219-character line says he played some more Starcraft 2 matches and Skydive can beat Easy and maybe Medium computer but dies to Hard; he calls it good at macro but poor at microing units and wonders whether he needs the 500 plan to get Skydive fast mode. It takes 5 likes, 0 reposts and 1 reply.</p>
+<p class="summary-zh zh">Peter Yang 发了三条，都和 Skydive 有关。219 字符那条说他又打了几局 Starcraft 2，Skydive 能打赢 Easy、也许能赢 Medium 电脑，但碰到 Hard 就输；它擅长 macro，微操单位很差，他猜可能要上 500 档才有 Skydive fast mode。这条 5 赞、0 转发、1 回复。</p>
+<p class="summary-en">The 160-character line says what unlocked Skydive's faster computer use are models that understand video and audio, which as far as he knows both OpenAI and Gemini now have; it carries one t.co link and takes 19 likes, 0 reposts and 3 replies. The 107-character line credits @FarzaTV and @heyclicky for pioneering this 6 months ago, carries one t.co link, is a quote post pointing at 2055774393243230387, and takes 8 likes, 0 reposts and 2 replies. The feed gives no text for the quoted post or either linked page.</p>
+<p class="summary-zh zh">160 字符那条说让 Skydive 的 computer use 变快的是能理解视频和音频的模型，据他所知 OpenAI 和 Gemini 现在都有；带一条 t.co 链接，19 赞、0 转发、3 回复。107 字符那条把六个月前开创这件事的功劳给 @FarzaTV 和 @heyclicky，带一条 t.co 链接，是引用推文，指向 2055774393243230387，8 赞、0 转发、2 回复。被引用推文和两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2132694300727406712" target="_blank">https://x.com/petergyang/status/2132694300727406712</a>
+<a href="https://x.com/petergyang/status/2132699950538805428" target="_blank">https://x.com/petergyang/status/2132699950538805428</a>
+<a href="https://x.com/petergyang/status/2132709803478905193" target="_blank">https://x.com/petergyang/status/2132709803478905193</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nan Yu</span>
+<span class="builder-role">Codex, OpenAI; prev Linear</span>
+</div>
+<p class="summary-en">Nan Yu's single 47-character post is just two t.co links, is a quote post pointing at 2132554227461550261, and takes 31 likes, 1 repost and 1 reply. The feed gives no text for the quoted post or either linked page.</p>
+<p class="summary-zh zh">Nan Yu 唯一一条 47 字符帖就是两条 t.co 链接，是引用推文，指向 2132554227461550261，31 赞、1 转发、1 回复。被引用推文和两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/thenanyu/status/2132573016278401359" target="_blank">https://x.com/thenanyu/status/2132573016278401359</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Google Labs</span>
+<span class="builder-role">Google's home for AI tools and experiments</span>
+</div>
+<p class="summary-en">Google Labs' single 348-character post says one of their favorite aspects of building Pillowfort was partnering with real design studios to see how they used the tool, what clicked and how it naturally integrated into existing workflows, and points to behind the scenes with @ustwo building their game Hoard, with a showcase link to play or remix it. It carries one t.co link and takes 200 likes, 20 reposts and 8 replies; the feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Google Labs 唯一一条 348 字符帖说，做 Pillowfort 时最喜欢的一点是和真实的设计工作室合作，看他们怎么用这个工具、哪里对上了、怎样自然接进已有工作流；帖里给出 @ustwo 制作游戏 Hoard 的幕后内容，并附 showcase 链接供试玩或 remix。带一条 t.co 链接，200 赞、20 转发、8 回复；链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/GoogleLabs/status/2132556447838007673" target="_blank">https://x.com/GoogleLabs/status/2132556447838007673</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">CEO, Vercel</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts twice, both quote posts. His 253-character line calls @bot the best agent interface and @vercel the best deployment infrastructure, and says a team of @bots can now build and operate an end-to-end online business of any kind at any scale, from one visitor to billions; it carries one t.co link, points at 2132582066567123369, and takes 1,520 likes, 132 reposts and 136 replies.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了两条，都是引用推文。253 字符那条称 @bot 是最好的 agent 界面、@vercel 是最好的部署基础设施，说一组 @bots 现在可以搭建并运营任意类型、任意规模的端到端线上生意，从一个访客到十亿访客；带一条 t.co 链接，指向 2132582066567123369，1,520 赞、132 转发、136 回复。</p>
+<p class="summary-en">The 47-character line is a two-line pronunciation correction, ✅ ver · cél over ❌ vér · cel, carries one t.co link, points at 2132616627472732374, and takes 432 likes, 6 reposts and 47 replies. The feed gives no text for either quoted post or either linked page.</p>
+<p class="summary-zh zh">47 字符那条是两行的读音订正，✅ ver · cél 对 ❌ vér · cel，带一条 t.co 链接，指向 2132616627472732374，432 赞、6 转发、47 回复。两条被引用推文和两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2132615010811851148" target="_blank">https://x.com/rauchg/status/2132615010811851148</a>
+<a href="https://x.com/rauchg/status/2132663978543534086" target="_blank">https://x.com/rauchg/status/2132663978543534086</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Alex Albert</span>
+<span class="builder-role">Research, Anthropic</span>
+</div>
+<p class="summary-en">Alex Albert's single 279-character post says an AI that watches you work and talks you through building whatever you want like you're tony stark would have been his dream as a kid, and that soon it will be normal to prop up a camera and get coached in realtime on anything from soldering to your golf swing. It carries one t.co link, is a quote post pointing at 2132452126152368339, and takes 84 likes, 4 reposts and 24 replies; the feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Alex Albert 唯一一条 279 字符帖说，一个看着你工作、像 tony stark 那样陪你把想做的东西做出来的 AI，是他小时候的梦想；很快架起一台相机、从焊电路到高尔夫挥杆都能实时得到指导会变成常态。带一条 t.co 链接，是引用推文，指向 2132452126152368339，84 赞、4 转发、24 回复；被引用推文和链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/alexalbert__/status/2132636504531046574" target="_blank">https://x.com/alexalbert__/status/2132636504531046574</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie's single 1,206-character post, the longest in this issue, says the quoted post captures a big chunk of what moats will look like in the future. He asks readers to assume the time and effort to process or produce anything digital is accelerated by at least 100X, across software, research, insights, cyber decisions, entertainment and manufacturing designs, so a company's digital output alone can no longer be the moat. The moats he lists are things that cannot be accelerated at that rate: laws of physics issues, network efforts amongst users or customers, building trust with customers, amassing or acquiring large amounts of data, dealing with regulations or IP deeply, and unique expertise or insights from customer feedback loops that cannot be captured in the models. He says some of these will weaken over time but are generally a safer bet, and that the key is to figure out which ones to hone. It is a quote post pointing at 2132524410724888942 and takes 123 likes, 15 reposts and 22 replies; the feed gives no text for the quoted post.</p>
+<p class="summary-zh zh">Aaron Levie 唯一一条 1,206 字符帖是本期最长的一条，说被引用那条抓住了未来护城河的一大块。他让读者假设处理或生产任何数字内容所需的时间和精力至少快 100 倍，覆盖软件、研究、洞察、网络安全决策、娱乐和制造设计，于是组织单纯的数字产出不能再当护城河。他列的护城河是那些没法按这个速度加速的东西：物理规律的限制、用户或客户之间的 network efforts、建立客户信任、积累或获取大量数据、深入处理法规和知识产权、以及模型抓不到的客户反馈循环里长出来的独特专长或洞察。他说这些护城河有些会随时间变弱，但总体上比别的押注稳，关键是想清楚该磨哪几条。这是引用推文，指向 2132524410724888942，123 赞、15 转发、22 回复；被引用推文正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2132709049334734938" target="_blank">https://x.com/levie/status/2132709049334734938</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts twice. His 513-character post is a public notice about Jacky Liang, a 42-year-old father and Cantonese chef who was on his way home from an 11-hour shift when he was beaten on a Brooklyn subway platform and died nine days later. It asks what justice looks like for his family and how to make sure Asian Americans are protected, and invites people to a 7 PM Pacific event that night at the Commonwealth Club in San Francisco with Dion Lim, the Liang family's attorney Jennifer Wu, Santa Clara County prosecutor Paul Jhin and Bay Area survivors of violence, free to attend in person or online. It takes 1,149 likes, 138 reposts and 40 replies.</p>
+<p class="summary-zh zh">Garry Tan 发了两条。513 字符那条是一条公共通告：Jacky Liang 是 42 岁的父亲、粤菜厨师，在结束 11 小时班次回家的路上，于布鲁克林地铁站台被打，九天后去世。帖里问对他的家人来说什么叫公正、怎样确保亚裔美国人得到保护，并邀请大家参加当晚太平洋时间 7 点在旧金山 Commonwealth Club 的活动，出席者有 Dion Lim、梁家律师 Jennifer Wu、圣克拉拉县检察官 Paul Jhin 以及湾区的暴力事件幸存者，现场或线上都免费。这条 1,149 赞、138 转发、40 回复。</p>
+<p class="summary-en">The 47-character line says Register for free here with one t.co link and takes 25 likes, 2 reposts and 3 replies. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">47 字符那条写 Register for free here，带一条 t.co 链接，25 赞、2 转发、3 回复。链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2132569109779124531" target="_blank">https://x.com/garrytan/status/2132569109779124531</a>
+<a href="https://x.com/garrytan/status/2132569192792748211" target="_blank">https://x.com/garrytan/status/2132569192792748211</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital; host, MAD Podcast</span>
+</div>
+<p class="summary-en">Matt Turck posts twice. His 268-character line observes that in comp negotiations candidates now clearly ask AI to "write an email with every single thing I should be asking for in my offer", leading to inflation in terms as well as dollars, and closes with It was a lot more fun when capital could just abuse unknowing labor &lt;sigh&gt;; it takes 37 likes, 0 reposts and 15 replies.</p>
+<p class="summary-zh zh">Matt Turck 发了两条。268 字符那条观察说，薪酬谈判里候选人现在会明确让 AI "write an email with every single thing I should be asking for in my offer"，把条款和金额都抬高；收尾是 It was a lot more fun when capital could just abuse unknowing labor &lt;sigh&gt;。这条 37 赞、0 转发、15 回复。</p>
+<p class="summary-en">The 144-character line calls it a thing of beauty when a business keeps accelerating and compounding at scale and congratulates @ceo_clickhouse and team, carries one t.co link, is a quote post pointing at 2132477242366165279, and takes 51 likes, 4 reposts and 2 replies. It is the first post in this window at Pacific 12-14 06:42:55. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">144 字符那条说一家公司在规模上还在加速和复利是 Truly a thing of beauty，并向 @ceo_clickhouse 和团队道贺；带一条 t.co 链接，是引用推文，指向 2132477242366165279，51 赞、4 转发、2 回复。它也是本期窗口第一条，太平洋 12-14 06:42:55。被引用推文和链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2132486500084494343" target="_blank">https://x.com/mattturck/status/2132486500084494343</a>
+<a href="https://x.com/mattturck/status/2132569245603045706" target="_blank">https://x.com/mattturck/status/2132569245603045706</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder</span>
+</div>
+<p class="summary-en">Zara Zhang posts three times, all short and link-bearing. The 47-character post is two t.co links, is a quote post pointing at 2113148949842534482, and takes 76 likes, 2 reposts and 20 replies. The 65-character line says Step-by-step tutorial on how I made this with one t.co link and takes 14 likes, 0 reposts and 2 replies; the 41-character line says Watch on YouTube with one t.co link and takes 9 likes, 0 reposts and 0 replies, and is the last post in the window at Pacific 12-14 21:35:32. The feed gives no text for the quoted post or any of the linked pages.</p>
+<p class="summary-zh zh">Zara Zhang 发了三条，都是带链接的短帖。47 字符那条是两条 t.co 链接，是引用推文，指向 2113148949842534482，76 赞、2 转发、20 回复。65 字符那条写 Step-by-step tutorial on how I made this，带一条 t.co 链接，14 赞、0 转发、2 回复；41 字符那条写 Watch on YouTube，带一条 t.co 链接，9 赞、0 转发、0 回复，也是窗口最后一条，太平洋 12-14 21:35:32。被引用推文和各链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2132707199801819352" target="_blank">https://x.com/zarazhangrui/status/2132707199801819352</a>
+<a href="https://x.com/zarazhangrui/status/2132711008917688417" target="_blank">https://x.com/zarazhangrui/status/2132711008917688417</a>
+<a href="https://x.com/zarazhangrui/status/2132711133861847322" target="_blank">https://x.com/zarazhangrui/status/2132711133861847322</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures (seed/A)</span>
+</div>
+<p class="summary-en">Nikunj Kothari's single 235-character post says the magic box has finally arrived, that it is no surprise @AriX and the Sky team delivered it, and that he can't wait to try it out, pointing to a Full post from Oct 24; it carries three t.co links, is a quote post pointing at 2132557293476823050, and takes 16 likes, 0 reposts and 0 replies. That ID is also the target of Peter Steinberger's post in this issue, the only quote target shared by two posts. The feed gives no text for the quoted post or the linked pages.</p>
+<p class="summary-zh zh">Nikunj Kothari 唯一一条 235 字符帖说 the magic box 终于到了，@AriX 和 Sky 团队做出来并不意外，他很想试，并指向一篇 Full post from Oct 24；带三条 t.co 链接，是引用推文，指向 2132557293476823050，16 赞、0 转发、0 回复。这个 ID 同时也是本期 Peter Steinberger 那条帖的引用目标，是唯一一个被两条帖共用的目标。被引用推文和各链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2132622765471719935" target="_blank">https://x.com/nikunj/status/2132622765471719935</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw · OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger's single 230-character post says so many use cases just got significantly better, faster and cheaper now that Astra understands audio and video natively instead of relying on tricks or transcription, and that this is just the start. It carries one t.co link, is a quote post pointing at the same 2132557293476823050 as Nikunj Kothari's post, and takes 2,407 likes, 87 reposts and 122 replies. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Peter Steinberger 唯一一条 230 字符帖说，Astra 现在原生理解音频和视频、不再靠取巧或转写，很多用例一下子明显更好、更快、更便宜，而这才刚开始。带一条 t.co 链接，是引用推文，指向与 Nikunj Kothari 那条相同的 2132557293476823050，2,407 赞、87 转发、122 回复。被引用推文和链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2132570587646365909" target="_blank">https://x.com/steipete/status/2132570587646365909</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Dan Shipper posts three times, all link-bearing. The 61-character line is my vibe check of Skydive from OpenAI with one t.co link and takes 627 likes, 31 reposts and 40 replies. The 110-character line says op eds by famous people have always been largely ghost written and now it's just cheaper, carries one t.co link, is a quote post pointing at 2132536378907140232, and takes 16 likes, 1 repost and 7 replies. The 53-character line says read our full take on @every with one t.co link and takes 3 likes, 0 reposts and 0 replies. The feed gives no text for the quoted post or any of the three linked pages.</p>
+<p class="summary-zh zh">Dan Shipper 发了三条，都带链接。61 字符那条是 my vibe check of Skydive from OpenAI，带一条 t.co 链接，627 赞、31 转发、40 回复。110 字符那条说名人的 op ed 一直大多由人代笔，现在只是更便宜了，带一条 t.co 链接，是引用推文，指向 2132536378907140232，16 赞、1 转发、7 回复。53 字符那条写 read our full take on @every，带一条 t.co 链接，3 赞、0 转发、0 回复。被引用推文和三条链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2132616806405726342" target="_blank">https://x.com/danshipper/status/2132616806405726342</a>
+<a href="https://x.com/danshipper/status/2132636143149887702" target="_blank">https://x.com/danshipper/status/2132636143149887702</a>
+<a href="https://x.com/danshipper/status/2132646244057034927" target="_blank">https://x.com/danshipper/status/2132646244057034927</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC; Co-Founder, Bevel Health</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts twice, neither with a link. His 193-character line says he does not think Apple has any clue how much their software/OS/app stack is getting disrupted right now, and that people keep talking about SiriAI which can't even do speech-to-text; it takes 91 likes, 1 repost and 13 replies. The 160-character line says so much tech commentary is focused on "What does it all mean?" and "When will it happen?", and that the answer is "No one knows, just chill, more will be revealed"; it takes 16 likes, 0 reposts and 3 replies.</p>
+<p class="summary-zh zh">Aditya Agarwal 发了两条，都没有链接。193 字符那条说他认为 Apple 根本没意识到自家的 software/OS/app stack 正在被多大程度地颠覆，还说大家继续谈连语音转文字都做不了的 SiriAI；91 赞、1 转发、13 回复。160 字符那条说太多科技评论都在问 "What does it all mean?"、"When will it happen?"，而答案是 "No one knows, just chill, more will be revealed"；16 赞、0 转发、3 回复。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2132617294014734762" target="_blank">https://x.com/adityaag/status/2132617294014734762</a>
+<a href="https://x.com/adityaag/status/2132698868924170478" target="_blank">https://x.com/adityaag/status/2132698868924170478</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman posts three times. His 133-character line says Skydive is very fast and when it works well you feel like a superhero, calling it a small reminder of how much better technology can get; it takes 16,328 likes, 523 reposts and 1,025 replies, second in all three columns.</p>
+<p class="summary-zh zh">Sam Altman 发了三条。133 字符那条说 Skydive 很快，跑顺的时候像超级英雄，也是技术还能变好多少的一个小提醒；16,328 赞、523 转发、1,025 回复，三项都是第二。</p>
+<p class="summary-en">The 53-character got some magic for you today! line carries one t.co link, is a quote post pointing at 2132513502808182876, and takes 10,833 likes, 459 reposts and 899 replies. The 105-character line says This is not our Christmas present, but I am nonetheless very very happy about it, carries one t.co link, points at 2132537083780825269, and takes 9,934 likes, 295 reposts and 997 replies. The feed gives no text for either quoted post or either linked page.</p>
+<p class="summary-zh zh">53 字符的 got some magic for you today! 带一条 t.co 链接，是引用推文，指向 2132513502808182876，10,833 赞、459 转发、899 回复。105 字符那条说 This is not our Christmas present, but I am nonetheless very very happy about it，带一条 t.co 链接，指向 2132537083780825269，9,934 赞、295 转发、997 回复。两条被引用推文和两条链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2132515465570419164" target="_blank">https://x.com/sama/status/2132515465570419164</a>
+<a href="https://x.com/sama/status/2132547936395403413" target="_blank">https://x.com/sama/status/2132547936395403413</a>
+<a href="https://x.com/sama/status/2132570430586376613" target="_blank">https://x.com/sama/status/2132570430586376613</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">Official account · Anthropic</span>
+</div>
+<p class="summary-en">Claude posts three times in consecutive seconds about Home Screen widgets. The 280-character line says Make your own Home Screen widgets with Claude: describe what you want to see, like notes for your next meeting or a pickleball scoreboard, and Claude builds it; widgets can pull from a connected app and stay up to date, and the beta is on iOS and Android. It carries one t.co link and takes 71,925 likes, 4,192 reposts and 1,220 replies, first in all three columns across this issue.</p>
+<p class="summary-zh zh">Claude 在连续三秒里发了三条，都讲 Home Screen widgets。280 字符那条说 Make your own Home Screen widgets with Claude：描述你想看到什么，比如下一次开会的笔记或者 pickleball 记分板，Claude 就把它做出来；widget 可以从接入的 app 取数并保持更新，beta 已上 iOS 和 Android。带一条 t.co 链接，71,925 赞、4,192 转发、1,220 回复，本期三项互动都是第一。</p>
+<p class="summary-en">The 220-character line adds that on Android you can scroll through and type into the widgets, giving upcoming meetings and groceries sorted by aisle as examples, carries one t.co link, and takes 1,773 likes, 64 reposts and 26 replies. The 192-character line says widgets are in beta on Pro, Max and Ultra plans for iOS 26.4 or later and Android 12 or later, tells users to update the app and ask for a Home Screen widget, carries one t.co link, and takes 1,246 likes, 18 reposts and 20 replies. The feed gives no text for the three linked pages.</p>
+<p class="summary-zh zh">220 字符那条补充说在 Android 上还能滚动和输入 widget，举例可以翻即将到来的会议、输入购物清单并按货架排序，带一条 t.co 链接，1,773 赞、64 转发、26 回复。192 字符那条说 widget 在 Pro、Max、Ultra 档位上处于 beta，要求 iOS 26.4 或更高、Android 12 或更高，让用户更新 app 后要一个 Home Screen widget，带一条 t.co 链接，1,246 赞、18 转发、20 回复。三条链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2132534213522149429" target="_blank">https://x.com/claudeai/status/2132534213522149429</a>
+<a href="https://x.com/claudeai/status/2132534216324006208" target="_blank">https://x.com/claudeai/status/2132534216324006208</a>
+<a href="https://x.com/claudeai/status/2132534218920202273" target="_blank">https://x.com/claudeai/status/2132534218920202273</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">Unsupervised Learning</div>
+<div class="podcast-title">Ep 99: What’s Next for AI Training Data: Synthetic Data, RL &amp; Owning Your Model</div>
+<p class="summary-en">The Takeaway: the data wall is overblown, and synthetic data works if done correctly. Ari, whom the host introduces as Ari from Datalogy and a unicorn founder, says Ilya is generally right but pretty wrong on this one: the importance of synthetic data as a way to break through the data wall was missed, and the premise that we had exhausted the entire public Internet, that there was only one Internet, is not true. He splits synthetic data into two approaches. Generator driven approaches ask a much larger model to produce training data whole cloth, as in textbooks is all you need, and are effectively distillation in disguise: a student can never exceed the teacher, mistakes are mirrored, and repeated generations provably collapse into a single mode. The approach Datalogy is bullish on is rephrasing: pick a high quality organic data point and have a model turn it into one or hundreds of templates, such as a news article about a failed hostile takeover becoming SAT-style reading comprehension tests, a NotebookLM style podcast or a CNBC style exchange. The information comes from the data point, not the model, so the rephraser can be small and cheap; diversity is the single most important thing, and the biggest mistake is applying synthetic data to the wrong data.</p>
+<p class="summary-en">He starts before ChatGPT, in the supervised learning era of the twenty tens, when datasets were built through Mechanical Turk (the way ImageNet was created, by Fei Fei Li, Andre Karpathy, Justin Johnson and others) and models did hundreds of repetitions over scarce data. The late twenty tens arrival of self supervised learning, where a model predicts a masked part of a data point from the rest, is in his view under-credited next to the transformer: labels now come from inside the data, unbottlenecking training compute from GPT-two onward. Since compute is always limited, even at frontier labs, redundant data wastes cycles and bad code or a cat labelled as an airplane actively damages generalization, though filtering all toxic data also removes the ability to recognize it. Humans are bad judges of what makes a data point good; the model's existing knowledge, weak points and the rest of the dataset matter. He traces the underinvestment to culture: data work is lower status than modeling work, data engineering comp trails SWE comp, and conferences like NeurIPS treat the dataset as a given. Anthropic has invested far more in data work than many labs, and tech reports discuss novel architectures while staying silent on data mixes.</p>
+<p class="summary-en">On RL environments he gives two tests: the Goldilocks zone (not so hard that the model gets zero reward, not so easy that it saturates) and hackability. From his PhD work in neuroscience he recalls monkeys spotting that a screen was half a percent brighter and using that luminous cue to reach 75%, then calls models the ultimate reward hackers; Harvey Lab, he says, can often be solved by simple formatting hacks rather than legal knowledge or data room diligence, so RL is a knife's edge that can explicitly teach the wrong thing. On owning a model, his truism is that for a given cost a specialized model always outperforms a general purpose one: most companies have three to 10 daily tasks worth offloading, the largest institutions may end up with tens to hundreds of specialized models, and he would be surprised by tens of thousands, though auto research could push past that via a Jevons paradox like effect. Before the end of twenty twenty seven, he expects almost no AI talent to be needed for this. Control is his deeper reason: frontier labs intend to compete with you, take most of your margin and can raise prices or cut off inference. Datalogy's autonomous research agent for data curation experiments, spelled Betasmith at its introduction and DataSmith later in the transcript, found recipes hundreds of time more token efficient than alternatives, outperforms Claude code and other harnesses without human intervention, and matters for customers with classified data where a forward deployed engineer is a nonstarter.</p>
+<p class="summary-en">For the data wall itself he cites public Common Crawl derivatives that reach similar performance while selecting almost entirely unique data, and the orange analogy: a hand-juiced orange giving three ounces, then three times as much from an automatic juicer, before even counting proprietary data on company servers. The platform's four c's are clean, calibrate, create and compose; DataSmith found that adding more math data was the best way to improve coding performance, and the trade offs come from wanting models as small as possible. Compute efficiency gains are six to 20 x on text and well over a 100 x for VLM, explained with a flashcards analogy where each repetition shows a new version of the question; text is discrete while images take continuous noise. He expects cross lingual transfer and omnimodal models, where getting better at text also improves vision. HRT is both a customer and an investor in the new round: quant back tests need a strict and rigid knowledge cutoff, so Datalogy can keep organic and synthetic data to twenty nineteen with no mention of COVID even when modern models generate the synthetic data. In the closing grab bag he discusses RL environment vendors having to reinvent themselves every year, the merry-go-round eventually stopping, his surprise at Palo Alto acquiring Applied Compute, and Google's and Meta's recent model progress. The producer's subscription plug at 13:15 is Anne Maris, not the guest; Ari closes with two plugs for enterprise outreach and hiring, and Jacob Efron identifies himself in the outro as an investor at Redpoint.</p>
+<p class="summary-zh zh">开场给出的结论是：data wall 被夸大了，synthetic data 只要做法对就有效。主持人把嘉宾介绍为 Ari from Datalogy、unicorn founder；Ari 说 Ilya 大体是对的，但这一件事上 pretty wrong：他没看到 synthetic data 作为突破 data wall 的方式有多重要，而「我们已经用尽整个公开互联网、互联网只有一个」这个前提不成立。他把 synthetic data 分成两条路。generator driven 是让更大的模型凭空生成训练数据，如 textbooks is all you need，本质是 distillation in disguise（变相蒸馏）：学生不可能超过老师，错误会被照抄，反复迭代会 provably 收敛到单一 mode collapse。Datalogy 更看好 rephrasing：先挑一条高质量的真实数据，再让模型把它改写成一条到上百条模板，例如把一篇讲失败恶意收购的新闻变成 SAT 式阅读理解题、NotebookLM 式播客或 CNBC 式对话。信息来自数据点而不是模型，所以改写模型可以又小又便宜；diversity 是最重要的一件事，最大的错误是把 synthetic data 用在错的数据上。</p>
+<p class="summary-zh zh">他从 ChatGPT 之前、2010 年代的 supervised learning 时期讲起：那时数据集靠 Mechanical Turk 标注（ImageNet 就是 Fei Fei Li、Andre Karpathy、Justin Johnson 等人这么做出来的），数据稀缺，模型要在同一份数据上重复几百遍。他认为 2010 年代后期出现的 self supervised learning 被严重低估，功劳都给了 transformer：让模型用数据点的其余部分预测被遮住的部分，标签来自数据本身，从 GPT-two 起训练算力不再被数据卡住。由于算力始终有限，连前沿实验室也有预算，冗余数据只是浪费算力，坏代码或把猫标成飞机会直接损害泛化；但把有毒数据全部过滤掉，也会让模型认不出有毒文本，所以还要给 metadata。人其实很不擅长判断一条数据好不好，要看模型已经知道什么、弱点在哪、数据集里还有什么。他把投入不足归因于文化：data work 比 modeling work 地位低，data engineering 薪酬低于 SWE，NeurIPS 这类会议把数据集当成给定条件。他说 Anthropic 在 data work 上投入远超多数实验室，而各家技术报告愿意谈新架构、却不愿谈 data mixes。</p>
+<p class="summary-zh zh">RL environment 上他给两条标准：Goldilocks zone（不能难到模型每次拿零奖励，也不能简单到每次拿满）和 hackability。他用自己神经科学博士期间训练猴子的经历做类比：猴子发现屏幕在一种情况下亮 half a percent，靠这点 luminous 变化答到 75%；他说 models are the ultimate reward hackers。他还说 Harvey Lab 常常靠简单的格式取巧就能过，并不需要法律知识或 data room diligence，所以 RL 是 knife's edge，做错就是在明确地教错东西。owning your own model 上，他的判断是给定成本下专用模型总胜过通用模型：多数公司有三到十个值得交给专用模型的日常任务，最大的机构最终可能有 tens to hundreds 个，tens of thousands 他会意外，但 auto research 通过 Jevons paradox 式效应可能把数推上去。他预计 before the end of twenty twenty seven 做这件事几乎不需要 AI 人才。更根本的理由是控制：前沿实验室明确要和你竞争，拿走大部分毛利，还能涨价或在算力紧张时断供。Datalogy 那个做数据策展实验的 autonomous research agent，转写在介绍时拼作 Betasmith、后文拼作 DataSmith，自主找到的 curation recipes 比最佳替代方案 token efficient 高数百倍，无需人工干预且明显胜过 Claude code 与其他 harness；对持有机密数据的客户，forward deployed engineer 不可行，这类 agent 尤其重要。</p>
+<p class="summary-zh zh">对 data wall 本身，他举的证据是：多个基于 Common Crawl 过滤的公开数据集效果相近，但各自选出的数据几乎完全不同，说明大家 over filtering；再用手挤橙子作类比，手挤只能出 three ounces 汁，同一个橙子放进自动榨汁机还能出三倍，而这还没算公司服务器上的 proprietary data，后者才是世界上数据的绝大部分。平台有 four c's：clean、calibrate、create、compose；DataSmith 发现提升 coding performance 的最好办法竟是加更多 math data，取舍的根源是总想把模型做得尽可能小。算力效率上文本是 six to 20 x、VLM 是 well over a 100 x，他用 flashcards 类比解释：答对就抽掉、答错放回，而 synthetic data 让每次重看都换一个新版本的问题；文本是离散的，图像则可以加连续噪声。他预计会出现 cross lingual transfer 和 omnimodal 模型，文本变强也会带动视觉。HRT 既是客户也是新一轮投资方：量化回测需要 strict and rigid knowledge cutoff，Datalogy 能让 organic 和 synthetic data 都严格停在 twenty nineteen、全篇不提 COVID，即便合成数据由现代模型生成。结尾的杂问里，他谈 RL environment 供应商每年都得重塑自己、merry-go-round 终会停下、对 Palo Alto 收购 Applied Compute 感到意外，以及 Google 和 Meta 近期的模型进展。13:15 那段订阅口播的说话人是制作人 Anne Maris，不是嘉宾；Ari 最后给了企业联系与招聘两个 plug，Jacob Efron 在收尾自述是 Redpoint 的投资人。</p>
+<div class="urls">
+<a href="https://www.youtube.com/watch?v=dL4GstJ-s-Y" target="_blank">https://www.youtube.com/watch?v=dL4GstJ-s-Y</a>
+</div></div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-16</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">One post takes all three firsts. Claude's 280-character Home Screen widget announcement takes 71,925 likes, 4,192 reposts and 1,220 replies. Sam Altman's 133-character Skydive line takes 16,328 likes, 523 reposts and 1,025 replies, second in all three columns, and his other two posts are third and fourth on likes (10,833 and 9,934). Across 36 posts the totals are 132,867 likes, 6,604 reposts and 6,732 replies; 13 posts clear 1,000 likes, 3 clear 10,000, 18 clear 100 likes, 8 clear 100 reposts and 10 clear 100 replies.</p>
+<p class="">The launch cluster in this window is computer use and native audio/video. Sam Altman calls Skydive very fast, Peter Steinberger says Astra now understands audio and video natively instead of relying on tricks or transcription, Nikunj Kothari credits @AriX and the Sky team for the magic box, and Dan Shipper posts a vibe check. Peter Yang tests Skydive on Starcraft 2 and attributes the speed to models that understand video and audio, Swyx points back to computer use being called so slow six months ago, when a new training paradigm was needed, and Thibault Sottiaux lists Pro &amp; Business 100 availability, MacOS first, with access for some plus plans over the holidays. On the same day Josh Woodward launches the Gemini agent as one continuous thread in four countries, Claude ships Home Screen widgets in beta, and Guillermo Rauch pairs @bot with @vercel. Aaron Levie's 1,206-character post argues that digital output accelerated 100X cannot be the moat; Aditya Agarwal questions Apple's software/OS/app stack, Matt Turck describes AI-written comp negotiation emails, and Garry Tan posts a community event notice.</p>
+<p class="">The podcast slot is 1 and is a new episode inside the window. Unsupervised Learning published Ep 99: What’s Next for AI Training Data: Synthetic Data, RL &amp; Owning Your Model at 2026-12-14T13:55:09.000Z (Pacific 12-14 05:55:09), 47m46s before the first post, 15h40m23s before the last and 16h40m31s before the snapshot, and 7h09m00s after the previous snapshot; all 36 posts come after it. Its five dedup anchors have zero hits across 157 published pages, so this issue summarizes the 77,563-character transcript. The guest's case is that the data wall is overblown, that rephrasing beats generator-driven synthetic data, and that owning a specialized model is a cost and control decision.</p>
+<p class="">Quote structure and coverage: 17 of the 36 posts are quote posts pointing at 16 distinct IDs. One ID is shared (Nikunj Kothari and Peter Steinberger), one is a cross-period self-quote (Thibault Sottiaux's target is his own post in the 10-05 issue), and none is one of this issue's own 36 IDs; all 36 tweet IDs have zero hits across 157 published pages. 9 of the 18 accounts are on the tracked 24-person list and 9 are not. 32 t.co occurrences sit in 27 posts, 9 posts have no link, and 12 posts are 100 characters or shorter, all 12 with a link. All 36 posts fall on Pacific 12-14.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">一条帖包揽三项第一。Claude 那条 280 字符的 Home Screen widget 公告拿到 71,925 赞、4,192 转发、1,220 回复。Sam Altman 133 字符的 Skydive 帖 16,328 赞、523 转发、1,025 回复，三项都是第二；他另外两条分别是赞第三（10,833）和第四（9,934）。36 条合计 132,867 赞、6,604 转发、6,732 回复；13 条过千赞、3 条过万赞、18 条过百赞、8 条转发过百、10 条回复过百。</p>
+<p class="">本期窗口里的一组发布集中在 computer use 和原生音视频。Sam Altman 说 Skydive 很快，Peter Steinberger 说 Astra 现在原生理解音频和视频、不再靠取巧或转写，Nikunj Kothari 把 magic box 归给 @AriX 和 Sky 团队，Dan Shipper 发了一条 vibe check。Peter Yang 用 Starcraft 2 试 Skydive，并把变快归因于能理解视频和音频的模型；Swyx 回看六个月前 computer use 被说成 so slow、需要新训练范式；Thibault Sottiaux 列出 Pro &amp; Business 100 档位、先 MacOS、假期给部分 plus 档位开放。同一天 Josh Woodward 把 Gemini agent 作为一条连续 thread 在四个国家推出，Claude 上线 Home Screen widgets beta，Guillermo Rauch 把 @bot 与 @vercel 配对。Aaron Levie 那条 1,206 字符帖主张数字产出被加速 100 倍后不能再当护城河；Aditya Agarwal 质疑 Apple 的 software/OS/app stack，Matt Turck 写 AI 代写薪酬谈判邮件，Garry Tan 发了一条社区活动通告。</p>
+<p class="">播客这一格是 1，是落在窗口内的新一集。Unsupervised Learning 的《Ep 99: What’s Next for AI Training Data: Synthetic Data, RL &amp; Owning Your Model》发布于 2026-12-14T13:55:09.000Z（太平洋 12-14 05:55:09），比本期首条早 47m46s、比末条早 15h40m23s、比快照早 16h40m31s，距上一份快照晚 7h09m00s，36 条推文都在它之后。五个判重锚点对 157 个已发布页面全部零命中，因此本期对 77,563 字符的转写作了摘要。嘉宾的主张是 data wall 被夸大、rephrasing 优于凭空生成的 synthetic data，以及拥有专用模型是成本和控制的取舍。</p>
+<p class="">引用结构与覆盖：36 条里 17 条是引用推文，指向 16 个不同 ID。其中 1 个被两条帖共用（Nikunj Kothari 与 Peter Steinberger），1 个属跨期自引（Thibault Sottiaux 的目标是自己在 10-05 期的帖），没有目标属于本期 36 条；36 个推文 ID 对 157 个已发布页面全部零命中。18 个账号里 9 位在追踪的 24 人名单内、9 位不在。32 处 t.co 分布在 27 条，9 条没有链接，12 条在 100 字符以内且全部带链接。36 条全部落在太平洋 12-14。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">36 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 36 tweet IDs have zero hits across the 157 published digest pages, and all 36 tweet URLs are unique. 17 of the 36 are quote posts pointing at 16 distinct IDs: 2055774393243230387; 2106610099720720811; 2113148949842534482; 2131718074302640347; 2132277375010533646; 2132452126152368339; 2132477242366165279; 2132513502808182876; 2132524410724888942; 2132536378907140232; 2132537083780825269; 2132554227461550261; 2132557293476823050; 2132580140375040288; 2132582066567123369; 2132616627472732374. 2132557293476823050 is shared by Nikunj Kothari's and Peter Steinberger's posts. 2106610099720720811 is a cross-period self-quote: it is Thibault Sottiaux's own post in the 10-05 issue, whose card opens with All right, we're locking in, and the ID appears once in that page; today's 89-character line reads 48 days later and Narrator: It turns out, they indeed had locked in. The other 15 IDs, and all 36 tweet IDs, have zero hits across those 157 pages, so today's feed gives no text for any quoted post. No quote target is one of this issue's own 36 IDs. This is a no-drop issue: all 36 URLs are rendered in the 18 builder cards.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1 and is a new episode inside the window. Unsupervised Learning published Ep 99: What’s Next for AI Training Data: Synthetic Data, RL &amp; Owning Your Model at 2026-12-14T13:55:09.000Z (Pacific 12-14 05:55:09), 47m46s before the first post, 15h40m23s before the last, 16h40m31s before the snapshot, and 7h09m00s after the previous snapshot (2026-12-14T06:46:08.295Z); all 36 posts come after it. The five dedup anchors are the exact title, the video ID dL4GstJ-s-Y, the specific URL https://www.youtube.com/watch?v=dL4GstJ-s-Y, the publishedAt value and the guid 2591d9f9-0d33-40ea-9b4f-25c39daba772; each has zero hits across the 157 pages. A 62-item anchor list of episode-specific strings also has zero hits, item by item: data wall; rephrasing; generator driven; textbooks is all you need; mode collapse; squeezing an orange; hand juice an orange; three ounces of juice; Goldilocks zone; reward hackers; Harvey Lab; half a percent brighter; flashcards; four c's; clean, calibrate, create, and compose; DataSmith; Betasmith; autonomous research agent; omni model; omnimodal; cross lingual transfer; egocentric data; self supervised learning; etiology; atology; unicorn founder; back test; quantitative trading; HRT; Merkor; flashcard; six to 20 x; well over a 100 x; three to 10 tasks; tens to hundreds; before the end of twenty twenty seven; oligopoly; democratizing intelligence; strict and rigid knowledge cutoff; twenty nineteen; merry-go-round; data vendors; mid training; synthetic environments; coding performance; math data; hostile takeover; CNBC; monkeys; luminous change; spaghetti against the wall; siren call; Sam McHandish; aliasanthropic; Fei Fei Li; Andre Karpathy; Justin Johnson; GPT-two; flashcard experiment; mercenaries; don't bet against suck; Gemini two five. Hoard, the game named in today's Google Labs post, is not counted among the episode-specific strings. Terms with wider page hits are topic hits rather than inclusion evidence, counted in descending order: Anthropic 137; Gemini 96; Muse 42; Unsupervised Learning 18; Redpoint 11; frontier labs 10; Jacob Efron 8; SaaSpocalypse 5; NotebookLM 4; NeurIPS 4; COVID 4; Sydney 4; Jevons paradox 3; Datalogy 3; Ilya 3; RL environments 3; neuroscience 3; pre training 3; synthetic data 2; proprietary data 2; VLM 2; ImageNet 2; auto research 2; GPT-six 2; Pillowfort 2; post training 2; Mechanical Turk 1; Anne Maris 1; knowledge cutoff 1; Applied Compute 1; Palo Alto 1; RSI loop 1; Claude code 1; Nature paper 1; Bard 1. The program name Unsupervised Learning and the company name as spelled Datalogy (3 pages) are topic hits, not anchors; the ASR variants etiology and atology appear in the zero-hit anchor list above. Ambiguous short substrings such as Ari, PhD and SAT are left out of both lists. The transcript is 77,563 characters, ASR spellings are kept as written, and the feed supplies the specific video URL, so no channel-page fallback is needed.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-15T06:35:40.457Z (Pacific 12-14 22:35:40), first post Pacific 12-14 06:42:55 (Matt Turck), last post Pacific 12-14 21:35:32 (Zara Zhang). The window is 14h52m37s and closes 1h00m08s before the snapshot; the first post comes 9h17m52s after the previous issue's close (Pacific 12-13 21:25:03), and the two snapshots are 23h49m32s apart, so there is no gap and no cross-day split: all 36 posts fall on Pacific 12-14. 32 t.co occurrences sit in 27 posts, 9 posts have no link, and 12 posts are 100 characters or shorter, all 12 with a link; those 12 carry 14 of the 32 occurrences and the 15 longer link-bearing posts carry 18. The longest post is Aaron Levie's 1,206-character moats essay; the next longest is Josh Woodward's 665-character launch post and then Garry Tan's 513-character event notice. The long-standing gap of Pacific 10-29 and 10-30 is recomputed before reuse: the 10-29 page covers Pacific 10-27, the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 36 posts: 132,867 likes, 6,604 reposts and 6,732 replies. One post sweeps the three columns: Claude's 280-character Home Screen widget announcement takes 71,925 likes, 4,192 reposts and 1,220 replies. Second in all three is Sam Altman's 133-character Skydive line (16,328 / 523 / 1,025), third on likes is his 53-character got some magic for you today! post (10,833 / 459 / 899), fourth on likes is his 105-character Christmas present post (9,934 / 295 / 997), and fifth is Thibault Sottiaux's 89-character locking-in post (5,815 / 104 / 931); Josh Woodward's 665-character launch post is sixth on likes (4,321), fourth on reposts (379) and sixth on replies (504). 13 posts clear 1,000 likes, 3 clear 10,000, 18 clear 100 likes, 8 clear 100 reposts and 10 clear 100 replies. 9 of the 18 accounts are on the tracked 24-person list (Swyx, Peter Yang, Guillermo Rauch, Garry Tan, Matt Turck, Nikunj Kothari, Peter Steinberger, Aditya Agarwal, Sam Altman) and 9 are not (Josh Woodward, Thibault Sottiaux, Nan Yu, Google Labs, Alex Albert, Aaron Levie, Zara Zhang, Dan Shipper, Claude).</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 32 t.co link occurrences point to, since the feed gives no page text; the text of all 17 quoted posts in today's feed (16 distinct IDs; one is an earlier issue's own post, summarized there but with no body text in this feed); the content of the Full post from Oct 24, the @every full take and vibe check, the YouTube video and step-by-step tutorial, the Google Labs showcase and the registration link; and the details of the Gemini agent rollout beyond what the launch post itself states. Link-bearing short posts are kept in full: Swyx 32 characters (1), Thibault Sottiaux 89 (1), Thibault Sottiaux 23 (1), Nan Yu 47 (2), Guillermo Rauch 47 (1), Garry Tan 47 (1), Zara Zhang 41 (1), Zara Zhang 65 (1), Zara Zhang 47 (2), Dan Shipper 53 (1), Dan Shipper 61 (1), Sam Altman 53 (1). That sums to 12 short posts with links and 14 occurrences; 32 occurrences across 27 posts overall.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 36 个推文 ID 对 157 个已发布页面全部零命中，36 条推文地址全部唯一。36 条里 17 条是引用推文，指向 16 个不同 ID：2055774393243230387；2106610099720720811；2113148949842534482；2131718074302640347；2132277375010533646；2132452126152368339；2132477242366165279；2132513502808182876；2132524410724888942；2132536378907140232；2132537083780825269；2132554227461550261；2132557293476823050；2132580140375040288；2132582066567123369；2132616627472732374。2132557293476823050 被 Nikunj Kothari 和 Peter Steinberger 两条帖共用。2106610099720720811 属跨期自引：它是 Thibault Sottiaux 自己在 10-05 期收录的一条帖，那一期卡片开篇是 All right, we're locking in，该 ID 只在这一页出现一次；今天这条 89 字符帖写的是 48 days later 和 Narrator: It turns out, they indeed had locked in.。其余 15 个 ID 和 36 个推文 ID 对 157 页全部零命中，因此本期 feed 拿不到任何被引用推文正文。没有引用目标属于本期 36 条。本期不删条目：36 条地址全部出现在 18 张 builder 卡里。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是落在窗口内的新一集。Unsupervised Learning 的《Ep 99: What’s Next for AI Training Data: Synthetic Data, RL &amp; Owning Your Model》发布于 2026-12-14T13:55:09.000Z（太平洋 12-14 05:55:09），比本期首条早 47m46s、比末条早 15h40m23s、比快照早 16h40m31s，比上一份快照（2026-12-14T06:46:08.295Z）晚 7h09m00s，36 条推文都在它之后。判重锚点是完整标题、视频 ID dL4GstJ-s-Y、具体地址 https://www.youtube.com/watch?v=dL4GstJ-s-Y、publishedAt 与 guid 2591d9f9-0d33-40ea-9b4f-25c39daba772；五个锚点对 157 页全部零命中。另有 62 项逐项实算的本集特有字符串零命中：data wall；rephrasing；generator driven；textbooks is all you need；mode collapse；squeezing an orange；hand juice an orange；three ounces of juice；Goldilocks zone；reward hackers；Harvey Lab；half a percent brighter；flashcards；four c's；clean, calibrate, create, and compose；DataSmith；Betasmith；autonomous research agent；omni model；omnimodal；cross lingual transfer；egocentric data；self supervised learning；etiology；atology；unicorn founder；back test；quantitative trading；HRT；Merkor；flashcard；six to 20 x；well over a 100 x；three to 10 tasks；tens to hundreds；before the end of twenty twenty seven；oligopoly；democratizing intelligence；strict and rigid knowledge cutoff；twenty nineteen；merry-go-round；data vendors；mid training；synthetic environments；coding performance；math data；hostile takeover；CNBC；monkeys；luminous change；spaghetti against the wall；siren call；Sam McHandish；aliasanthropic；Fei Fei Li；Andre Karpathy；Justin Johnson；GPT-two；flashcard experiment；mercenaries；don't bet against suck；Gemini two five。Hoard 是本期 Google Labs 帖里提到的游戏名，不计入本集特有清单。命中面更广的词属话题命中，不是收录判重证据，按页计数降序单列：Anthropic 137、Gemini 96、Muse 42、Unsupervised Learning 18、Redpoint 11、frontier labs 10、Jacob Efron 8、SaaSpocalypse 5、NotebookLM 4、NeurIPS 4、COVID 4、Sydney 4、Jevons paradox 3、Datalogy 3、Ilya 3、RL environments 3、neuroscience 3、pre training 3、synthetic data 2、proprietary data 2、VLM 2、ImageNet 2、auto research 2、GPT-six 2、Pillowfort 2、post training 2、Mechanical Turk 1、Anne Maris 1、knowledge cutoff 1、Applied Compute 1、Palo Alto 1、RSI loop 1、Claude code 1、Nature paper 1、Bard 1。节目名 Unsupervised Learning 和拼作 Datalogy 的公司名（3 页）属话题命中，不作锚点；转写里另两种拼法 etiology、atology 已在上面的零命中清单里。Ari、PhD、SAT 这类有歧义的短子串两份清单都不收。转写 77,563 字符，ASR 拼法照录；feed 给了具体视频地址，不需要退回频道页。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-15T06:35:40.457Z（太平洋 12-14 22:35:40），首条太平洋 12-14 06:42:55（Matt Turck），末条太平洋 12-14 21:35:32（Zara Zhang）。窗口 14h52m37s，在快照前 1h00m08s 收口；首条距上一期收口（太平洋 12-13 21:25:03）9h17m52s，两份快照相隔 23h49m32s，无缺口，也不必跨日分账：36 条全部落在太平洋 12-14。32 处 t.co 分布在 27 条，9 条没有链接，12 条在 100 字符以内且全部带链接；这 12 条占 14 处，另 15 条带链接的长帖占 18 处。最长是 Aaron Levie 的 1,206 字符护城河长帖，其次 Josh Woodward 的 665 字符发布帖、Garry Tan 的 513 字符活动通告。长期缺口「太平洋 10-29、10-30」照抄前复算：10-29 页覆盖太平洋 10-27，10-30 页覆盖 10-28，11-02 页覆盖 10-31，10-31 与 11-01 目录不存在。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 36 条合计 132,867 赞、6,604 转发、6,732 回复。有一条包揽三项第一：Claude 那条 280 字符的 Home Screen widget 公告，71,925 赞、4,192 转发、1,220 回复。三项都是第二的是 Sam Altman 133 字符的 Skydive 帖（16,328 / 523 / 1,025）；赞第三是他 53 字符的 got some magic for you today!（10,833 / 459 / 899），赞第四是他 105 字符的 Christmas present 帖（9,934 / 295 / 997），第五是 Thibault Sottiaux 89 字符的锁定帖（5,815 / 104 / 931）；Josh Woodward 665 字符发布帖赞第六（4,321）、转发第四（379）、回复第六（504）。13 条过千赞、3 条过万赞、18 条过百赞、8 条转发过百、10 条回复过百。18 个账号里 9 位在追踪的 24 人名单内（Swyx、Peter Yang、Guillermo Rauch、Garry Tan、Matt Turck、Nikunj Kothari、Peter Steinberger、Aditya Agarwal、Sam Altman），9 位不在（Josh Woodward、Thibault Sottiaux、Nan Yu、Google Labs、Alex Albert、Aaron Levie、Zara Zhang、Dan Shipper、Claude）。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 32 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 里 17 条被引用推文的正文（16 个不同 ID；其中一个是往期收录过的本人帖，那一期有摘要，本期 feed 仍不给正文）；Full post from Oct 24、@every 的 full take 与 vibe check、YouTube 视频与 step-by-step 教程、Google Labs 的 showcase 与报名链接的内容；以及 Gemini agent 发布帖自身所述之外的推送细节。带链接的短帖全部保留：Swyx 32 字符（1 条）、Thibault Sottiaux 89（1 条）、Thibault Sottiaux 23（1 条）、Nan Yu 47（2 条）、Guillermo Rauch 47（1 条）、Garry Tan 47（1 条）、Zara Zhang 41（1 条）、Zara Zhang 65（1 条）、Zara Zhang 47（2 条）、Dan Shipper 53（1 条）、Dan Shipper 61（1 条）、Sam Altman 53（1 条）。合计 12 条带链接短帖、14 处；全期 32 处、27 条。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
