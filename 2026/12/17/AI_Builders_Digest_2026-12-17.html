@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-17</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-17</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">17</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">30</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-16T06:26:44.997Z (Pacific 2026-12-15 22:26:44). All 30 tweets are rendered across 17 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest 11h01m45s before the first post in this window and 15h15m22s after the previous snapshot, so the episode falls inside the window; 13 posts come before it and 17 after. The blogs array is empty. All 30 posts fall on Pacific 12-15. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-16T06:26:44.997Z（太平洋 12-15 22:26:44）。30 条推文全部渲染，分布在 17 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest》发布于本期首条推文之前 11h01m45s、上一份快照之后 15h15m22s，因此这一集落在窗口内；13 条推文在它之前、17 条在它之后。blogs 数组为空。30 条全部落在太平洋 12-15。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">17 Builders &middot; 30 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">smol_ai · Cognition · Latent Space</span>
+</div>
+<p class="summary-en">Swyx's single 131-character post says he is excited to cover the rise of TerminalBench, Harbor, and now @ManifestHQ on the pod. It carries two t.co links, is a quote post pointing at 2132961948774056170, and takes 56 likes, 1 repost and 21 replies. The podcast slot in this feed is Latent Space's How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest. The feed gives no text for the quoted post or either linked page.</p>
+<p class="summary-zh zh">Swyx 唯一一条 131 字符帖说他很期待在播客里讲 TerminalBench、Harbor 以及现在 @ManifestHQ 的崛起。带两条 t.co 链接，是引用推文，指向 2132961948774056170，56 赞、1 转发、21 回复。本期 feed 的播客是 Latent Space 的《How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest》。被引用推文和两条链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2132969891343090109" target="_blank">https://x.com/swyx/status/2132969891343090109</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward posts three times. His 621-character line announces Lyria 4 ("Nano Banana for music"): music generation becomes co-production, so one bad bridge no longer means trashing a great chorus, and stems or genres can be swapped, lyrics rewritten, vocals translated or recordings built around without starting over. He points to @GoogleFlowMusic or the Gemini API through one t.co link and lists conversational editing of stems, genres and lyrics, studio-grade 48kHz tracks up to 5 minutes, lyric translation in 28 languages, turning a hummed melody into an instrument, inpainting and extending, and co-creation with artists. It takes 928 likes, 85 reposts and 41 replies.</p>
+<p class="summary-zh zh">Josh Woodward 发了三条。621 字符那条宣布 Lyria 4（"Nano Banana for music"）：音乐生成变成共同制作，一段糟糕的 bridge 不再意味着要扔掉一段好 chorus，可以换 stems 或风格、改写歌词、翻译人声、围绕自己的录音继续做，不必从头来过。他用一条 t.co 链接指向 @GoogleFlowMusic 或 Gemini API，并列出新东西：对 stems、风格、歌词做对话式编辑，48kHz 录音室级、最长 5 分钟的音轨，28 种语言的歌词翻译，把哼唱的旋律变成乐器，inpainting 与延长，以及与艺术家共同创作。这条 928 赞、85 转发、41 回复。</p>
+<p class="summary-en">The 439-character line announces Gemini Decision 2 with Don't duct-tape custom classifiers and slow LLMs just to grade text, audio, or PDFs: one pass across 256K multimodal context, now #1 on the Artificial Analysis Decision Index, $0.10 for input and $0 for output, built with the Gemini API under gemini-decision-2; the listed changes are a SOTA decision model, much faster (143 ms median) and better accuracy. It has no t.co link and takes 427 likes, 15 reposts and 22 replies. The 158-character line reads Fixed two bugs overnight while holding at &lt;50% rollout, ramping up full speed now, thanks for the patience!; it carries two t.co links, is a quote post pointing at 2132521071551402326, and takes 336 likes, 11 reposts and 44 replies. That ID is his own 665-character Gemini agent launch post rendered in the 12-16 issue, so this is a cross-period self-quote. The feed gives no text for the quoted post or the linked pages.</p>
+<p class="summary-zh zh">439 字符那条宣布 Gemini Decision 2，开场是 Don't duct-tape custom classifiers and slow LLMs just to grade text, audio, or PDFs：一次调用覆盖 256K 多模态上下文，现在是 Artificial Analysis Decision Index 第一，输入 $0.10、输出 $0，用 Gemini API 找 gemini-decision-2；列出的更新是 SOTA decision model、更快（143 ms 中位数）和更高准确率。没有 t.co 链接，427 赞、15 转发、22 回复。158 字符那条写 Fixed two bugs overnight while holding at &lt;50% rollout, ramping up full speed now, thanks for the patience!，带两条 t.co 链接，是引用推文，指向 2132521071551402326，336 赞、11 转发、44 回复。这个 ID 是他自己在 12-16 期收录的那条 665 字符 Gemini agent 发布帖，属跨期自引。被引用推文和各链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2132899782121365980" target="_blank">https://x.com/joshwoodward/status/2132899782121365980</a>
+<a href="https://x.com/joshwoodward/status/2132967719947633087" target="_blank">https://x.com/joshwoodward/status/2132967719947633087</a>
+<a href="https://x.com/joshwoodward/status/2133035614996185445" target="_blank">https://x.com/joshwoodward/status/2133035614996185445</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux's single 42-character post reads Skydive + GPT-6.3 Astra in persistent mode. It has no t.co link, is not a quote post, and takes 8,305 likes, 190 reposts and 1,776 replies: first on likes and replies in this issue and second on reposts, with the highest like and reply counts of any of the 30 posts.</p>
+<p class="summary-zh zh">Thibault Sottiaux 唯一一条 42 字符帖写 Skydive + GPT-6.3 Astra in persistent mode。没有 t.co 链接，不是引用推文，8,305 赞、190 转发、1,776 回复：本期赞和回复都是第一、转发第二，30 条里赞和回复的最高值都在这一条。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2132943121143239029" target="_blank">https://x.com/thsottiaux/status/2132943121143239029</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials and interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times. His 1,049-character line, second longest in this issue, draws on 3 years working on analytics and tooling and looking at the best Roblox games: before vibe coding anything, think about the core loop (in an RPG, explore -&gt; fight -&gt; upgrade) and progression (XP/coins, a skill tree, levels), because without a fun core loop you do not have a game and without progression the graphics will not save it. He says not to run loops that optimize graphics while the game is boring, but to nail those two things with a prototype and get it into players' hands for feedback; he has not played either xQc's or poteto's games, but 99% of the AI game slop he sees has neither and is optimized for graphics and engagement on X. It is a quote post pointing at 2132993375737684270, has no t.co link, and takes 295 likes, 13 reposts and 29 replies.</p>
+<p class="summary-zh zh">Peter Yang 发了三条。1,049 字符那条是本期第二长，从他做了 3 年分析与工具、看最好的 Roblox 游戏讲起：在 vibe coding 任何东西之前，先想 core loop（RPG 里是 explore -&gt; fight -&gt; upgrade）和 progression（经验值/金币、技能树、升级），因为没有好玩的核心循环就不算游戏，没有进阶感画面再好也无聊。他说别跑一堆把画面调到最好、游戏本身却最无聊的循环，应该先用原型把这两件事做对、交到玩家手里收反馈；他没玩过 xQc 或 poteto 的游戏，但所见 99% 的 AI game slop 两样都没有，只是在优化画面和在 X 上的互动。这是引用推文，指向 2132993375737684270，没有 t.co 链接，295 赞、13 转发、29 回复。</p>
+<p class="summary-en">The 260-character line hopes the superhero era of movies can end and we can go back to classics like Gladiator, Last Samurai and Tombstone, calls Superhero AI CGI slop fest something that gets real old real fast, and names Logan as the last good superhero movie he watched. It carries one t.co link, is a quote post pointing at 2132976096538714144, and takes 163 likes, 6 reposts and 36 replies. The 37-character line says Sus gmail sus with one t.co link and takes 16 likes, 3 reposts and 2 replies. The feed gives no text for either quoted post or any of the linked pages.</p>
+<p class="summary-zh zh">260 字符那条希望超级英雄电影时代结束、回到 Gladiator、Last Samurai、Tombstone 那类经典，说 Superhero AI CGI slop fest 很快就看腻，并称 Logan 是他看过的最后一部好的超英电影。带一条 t.co 链接，是引用推文，指向 2132976096538714144，163 赞、6 转发、36 回复。37 字符那条写 Sus gmail sus，带一条 t.co 链接，16 赞、3 转发、2 回复。两条被引用推文和各链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2132996647269605812" target="_blank">https://x.com/petergyang/status/2132996647269605812</a>
+<a href="https://x.com/petergyang/status/2133026644139106697" target="_blank">https://x.com/petergyang/status/2133026644139106697</a>
+<a href="https://x.com/petergyang/status/2133052013672091845" target="_blank">https://x.com/petergyang/status/2133052013672091845</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; prev Claude Code, Anthropic</span>
+</div>
+<p class="summary-en">Thariq's single 68-character post reads The top two steams on Twitch are vibe coding, with one t.co link and no quote target; it takes 3,756 likes, 114 reposts and 146 replies, fifth on likes. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Thariq 唯一一条 68 字符帖写 The top two steams on Twitch are vibe coding，带一条 t.co 链接，不是引用推文，3,756 赞、114 转发、146 回复，赞排第五。链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2133000468104413515" target="_blank">https://x.com/trq212/status/2133000468104413515</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Google Labs</span>
+<span class="builder-role">Google's home for AI tools and experiments</span>
+</div>
+<p class="summary-en">Google Labs' single 192-character post says Lyria 4 is available now in Google Flow Music and Try it todayyyyy, adding in parentheses that this post is designed to be sung out loud to all of your friends, family, coworkers, etc. It carries one t.co link, is a quote post pointing at 2132898593702920498, and takes 308 likes, 19 reposts and 12 replies. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Google Labs 唯一一条 192 字符帖说 Lyria 4 现在已在 Google Flow Music 上线，并写 Try it todayyyyy，括号里补一句这条帖是设计来唱给所有朋友、家人、同事听的。带一条 t.co 链接，是引用推文，指向 2132898593702920498，308 赞、19 转发、12 回复。被引用推文和链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/GoogleLabs/status/2132900886397796709" target="_blank">https://x.com/GoogleLabs/status/2132900886397796709</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">CEO, Replit</span>
+</div>
+<p class="summary-en">Amjad Masad posts three times. His 178-character line asks why, if the universe will eventually be teeming with an astronomical number of digital minds, we find ourselves alive at the precise moment we are about to create the first one. It has no t.co link and takes 3,041 likes, 128 reposts and 357 replies, third on replies.</p>
+<p class="summary-zh zh">Amjad Masad 发了三条。178 字符那条问：如果宇宙最终会挤满天文数字般的数字心智，为什么我们恰好活在即将造出第一个的时刻。没有 t.co 链接，3,041 赞、128 转发、357 回复，回复排第三。</p>
+<p class="summary-en">The 232-character line says Replit Missions was asked to optimize their own billing infrastructure, and that it made billing 9x faster for their biggest customers, reduced database writes by 77%, and formally proved the billing math correct in Lean. It carries one t.co link, is a quote post pointing at 2132883391498600499, and takes 140 likes, 8 reposts and 52 replies. The 201-character line answers The number one question I get since starting Replit: Is Replit built with Replit? with It's even more radical now: Nearly all work at Replit is done in Replit. Mega-bootstrapping; it carries one t.co link and takes 314 likes, 23 reposts and 64 replies. The feed gives no text for the quoted post or either linked page.</p>
+<p class="summary-zh zh">232 字符那条说他们让 Replit Missions 去优化自家的 billing 基础设施，结果为最大客户把 billing 提速 9 倍、数据库写入减少 77%，并在 Lean 里形式化证明了 billing 计算正确。带一条 t.co 链接，是引用推文，指向 2132883391498600499，140 赞、8 转发、52 回复。201 字符那条回应「创办 Replit 以来最常被问的问题：Replit 是用 Replit 做的吗」，说现在更彻底：Replit 几乎所有工作都在 Replit 里完成，Mega-bootstrapping；带一条 t.co 链接，314 赞、23 转发、64 回复。被引用推文和两条链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2132865247400616144" target="_blank">https://x.com/amasad/status/2132865247400616144</a>
+<a href="https://x.com/amasad/status/2132894608556486732" target="_blank">https://x.com/amasad/status/2132894608556486732</a>
+<a href="https://x.com/amasad/status/2132897122131612024" target="_blank">https://x.com/amasad/status/2132897122131612024</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aaron Levie</span>
+<span class="builder-role">CEO, Box</span>
+</div>
+<p class="summary-en">Aaron Levie's single 1,299-character post, the longest in this issue and the last post in the window at Pacific 12-15 22:17:30, says that almost everything happening with AI right now is still agents leveraging the tools we already use, and that they are still insanely productive; the speed bumps and slowdowns come from people only being able to do things serially, with agents carrying over those deficiencies. He argues things get wild when a new crop of tools is built for a world where an agent is the main or only user, and swarms of agents use tools 100X faster or in parallel, so everything has to change. He sees signs in search, finance, infra, coding and 3D modeling, with cyber, manufacturing, life sciences, commerce and knowledge worker tools to follow; any area where agents can parallelize work but human-era friction slows the throughput will be rebuilt, and agents will eventually prefer the tools built for them until those topple the historical ones. His closing line is that the internet and software will largely be built primarily for agents to be productive over time. It is a quote post pointing at 2132575280967393505, has no t.co link, and takes 11 likes, 0 reposts and 5 replies.</p>
+<p class="summary-zh zh">Aaron Levie 唯一一条 1,299 字符帖是本期最长，也是窗口最后一条（太平洋 12-15 22:17:30）。他说眼下 AI 领域几乎所有事仍是 agent 在沿用我们已有的工具，而且已经极其高产；速度上的磕绊和低效来自人只能串行做事，agent 把这些缺陷一并继承了。他的判断是，当一批新工具是为「agent 是主要甚至唯一用户」的世界而造、成群的 agent 以快 100 倍或并行的方式用工具时，事情才真正开始变得不一样，一切都要改。他已在搜索、金融、基础设施、写代码、3D 建模看到苗头，后面还会有网络安全、制造、生命科学、商务和知识工作工具；凡是 agent 能并行推进、却被人用时代留下的摩擦拖慢吞吐的领域都会被重做，agent 最终会偏好为它们造的工具，直到这些工具把老一代掀翻。收尾一句是：互联网和软件长期会主要围绕 agent 的产出效率来建。这是引用推文，指向 2132575280967393505，没有 t.co 链接，11 赞、0 转发、5 回复。</p>
+<div class="urls">
+<a href="https://x.com/levie/status/2133084083085312409" target="_blank">https://x.com/levie/status/2133084083085312409</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Ryo Lu</span>
+<span class="builder-role">Designed Cursor, Notion, Stripe</span>
+</div>
+<p class="summary-en">Ryo Lu's single 151-character post says added ferries, towns, better lighting, that it is also a mac screensaver, and gives download here: with three t.co links. It is a quote post pointing at 2131953317786083708 and takes 161 likes, 2 reposts and 6 replies. That ID is his own 231-character post in the 12-14 issue, a WebGPU browser demo made on the way back from 日月潭 (Sun Moon Lake, Taiwan, China) with gpt-6.3 astra, with sound, rain and sunset, so today's line is a cross-period self-quote adding ferries and towns to that demo. The feed gives no text for the quoted post or the linked pages.</p>
+<p class="summary-zh zh">Ryo Lu 唯一一条 151 字符帖说 added ferries, towns, better lighting，还做成了 mac 屏保，并在 download here: 后附三条 t.co 链接。是引用推文，指向 2131953317786083708，161 赞、2 转发、6 回复。这个 ID 是他在 12-14 期收录的 231 字符帖：回程路上用 gpt-6.3 astra 做的 WebGPU 浏览器作品，能开声音、下雨、看日落，地点写的是日月潭（中国台湾）。所以今天这条属跨期自引，是在那个作品上加了渡轮和城镇。被引用推文和各链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/ryolu_/status/2133033327535984686" target="_blank">https://x.com/ryolu_/status/2133033327535984686</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times, all quote posts with one t.co link each. The 196-character line says funding should go to recovery and treatment instead of more funding towards Jackie Fielder's nonprofit cronies who increase the cycle of doing drugs until you die on the streets; it points at 2133007123185639501 and takes 47 likes, 2 reposts and 3 replies.</p>
+<p class="summary-zh zh">Garry Tan 发了三条，都是引用推文，各带一条 t.co 链接。196 字符那条说钱应该投给康复和治疗，而不是继续投向 Jackie Fielder 那些非营利机构的关系户，说他们在助长吸毒直到死在街上的循环；指向 2133007123185639501，47 赞、2 转发、3 回复。</p>
+<p class="summary-en">The 40-character line reads It's a pattern 😞, points at 2133027525076922575, and takes 101 likes, 3 reposts and 3 replies. The 72-character line says This has been pretty amazing for analyzing video, points at 2132955991616741488, and takes 52 likes, 2 reposts and 10 replies. The feed gives no text for any of the three quoted posts or any of the linked pages.</p>
+<p class="summary-zh zh">40 字符那条写 It's a pattern 😞，指向 2133027525076922575，101 赞、3 转发、3 回复。72 字符那条说 This has been pretty amazing for analyzing video，指向 2132955991616741488，52 赞、2 转发、10 回复。三条被引用推文和各链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2133009425653010533" target="_blank">https://x.com/garrytan/status/2133009425653010533</a>
+<a href="https://x.com/garrytan/status/2133040192802226534" target="_blank">https://x.com/garrytan/status/2133040192802226534</a>
+<a href="https://x.com/garrytan/status/2133080111771713882" target="_blank">https://x.com/garrytan/status/2133080111771713882</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital; host, MAD Podcast</span>
+</div>
+<p class="summary-en">Matt Turck's single 160-character post is a mock dictionary entry, with Enterprise sales (n.) set in mathematical italic characters: a noun phrase referring to the process of convincing large corporations that Anthropic cannot do the thing you're selling out of the box. It has no t.co link, is not a quote post, and takes 536 likes, 31 reposts and 30 replies.</p>
+<p class="summary-zh zh">Matt Turck 唯一一条 160 字符帖是一条仿词典释义，开头 Enterprise sales (n.) 用的是数学斜体字符：a noun phrase referring to the process of convincing large corporations that Anthropic cannot do the thing you're selling out of the box。没有 t.co 链接，不是引用推文，536 赞、31 转发、30 回复。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2132889776088817790" target="_blank">https://x.com/mattturck/status/2132889776088817790</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder</span>
+</div>
+<p class="summary-en">Zara Zhang's single 30-character post is just Aaand: with one t.co link, and takes 0 likes, 0 reposts and 0 replies, the only post in this issue with three zeros. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Zara Zhang 唯一一条 30 字符帖只有 Aaand: 和一条 t.co 链接，0 赞、0 转发、0 回复，是本期唯一三项全为 0 的一条。链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2132875238157541643" target="_blank">https://x.com/zarazhangrui/status/2132875238157541643</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures (seed/A)</span>
+</div>
+<p class="summary-en">Nikunj Kothari posts twice. His 77-character line says Textile shopping is so much fun and gives 📍old city, ahmedabad with one t.co link; it takes 215 likes, 4 reposts and 16 replies and is the first post in this window at Pacific 12-15 02:49:18.</p>
+<p class="summary-zh zh">Nikunj Kothari 发了两条。77 字符那条说 Textile shopping is so much fun，并写 📍old city, ahmedabad，带一条 t.co 链接；215 赞、4 转发、16 回复，也是本期窗口第一条，太平洋 12-15 02:49:18。</p>
+<p class="summary-en">The 301-character line says he could exceed his yearly income by accepting every inbound in his inbox for quote tweets, asks what the joy of simply being a hit job for a megaphone is, and says too many are playing short term games especially on this platform, that your reputation is all you'll have, and Play infinite games! It is a quote post pointing at 2132900983974068674, has no t.co link, and takes 38 likes, 0 reposts and 5 replies. The feed gives no text for the quoted post in the second line or for the linked page in the first.</p>
+<p class="summary-zh zh">301 字符那条说，只要把收件箱里所有求引用转发的私信都接了，收入可能超过他一整年；但他问，当一个替大喇叭干脏活的人有什么乐趣，并说这个平台上太多人在玩短期游戏，最后能留下的只有名声，Play infinite games!。这是引用推文，指向 2132900983974068674，没有 t.co 链接，38 赞、0 转发、5 回复。被引用推文和链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2132790095212327181" target="_blank">https://x.com/nikunj/status/2132790095212327181</a>
+<a href="https://x.com/nikunj/status/2133047400021565891" target="_blank">https://x.com/nikunj/status/2133047400021565891</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Steinberger</span>
+<span class="builder-role">OpenClaw · OpenAI</span>
+</div>
+<p class="summary-en">Peter Steinberger's single 30-character post reads slick. with one t.co link, is a quote post pointing at 2132852150405325223, and takes 489 likes, 19 reposts and 27 replies. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Peter Steinberger 唯一一条 30 字符帖写 slick.，带一条 t.co 链接，是引用推文，指向 2132852150405325223，489 赞、19 转发、27 回复。被引用推文和链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/steipete/status/2132972106111762749" target="_blank">https://x.com/steipete/status/2132972106111762749</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">CEO, Every</span>
+</div>
+<p class="summary-en">Dan Shipper posts three times. His 193-character line addresses @Atlassian, @joshm, @hursh, @lauraentis and @every to call one of the most beautiful article experiences we've ever published, and says extremely proud of this team!! with @lauraentis and @dealville; it has no t.co link and takes 15 likes, 1 repost and 0 replies.</p>
+<p class="summary-zh zh">Dan Shipper 发了三条。193 字符那条 @ 了 @Atlassian、@joshm、@hursh、@lauraentis 和 @every，说这是他们发布过的最美的文章体验之一，并写 extremely proud of this team!!，还点了 @lauraentis 和 @dealville；没有 t.co 链接，15 赞、1 转发、0 回复。</p>
+<p class="summary-en">The 73-character line says went on @gregisenberg's pod to talk about Skydive with one t.co link and takes 35 likes, 3 reposts and 4 replies. The 46-character line reads awesome conversation!!, carries one t.co link, is a quote post pointing at 2133012683481887084, and takes 6 likes, 1 repost and 1 reply. The feed gives no text for the quoted post or either linked page.</p>
+<p class="summary-zh zh">73 字符那条说 went on @gregisenberg's pod to talk about Skydive，带一条 t.co 链接，35 赞、3 转发、4 回复。46 字符那条写 awesome conversation!!，带一条 t.co 链接，是引用推文，指向 2133012683481887084，6 赞、1 转发、1 回复。被引用推文和两条链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2132911189285843200" target="_blank">https://x.com/danshipper/status/2132911189285843200</a>
+<a href="https://x.com/danshipper/status/2133008825062162606" target="_blank">https://x.com/danshipper/status/2133008825062162606</a>
+<a href="https://x.com/danshipper/status/2133013637082304718" target="_blank">https://x.com/danshipper/status/2133013637082304718</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman's single 83-character post reads Come for the math updates, stay for Dan's adjective choices. It carries one t.co link, is a quote post pointing at 2132744117432033454, and takes 5,483 likes, 164 reposts and 421 replies, second in all three columns. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Sam Altman 唯一一条 83 字符帖写 Come for the math updates, stay for Dan's adjective choices。带一条 t.co 链接，是引用推文，指向 2132744117432033454，5,483 赞、164 转发、421 回复，三项都是第二。被引用推文和链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2132863679729144211" target="_blank">https://x.com/sama/status/2132863679729144211</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">Official account · Anthropic</span>
+</div>
+<p class="summary-en">Claude posts three times. The 513-character line says access to Claude Science is moving into Claude so researchers can do scientific work alongside other projects and tools, that core features stay the same (running jobs on your own clusters, iterative analysis, reproducible results), and that access to the standalone app ends tomorrow for Pro, Max, Ultra and Team plans (January 8 for Enterprise), with projects, chats, files and project memory importable at any time even afterwards. It carries one t.co link, is not a quote post, and takes 4,247 likes, 242 reposts and 259 replies: first on reposts, fourth on likes and fifth on replies.</p>
+<p class="summary-zh zh">Claude 发了三条。513 字符那条说 Claude Science 的入口并入 Claude，研究者可以在其他项目和工具旁边做科学工作；核心功能不变（在自己的集群上跑任务、迭代分析、可复现的结果）；独立 app 的入口对 Pro、Max、Ultra、Team 档位次日结束（Enterprise 是 1 月 8 日），之后也随时可以把项目、对话、文件和项目记忆搬进 Claude。带一条 t.co 链接，不是引用推文，4,247 赞、242 转发、259 回复：转发第一、赞第四、回复第五。</p>
+<p class="summary-en">The 162-character line says Max users can now claim a Claude username and profile in supported regions, and invites people to share artifacts and see what others are building. It carries one t.co link, is a quote post pointing at 2130738235211129256, and takes 4,946 likes, 189 reposts and 302 replies, third on likes and reposts and fourth on replies. That ID is Claude's own 274-character configuration post in the 12-11 issue, about Show on Explore, Explore being off by default on Enterprise and Ultra users claiming a username and public profile in supported regions, so this is a cross-period self-quote.</p>
+<p class="summary-zh zh">162 字符那条说 Max 用户现在可以在支持的地区认领 Claude 用户名和 profile，并邀请大家分享自己做出的 artifact、看看别人在建什么。带一条 t.co 链接，是引用推文，指向 2130738235211129256，4,946 赞、189 转发、302 回复，赞与转发第三、回复第四。这个 ID 是 Claude 自己在 12-11 期收录的 274 字符配置帖，讲 Show on Explore、Enterprise 下 Explore 默认关闭、以及 Ultra 方案在支持地区认领用户名与公开 profile，因此属跨期自引。</p>
+<p class="summary-en">The 218-character line says Salesforce in Claude is now generally available, with new skills for Marketing, Revenue Cloud and B2B Commerce alongside Sales, on Team and Enterprise plans. It carries two t.co links, is a quote post pointing at 2099876514330206578, and takes 2,232 likes, 147 reposts and 150 replies. That ID is Claude's own Salesforce in Claude beta announcement in the 09-17 issue, whose card mentions 37 sales skills, so this too is a cross-period self-quote. The feed gives no text for either quoted post or any of the linked pages.</p>
+<p class="summary-zh zh">218 字符那条说 Salesforce in Claude 已正式可用，除 Sales 外新增 Marketing、Revenue Cloud 和 B2B Commerce 的 skills，面向 Team 与 Enterprise 档位。带两条 t.co 链接，是引用推文，指向 2099876514330206578，2,232 赞、147 转发、150 回复。这个 ID 是 Claude 自己在 09-17 期收录的 Salesforce in Claude 公测公告，那一期卡片提到 37 个销售技能，所以同样属跨期自引。两条被引用推文和各链接页面正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2132915468659052919" target="_blank">https://x.com/claudeai/status/2132915468659052919</a>
+<a href="https://x.com/claudeai/status/2132933995763511721" target="_blank">https://x.com/claudeai/status/2132933995763511721</a>
+<a href="https://x.com/claudeai/status/2132962348159676551" target="_blank">https://x.com/claudeai/status/2132962348159676551</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">Latent Space</div>
+<div class="podcast-title">How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest</div>
+<p class="summary-en">The Takeaway: once software implementation stops being the bottleneck, the job moves to writing evaluations that encode what good looks like. The opening monologue says the crew is back from NeurIPS after an AlphaHive Top one hundred Papers episode, that people came away with Harbor as the de facto standard for agent evals, and that Harbor was called out in February as something probably going to be a company someday: that company is Manifest, basically hosted Harbor with the production infrastructure around it. The same opening gives the scale as over six hundred trillion tokens and over four hundred million dollars in token spend per week, and says Harbor Hub is also launching to make managing RL environments, rollouts and results simple. It frames the episode as Evals 301, the twenty twenty-six update after Evals 101 and Evals 201, recorded remotely while in Sydney; the sponsor read for Jira by Atlassian says Nobody's waiting on code anymore, that agents like CloudCode, Cursor and Codex start with the spec and your team's decisions, and Manage your agent swarm, but keep the receipts. The host then welcomes back Alex Shaw and asks what is being announced.</p>
+<p class="summary-en">Alex Shaw says Manifest exists to help turn companies' challenges into problems that AI can solve and hill climb, with tools to measure, shape and direct intelligence across economic use cases. He traces the start to Terminal Bench: when it was built, few people talked about RL environments or agent evaluations, and even Swebench was formulated as a chat completion eval that stuffed retrieved files into one model call and tested the diff against unit tests. The realization that almost anything on a computer can be a Terminal Bench task, and that no 80-task dataset or single benchmark could cover that distribution, pushed the team to open up the tools used to build Terminal Bench as Harbor, so others could build benchmarks for their own use cases. He says the Harbor task format has had no major changes, recalling a Guillermo Rauch podcast or keynote in which someone asked what Vercel's semantic version would be, and the answer was zero point zero point some massive number because breaking changes are the worst possible things for infrastructure users; the added features are offloading environments to cloud sandboxes (eight to 10 rollouts locally to hundreds of rollouts in the cloud), multi-step tasks with milestone-based verification, and simulating users, where a simulated user interacts with the actual agent across a long rollout. Super long means days or a day, and most sandbox providers still have a 24-hour limit; he mentions Humans&amp;, which he says trains user simulation models, and the Persimmon spelling used for their model.</p>
+<p class="summary-en">On versions and quality, he says Terminal Bench Core 0.1 was put out only to get feedback, got picked up, and forced the intended batch to be called Terminal Bench 2, released in November of last year as a tandem announcement with Harbor; Ryan Martin led 3; 4 and 4.1 followed, and 5 is on the way. TB Science 0.1, led by Stanford PhD student Stephen Delman, turns scientific computing tasks into Terminal Bench tasks, and TB Law is only a conversation so far because benchmarks are supply constrained by people able to build high-quality RL environments with verifiers that resist reward hacking. He thinks public benchmarks have mostly served as marketing and that this value is moving in-house, with frontier labs leaning toward novel breakthroughs such as the Riemann hypothesis and millennium prize problems; he still wants a third-party check and works with artificial analysis, which has adopted TB Science. On trust he credits Nicholas Carlini for finding bugs in the original tasks and making quality the North Star, describes QA processes that tell an agent you're red teaming this task, try to reward hack in it and then use another agent to check the trajectory (an eval for the eval), and notes the irony that a model can pretend to cheat after solving the task. Multiple reviewers, one with domain expertise, review in the open source, with PR comments visible; he cites Jason Wei's line that contributing one Terminal Bench task is more of a contribution to the world than publishing most papers in Nature. A host detour on proof of human, high perplexity, theory of mind and the rule of three leads into a discussion of informal rubrics: people compare A versus B better than each in isolation, and that preference ranking can be tuned into a rubric or a reward model.</p>
+<p class="summary-en">For Manifest itself, he says implementation of software no longer seems to be the bottleneck and the human role looks more like a manager's, picking goals for your organization of agents and verifying them; he cites Satya's two frontiers article on pushing the frontier of intelligence and pushing the frontier of what you do with intelligence, and Guillermo Rauch's joke about being Vercel's chief QA officer. He calls this eval-driven development, where the eval is the source of truth rather than the code implementation because of stochastic model input, so it feels a lot like machine learning as opposed to traditional software development. Harbor Hub is the first product, with five boxes, Publish, Run, Inspect, Compare, and Rank: tasks and datasets are versioned and shared privately or publicly, runs maximize throughput with managed concurrency, cached results and agentic failure detection, and results are compared and ranked to pick the next experiments. It is API first, agents are the majority share of usage, millions of tasks have been published, all of Terminal Bench runs on Harbor Hub and it is the system of record for the leaderboard. He calls the unsolved part stage zero before publish: QA tooling, the verifier for your verifiers, slash create eval, synthetic pipelines, trajectory understanding, and a North Star where creating the eval compiles into an agent or model, with JEPA style algorithms picking Pareto optimal candidates; on cost he says the money one is run, and describes early stopping, using the ten of one hundred tasks that carry most variance and then a hero run. On hiring he says coding agents make 10X engineers into 100X engineers but not necessarily 1X engineers into 10X engineers, quotes Rockefeller's Hire talent as found, not as needed, and lists the hat trick of roles of product, infra and research. Customers span data labs, labs, agent builders and products built for agents, with Notion as an example and a Databricks-with-Spark analogy; the three co-founders are himself, Ryan Martin and Andy, whom he met in Ludwig Schmidt's lab, where Ryan was working with Ludwig on Open Thoughts, and he credits Ludwig's habit of spending an unreasonable amount of time setting up the infrastructure to be correct, plus the host's line that GitHub was just as much a teacher as a tool. In the close the host discloses an angel investment and an investments page, the guest says the launch is Thursday with a fundraise done, puts open source telemetry at 500 trillion tokens per week (two times as much as Open Router, against the opening's over six hundred trillion) and $400 million of token spend per week, nearly 20 to $25 billion over a year, cites Brandon Foody's heuristic that under 10 million on inference you need not think much, above 10 million on inference you should intentionally build evaluations and choose the right model, and above 100 million on inference you should build evals and post-train, and says deeper integration with Tinker or other post-training providers is not off the table.</p>
+<p class="summary-zh zh">开场给出的结论是：当软件实现不再是瓶颈，工作就转向写出能编码「什么算好」的评测。开场白说团队刚从 NeurIPS 回来，做过一期 AlphaHive Top one hundred Papers，大家带走的结论之一是 Harbor 已成为 agent evals 事实上标准；早在 2 月就说过 Harbor 大概有一天会变成一家公司，今天这家公司宣布成立，叫 Manifest，基本就是托管版 Harbor 加上周边生产基础设施。同一段开场给出的规模是每周处理超过 six hundred trillion tokens、超过 four hundred million dollars 的 token spend，并说同时推出 Harbor Hub，让 RL 环境、rollout 和结果的管理变简单。它把这一集定位成 Evals 301，即继 Evals 101、Evals 201 之后的 twenty twenty-six update，是在悉尼期间远程录制的；Jira by Atlassian 的赞助口播说 Nobody's waiting on code anymore，CloudCode、Cursor、Codex 这类 agent 从 spec 和团队决策开始，Manage your agent swarm, but keep the receipts。之后主持人欢迎 Alex Shaw 再次来做客，问今天要宣布什么。</p>
+<p class="summary-zh zh">Alex Shaw 说 Manifest 要做的是把公司遇到的挑战变成 AI 能解决、能 hill climb 的问题，提供工具去衡量、塑造和引导智能，用于各类经济场景。他把起点追到 Terminal Bench：做它的时候几乎没人谈 RL 环境或 agent 评测，连 Swebench 最初也是 chat completion 式评测，用检索把尽量多的相关文件塞进一次模型调用，拿格式化 diff 去跑原 PR 作者写的单元测试。他们意识到电脑上几乎任何事都能表示成 Terminal Bench 任务，而 80 条任务的数据集或单个 benchmark 不可能覆盖这么宽的分布，于是把造 Terminal Bench 的工具开放成 Harbor，让别人针对自己关心的用例造 benchmark。他说 Harbor task format 没有大改，并想起 Guillermo Rauch 的播客或 keynote 里有人问：如果给 Vercel 定 semantic version，回答是 zero point zero point some massive number，因为对基础设施用户来说 breaking changes 是最糟的事。后来加的是把环境卸载到云沙箱（本地八到十条 rollout 变成云上数百条）、带里程碑验证的 multi-step tasks、以及 simulating users：一个模拟用户在整段 rollout 里与实际干活的 agent 慢慢互动。所谓 super long 是几天或一天，多数沙箱供应商仍有 24 小时上限；他提到 Humans&amp;，说那家公司在训练 user simulation 模型，模型名转写拼作 Persimmon。</p>
+<p class="summary-zh zh">关于版本和质量，他说 Terminal Bench Core 0.1 原本只是放出去收反馈，结果被广泛采用，于是原本打算叫 Terminal Bench 的那批任务只能叫 Terminal Bench 2，去年 11 月与 Harbor 一起 tandem announcement 发布；3 由 Ryan Martin 主导，随后是 4、4.1，5 在路上。TB Science 0.1 由斯坦福博士生 Stephen Delman 主导，把科学计算任务改写成 Terminal Bench 任务；TB Law 目前还只是聊过，因为 benchmark 的供给受限于能造出高质量 RL 环境、且 verifier 能防 reward hacking 的人。他判断公开 benchmark 过去的主要价值是营销，如今这部分价值正转向公司内部自建评测，前沿实验室则更愿意拿 Riemann hypothesis、millennium prize problems 这类新突破说事；他仍认为需要第三方检验，并与已采用 TB Science 的 artificial analysis 合作。信任问题上他把功劳给 Nicholas Carlini：当初逐条找出 bug，让 quality 成了 North Star；他描述 QA processes 里会让 agent you're red teaming this task, try to reward hack in it，再让另一个 agent 看轨迹，也就是 eval for the eval，还说到模型有时为了找漏洞太急，反而把任务做完再 pretend to cheat。多位评审（其中一位有领域专长）在 open source 里评审，PR 评论都能看到；他引 Jason Wei 的话，说贡献一条 Terminal Bench 任务比在 Nature 发大多数论文对世界贡献更大。主持人岔开聊 proof of human、high perplexity、theory of mind 和 rule of three，随后两人谈到 informal rubric：人比较 A versus B 比孤立看 A 或 B 更强，这种 preference ranking 可以调成 rubric，甚至训练 reward model。</p>
+<p class="summary-zh zh">讲到 Manifest 本身，他说软件的实现似乎不再是瓶颈，人的角色更像过去的经理或高管：给一群 agent 定目标，再验证结果；他引 Satya 的 two frontiers 文章（pushing the frontier of intelligence 与 pushing the frontier of what you do with intelligence），以及 Guillermo Rauch 自称 Vercel 的 chief QA officer 的玩笑。他把这套做法叫 eval-driven development：因为输入带随机性，eval 才是 source of truth 而不是代码实现，所以更像 machine learning 而非传统软件开发。Harbor Hub 是第一个产品，界面上是 Publish, Run, Inspect, Compare, and Rank 五格：任务与数据集要能版本化、私有或公开分享；run 靠自动管并发、缓存旧结果、用 agent 检测失效模式来把吞吐拉满；再比较、排序，挑下一批实验。它是 API first，agents 占 majority share of usage，已有 millions of tasks 发布，Terminal Bench 全部跑在 Harbor Hub 上，它也是榜单的 system of record。他说还没解决的是 publish 之前的 stage zero：QA 工具、verifier for your verifiers、slash create eval、synthetic pipelines、trajectory understanding；更远的 North Star 是人只负责写 eval，然后把它编译成 agent 或模型，用 JEPA style 算法挑 Pareto optimal 候选。成本上他说 the money one is run，并举 early stopping、用 100 条里承载大部分方差的那 10 条筛出候选再跑 hero run。招聘上他说 coding agents 把 10X 工程师变成 100X 工程师，却未必把 1X 变成 10X，引 Rockefeller 的 Hire talent as found, not as needed，并列出 product、infra、research 的 hat trick of roles。客户覆盖 data labs、模型实验室、做 agent 的人和做给 agent 用的产品的人，举了 Notion，并类比 Databricks 与 Spark；三位联合创始人是他、Ryan Martin 和 Andy，他与 Ryan 是在 Ludwig Schmidt 的实验室认识的，当时 Ryan 正和 Ludwig 做 Open Thoughts，他也提到 Ludwig 会在项目开头花 unreasonable amount of time 把基础设施设对，以及主持人那句 GitHub was just as much a teacher to me as a tool。收尾主持人披露自己是天使投资人、有 investments page；嘉宾说周四发布、融资已完成，开源遥测口径是每周 500 trillion tokens（是 Open Router 的两倍，与开场说的超过 six hundred trillion 不同）、每周 $400 million 的 token spend，一年接近 20 to $25 billion；并引 Brandon Foody 的经验法则：推理花费低于 10 million 不必多想，超过 10 million 就该有意识地建评测、选对模型，超过 100 million 就该建评测并 post-train；最后说与 Tinker 等后训练平台深度集成 not off the table。</p>
+<div class="urls">
+<a href="https://www.youtube.com/@LatentSpacePod" target="_blank">https://www.youtube.com/@LatentSpacePod</a>
+</div>
+</div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-17</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">No post takes all three firsts. Thibault Sottiaux's 42-character Skydive + GPT-6.3 Astra in persistent mode line takes 8,305 likes and 1,776 replies, first in both, and 190 reposts, second; Claude's 513-character Claude Science migration post takes 242 reposts, first there, and is fourth on likes (4,247) and fifth on replies (259). Sam Altman's 83-character Come for the math updates, stay for Dan's adjective choices post is second in all three (5,483 / 164 / 421). Across 30 posts the totals are 36,699 likes, 1,426 reposts and 3,844 replies; 7 posts clear 1,000 likes, none clears 10,000, 20 clear 100 likes, 7 clear 100 reposts and 7 clear 100 replies.</p>
+<p class="">This window is heavy on shipping and on tools for agents. Josh Woodward announces Lyria 4 and Gemini Decision 2 and then reports fixing two bugs overnight while holding at &lt;50% rollout before ramping up; Google Labs posts the Lyria 4 sing-along. Claude announces the Claude Science migration, Claude usernames on Max and general availability of Salesforce in Claude, and Thibault Sottiaux names Skydive + GPT-6.3 Astra in persistent mode while Dan Shipper says he went on @gregisenberg's pod to talk about Skydive. Aaron Levie's 1,299-character post argues that tools will be rebuilt for swarms of agents using them 100X faster or in parallel; Amjad Masad reports Replit Missions making billing 9x faster with 77% fewer database writes and a Lean proof, Thariq notes that the top two steams on Twitch are vibe coding, and Peter Yang uses Roblox games to argue for core loop and progression over graphics. Swyx's TerminalBench and Harbor post ties to the podcast slot.</p>
+<p class="">The podcast slot is 1 and is a new episode inside the window. Latent Space published How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest at 2026-12-15T21:51:03.000Z (Pacific 12-15 13:51:03), 11h01m45s before the first post, 8h26m27s before the last and 8h35m41s before the snapshot, and 15h15m22s after the previous snapshot; 13 posts come before it and 17 after. Its three dedup anchors have zero hits across 158 published pages, so this issue summarizes the 60,990-character transcript. The feed gives only the channel address, not a specific video URL. Alex Shaw's case is that eval-driven development makes the eval the source of truth, that Harbor and Harbor Hub supply the infrastructure for it, and that task quality and verifier quality are the hard parts.</p>
+<p class="">Quote structure and coverage: 17 of the 30 posts are quote posts pointing at 17 distinct IDs, with no shared target and no target among this issue's own 30 IDs. Four IDs hit earlier pages, and all four are cross-period self-quotes: Claude pointing at its 09-17 and 12-11 posts, Ryo Lu at his 12-14 post and Josh Woodward at his 12-16 post. The other 13 IDs, and all 30 tweet IDs, have zero hits across 158 pages. 8 of the 17 accounts are on the tracked 24-person list and 9 are not. 27 t.co occurrences sit in 22 posts, 8 posts have no link, and 11 posts are 100 characters or shorter, 10 of them with a link. All 30 posts fall on Pacific 12-15.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">没有一条帖包揽三项第一。Thibault Sottiaux 那条 42 字符的 Skydive + GPT-6.3 Astra in persistent mode 拿到 8,305 赞和 1,776 回复，两项都是第一，190 转发为第二；Claude 那条 513 字符的 Claude Science 迁移公告以 242 转发放第一，赞第四（4,247）、回复第五（259）。Sam Altman 83 字符的 Come for the math updates, stay for Dan's adjective choices 三项都是第二（5,483 / 164 / 421）。30 条合计 36,699 赞、1,426 转发、3,844 回复；7 条过千赞、0 条过万赞、20 条过百赞、7 条转发过百、7 条回复过百。</p>
+<p class="">本期窗口集中在发布和给 agent 用的工具。Josh Woodward 宣布 Lyria 4 与 Gemini Decision 2，随后说在 &lt;50% rollout 下连夜修了两个 bug 再全速放开；Google Labs 发了 Lyria 4 的「唱出来」帖。Claude 宣布 Claude Science 并入、Max 认领用户名、Salesforce in Claude 正式可用；Thibault Sottiaux 点名 Skydive + GPT-6.3 Astra in persistent mode，Dan Shipper 说上了 @gregisenberg 的播客聊 Skydive。Aaron Levie 那条 1,299 字符帖主张，当成群的 agent 以快 100 倍或并行的方式用工具，工具会被重做一遍；Amjad Masad 报 Replit Missions 把 billing 提速 9 倍、数据库写入减少 77% 并在 Lean 里证明计算正确；Thariq 说 Twitch 前两路直播都是 vibe coding；Peter Yang 借 Roblox 游戏主张 core loop 与 progression 比画面重要。Swyx 那条 TerminalBench 与 Harbor 的帖正好连到本期播客。</p>
+<p class="">播客这一格是 1，是落在窗口内的新一集。Latent Space 的《How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest》发布于 2026-12-15T21:51:03.000Z（太平洋 12-15 13:51:03），比本期首条早 11h01m45s、比末条早 8h26m27s、比快照早 8h35m41s，距上一份快照晚 15h15m22s；13 条推文在它之前、17 条在它之后。三个判重锚点对 158 个已发布页面全部零命中，因此本期对 60,990 字符的转写作了摘要。feed 只给了频道地址，没有具体视频链接。Alex Shaw 的主张是：eval-driven development 让 eval 成为事实来源，Harbor 与 Harbor Hub 提供这套基础设施，而任务质量和 verifier 质量才是最难的部分。</p>
+<p class="">引用结构与覆盖：30 条里 17 条是引用推文，指向 17 个不同 ID，没有共用目标，也没有目标属于本期 30 条。4 个 ID 命中往期，且四个都是跨期自引：Claude 指向自己在 09-17 与 12-11 期的帖，Ryo Lu 指向 12-14 期自己的帖，Josh Woodward 指向 12-16 期自己的帖。其余 13 个 ID 和 30 个推文 ID 对 158 页全部零命中。17 个账号里 8 位在追踪的 24 人名单内、9 位不在。27 处 t.co 分布在 22 条，8 条没有链接，11 条在 100 字符以内，其中 10 条带链接。30 条全部落在太平洋 12-15。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">30 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 30 tweet IDs have zero hits across the 158 published digest pages, and all 30 tweet URLs are unique. 17 of the 30 are quote posts pointing at 17 distinct IDs: 2099876514330206578; 2130738235211129256; 2131953317786083708; 2132521071551402326; 2132575280967393505; 2132744117432033454; 2132852150405325223; 2132883391498600499; 2132898593702920498; 2132900983974068674; 2132955991616741488; 2132961948774056170; 2132976096538714144; 2132993375737684270; 2133007123185639501; 2133012683481887084; 2133027525076922575. Four of those IDs hit earlier pages, and all four are cross-period self-quotes: 2099876514330206578 is Claude's own Salesforce in Claude beta announcement in the 09-17 issue (37 sales skills), quoted today by its 218-character general-availability post; 2130738235211129256 is Claude's own 274-character configuration post in the 12-11 issue (Show on Explore, Enterprise default off, Ultra username and public profile), quoted today by its 162-character Max username post; 2131953317786083708 is Ryo Lu's own 231-character 日月潭 (Sun Moon Lake, Taiwan, China) WebGPU demo post in the 12-14 issue, quoted today by his 151-character ferries and towns line; 2132521071551402326 is Josh Woodward's own 665-character Gemini agent launch post in the 12-16 issue, quoted today by his 158-character bug-fix line. The other 13 IDs, and all 30 tweet IDs, have zero hits across those 158 pages, so today's feed gives no text for any quoted post; an earlier issue's card having a summary does not mean this feed carries the quoted text. No quote target is shared, and none is one of this issue's own 30 IDs. This is a no-drop issue: all 30 URLs are rendered in the 17 builder cards.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1 and is a new episode inside the window. Latent Space published How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest at 2026-12-15T21:51:03.000Z (Pacific 12-15 13:51:03), 11h01m45s before the first post, 8h26m27s before the last, 8h35m41s before the snapshot, and 15h15m22s after the previous snapshot (2026-12-15T06:35:40.457Z); 13 posts come before it and 17 after. The three dedup anchors are the exact title, the publishedAt value and the guid 01a27bac-5d03-711c-b979-513824f283c2; each has zero hits across the 158 pages. The feed supplies no video ID and no specific video address, only the channel page https://www.youtube.com/@LatentSpacePod, which hits 10 pages and is therefore a topic hit rather than an anchor. A 96-item anchor list of episode-specific strings also has zero hits, item by item: Harbor Hub; Terminal Bench; de facto standard for agent evals; six hundred trillion tokens; 500 trillion tokens; four hundred million dollars; $400 million of token spend; 20 to $25 billion; Alex Shaw; Ryan Martin; Stephen Delman; TB Science; TB Law; Nicholas Carlini; Jason Wei; millennium prize problems; Evals 101; Evals 201; Evals 301; twenty twenty-six update; AlphaHive; Top one hundred Papers; Mike Cannon-Brookes; Manage your agent swarm; keep the receipts; zero point zero point some massive number; semantic version of Vercel; offload some of the environment; eight to 10 rollouts; hundreds of rollouts in the cloud; multi-step tasks; milestone-based verification; simulating users; Persimmon; 24-hour limit; longer horizon rollouts; Swebench; chat completion evaluations; Terminal Bench Core 0.1; tandem announcement; TB Science 0.1; Kuramoto; C Shinsky; unit disk; numeric stability; layout shift; proof of human; high perplexity; perplexity scores; theory of mind; rule of three; Oxford comma; preference ranking; reward model; informal rubric; elucidating; two frontiers; pushing the frontier of intelligence; chief QA officer; API first; Publish, Run, Inspect, Compare, and Rank; millions of tasks; majority share of usage; RSI feeling; stage zero; verifier for your verifiers; slash create eval; synthetic pipelines; trajectory understanding; JEPA style; Pareto optimal; principle components; hat trick of roles; Hire talent as found, not as needed; Rockefeller; 10X engineers into 100X engineers; 1X engineers into 10X engineers; data labs; Ludwig Schmidt; Open Thoughts; empiricism; unreasonable amount of time; GitHub was just as much a teacher; investments page; Brandon Foody; 10 million on inference; 100 million on inference; eval for the eval; red teaming this task; pretend to cheat; multiple reviewers; shameless pitch; high status research contribution; hosted Harbor; encode your business outcomes; Perplexity. Manifest and TerminalBench appear in Swyx's post today and are kept out of the episode-specific list; the lowercase artificial analysis is a case variant of Artificial Analysis in Josh Woodward's post and is likewise excluded. Terms with wider page hits are topic hits rather than inclusion evidence, counted in descending order: AI 158; OpenAI 149; Claude 145; agents 142; Anthropic 138; Guillermo Rauch 137; Vercel 137; Swyx 118; Latent Space 105; million 61; billion 49; open source 38; Notion 28; post-train 18; Jira 9; angel 8; Atlassian 8; leaderboard 6; Databricks 6; Spark 6; hill climb 5; evaluations 5; NeurIPS 5; Sydney 5; Riemann hypothesis 4; competitive advantage 4; Steve Jobs 3; Andy 3; published in Nature 3; Satya 2; system of record 2; reward hacking 2; Open Router 1; jira.dev 1; CloudCode 1; eval-driven development 1; Pareto frontier 1; evolutionary 1; Tinker 1; peer review 1. Ambiguous short substrings such as Ari, PhD, DCLM and Andy are left out of both lists. The transcript is 60,990 characters, ASR spellings such as Persimmon, C Shinsky, principle components and CloudCode are kept as written, and the specific video URL is listed under Not resolved.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-16T06:26:44.997Z (Pacific 12-15 22:26:44), first post Pacific 12-15 02:49:18 (Nikunj Kothari), last post Pacific 12-15 22:17:30 (Aaron Levie). The window is 19h28m12s and closes 9m14s before the snapshot; the first post comes 5h13m46s after the previous issue's close (Pacific 12-14 21:35:32), and the two snapshots are 23h51m04s apart, so there is no gap and no cross-day split: all 30 posts fall on Pacific 12-15. 27 t.co occurrences sit in 22 posts, 8 posts have no link, and 11 posts are 100 characters or shorter, 10 of them with a link; those 10 carry 10 of the 27 occurrences and the 12 longer link-bearing posts carry 17. The longest post is Aaron Levie's 1,299-character agent-first tools essay; the next longest is Peter Yang's 1,049-character Roblox game design post and then Josh Woodward's 621-character Lyria 4 launch. The long-standing gap of Pacific 10-29 and 10-30 is recomputed before reuse: the 10-29 page covers Pacific 10-27, the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 30 posts: 36,699 likes, 1,426 reposts and 3,844 replies. No post sweeps the three columns: Thibault Sottiaux's 42-character Skydive + GPT-6.3 Astra in persistent mode line takes 8,305 likes and 1,776 replies (first in both) and 190 reposts (second); Claude's 513-character Claude Science migration line takes 242 reposts (first), 4,247 likes (fourth) and 259 replies (fifth). Sam Altman's 83-character math-updates line is second in all three (5,483 / 164 / 421), Claude's 162-character username line is third on likes and reposts and fourth on replies (4,946 / 189 / 302), and Claude's 513-character line is fourth on likes. 7 posts clear 1,000 likes, 0 clear 10,000, 20 clear 100 likes, 7 clear 100 reposts and 7 clear 100 replies. 8 of the 17 accounts are on the tracked 24-person list (Swyx, Peter Yang, Amjad Masad, Garry Tan, Matt Turck, Nikunj Kothari, Peter Steinberger, Sam Altman) and 9 are not (Josh Woodward, Thibault Sottiaux, Thariq, Google Labs, Aaron Levie, Ryo Lu, Zara Zhang, Dan Shipper, Claude).</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 27 t.co link occurrences point to, since the feed gives no page text; the text of all 17 quoted posts in today's feed (17 distinct IDs, four of which are summarized in earlier issues but still have no body text in this feed); the specific video URL of the podcast, because only the channel address is given; the contents of the Google Flow Music and download links, the article experience and the Lyria 4 and Gemini Decision 2 linked pages; and the rollout details beyond what the posts themselves state. Link-bearing short posts are kept in full: Peter Yang 37 characters (1), Thariq 68 characters (1), Garry Tan 72 characters (1), Garry Tan 40 characters (1), Zara Zhang 30 characters (1), Nikunj Kothari 77 characters (1), Peter Steinberger 30 characters (1), Dan Shipper 46 characters (1), Dan Shipper 73 characters (1), Sam Altman 83 characters (1). That sums to 10 short posts with links and 10 occurrences; 27 occurrences across 22 posts overall.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 30 个推文 ID 对 158 个已发布页面全部零命中，30 条推文地址全部唯一。30 条里 17 条是引用推文，指向 17 个不同 ID：2099876514330206578；2130738235211129256；2131953317786083708；2132521071551402326；2132575280967393505；2132744117432033454；2132852150405325223；2132883391498600499；2132898593702920498；2132900983974068674；2132955991616741488；2132961948774056170；2132976096538714144；2132993375737684270；2133007123185639501；2133012683481887084；2133027525076922575。其中 4 个 ID 命中往期，且四个都是跨期自引：2099876514330206578 是 Claude 自己在 09-17 期的 Salesforce in Claude 公测公告（37 个销售技能），今天被它 218 字符的正式可用帖引用；2130738235211129256 是 Claude 自己在 12-11 期的 274 字符配置帖（Show on Explore、Enterprise 默认关闭、Ultra 认领用户名与公开 profile），今天被它 162 字符的 Max 用户名帖引用；2131953317786083708 是 Ryo Lu 自己在 12-14 期的 231 字符日月潭（中国台湾）WebGPU 作品帖，今天被他 151 字符的渡轮与城镇帖引用；2132521071551402326 是 Josh Woodward 自己在 12-16 期的 665 字符 Gemini agent 发布帖，今天被他 158 字符的修 bug 帖引用。其余 13 个 ID 和 30 个推文 ID 对 158 页全部零命中，因此本期 feed 拿不到任何被引用推文正文；往期卡片有摘要，不等于本期 feed 给了被引用帖的正文。没有共用目标，也没有引用目标属于本期 30 条。本期不删条目：30 条地址全部出现在 17 张 builder 卡里。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是落在窗口内的新一集。Latent Space 的《How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest》发布于 2026-12-15T21:51:03.000Z（太平洋 12-15 13:51:03），比本期首条早 11h01m45s、比末条早 8h26m27s、比快照早 8h35m41s，比上一份快照（2026-12-15T06:35:40.457Z）晚 15h15m22s；13 条推文在它之前、17 条在它之后。判重锚点是完整标题、publishedAt 与 guid 01a27bac-5d03-711c-b979-513824f283c2，三个锚点对 158 页全部零命中。feed 没给视频 ID，也没给具体视频地址，只有频道页 https://www.youtube.com/@LatentSpacePod，它命中 10 页，属话题命中不作锚点。另有 96 项逐项实算的本集特有字符串零命中：Harbor Hub；Terminal Bench；de facto standard for agent evals；six hundred trillion tokens；500 trillion tokens；four hundred million dollars；$400 million of token spend；20 to $25 billion；Alex Shaw；Ryan Martin；Stephen Delman；TB Science；TB Law；Nicholas Carlini；Jason Wei；millennium prize problems；Evals 101；Evals 201；Evals 301；twenty twenty-six update；AlphaHive；Top one hundred Papers；Mike Cannon-Brookes；Manage your agent swarm；keep the receipts；zero point zero point some massive number；semantic version of Vercel；offload some of the environment；eight to 10 rollouts；hundreds of rollouts in the cloud；multi-step tasks；milestone-based verification；simulating users；Persimmon；24-hour limit；longer horizon rollouts；Swebench；chat completion evaluations；Terminal Bench Core 0.1；tandem announcement；TB Science 0.1；Kuramoto；C Shinsky；unit disk；numeric stability；layout shift；proof of human；high perplexity；perplexity scores；theory of mind；rule of three；Oxford comma；preference ranking；reward model；informal rubric；elucidating；two frontiers；pushing the frontier of intelligence；chief QA officer；API first；Publish, Run, Inspect, Compare, and Rank；millions of tasks；majority share of usage；RSI feeling；stage zero；verifier for your verifiers；slash create eval；synthetic pipelines；trajectory understanding；JEPA style；Pareto optimal；principle components；hat trick of roles；Hire talent as found, not as needed；Rockefeller；10X engineers into 100X engineers；1X engineers into 10X engineers；data labs；Ludwig Schmidt；Open Thoughts；empiricism；unreasonable amount of time；GitHub was just as much a teacher；investments page；Brandon Foody；10 million on inference；100 million on inference；eval for the eval；red teaming this task；pretend to cheat；multiple reviewers；shameless pitch；high status research contribution；hosted Harbor；encode your business outcomes；Perplexity。Manifest 与 TerminalBench 出现在今天 Swyx 的帖里，不计入本集特有清单；小写的 artificial analysis 是 Josh Woodward 帖里 Artificial Analysis 的大小写变体，同样排除。命中面更广的词属话题命中，不是收录判重证据，按页计数降序单列：AI 158、OpenAI 149、Claude 145、agents 142、Anthropic 138、Guillermo Rauch 137、Vercel 137、Swyx 118、Latent Space 105、million 61、billion 49、open source 38、Notion 28、post-train 18、Jira 9、angel 8、Atlassian 8、leaderboard 6、Databricks 6、Spark 6、hill climb 5、evaluations 5、NeurIPS 5、Sydney 5、Riemann hypothesis 4、competitive advantage 4、Steve Jobs 3、Andy 3、published in Nature 3、Satya 2、system of record 2、reward hacking 2、Open Router 1、jira.dev 1、CloudCode 1、eval-driven development 1、Pareto frontier 1、evolutionary 1、Tinker 1、peer review 1。Ari、PhD、DCLM、Andy 这类有歧义的短子串两份清单都不收。转写 60,990 字符，Persimmon、C Shinsky、principle components、CloudCode 等 ASR 拼法照录；具体视频地址缺口列在「未解决」里。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-16T06:26:44.997Z（太平洋 12-15 22:26:44），首条太平洋 12-15 02:49:18（Nikunj Kothari），末条太平洋 12-15 22:17:30（Aaron Levie）。窗口 19h28m12s，在快照前 9m14s 收口；首条距上一期收口（太平洋 12-14 21:35:32）5h13m46s，两份快照相隔 23h51m04s，无缺口，也不必跨日分账：30 条全部落在太平洋 12-15。27 处 t.co 分布在 22 条，8 条没有链接，11 条在 100 字符以内、其中 10 条带链接；这 10 条占 10 处，另 12 条带链接的长帖占 17 处。最长是 Aaron Levie 的 1,299 字符「工具为 agent 重做」长帖，其次 Peter Yang 的 1,049 字符 Roblox 游戏设计帖、Josh Woodward 的 621 字符 Lyria 4 发布帖。长期缺口「太平洋 10-29、10-30」照抄前复算：10-29 页覆盖太平洋 10-27，10-30 页覆盖 10-28，11-02 页覆盖 10-31，10-31 与 11-01 目录不存在。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 30 条合计 36,699 赞、1,426 转发、3,844 回复。没有一条包揽三项第一：Thibault Sottiaux 那条 42 字符的 Skydive + GPT-6.3 Astra in persistent mode 拿到 8,305 赞与 1,776 回复（两项第一）、190 转发（第二）；Claude 那条 513 字符的 Claude Science 迁移公告以 242 转发第一，赞第四（4,247）、回复第五（259）。Sam Altman 83 字符的 math-updates 帖三项都是第二（5,483 / 164 / 421），Claude 162 字符的用户名帖赞与转发第三、回复第四（4,946 / 189 / 302），Claude 513 字符那条赞第四。7 条过千赞、0 条过万赞、20 条过百赞、7 条转发过百、7 条回复过百。17 个账号里 8 位在追踪的 24 人名单内（Swyx、Peter Yang、Amjad Masad、Garry Tan、Matt Turck、Nikunj Kothari、Peter Steinberger、Sam Altman），9 位不在（Josh Woodward、Thibault Sottiaux、Thariq、Google Labs、Aaron Levie、Ryo Lu、Zara Zhang、Dan Shipper、Claude）。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 27 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 里 17 条被引用推文的正文（17 个不同 ID，其中 4 个在往期有摘要，本期 feed 仍不给正文）；播客的具体视频地址（只给了频道地址）；Google Flow Music、下载链接、文章体验以及 Lyria 4、Gemini Decision 2 各链接页面的内容；以及各发布帖自身所述之外的推送细节。带链接的短帖全部保留：Peter Yang 37 字符（1 条）、Thariq 68 字符（1 条）、Garry Tan 72 字符（1 条）、Garry Tan 40 字符（1 条）、Zara Zhang 30 字符（1 条）、Nikunj Kothari 77 字符（1 条）、Peter Steinberger 30 字符（1 条）、Dan Shipper 46 字符（1 条）、Dan Shipper 73 字符（1 条）、Sam Altman 83 字符（1 条）。合计 10 条带链接短帖、10 处；全期 27 处、22 条。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
