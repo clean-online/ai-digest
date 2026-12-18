@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-18</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-18</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">15</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">31</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-17T06:27:19.914Z (Pacific 2026-12-16 22:27:19). All 31 tweets are rendered across 15 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published 🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics 10h07m58s after the first post in this window and 19h56m11s after the previous snapshot, so the episode falls inside the window; 27 posts come before it and 4 after. The blogs array is empty. All 31 posts fall on Pacific 12-16. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-17T06:27:19.914Z（太平洋 12-16 22:27:19）。31 条推文全部渲染，分布在 15 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics》发布于本期首条推文之后 10h07m58s、上一份快照之后 19h56m11s，因此这一集落在窗口内；27 条推文在它之前、4 条在它之后。blogs 数组为空。31 条全部落在太平洋 12-16。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">15 Builders &middot; 31 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">smol_ai · Cognition · Latent Space</span>
+</div>
+<p class="summary-en">Swyx's single 125-character post says he just caught one of the weird bot accounts on their YouTube leaking their prompt, and asks why do people do this. It carries one t.co link, is not a quote post, and takes 112 likes, 1 repost and 87 replies. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Swyx 唯一一条 125 字符帖说，刚抓到他们 YouTube 上一个奇怪的 bot 账号把自己的 prompt 泄了出来，并问 why do people do this。带一条 t.co 链接，不是引用推文，112 赞、1 转发、87 回复。链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2133250191809712613" target="_blank">https://x.com/swyx/status/2133250191809712613</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward posts three times. His 224-character line says people got access to the Gemini agent yesterday and immediately asked to set it as the default because they loved it so much, and that less than 24 hrs later the wish is delivered; it carries no t.co link, is not a quote post, and takes 272 likes, 11 reposts and 56 replies. The 376-character line announces Immersive Audio Overviews in Notebook as the biggest upgrade yet to the original podcast format: add music and sound effects, add up to 10 hosts, define their roles as co-anchors or host+guest, available to Pro and Ultra users on mobile &amp; web and rolling out to Free users over the coming weeks, with 464 likes, 43 reposts (seventh on reposts) and 26 replies, no link and no quote target.</p>
+<p class="summary-zh zh">Josh Woodward 发了三条。224 字符那条说，用户昨天拿到 Gemini agent 后马上要求把它设成默认，因为太喜欢了，不到 24 小时就把这个愿望交付了；没有 t.co 链接，不是引用推文，272 赞、11 转发、56 回复。376 字符那条宣布 Notebook 的 Immersive Audio Overviews，称为原始播客格式迄今最大升级：可加音乐和音效、最多 10 位主持人、定义 co-anchors 或 host+guest 等角色，Pro 与 Ultra 用户在移动端和网页端已可用，随后几周向 Free 用户放开，464 赞、43 转发（转发第七）、26 回复，没有链接，也不是引用推文。</p>
+<p class="summary-en">The 28-character line reads Yay!, carries one t.co link, is a quote post pointing at 2133307013937479754, and takes 141 likes, 1 repost and 16 replies. In total his three posts carry one t.co occurrence; the feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">28 字符那条写 Yay!，带一条 t.co 链接，是引用推文，指向 2133307013937479754，141 赞、1 转发、16 回复。三条合计只有 1 处 t.co；被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2133435077417943283" target="_blank">https://x.com/joshwoodward/status/2133435077417943283</a>
+<a href="https://x.com/joshwoodward/status/2133398421965017184" target="_blank">https://x.com/joshwoodward/status/2133398421965017184</a>
+<a href="https://x.com/joshwoodward/status/2133262953063534669" target="_blank">https://x.com/joshwoodward/status/2133262953063534669</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Boris Cherny</span>
+<span class="builder-role">Claude, Anthropic</span>
+</div>
+<p class="summary-en">Boris Cherny's 1,008-character post names a phenomenon Tech Credit: as models get smarter, people on the team defer work to the future when newer models will do it more easily, punting a feature a month or two instead of building it today. He calls it a side effect of accelerating progress and of the growing opportunity cost of human time, since product overhang is large and an hour of engineering time shipping something is often worth more than slow progress on a problem a future model will make quick work of. He offers a less generous reading too, that engineers are becoming lazier and increasingly allergic to work the model cannot do fairly autonomously, and says the name is the opposite of tech debt (doing work now and paying the cost later). It takes 5,204 likes, 290 reposts and 383 replies, fourth in all three columns, with no t.co link and no quote target. His 46-character line reads Another possible name for this: tech deflation, with 256 likes, 5 reposts and 24 replies, no link and no quote target.</p>
+<p class="summary-zh zh">Boris Cherny 那条 1,008 字符帖给一个现象起名 Tech Credit：模型越强，团队里越有人把工作推到未来，等更新的模型更容易做时再做，宁可把 feature 推到一两个月后也不今天做。他称这是进步加速和人类时间机会成本上升的副作用，因为 product overhang 很大，工程师一小时用来交付东西，往往比在一个未来模型很快就能解决的问题上慢慢推进更值钱。他也给了一个不那么客气的解释：工程师在变懒、期望模型做更多、越来越不愿碰模型不能相当自主完成的工作；名字取自 tech debt 的反面（现在做、以后还）。这条 5,204 赞、290 转发、383 回复，三项都是第四，没有 t.co 链接，也不是引用推文。另一条 46 字符帖写 Another possible name for this: tech deflation，256 赞、5 转发、24 回复，同样没有链接和引用目标。</p>
+<div class="urls">
+<a href="https://x.com/bcherny/status/2133392876956704898" target="_blank">https://x.com/bcherny/status/2133392876956704898</a>
+<a href="https://x.com/bcherny/status/2133385146942529738" target="_blank">https://x.com/bcherny/status/2133385146942529738</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials and interviews</span>
+</div>
+<p class="summary-en">Peter Yang's single 307-character post recalls that last year during holiday break there was a Claude Code moment where people realized how great it was and adoption massively took off, and argues that this year all the labs, naming OpenAI, Anthropic, Google and maybe Meta, are racing to have a similar moment. He closes by saying he does not think the shipping is slowly down anytime soon. It takes 75 likes, 2 reposts and 36 replies, with no t.co link and no quote target.</p>
+<p class="summary-zh zh">Peter Yang 唯一一条 307 字符帖回忆，去年假期出现过一个 Claude Code moment，大家发现它有多好用、采用量迅速上来；他认为今年各家实验室（点名 OpenAI、Anthropic、Google，也许还有 Meta）都在争一个类似的时刻，末句说 shipping 短期内不会慢下来。75 赞、2 转发、36 回复，没有 t.co 链接，也不是引用推文。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2133382542690857284" target="_blank">https://x.com/petergyang/status/2133382542690857284</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Madhu Guru</span>
+<span class="builder-role">Sr Director, AI at Meta; prev Google</span>
+</div>
+<p class="summary-en">Madhu Guru's single 47-character post reads kabhi muse-y kabhi gham. It carries one t.co link, is a quote post pointing at 2133057298092486758, and takes 24 likes, 0 reposts and 3 replies. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">Madhu Guru 唯一一条 47 字符帖写 kabhi muse-y kabhi gham。带一条 t.co 链接，是引用推文，指向 2133057298092486758，24 赞、0 转发、3 回复。被引用推文和链接页面的正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/realmadhuguru/status/2133238866358485022" target="_blank">https://x.com/realmadhuguru/status/2133238866358485022</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; prev Claude Code, Anthropic</span>
+</div>
+<p class="summary-en">Thariq's single 497-character post argues that the goal of agents shouldn't be to automate creativity, but to enable entirely new creative processes. He says this starts with Twitch streamers but is not just games, listing music, 2d art, animation and videos, and that it doesn't have to be slop: bring your own sketches, mocap footage, psd files, video clips and beats, use your own tools and the agents will work with them. He closes that codex will enable people to make truly original art faster and better. It takes 1,683 likes, 80 reposts and 231 replies, sixth on likes and reposts and fifth on replies, has no t.co link, and is a quote post pointing at 2133000468104413515. That ID hits the 12-17 issue, where it is Thariq's own 68-character post reading The top two steams on Twitch are vibe coding, so this is a cross-period self-quote; the 12-17 card has a summary of it, but this feed still gives no text for the quoted post.</p>
+<p class="summary-zh zh">Thariq 唯一一条 497 字符帖主张，agent 的目标不该是自动化创意，而是让全新的创作流程成为可能。他说这从 Twitch 主播开始，但不止游戏，还可以做和编辑音乐、2D 美术、动画、视频；也不必是 slop，带上自己的草图、mocap 素材、psd 文件、视频片段、beats，用自己的工具，agent 会配合这些东西。结尾说 codex 会让人更快更好地做出真正原创的作品。1,683 赞、80 转发、231 回复，赞与转发第六、回复第五，没有 t.co 链接，是引用推文，指向 2133000468104413515。这个 ID 命中 12-17 期，当时是 Thariq 自己那条 68 字符的 The top two steams on Twitch are vibe coding，属跨期自引；旧卡片有摘要，但本期 feed 仍不给被引用帖正文。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2133367730829152601" target="_blank">https://x.com/trq212/status/2133367730829152601</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">Replit CEO</span>
+</div>
+<p class="summary-en">Amjad Masad posts twice. His 321-character line says he always admired what the Cline team built, that they were one of the first to show the world what coding agents could do and did it all in the open, and that Replit has focused on bringing software dev to everyone in the enterprise while Cline brings professional developers into the same workspace, closing with Welcome to Replit! It is a quote post pointing at 2133232238393503949, has no t.co link, and takes 178 likes, 16 reposts and 51 replies. His 37-character line reads Code Reviews!, carries one t.co link, is a quote post pointing at 2133343812269244461, and takes 70 likes, 4 reposts and 32 replies. The feed gives no text for either quoted post or the linked page.</p>
+<p class="summary-zh zh">Amjad Masad 发了两条。321 字符那条说他一直欣赏 Cline 团队做出来的东西，他们是最早向外界展示 coding agent 能做什么、并且全程公开做的人；Replit 一直专注把软件开发带给企业里的每个人，有了 Cline 就把专业开发者也带进同一个 workspace，末句 Welcome to Replit! 是引用推文，指向 2133232238393503949，没有 t.co 链接，178 赞、16 转发、51 回复。37 字符那条写 Code Reviews!，带一条 t.co 链接，引用推文指向 2133343812269244461，70 赞、4 转发、32 回复。两条被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2133349175890940399" target="_blank">https://x.com/amasad/status/2133349175890940399</a>
+<a href="https://x.com/amasad/status/2133238550019653859" target="_blank">https://x.com/amasad/status/2133238550019653859</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">Vercel CEO</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times, all carrying one t.co link each; two are quote posts. His 273-character line announces Mark Mildenberger joining Vercel as Chief Legal Officer, notes that as former Chief Counsel at AWS he saw quarterly revenue grow from under $1B to $46B over 14 years, and takes 274 likes, 8 reposts and 11 replies; it is not a quote post. The 132-character line says We're expanding our collaboration with the leading SI companies on the open standard for agent extensibility, points at 2133313310997033451, and takes 174 likes, 4 reposts and 37 replies.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条，每条各带一条 t.co 链接，其中两条是引用推文。273 字符那条宣布 Mark Mildenberger 加入 Vercel 任 Chief Legal Officer，提到他此前在 AWS 任 Chief Counsel 的 14 年里，季度收入从不足 $1B 涨到 $46B，274 赞、8 转发、11 回复，不是引用推文。132 字符那条写 We're expanding our collaboration with the leading SI companies on the open standard for agent extensibility，指向 2133313310997033451，174 赞、4 转发、37 回复。</p>
+<p class="summary-en">The 206-character line says making the fastest deployment infrastructure in the world pushes them to improve the entire stack, and links their writeup on diagnosing, patching and contributing a fix to the Linux kernel; it points at 2133257419845431649 and takes 178 likes, 5 reposts and 31 replies. The feed gives no text for the two quoted posts or any of the three linked pages.</p>
+<p class="summary-zh zh">206 字符那条说，做世界上最快的部署基础设施，会推动他们改进整条技术栈，并给出那篇关于诊断、打补丁以及向 Linux kernel 提交修复的 writeup；指向 2133257419845431649，178 赞、5 转发、31 回复。两条被引用推文和三个链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2133355992280887723" target="_blank">https://x.com/rauchg/status/2133355992280887723</a>
+<a href="https://x.com/rauchg/status/2133315860152631532" target="_blank">https://x.com/rauchg/status/2133315860152631532</a>
+<a href="https://x.com/rauchg/status/2133314906212745528" target="_blank">https://x.com/rauchg/status/2133314906212745528</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Garry Tan</span>
+<span class="builder-role">President &amp; CEO, Y Combinator</span>
+</div>
+<p class="summary-en">Garry Tan posts three times. His 158-character line gives a Current model meta IMO: Astra 6.3 as CEO and science researcher, Gemini Neon as software engineer, and Opus 5.5 as curdmudgeon engineering manager and adversarial neckbeard; it has no t.co link, is not a quote post, and takes 868 likes, 27 reposts and 118 replies (eighth on likes, seventh on replies). His 225-character line says adding Gemini Decisions 2 API to an AI agent to process voice messages is very fun and interesting and that some days he literally feels like he's building the computer in Her; it carries one t.co link, is not a quote post, and takes 298 likes, 8 reposts and 63 replies.</p>
+<p class="summary-zh zh">Garry Tan 发了三条。158 字符那条给出 Current model meta IMO：Astra 6.3 是 CEO 兼科学研究者，Gemini Neon 是软件工程师，Opus 5.5 是 curdmudgeon engineering manager and adversarial neckbeard；没有 t.co 链接，不是引用推文，868 赞、27 转发、118 回复（赞第八、回复第七）。225 字符那条说给 AI agent 接上 Gemini Decisions 2 API 处理语音消息非常有趣，有些日子简直觉得自己在造 Her 里的那台电脑；带一条 t.co 链接，不是引用推文，298 赞、8 转发、63 回复。</p>
+<p class="summary-en">The 147-character line says AGI is already having an incredible impact on all fields not just software and points to strides in history by ResObscura; it carries one t.co link, is a quote post pointing at 2133204927363330327, and takes 95 likes, 6 reposts and 27 replies. That target is shared with Dan Shipper's 27-character lfg post today. The feed gives no text for the quoted post or the linked page.</p>
+<p class="summary-zh zh">147 字符那条说 AGI 已经在所有领域而不只是软件上产生巨大影响，并指向 ResObscura 在历史上的推进；带一条 t.co 链接，是引用推文，指向 2133204927363330327，95 赞、6 转发、27 回复。这个目标与今天 Dan Shipper 那条 27 字符 lfg 帖共用。被引用推文和链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/garrytan/status/2133403410716312054" target="_blank">https://x.com/garrytan/status/2133403410716312054</a>
+<a href="https://x.com/garrytan/status/2133334907284070621" target="_blank">https://x.com/garrytan/status/2133334907284070621</a>
+<a href="https://x.com/garrytan/status/2133234439698416061" target="_blank">https://x.com/garrytan/status/2133234439698416061</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder; tutorials on YouTube</span>
+</div>
+<p class="summary-en">Zara Zhang posts three times, carrying four t.co occurrences in total. The 124-character line says Made a 8-min step-by-step tutorial on how I made this with a YouTube link below; it has two t.co links, is a quote post pointing at 2115336629770707254, and takes 110 likes, 4 reposts and 7 replies. The 41-character line reads Watch on YouTube:, has one t.co link, is not a quote post, and takes 6 likes, 0 reposts and 0 replies. The 32-character line reads so cool!, has one t.co link, is a quote post pointing at 2133350677594493255, and takes 7 likes, 3 reposts and 1 reply. The feed gives no text for the two quoted posts or any of the four linked pages.</p>
+<p class="summary-zh zh">Zara Zhang 发了三条，合计 4 处 t.co。124 字符那条写 Made a 8-min step-by-step tutorial on how I made this，并说 YouTube 链接在下面；带两条 t.co 链接，是引用推文，指向 2115336629770707254，110 赞、4 转发、7 回复。41 字符那条写 Watch on YouTube:，带一条 t.co 链接，不是引用推文，6 赞、0 转发、0 回复。32 字符那条写 so cool!，带一条 t.co 链接，引用推文指向 2133350677594493255，7 赞、3 转发、1 回复。两条被引用推文和四个链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2133355262811771375" target="_blank">https://x.com/zarazhangrui/status/2133355262811771375</a>
+<a href="https://x.com/zarazhangrui/status/2133355046574461414" target="_blank">https://x.com/zarazhangrui/status/2133355046574461414</a>
+<a href="https://x.com/zarazhangrui/status/2133354502103482399" target="_blank">https://x.com/zarazhangrui/status/2133354502103482399</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Nikunj Kothari</span>
+<span class="builder-role">Partner, FPV Ventures</span>
+</div>
+<p class="summary-en">Nikunj Kothari's single 228-character post says Wire sent, Series A closed, thrilled to back some exceptional humans, calls it a perfect end to this year, and adds that people should expect to hear about their work in the upcoming year, or maybe not since they largely crush in silence, with a saluting emoji. It carries one t.co link, is not a quote post, and takes 75 likes, 0 reposts and 7 replies. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Nikunj Kothari 唯一一条 228 字符帖写 Wire sent, Series A closed，说很兴奋能支持一些出色的人，是今年最好的收尾；又说接下来一年大概会听到他们的工作，也可能不会，因为他们 largely crush in silence，末尾带一个敬礼表情。带一条 t.co 链接，不是引用推文，75 赞、0 转发、7 回复。链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/nikunj/status/2133348631482859976" target="_blank">https://x.com/nikunj/status/2133348631482859976</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">Every CEO</span>
+</div>
+<p class="summary-en">Dan Shipper posts three times. His 313-character line is headed VIBE SHIFT: when Astra 6.3 came out they said it was a good model but no one on the Every team had switched to it, whereas Astra 6.3 in Persistent mode is starting to melt our cold hearts, lets you do genuinely new things, and makes it feel weird not being able to say go work on this for 6 hours. It has no t.co link, is not a quote post, and takes 348 likes, 13 reposts and 42 replies. The 65-character line reads all this and much more in today's Every, carries one t.co link and takes 2 likes, 0 reposts and 0 replies. The 27-character line reads lfg, carries one t.co link, is a quote post pointing at 2133204927363330327, and takes 7 likes, 0 reposts and 1 reply; that target is shared with Garry Tan's 147-character AGI post today. The feed gives no text for the quoted post or the two linked pages.</p>
+<p class="summary-zh zh">Dan Shipper 发了三条。313 字符那条以 VIBE SHIFT 开头：Astra 6.3 出来时他们说这是个好模型，但 Every 团队没人切过去；而 Astra 6.3 的 Persistent mode 开始 melt our cold hearts，能做出真正新的东西，甚至会觉得不能说 go work on this for 6 hours 有点不习惯。没有 t.co 链接，不是引用推文，348 赞、13 转发、42 回复。65 字符那条写 all this and much more in today's Every，带一条 t.co 链接，2 赞、0 转发、0 回复。27 字符那条写 lfg，带一条 t.co 链接，是引用推文，指向 2133204927363330327，7 赞、0 转发、1 回复；这个目标与今天 Garry Tan 那条 147 字符 AGI 帖共用。被引用推文和两个链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2133336731294253358" target="_blank">https://x.com/danshipper/status/2133336731294253358</a>
+<a href="https://x.com/danshipper/status/2133336668480421945" target="_blank">https://x.com/danshipper/status/2133336668480421945</a>
+<a href="https://x.com/danshipper/status/2133331879571210580" target="_blank">https://x.com/danshipper/status/2133331879571210580</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC</span>
+</div>
+<p class="summary-en">Aditya Agarwal posts twice. His 2,206-character essay is the longest post in this issue. He keeps hearing about teams building 10x faster with AI, yet so many of the smartest people he meets are building versions of the same idea, and he is much more interested in what you're willing to attempt today that you wouldn't have touched two years ago. That is why SPC refocused exclusively on people working on frontier technologies and markets; he says they will miss some extraordinary businesses built in the coming wave of AI adoption and is comfortable with that. The example is one of Goodfire's early demos turning up a feature inside Llama 3.3 to make it talk like a pirate, beneath which lay the insight that internal workings of AI models could be understood and directly manipulated, and Goodfire announced a $200M raise this week. It's easy to recognize ambition in hindsight, he writes, and much harder to believe it when all you've seen is a model talking like a pirate.</p>
+<p class="summary-zh zh">Aditya Agarwal 发了两条。2,206 字符那条是本期最长的帖。他说总听到团队借 AI 把速度做到 10 倍，但遇到的最聪明的人里，很多在做同一个想法的不同版本；他更感兴趣的是，今天你愿意尝试哪些两年前根本不会碰的事。这也是 SPC 把重心全部收回到前沿技术与前沿市场的人身上的原因；他明说会错过这波 AI 采用潮里一些很出色的公司，也接受这一点。例子是 Goodfire 早期一个 demo：把 Llama 3.3 里的某个 feature 调高，让它像海盗一样说话；这看似胡闹的实验背后是能理解并直接操控 AI 模型内部运作的洞察，Goodfire 本周宣布了 $200M 融资。他写 It's easy to recognize ambition in hindsight，而当你只看到一个像海盗说话的模型时，要相信它难得多。</p>
+<p class="summary-en">The same post says SPC has deliberately brought more researchers, scientists, roboticists and open-source contributors in, under Ambition is infectious, and that they raised $575M to back people from their first experiment through scale, with compute coming online starting at $500K in credits and expanding to dedicated clusters for their companies in 2027. It has no t.co link, is not a quote post, and takes 162 likes, 17 reposts and 13 replies. His 227-character line invites people working on something most of their friends think is impossible to find their people at SPC, says we want to fund your exploration, and asks to get in touch by January 10th to join early in the new year; it carries one t.co link, is not a quote post, and takes 28 likes, 4 reposts and 1 reply. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">同一条帖还说，SPC 有意把更多研究员、科学家、机器人专家和开源贡献者带进来，并写下 Ambition is infectious；他们募了 $575M，用来从第一个实验一路支持到规模化，算力开始上线，先给 $500K credits，2027 年扩展到给被投公司 dedicated clusters。没有 t.co 链接，不是引用推文，162 赞、17 转发、13 回复。另一条 227 字符帖邀请正在做「大多数朋友都觉得不可能」的事的人到 SPC 找到同类，说 we want to fund your exploration，请在 January 10th 前联系，以便新年一开始就加入；带一条 t.co 链接，不是引用推文，28 赞、4 转发、1 回复。链接页面正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2133263629969715230" target="_blank">https://x.com/adityaag/status/2133263629969715230</a>
+<a href="https://x.com/adityaag/status/2133263628061049275" target="_blank">https://x.com/adityaag/status/2133263628061049275</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Sam Altman</span>
+<span class="builder-role">OpenAI</span>
+</div>
+<p class="summary-en">Sam Altman posts three times, taking the top two spots on likes and reposts and the top two on replies. His 47-character post is just two t.co links, is a quote post pointing at 2132967420977619030, and takes 15,141 likes, 524 reposts and 957 replies, first on likes and reposts and second on replies. His 116-character line reads We were promised flying cars, so we made 6.3 astra which can make you a mini flying car from a 140 character prompt; it has no t.co link, is not a quote post, and takes 13,592 likes, 479 reposts and 1,116 replies, second on likes and reposts and first on replies.</p>
+<p class="summary-zh zh">Sam Altman 发了三条，包下赞与转发的前两名，也包下回复的前两名。47 字符那条只有两条 t.co 链接，是引用推文，指向 2132967420977619030，15,141 赞、524 转发、957 回复，赞与转发第一、回复第二。116 字符那条写 We were promised flying cars, so we made 6.3 astra which can make you a mini flying car from a 140 character prompt；没有 t.co 链接，不是引用推文，13,592 赞、479 转发、1,116 回复，赞与转发第二、回复第一。</p>
+<p class="summary-en">The 96-character line reads (And several hundred dollars of spend authorization on your credit card for parts, motors, etc.), posted 26 seconds after the flying-cars line; it has no t.co link, is not a quote post, and takes 1,318 likes, 34 reposts and 106 replies, seventh on likes. His three posts carry two t.co occurrences in total; the feed gives no text for the quoted post or either linked page.</p>
+<p class="summary-zh zh">96 字符那条写 (And several hundred dollars of spend authorization on your credit card for parts, motors, etc.)，比 flying cars 那条晚 26 秒；没有 t.co 链接，不是引用推文，1,318 赞、34 转发、106 回复，赞第七。三条合计 2 处 t.co；被引用推文和两个链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/sama/status/2133338224638742597" target="_blank">https://x.com/sama/status/2133338224638742597</a>
+<a href="https://x.com/sama/status/2133338112294302061" target="_blank">https://x.com/sama/status/2133338112294302061</a>
+<a href="https://x.com/sama/status/2133329653511401622" target="_blank">https://x.com/sama/status/2133329653511401622</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">AI assistant built by Anthropic</span>
+</div>
+<p class="summary-en">Claude posts twice. Its 266-character line announces Claude for Outlook is now generally available, joining Claude for Excel, PowerPoint and Word on all paid plans, with new redlining capabilities in Word and faster deck building in PowerPoint; it carries two t.co links, is not a quote post, and takes 8,409 likes, 474 reposts and 448 replies, third in all three columns. The 267-character line describes Radical Health giving cancer patients anywhere in the US an expert opinion on what their treatment would look like with the world's top oncologists plus 24/7 nursing support, and points to founder and CEO Simone Korsgaard Jensen on building it with Claude; it carries one t.co link, is not a quote post, and takes 3,419 likes, 262 reposts and 161 replies, fifth on likes and reposts and sixth on replies. The feed gives no text for any of the three linked pages.</p>
+<p class="summary-zh zh">Claude 发了两条。266 字符那条宣布 Claude for Outlook 正式可用，与 Claude for Excel、PowerPoint、Word 一起覆盖所有付费方案，并新增 Word 里的 redlining 能力、加快 PowerPoint 里做 deck；带两条 t.co 链接，不是引用推文，8,409 赞、474 转发、448 回复，三项都是第三。267 字符那条介绍 Radical Health：让美国任何地方的癌症患者拿到世界顶级肿瘤专家对其治疗方案的专家意见，外加 24/7 护理支持，并指向创始人兼 CEO Simone Korsgaard Jensen 讲如何用 Claude 做出来；带一条 t.co 链接，不是引用推文，3,419 赞、262 转发、161 回复，赞与转发第五、回复第六。三个链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2133299265791316265" target="_blank">https://x.com/claudeai/status/2133299265791316265</a>
+<a href="https://x.com/claudeai/status/2133249367868092649" target="_blank">https://x.com/claudeai/status/2133249367868092649</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">Latent Space</div>
+<div class="podcast-title">🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics</div>
+<p class="summary-en">The Takeaway: the way out of biology's data bottleneck is to make one experiment into hundreds of thousands of parallel ones, then let a model propose designs better than anything in the training set. The cold open gives the scale in one line, "One protein, seven hundred amino acids. That's the tweet," and follows with "seven hundred letters to, to cure every brain disease." It describes the bread-and-butter experiment: inject a mixture of hundreds of thousands of protein shells, dissect out every organ, measure how much each shell went to each organ, and treat the resulting sequence-to-organ map as an AI problem. The analogy is "it's really like a GPU" for parallel execution, with one talented lab staff at Dyno producing data at a bandwidth a massive warehouse full of robots would struggle to match, while robot automation is likened to CPUs. The host then introduces Adrian Veres and Sam Sinayei from Dyno Therapeutics as co-founders, CSO, and head of machine learning, says Dyno was founded to solve the platform and distribution problem of genetic medicines, and asks which experiment the models eliminated.</p>
+<p class="summary-en">A guest answers that an experiment in a monkey takes a long time and up to a million dollars per attempt, and that the discovery experiment for candidate capsids has been taken entirely into a machine learning system called Leap, which proposes candidates that work better when tested than anything a human could do using the same data. Previously they would design two hundred thousand, test them, pick a handful for validation, and spend about a year; in silico they can generate order of billion candidates, while a discovery round in the monkey typically measures two hundred thousand or so. About half of what the system does beats anything seen before in very low number of attempts, so twenty or something. To make that legible, the conversation uses a million tweets that don't have above ten likes and asks how to propose tweets with above ten thousand likes; the joke comes back as street bangers all the time and bangers-only tweets. Genetic medicine is described as a hot patch to a living system: the capsid is a protein shell taken from adeno-associated virus that packages DNA, every cell has the same cookbook of recipes, small molecules add seasoning to the recipe, and gene therapy puts the page back.</p>
+<p class="summary-en">On multiplexing, a guest explains that each different protein shell can package DNA telling you which shell it is, so reading DNA out of a dissected substantia nigra, the thing that matters in Parkinson's, becomes a physical measurement of which shells got there, with hundreds of thousands in parallel and parameters tuned to keep good negative training data from things that fail to assemble or just go to the liver. The conversation calls this bitter lesson for data and says "the method which scales, the method which wins is the one which scales," while noting that validation still needs the grungy one at a time. The FDA is cited as pushing for primate work only when it matters, with the claim "We get millions of experiments, hypotheses per animal"; the ladder from tube to mouse to monkey is framed as an alignment problem of proxy objectives. Another voice insists this is not saying there are no issues going from monkeys to humans, citing safety issues with older technology and high doses, and says that work is active. On agents, a guest says they have not replaced experts but reduce the number of experts needed for a task: with the same expert plus more agents, the appetite for hiring has gone up, not down, and the exchange calls it Classic Jevons paradox. The stack is named as DinoSci, a flow matching model for general purpose protein design; Phi, an agentic layer that figures out compute allocation and filters; and Psi, an open weight mini-protein design model from a collaboration with Nvidia. A data foundry buys or generates data, and a biologist can order retraining and get a new model that's state-of-the-art for their purposes within twenty-four hours.</p>
+<p class="summary-en">The benchmark thread says Dyno works with Anthropic and OpenAI for beneficial use as well as safety evaluations, giving them an eval rather than a lot of data: a hidden arbitrary synthetic landscape relating synthetic RNAs to their function, drawn from interviews of ML scientist candidates from 2018 to a couple of years ago, with a simulator in the back end. The first agents tried on it, in 2022, 2023, sat at the bottom of the human pile; the first Anthropic attempt was around the seventieth, eightieth percentile; and now Opus five point five really crushes it, beyond any human level ability. The conclusion is "we underestimate the capabilities, and that means we're likely underestimating the risks," while the benefits are still clearly, uh, above the risks. On choke points, DNA synthesis and how hard lab work is are named, with a French omelet analogy, and the safety idea is a predictor that flags a sequence binding receptors you don't like. Asked which bottleneck to remove by fiat, a guest proposes treating genetic medicines as genetic surgery rather than drugs and cites manufacturing rules needing three batches rather than a hundred times, plus regulatory flexibility. The origin stories cover I immigrated from Iran in 2008 and got into MIT, grew up in Montreal and the fiftieth anniversary of the structure of DNA, with Eric Kelsic, George Church, the Church Lab bank that also produced Manifold and Nabla, a VAE in 2017, four large pharma partnerships in three different organ areas within three years of the 2018 founding, and the rock climbing dyno jump that gave Dyno its name. The closing takeaway is optimism about genetic agency, three inflection points, "That's cured. That's coming." for diseases people know by name, eradicating rare ones with twelve people who have it, and "Biology is just so cool."</p>
+<p class="summary-zh zh">核心结论：走出生物学数据瓶颈的办法，是把一次实验变成几十万次并行实验，再让模型提出比训练集中任何结果都好的设计。开场用一句话给出尺度：One protein, seven hundred amino acids. That's the tweet，接着说 seven hundred letters to, to cure every brain disease。随后描述 bread-and-butter experiment：把几十万种蛋白壳混在一起注射，逐个器官解剖，量出每种壳去了多少，再把「序列到器官」这张多维地图当成 AI 问题。类比是 it's really like a GPU，用并行执行对比 CPU 式的机器人自动化；Dyno 一位熟练实验员凭双手产生数据的带宽，一整仓库机器人也难以匹敌。主持人接着介绍 Dyno Therapeutics 的 Adrian Veres 和 Sam Sinayei，称两位是 co-founders、CSO 和 head of machine learning，说 Dyno 成立是为了解决 genetic medicines 的平台与递送问题，并问模型究竟省掉了哪个实验。</p>
+<p class="summary-zh zh">一位嘉宾回答，在猴子身上做实验又慢又贵，每次尝试最多到一百万美元；他们把发现候选 capsid 的实验整个搬进了名为 Leap 的机器学习系统，由系统直接提出候选，实测比人拿同样数据能做出的、以及等价发现实验能找到的都更好。过去要先设计二十万个、测完、挑少数进入验证，约需一年；in silico 可以生成 order of billion candidates，而猴子里的一轮发现实验通常测 two hundred thousand or so。系统约有一半的成果在 very low number of attempts（so twenty or something）下就超过此前见过的全部结果。为了让外行听懂，对谈用了 a million tweets that don't have above ten likes，问要怎样提出 above ten thousand likes 的推文，玩笑收到 street bangers all the time 和 bangers-only tweets。genetic medicine 被说成给生命系统打 hot patch：capsid 是取自 adeno-associated virus、用来包裹 DNA 的蛋白壳，每个细胞都有同一本食谱，小分子是给食谱加调味料，基因治疗则把那一页放回去。</p>
+<p class="summary-zh zh">关于 multiplexing，一位嘉宾解释，不同的蛋白壳可以包裹一段写明自身身份的 DNA，因此从解剖出的 substantia nigra（Parkinson's 里关键的那块）读出 DNA，就等于物理测量哪些壳到了那里；几十万个可并行，实验参数还特意调过，好让没组装成功、或只是回到肝脏的那些也留下 negative training data。对谈把这称作 bitter lesson for data，并说 the method which scales, the method which wins is the one which scales，同时提醒最终仍需 grungy one at a time 的验证。FDA 被引用为要求只在真正关键时做灵长类实验，说法是 We get millions of experiments, hypotheses per animal；从试管到小鼠再到猴子的代理目标阶梯，被框成 alignment problem。另一个声音强调，这不是说从猴到人没有问题，举例老技术和高剂量下的安全事件，并说这部分正在做。关于 agent，一位嘉宾说它们没有替代专家，而是减少了完成同一任务要找的专家数：同一位专家配上更多 agent，他的招聘胃口反而上升，对谈里称之为 Classic Jevons paradox。技术栈被点名为 DinoSci（通用蛋白设计的 flow matching model）、Phi（负责算力分配和 filter 的 agentic layer）、Psi（与 Nvidia 合作发布的 open weight 迷你蛋白设计模型）；data foundry 能买就买、能生成就生成，生物学家下单重训后 within twenty-four hours 就能拿到 state-of-the-art for their purposes 的新模型。</p>
+<p class="summary-zh zh">基准测试这一段说，Dyno 与 Anthropic 和 OpenAI 在有益使用和 safety evaluations 上都有合作，给他们的是 eval 而不是大量数据：一个 hidden arbitrary 的 synthetic landscape，把 synthetic RNAs 与功能对应起来，来自 2018 年到一两年前面试 ML 科学家候选人的题目，后端有 simulator。2022、2023 年最早试的 agent 落在人类垫底位置，Anthropic 第一次试大约在 seventieth, eightieth percentile，现在 Opus five point five really crushes it、beyond any human level ability。结论是 we underestimate the capabilities, and that means we're likely underestimating the risks，但 benefits are still clearly, uh, above the risks。谈 choke points 时点名 DNA 合成与实验有多难，用了 French omelet 的类比，安全设想是一个能提示序列结合了不该结合受体的 predictor。被问到希望用一纸命令去掉哪个瓶颈，一位嘉宾主张把 genetic medicines 当 genetic surgery 而不是药品看待，举制造业规则只要 three batches 却要求 a hundred times，以及 regulatory flexibility。起源故事从 I immigrated from Iran in 2008、got into MIT，到 grew up in Montreal 和 fiftieth anniversary of the structure of DNA，中间有 Eric Kelsic、George Church、同一间 Church Lab 里还走出 Manifold 与 Nabla、2017 年的 VAE、2018 年成立后三年内 four large pharma partnerships in three different organ areas，以及攀岩里的 dyno 跳跃动作给了公司名字。收尾落在对 genetic agency 的乐观、three inflection points、人们听过名字的病会听到 That's cured. That's coming.、只有 twelve people who have it 的罕见病可能被根除，以及 Biology is just so cool.</p>
+<div class="urls">
+<a href="https://www.youtube.com/@LatentSpacePod" target="_blank">https://www.youtube.com/@LatentSpacePod</a>
+</div>
+</div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">1 Podcast &middot; 2026-12-18</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">No post takes all three firsts. Sam Altman's 47-character post, just two t.co links, takes 15,141 likes and 524 reposts (first in both) and 957 replies (second); his 116-character flying-cars line takes 1,116 replies (first) and is second on likes and reposts (13,592 / 479). Claude's 266-character Outlook announcement is third in all three (8,409 / 474 / 448), and Boris Cherny's 1,008-character Tech Credit post fourth in all three (5,204 / 290 / 383). Across 31 posts the totals are 52,990 likes, 2,325 reposts and 4,092 replies; 7 posts clear 1,000 likes, 2 clear 10,000, 21 clear 100 likes, 5 clear 100 reposts and 8 clear 100 replies.</p>
+<p class="">This window mixes shipping with arguments about how to work with stronger models. Boris Cherny names Tech Credit, the habit of deferring work to a future model, and Peter Yang expects the labs to race for a similar moment; Dan Shipper says Astra 6.3 in Persistent mode is starting to melt our cold hearts, Garry Tan gives a Current model meta IMO assigning Astra 6.3, Gemini Neon and Opus 5.5 to roles, and Sam Altman says 6.3 astra can make a mini flying car from a 140 character prompt. On the shipping side Josh Woodward announces Immersive Audio Overviews in Notebook and a default-setting request delivered in under 24 hours, Claude announces Claude for Outlook and faster deck building, Guillermo Rauch names a new Chief Legal Officer and links a Linux kernel fix writeup, and Amjad Masad welcomes Cline to Replit. Aditya Agarwal's 2,206-character essay argues that SPC is refocused on frontier work, and Thariq argues agents should enable entirely new creative processes rather than automate creativity.</p>
+<p class="">The podcast slot is 1 and is a new episode inside the window. Latent Space published 🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics at 2026-12-17T02:22:56.000Z (Pacific 12-16 18:22:56), 10h07m58s after the first post, 3h09m18s before the last and 4h04m23s before the snapshot, and 19h56m11s after the previous snapshot; 27 posts come before it and 4 after. Its three dedup anchors have zero hits across 159 published pages, so this issue summarizes the 122,713-character transcript. The feed gives only the channel address, not a specific video URL. The case is that multiplexing makes one experiment into a GPU-like parallel one, that Leap proposes capsid designs better than anything in the discovery data, and that agents cut the number of experts needed while raising the appetite for hiring them.</p>
+<p class="">Quote structure and coverage: 12 of the 31 posts are quote posts pointing at 11 distinct IDs, with one shared target, no target among this issue's own 31 IDs, and one cross-period self-quote, Thariq pointing at his own 68-character post in the 12-17 issue. The other 10 IDs, and all 31 tweet IDs, have zero hits across 159 pages. 8 of the 15 accounts are on the tracked 24-person list and 7 are not. 23 t.co occurrences sit in 20 posts, 11 posts have no link, and 10 posts are 100 characters or shorter, 8 of them with a link. All 31 posts fall on Pacific 12-16.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">没有一条帖包揽三项第一。Sam Altman 那条 47 字符、只有两条 t.co 链接的帖拿到 15,141 赞和 524 转发（两项第一）、957 回复（第二）；他 116 字符的 flying cars 帖以 1,116 回复居首，赞与转发都是第二（13,592 / 479）。Claude 的 266 字符 Outlook 公告三项都是第三（8,409 / 474 / 448），Boris Cherny 那条 1,008 字符的 Tech Credit 帖三项都是第四（5,204 / 290 / 383）。31 条合计 52,990 赞、2,325 转发、4,092 回复；7 条过千赞、2 条过万赞、21 条过百赞、5 条转发过百、8 条回复过百。</p>
+<p class="">本期窗口一边在发布，一边在争论怎么和更强的模型一起工作。Boris Cherny 给 Tech Credit 命名，指把工作推给未来模型的习惯；Peter Yang 预期各家实验室会争一个类似的时刻；Dan Shipper 说 Astra 6.3 的 Persistent mode 开始 melt our cold hearts；Garry Tan 给出 Current model meta IMO，把 Astra 6.3、Gemini Neon、Opus 5.5 各自安排了角色；Sam Altman 说 6.3 astra 能从 140 字符的 prompt 做出一辆 mini flying car。发布侧，Josh Woodward 宣布 Notebook 的 Immersive Audio Overviews，并在不到 24 小时里交付了设为默认的诉求；Claude 宣布 Claude for Outlook 与更快的 deck 生成；Guillermo Rauch 公布新的 Chief Legal Officer 并给出 Linux kernel 修复的 writeup；Amjad Masad 欢迎 Cline 加入 Replit。Aditya Agarwal 那条 2,206 字符长文主张 SPC 把重心收回到前沿工作，Thariq 则主张 agent 应当开启全新创作流程，而不是自动化创意。</p>
+<p class="">播客这一格是 1，是落在窗口内的新一集。Latent Space 的《🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics》发布于 2026-12-17T02:22:56.000Z（太平洋 12-16 18:22:56），比本期首条晚 10h07m58s、比末条早 3h09m18s、比快照早 4h04m23s，距上一份快照晚 19h56m11s；27 条推文在它之前、4 条在它之后。三个判重锚点对 159 个已发布页面全部零命中，因此本期对 122,713 字符的转写作了摘要。feed 只给了频道地址，没有具体视频链接。核心主张是：multiplexing 把一次实验变成 GPU 式的并行实验，Leap 能提出比发现实验数据里任何结果都好的 capsid 设计，agent 减少所需专家数，却抬高了招聘这些专家的胃口。</p>
+<p class="">引用结构与覆盖：31 条里 12 条是引用推文，指向 11 个不同 ID，有一个共用目标，没有目标属于本期 31 条，且有一处跨期自引：Thariq 指向自己 12-17 期那条 68 字符帖。其余 10 个 ID 和 31 个推文 ID 对 159 页全部零命中。15 个账号里 8 位在追踪的 24 人名单内、7 位不在。23 处 t.co 分布在 20 条，11 条没有链接，10 条在 100 字符以内、其中 8 条带链接。31 条全部落在太平洋 12-16。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">31 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 31 tweet IDs have zero hits across the 159 published digest pages, and all 31 tweet URLs are unique. 12 of the 31 are quote posts pointing at 11 distinct IDs: 2133307013937479754; 2133057298092486758; 2133000468104413515; 2133343812269244461; 2133232238393503949; 2133313310997033451; 2133257419845431649; 2133204927363330327; 2115336629770707254; 2133350677594493255; 2132967420977619030. One of those IDs hits an earlier page and is a cross-period self-quote: 2133000468104413515 is Thariq's own 68-character post in the 12-17 issue reading The top two steams on Twitch are vibe coding (3,756 likes, 114 reposts and 146 replies there), quoted today by his 497-character post on agents and creativity. The other 10 IDs, and all 31 tweet IDs, have zero hits across those 159 pages, so today's feed gives no text for any quoted post; an earlier issue's card having a summary does not mean this feed carries the quoted text. One target, 2133204927363330327, is shared by Garry Tan's 147-character AGI post and Dan Shipper's 27-character lfg post. No quote target is one of this issue's own 31 IDs. This is a no-drop issue: all 31 URLs are rendered in the 15 builder cards.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1 and is a new episode inside the window. Latent Space published 🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics at 2026-12-17T02:22:56.000Z (Pacific 12-16 18:22:56), 10h07m58s after the first post, 3h09m18s before the last, 4h04m23s before the snapshot, and 19h56m11s after the previous snapshot (2026-12-16T06:26:44.997Z); 27 posts come before it and 4 after. The three dedup anchors are the exact title, the publishedAt value and the guid 01a281bc-e138-7f24-b085-d6ef0c4963a5; each has zero hits across the 159 pages. The feed supplies no video ID and no specific video address, only the channel page https://www.youtube.com/@LatentSpacePod, which hits 11 pages and is therefore a topic hit rather than an anchor. A 169-item anchor list of episode-specific strings also has zero hits, item by item: One protein, seven hundred amino acids; seven hundred letters to, to cure every brain disease; bread-and-butter experiment; hundreds of thousands of these; protein shells; dissect out every organ; it's really like a GPU; data generation bandwidth; massive warehouse full of robots; bitter lesson for data; the method which scales, the method which wins is the one which scales; Adrian Veres; Sam Sinayei; Dyno Therapeutics; co-founders, CSO, and head of machine learning; platform and distribution problem of genetic medicines; eliminate experiments by building good models; up to a million dollars per; system we call Leap; order of billion candidates; two hundred thousand or so; bangers-only tweets; street bangers all the time; million tweets that don't have above ten likes; tweets that got ten thousand likes; hot patch to a living system; adeno-associated virus; known as AAV; we stole the protein shell; is a liver virus; homes to the liver; same cookbook; different pages, different recipes; add seasoning to the recipe; send an email to the right set of restaurants; French restaurants; Indian spices; French food; small molecule drugs; steak frites; Tylenol; substantia nigra; negative training data; doesn't even assemble; proxy objectives; gold standard primate experiments; directed evolution; top stuff, you get to take that out; control the diversity of our data; plug and play that technology; non-human primates; millions of experiments, hypotheses per animal; key to enter the mouse brain; comprehensive monkey experiment; super CRISPR max; high dose of the virus; we do not plan on closing up shop; control over your anatomy; control over your genes; genetic agency; Eric Kelsic; latent space model to design a protein; linear model; referee number two; the sort of thing that made me leave academia; mechanistic hypothesis; black box optimization; hallucinate out of distribution; how much you push to the edge of the cliff; million-dollar experiment; blood vessels; oxygen makes it through, sugars make it through; neutralizing response; redosing; knock down your V cells; dictionary lookup of phrases; can you have not done it with a linear model; multiplexed experiments in people; Last Gift Study; genetic agency community; wanna hire more of them; appetite for hiring has gone up, not down; reduce the number of experts; agentic layer; DinoSci; flow matching model; all atom perspective; side chains; specific conditioning; open weight protein; mini-protein design model; no one model that does every type of protein best; data foundry; twenty-four hours they have a new model; state-of-the-art for their purposes; convincing demonstration of scaling laws in biology; lightweight edge models; anti-bitter lesson; I immigrated from Iran in 2008; got into MIT; grew up in Montreal; fiftieth anniversary of the structure of DNA; building DNA computers; systems biology; MD-PhD; pooled synthesis, pooled readouts; four large pharma partnerships in three different organ areas; Church Lab; Manifold; Nabla; deep mutational scan; accessory gene called MAPE; super Darwinian; Frances Arnold; wolf to dog; no shade on directed evolution; That's actually why Dyno is called Dyno; rock climbing move; mountain-themed; rock climbing wall; hundred fold or a thousand fold; Eighty percent of single random mutations break the capsid; ten percent or twenty percent failure rate; portfolio optimization problem; massive parallel hypothesis testing; Birthday paradox; inject about a trillion particles; a hundred and eighteen fold better relative to benchmark; if, if you can barcode something, you should; counterfactuals; gain-of-function; calibrating the difficulty of a biological task; hidden arbitrary; synthetic landscape; synthetic RNAs; simulator in the back end; Eterna; Opus five point five really crushes it; beyond any human level ability; seventieth, eightieth percentile; above the hundredth percentile; we underestimate the capabilities, and that means we're likely underestimating the risks; benefits are still clearly, uh, above the risks; discriminative models; raise a flag for biosafety; French omelet; offense has a kind of very different set of advantages; creativity favors the offense; remove by fiat a bottleneck; genetic surgery; kidney transplant; three batches; Where's the scaling law; physical layer is a different beast; over-attended; portfolio of bets; genetic agency technologies conference; three inflection points; Ice Bucket Challenge; That's cured; twelve people who have it; Biology is just so cool; 15 kids in the world; Go home, love your kid; takes 30 million; software engineer, parent; unalloyed good; precision medicine; decoupling the delivery from the payload. OpenAI appears in Peter Yang's post today and is kept out of the episode-specific list; the capitalized Adeno-associated virus is a case variant of the lowercase adeno-associated virus in the transcript and is excluded; ambiguous short substrings such as Phi, Psi and Ari are left out of both lists. Terms with wider page hits are topic hits rather than inclusion evidence, counted in descending order: OpenAI 150; frontier models 24; open weights 16; cybersecurity 15; Nvidia 9; origin story 9; Jevons paradox 4; AlphaFold 3; FDA 3; digitized 3; reasoning models 3; Alzheimer's 2; hundred times 2; punchline 2; ESM 1; George Church 1; Google Research 1; Parkinson's 1; alignment problem 1; barcode 1; blood-brain barrier 1; choke points 1; em dashes 1; gray box 1; inductive bias 1; mouse brain 1; natural experiment 1; paraphrasing 1; regulatory flexibility 1; safety evaluations 1. The transcript is 122,713 characters, transcript spellings such as Sam Sinayei, DinoSci, Dino and KoolAid are kept as written, both Sam Sinai in the official title and Sam Sinayei in the introduction are recorded without merging them, and the specific video URL is listed under Not resolved. There is no sponsor read in the transcript; the cold open, the host's introduction and questions, and the two guests are attributed as separate layers.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-17T06:27:19.914Z (Pacific 12-16 22:27:19), first post Pacific 12-16 08:14:58 (Garry Tan), last post Pacific 12-16 21:32:14 (Josh Woodward). The window is 13h17m16s and closes 55m05s before the snapshot; the first post comes 9h57m28s after the previous issue's close (Pacific 12-15 22:17:30), and the two snapshots are 24h00m34s apart, so there is no gap and no cross-day split: all 31 posts fall on Pacific 12-16. 23 t.co occurrences sit in 20 posts, 11 posts have no link, and 10 posts are 100 characters or shorter, 8 of them with a link; those 8 carry 9 of the 23 occurrences and the 12 longer link-bearing posts carry 14. The longest post is Aditya Agarwal's 2,206-character SPC essay; next are Boris Cherny's 1,008-character Tech Credit post and Thariq's 497-character creativity post. The long-standing gap of Pacific 10-29 and 10-30 is recomputed before reuse: the 10-29 page covers Pacific 10-27, the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 31 posts: 52,990 likes, 2,325 reposts and 4,092 replies. No post sweeps the three columns: Sam Altman's 47-character two-link post takes 15,141 likes and 524 reposts (first in both) and 957 replies (second), while his 116-character flying-cars line takes 1,116 replies (first) and is second on likes and reposts (13,592 / 479). Claude's 266-character Outlook post (8,409 / 474 / 448) and Boris Cherny's 1,008-character Tech Credit post (5,204 / 290 / 383) are third and fourth in all three. 7 posts clear 1,000 likes, 2 clear 10,000, 21 clear 100 likes, 5 clear 100 reposts and 8 clear 100 replies. 8 of the 15 accounts are on the tracked 24-person list (Swyx, Peter Yang, Amjad Masad, Guillermo Rauch, Garry Tan, Nikunj Kothari, Aditya Agarwal, Sam Altman) and 7 are not (Josh Woodward, Boris Cherny, Madhu Guru, Thariq, Zara Zhang, Dan Shipper, Claude).</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 23 t.co link occurrences point to, since the feed gives no page text; the text of all 12 quoted posts in today's feed (11 distinct IDs, one of which is summarized in the 12-17 issue but still has no body text in this feed); the specific video URL and video ID of the podcast, because only the channel address is given; the contents of the Immersive Audio Overviews, Linux kernel writeup, Claude for Outlook, Cline, tutorial and flying-car linked pages; and the rollout details beyond what the posts themselves state. Link-bearing short posts are kept in full: Josh Woodward 28 characters (1), Madhu Guru 47 characters (1), Amjad Masad 37 characters (1), Zara Zhang 41 characters (1), Zara Zhang 32 characters (1), Dan Shipper 65 characters (1), Dan Shipper 27 characters (1), Sam Altman 47 characters (2). That sums to 8 short posts with links and 9 occurrences; 23 occurrences across 20 posts overall.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 31 个推文 ID 对 159 个已发布页面全部零命中，31 条推文地址全部唯一。31 条里 12 条是引用推文，指向 11 个不同 ID：2133307013937479754; 2133057298092486758; 2133000468104413515; 2133343812269244461; 2133232238393503949; 2133313310997033451; 2133257419845431649; 2133204927363330327; 2115336629770707254; 2133350677594493255; 2132967420977619030。其中 1 个 ID 命中往期，且是跨期自引：2133000468104413515 是 Thariq 自己在 12-17 期那条 68 字符的 The top two steams on Twitch are vibe coding（当期 3,756 赞、114 转发、146 回复），今天被他 497 字符的 agent 与创意帖引用。其余 10 个 ID 和 31 个推文 ID 对 159 页全部零命中，因此本期 feed 拿不到任何被引用推文正文；往期卡片有摘要，不等于本期 feed 给了被引用帖的正文。2133204927363330327 被 Garry Tan 的 147 字符 AGI 帖与 Dan Shipper 的 27 字符 lfg 帖共用。没有引用目标属于本期 31 条。本期不删条目：31 条地址全部出现在 15 张 builder 卡里。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是落在窗口内的新一集。Latent Space 的《🔬 A GPU for Biology — Adrian Veres &amp; Sam Sinai, Dyno Therapeutics》发布于 2026-12-17T02:22:56.000Z（太平洋 12-16 18:22:56），比本期首条晚 10h07m58s、比末条早 3h09m18s、比快照早 4h04m23s，比上一份快照（2026-12-16T06:26:44.997Z）晚 19h56m11s；27 条推文在它之前、4 条在它之后。判重锚点是完整标题、publishedAt 与 guid 01a281bc-e138-7f24-b085-d6ef0c4963a5，三个锚点对 159 页全部零命中。feed 没给视频 ID，也没给具体视频地址，只有频道页 https://www.youtube.com/@LatentSpacePod，它命中 11 页，属话题命中不作锚点。另有 169 项逐项实算的本集特有字符串零命中：One protein, seven hundred amino acids; seven hundred letters to, to cure every brain disease; bread-and-butter experiment; hundreds of thousands of these; protein shells; dissect out every organ; it's really like a GPU; data generation bandwidth; massive warehouse full of robots; bitter lesson for data; the method which scales, the method which wins is the one which scales; Adrian Veres; Sam Sinayei; Dyno Therapeutics; co-founders, CSO, and head of machine learning; platform and distribution problem of genetic medicines; eliminate experiments by building good models; up to a million dollars per; system we call Leap; order of billion candidates; two hundred thousand or so; bangers-only tweets; street bangers all the time; million tweets that don't have above ten likes; tweets that got ten thousand likes; hot patch to a living system; adeno-associated virus; known as AAV; we stole the protein shell; is a liver virus; homes to the liver; same cookbook; different pages, different recipes; add seasoning to the recipe; send an email to the right set of restaurants; French restaurants; Indian spices; French food; small molecule drugs; steak frites; Tylenol; substantia nigra; negative training data; doesn't even assemble; proxy objectives; gold standard primate experiments; directed evolution; top stuff, you get to take that out; control the diversity of our data; plug and play that technology; non-human primates; millions of experiments, hypotheses per animal; key to enter the mouse brain; comprehensive monkey experiment; super CRISPR max; high dose of the virus; we do not plan on closing up shop; control over your anatomy; control over your genes; genetic agency; Eric Kelsic; latent space model to design a protein; linear model; referee number two; the sort of thing that made me leave academia; mechanistic hypothesis; black box optimization; hallucinate out of distribution; how much you push to the edge of the cliff; million-dollar experiment; blood vessels; oxygen makes it through, sugars make it through; neutralizing response; redosing; knock down your V cells; dictionary lookup of phrases; can you have not done it with a linear model; multiplexed experiments in people; Last Gift Study; genetic agency community; wanna hire more of them; appetite for hiring has gone up, not down; reduce the number of experts; agentic layer; DinoSci; flow matching model; all atom perspective; side chains; specific conditioning; open weight protein; mini-protein design model; no one model that does every type of protein best; data foundry; twenty-four hours they have a new model; state-of-the-art for their purposes; convincing demonstration of scaling laws in biology; lightweight edge models; anti-bitter lesson; I immigrated from Iran in 2008; got into MIT; grew up in Montreal; fiftieth anniversary of the structure of DNA; building DNA computers; systems biology; MD-PhD; pooled synthesis, pooled readouts; four large pharma partnerships in three different organ areas; Church Lab; Manifold; Nabla; deep mutational scan; accessory gene called MAPE; super Darwinian; Frances Arnold; wolf to dog; no shade on directed evolution; That's actually why Dyno is called Dyno; rock climbing move; mountain-themed; rock climbing wall; hundred fold or a thousand fold; Eighty percent of single random mutations break the capsid; ten percent or twenty percent failure rate; portfolio optimization problem; massive parallel hypothesis testing; Birthday paradox; inject about a trillion particles; a hundred and eighteen fold better relative to benchmark; if, if you can barcode something, you should; counterfactuals; gain-of-function; calibrating the difficulty of a biological task; hidden arbitrary; synthetic landscape; synthetic RNAs; simulator in the back end; Eterna; Opus five point five really crushes it; beyond any human level ability; seventieth, eightieth percentile; above the hundredth percentile; we underestimate the capabilities, and that means we're likely underestimating the risks; benefits are still clearly, uh, above the risks; discriminative models; raise a flag for biosafety; French omelet; offense has a kind of very different set of advantages; creativity favors the offense; remove by fiat a bottleneck; genetic surgery; kidney transplant; three batches; Where's the scaling law; physical layer is a different beast; over-attended; portfolio of bets; genetic agency technologies conference; three inflection points; Ice Bucket Challenge; That's cured; twelve people who have it; Biology is just so cool; 15 kids in the world; Go home, love your kid; takes 30 million; software engineer, parent; unalloyed good; precision medicine; decoupling the delivery from the payload。OpenAI 出现在今天 Peter Yang 的帖里，不计入本集特有清单；首字母大写的 Adeno-associated virus 是转写里小写 adeno-associated virus 的大小写变体，予以排除；Phi、Psi、Ari 这类有歧义的短子串两份清单都不收。命中面更广的词属话题命中，不是收录判重证据，按页计数降序单列：OpenAI 150、frontier models 24、open weights 16、cybersecurity 15、Nvidia 9、origin story 9、Jevons paradox 4、AlphaFold 3、FDA 3、digitized 3、reasoning models 3、Alzheimer's 2、hundred times 2、punchline 2、ESM 1、George Church 1、Google Research 1、Parkinson's 1、alignment problem 1、barcode 1、blood-brain barrier 1、choke points 1、em dashes 1、gray box 1、inductive bias 1、mouse brain 1、natural experiment 1、paraphrasing 1、regulatory flexibility 1、safety evaluations 1。转写 122,713 字符，Sam Sinayei、DinoSci、Dino 等 ASR 拼法照录，官方标题里的 Sam Sinai 与开场介绍里的 Sam Sinayei 分别记录、不合并；具体视频地址缺口列在「未解决」里。转写里没有赞助口播，开场、主持人的介绍与提问、两位嘉宾按说话人层分别归属。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-17T06:27:19.914Z（太平洋 12-16 22:27:19），首条太平洋 12-16 08:14:58（Garry Tan），末条太平洋 12-16 21:32:14（Josh Woodward）。窗口 13h17m16s，在快照前 55m05s 收口；首条距上一期收口（太平洋 12-15 22:17:30）9h57m28s，两份快照相隔 24h00m34s，无缺口，也不必跨日分账：31 条全部落在太平洋 12-16。23 处 t.co 分布在 20 条，11 条没有链接，10 条在 100 字符以内、其中 8 条带链接；这 8 条占 9 处，另 12 条带链接的长帖占 14 处。最长是 Aditya Agarwal 的 2,206 字符 SPC 长文，其次 Boris Cherny 的 1,008 字符 Tech Credit 帖、Thariq 的 497 字符创意帖。长期缺口「太平洋 10-29、10-30」照抄前复算：10-29 页覆盖太平洋 10-27，10-30 页覆盖 10-28，11-02 页覆盖 10-31，10-31 与 11-01 目录不存在。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 31 条合计 52,990 赞、2,325 转发、4,092 回复。没有一条包揽三项第一：Sam Altman 那条 47 字符、只有两条链接的帖拿到 15,141 赞与 524 转发（两项第一）、957 回复（第二）；他 116 字符的 flying cars 帖以 1,116 回复第一，赞与转发都是第二（13,592 / 479）。Claude 的 266 字符 Outlook 帖（8,409 / 474 / 448）与 Boris Cherny 的 1,008 字符 Tech Credit 帖（5,204 / 290 / 383）三项分别是第三和第四。7 条过千赞、2 条过万赞、21 条过百赞、5 条转发过百、8 条回复过百。15 个账号里 8 位在追踪的 24 人名单内（Swyx、Peter Yang、Amjad Masad、Guillermo Rauch、Garry Tan、Nikunj Kothari、Aditya Agarwal、Sam Altman），7 位不在（Josh Woodward、Boris Cherny、Madhu Guru、Thariq、Zara Zhang、Dan Shipper、Claude）。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 23 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 里 12 条被引用推文的正文（11 个不同 ID，其中 1 个在 12-17 期有摘要，本期 feed 仍不给正文）；播客的具体视频地址与视频 ID（只给了频道地址）；Immersive Audio Overviews、Linux kernel writeup、Claude for Outlook、Cline、教程和 flying car 各链接页面的内容；以及各发布帖自身所述之外的推送细节。带链接的短帖全部保留：Josh Woodward 28 字符（1 条）、Madhu Guru 47 字符（1 条）、Amjad Masad 37 字符（1 条）、Zara Zhang 41 字符（1 条）、Zara Zhang 32 字符（1 条）、Dan Shipper 65 字符（1 条）、Dan Shipper 27 字符（1 条）、Sam Altman 47 字符（2 处）。合计 8 条带链接短帖、9 处；全期 23 处、20 条。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
