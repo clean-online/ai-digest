@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-19</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-19</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">12</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">29</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">1</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-19T06:25:00.447Z (Pacific 2026-12-18 22:25:00). All 29 tweets are rendered across 12 builders, none dropped. The podcast slot is 1 and new to the series: Latent Space published Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes 2h04m13s after the first post in this window and 1d08h32m40s after the previous snapshot, so the episode falls inside the window; 1 post comes before it and 28 after. The blogs array is empty. All 29 posts fall on Pacific 12-18, and one daily snapshot is missing between the previous issue and this one. Every engagement figure below is the value carried in the feed; none is estimated.</p>
+<p class="note-line zh">feed 快照 2026-12-19T06:25:00.447Z（太平洋 12-18 22:25:00）。29 条推文全部渲染，分布在 12 位 builder，一条没删。播客这一格是 1，且是本系列的新一集：Latent Space 的《Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes》发布于本期首条推文之后 2h04m13s、上一份快照之后 1d08h32m40s，因此这一集落在窗口内；1 条推文在它之前、28 条在它之后。blogs 数组为空。29 条全部落在太平洋 12-18；上一期与本期之间少了一份日快照。下面所有互动数字都取自 feed 原值，没有估算。</p>
+<!-- ============== X / TWITTER ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128036;</span>
+<h2 class="section-title">X / Twitter</h2>
+<span class="section-meta">12 Builders &middot; 29 Tweets</span></div>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Swyx</span>
+<span class="builder-role">smol_ai · Cognition · Latent Space</span>
+</div>
+<p class="summary-en">Swyx posts three times. The 1,487-character Atlassian essay goes back to the 2015 IPO, when he wrote his then biggest-ever bull case for $TEAM as an enduring SaaS business with an unstoppable revenue engine at $300m and growing, and says that with $7.8B ARR in sight the AI story is both new and surprisingly timeless: Context is king, Collaboration is still the solution, Teamwork between humans and agents is how we orchestrate, plan, and deliver. He describes internal dogfooding: eduardo_sonnino built a Story Factory that runs all of Atlassian's content creation, including a COMPLETE VIBE CLONE of loom just for presentation purposes; Jira now connects specs and team decisions to Claude Code/Codex/Cursor and tracks every session and loop; Teamwork Graph pulls in context for 44% better quality with 48% fewer tokens; Rovo agents turn that context into search and chat on every surface. He says he is honored to finally have mcannonbrookes on the pod and to have him cosign dexhorthy's No AI Slop manifesto, and closes with a note that the emdash in the post is human written. It has no t.co link, is a quote post pointing at 2133944893689225469, and takes 86 likes, 8 reposts and 65 replies (sixth on replies). The 51-character line 'still my #1 KPI of all time' is a quote post at 1930431154907426839, with 49 likes, 0 reposts and 6 replies; the 41-character 'another departure' is a quote post at 2134011578966216936, with 0 on all three engagement figures. His three posts carry two t.co occurrences, and the feed gives no text for the linked pages or the three quoted posts.</p>
+<p class="summary-zh zh">Swyx 发了三条。那条 1,487 字符的 Atlassian 长文回到 2015 年 IPO，当时他写了自己到那时最大的一篇看多论证，把 $TEAM 视为最经得起时间的 SaaS 生意之一，收入引擎在 $300m 且仍在增长；他说现在 $7.8B ARR 在望，AI 故事既新得出奇又出奇地不变：Context is king、Collaboration is still the solution、人和 agent 的 Teamwork 才是统筹、规划、交付重要工作的方式。他描述内部 dogfooding：eduardo_sonnino 搭的 Story Factory 承担 Atlassian 全部内容生产，包括为演示专门做的 loom 的 COMPLETE VIBE CLONE；Jira 把 spec 和团队决策接到 Claude Code/Codex/Cursor 并追踪每一次 session 和 loop；Teamwork Graph 拉取上下文，带来 44% better quality 与 48% fewer tokens；Rovo agent 把这些上下文变成各个界面上的搜索和对话。他说很荣幸终于请到 mcannonbrookes 上节目，并让对方一起认可 dexhorthy 的 No AI Slop manifesto，末尾还特意说明文里的破折号是人写的。这条没有 t.co 链接，是引用推文，指向 2133944893689225469，86 赞、8 转发、65 回复（回复第六）。51 字符的 still my #1 KPI of all time 是引用推文，指向 1930431154907426839，49 赞、0 转发、6 回复；41 字符的 another departure 是引用推文，指向 2134011578966216936，三项互动都是 0。三条合计 2 处 t.co；链接页面和三条被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2134158944625111167" target="_blank">https://x.com/swyx/status/2134158944625111167</a>
+<a href="https://x.com/swyx/status/2134034142061011122" target="_blank">https://x.com/swyx/status/2134034142061011122</a>
+<a href="https://x.com/swyx/status/2133952036786110841" target="_blank">https://x.com/swyx/status/2133952036786110841</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Josh Woodward</span>
+<span class="builder-role">VP, Google Labs &amp; Gemini</span>
+</div>
+<p class="summary-en">Josh Woodward posts three times. His 142-character line announces Gemini Helium in Gemini, saying they love how fast and accurate this model is on multi-step and multi-turn tasks; it carries one t.co link, is not a quote post, and takes 1,488 likes, 81 reposts and 97 replies, fourth on likes and reposts and fifth on replies. The 258-character 'Papercut fixed' line says the speaking speed can now be set between 0.75x and 2x in Settings &gt; Voice on Android and iOS, that the speed applies to Gemini Live and anything Gemini reads aloud, and asks 'Any 2x'ers out there?'; it takes 379 likes, 20 reposts and 40 replies, with one link and no quote target. The 29-character 'Agree' is a quote post pointing at 2134061360308691011, carries one t.co link, and takes 158 likes, 5 reposts and 14 replies. Three t.co occurrences across his three posts; the feed gives no text for the linked pages or the quoted post.</p>
+<p class="summary-zh zh">Josh Woodward 发了三条。142 字符那条宣布 Gemini 上线 Gemini Helium，说他们喜欢这个模型在 multi-step 和 multi-turn 任务上的速度和准确度；带一条 t.co 链接，不是引用推文，1,488 赞、81 转发、97 回复，赞、转发第四，回复第五。258 字符的 Papercut fixed 那条说，Android 和 iOS 上现在可以在 Settings &gt; Voice 里把朗读速度设到 0.75x 到 2x，速度对 Gemini Live 以及 Gemini 朗读的任何内容都生效，并问 Any 2x'ers out there?；379 赞、20 转发、40 回复，一条链接，没有引用目标。29 字符的 Agree 是指向 2134061360308691011 的引用推文，带一条 t.co 链接，158 赞、5 转发、14 回复。三条合计 3 处 t.co；链接页面和被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2134088383207256338" target="_blank">https://x.com/joshwoodward/status/2134088383207256338</a>
+<a href="https://x.com/joshwoodward/status/2133975780048937262" target="_blank">https://x.com/joshwoodward/status/2133975780048937262</a>
+<a href="https://x.com/joshwoodward/status/2133966794465632637" target="_blank">https://x.com/joshwoodward/status/2133966794465632637</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thibault Sottiaux</span>
+<span class="builder-role">Codex &amp; ChatGPT, OpenAI</span>
+</div>
+<p class="summary-en">Thibault Sottiaux posts three times, all quote posts with one t.co link each; on likes and reposts his three posts take first, third and fifth, and on replies first, second and fourth. The 88-character 'OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.' points at 2133941874406859131 and takes 5,505 likes, 437 reposts and 1,012 replies, first in all three and the only post above 1,000 replies. The 167-character line says live video and audio are rolling out to ChatGPT across all paid plans, calls it a big upgrade in quality of voice and intelligence, and ends 'Future is now.'; it points at 2133960979360985268 and takes 4,049 likes, 160 reposts and 826 replies (third on likes and reposts, second on replies). The 41-character 'Microsoft Windows' points at 2134029835479499198 and takes 868 likes, 32 reposts and 248 replies (fifth in likes and reposts, fourth on replies). His three posts sum to 10,422 likes, 629 reposts and 2,086 replies. The feed gives no text for the three linked pages or the three quoted posts.</p>
+<p class="summary-zh zh">Thibault Sottiaux 发了三条，三条都是引用推文，各带一条 t.co 链接；赞与转发上这三条分别占第一、第三、第五，回复上是第一、第二、第四。88 字符的 OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra. 指向 2133941874406859131，5,505 赞、437 转发、1,012 回复，三项都是第一，也是唯一一条回复过千的。167 字符那条说 live video and audio 正向 ChatGPT 所有付费方案开放，称语音质量和智能都有大幅提升，收在 Future is now.；指向 2133960979360985268，4,049 赞、160 转发、826 回复（赞、转发第三，回复第二）。41 字符的 Microsoft Windows 指向 2134029835479499198，868 赞、32 转发、248 回复（赞、转发第五，回复第四）。三条合计 10,422 赞、629 转发、2,086 回复。三个链接页面和三条被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2134162240869916889" target="_blank">https://x.com/thsottiaux/status/2134162240869916889</a>
+<a href="https://x.com/thsottiaux/status/2134161957360218387" target="_blank">https://x.com/thsottiaux/status/2134161957360218387</a>
+<a href="https://x.com/thsottiaux/status/2134009075126161575" target="_blank">https://x.com/thsottiaux/status/2134009075126161575</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Peter Yang</span>
+<span class="builder-role">Practical AI tutorials and interviews</span>
+</div>
+<p class="summary-en">Peter Yang posts three times on job displacement. His 440-character line says 2027 will see knowledge workers around the world face layoffs and loss of purpose even while AI leads to rapid breakthroughs in science and other fields, and that anyone trained to climb the corporate ladder and do manual knowledge work will find it hard to switch to a high agency mode where they choose what to do instead of being told their job; 65 likes, 1 repost and 12 replies, no link and no quote target. The 355-character line says he is very optimistic about AI but job displacement will be very real in 2027, that AI can handle most white collar work at most companies end to end, or that only 1/10th of the headcount is needed, and that long term he hopes it brings more fulfilling jobs while short term there will be pain; it is a quote post pointing at 2127778851895877971, with 377 likes, 15 reposts and 56 replies, no link. The 45-character 'Based TimSweeneyEpic' is a quote post at 2134083941384532389 with one t.co link, 61 likes, 2 reposts and 5 replies. One t.co occurrence across his three posts; the feed gives no text for the linked page or the two quoted posts.</p>
+<p class="summary-zh zh">Peter Yang 三条都围绕岗位替代。440 字符那条说，2027 年全世界的知识工作者会面对裁员和意义感流失，即便 AI 在科学等领域带来快速突破；一辈子被训练成爬企业阶梯、做手工式知识工作的人，很难切到 high agency 模式，也就是自己习惯折腾、自己决定做什么，而不是被告知岗位是什么。65 赞、1 转发、12 回复，没有链接，也不是引用推文。355 字符那条说他对 AI 很乐观，但 2027 年岗位替代会非常真实，多数公司里多数白领工作 AI 能端到端处理，或者只需 1/10 的人手；长期他希望这带来更有满足感的工作，短期会有阵痛。这条是指向 2127778851895877971 的引用推文，377 赞、15 转发、56 回复，没有链接。45 字符的 Based TimSweeneyEpic 是指向 2134083941384532389 的引用推文，带一条 t.co 链接，61 赞、2 转发、5 回复。三条合计 1 处 t.co；链接页面和两条被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2134097316382695785" target="_blank">https://x.com/petergyang/status/2134097316382695785</a>
+<a href="https://x.com/petergyang/status/2134078960518762551" target="_blank">https://x.com/petergyang/status/2134078960518762551</a>
+<a href="https://x.com/petergyang/status/2134041191406813392" target="_blank">https://x.com/petergyang/status/2134041191406813392</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Thariq</span>
+<span class="builder-role">OpenAI; prev Claude Code, Anthropic</span>
+</div>
+<p class="summary-en">Thariq's single 155-character post says that over the holidays he will try to do a livestream with some cracked game design friends like OdyLUNCHBOY, one of the creators of TFT. It carries one t.co link, is a quote post pointing at 2134034244469133448, and takes 341 likes, 9 reposts and 28 replies. The feed gives no text for the linked page or the quoted post.</p>
+<p class="summary-zh zh">Thariq 唯一一条 155 字符帖说，假期里想试着和几位很厉害的游戏设计朋友做一次 livestream，比如 OdyLUNCHBOY，TFT 的创作者之一。带一条 t.co 链接，是指向 2134034244469133448 的引用推文，341 赞、9 转发、28 回复。链接页面和被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2134084249175404705" target="_blank">https://x.com/trq212/status/2134084249175404705</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Amjad Masad</span>
+<span class="builder-role">Replit CEO</span>
+</div>
+<p class="summary-en">Amjad Masad's three posts are all quote posts with one t.co link each. The 138-character line says there is no better testament to Replit's security than being trusted by the companies that secure everyone else's software; it points at 2133976564673208482 and takes 75 likes, 7 reposts and 16 replies. The 87-character 'GPT2 could come up with more convincing AGI takeover scenarios.' points at 2133623523633512583 and takes 149 likes, 10 reposts and 20 replies. The 59-character 'We've democratized schitzoanalysis.' points at 2134045397471420545, takes 27 likes, 3 reposts and 7 replies, and is the last post of this window (Pacific 12-18 22:01:36). Three t.co occurrences in total; the feed gives no text for the three linked pages or the three quoted posts.</p>
+<p class="summary-zh zh">Amjad Masad 三条都是引用推文，各带一条 t.co 链接。138 字符那条说，没有比被那些替所有人保障软件安全的公司信任更能证明 Replit 安全性的了；指向 2133976564673208482，75 赞、7 转发、16 回复。87 字符的 GPT2 could come up with more convincing AGI takeover scenarios. 指向 2133623523633512583，149 赞、10 转发、20 回复。59 字符的 We've democratized schitzoanalysis. 指向 2134045397471420545，27 赞、3 转发、7 回复，也是本期窗口最后一条（太平洋 12-18 22:01:36）。合计 3 处 t.co；三个链接页面和三条被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2134167242871042178" target="_blank">https://x.com/amasad/status/2134167242871042178</a>
+<a href="https://x.com/amasad/status/2134106173506978244" target="_blank">https://x.com/amasad/status/2134106173506978244</a>
+<a href="https://x.com/amasad/status/2134077116895658399" target="_blank">https://x.com/amasad/status/2134077116895658399</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Guillermo Rauch</span>
+<span class="builder-role">Vercel CEO</span>
+</div>
+<p class="summary-en">Guillermo Rauch posts three times, all quote posts with one t.co link each. The 86-character line announces the legendary $5 Vercel plan of the prophecy with a Santa emoji, points at 2134060885987471740, and takes 714 likes, 20 reposts and 53 replies. The 294-character line says Vercel Security Review fixed 110,000+ vulnerabilities in its first 6 weeks, of which 27,000 were critical or high, that the biggest win is preventing vulnerabilities from being shipped in the first place, and that the ambition is to help build perfect software; it points at 2117726156992753721, takes 122 likes, 10 reposts and 46 replies. The 50-character 'It's so fast and efficient' points at 2134086204928803310, with 134 likes, 1 repost and 16 replies. Three t.co occurrences in total; the feed gives no text for the three linked pages or the three quoted posts.</p>
+<p class="summary-zh zh">Guillermo Rauch 发了三条，三条都是引用推文，各带一条 t.co 链接。86 字符那条带一个圣诞老人表情，宣布传说中的 $5 Vercel plan 到了，指向 2134060885987471740，714 赞、20 转发、53 回复。294 字符那条说 Vercel Security Review 上线头 6 周修了 110,000+ 个漏洞，其中 27,000 个是 critical 或 high，最大的价值在于从一开始就不让漏洞被发布出去，目标是帮人做出 perfect software；指向 2117726156992753721，122 赞、10 转发、46 回复。50 字符的 It's so fast and efficient 指向 2134086204928803310，134 赞、1 转发、16 回复。合计 3 处 t.co；三个链接页面和三条被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2134095581467529300" target="_blank">https://x.com/rauchg/status/2134095581467529300</a>
+<a href="https://x.com/rauchg/status/2134063735912460781" target="_blank">https://x.com/rauchg/status/2134063735912460781</a>
+<a href="https://x.com/rauchg/status/2134027907999887617" target="_blank">https://x.com/rauchg/status/2134027907999887617</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Matt Turck</span>
+<span class="builder-role">VC, FirstMark Capital; MAD Podcast host</span>
+</div>
+<p class="summary-en">Matt Turck posts two joke lines, neither a quote post, each with one t.co link. The 73-character 'Breaking: entire venture capital industry at risk' takes 145 likes, 6 reposts and 11 replies. The 120-character 'Seed investor when a startup they completely forgot about pivots and gets acquired for billions' takes 129 likes, 9 reposts and 10 replies. Two t.co occurrences across his two posts; the feed gives no text for either linked page.</p>
+<p class="summary-zh zh">Matt Turck 发了两条玩笑式短句，都不是引用推文，各带一条 t.co 链接。73 字符的 Breaking: entire venture capital industry at risk 拿到 145 赞、6 转发、11 回复。120 字符的 Seed investor when a startup they completely forgot about pivots and gets acquired for billions 是 129 赞、9 转发、10 回复。两条合计 2 处 t.co；两个链接页面的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2134115367664406568" target="_blank">https://x.com/mattturck/status/2134115367664406568</a>
+<a href="https://x.com/mattturck/status/2134043672572289445" target="_blank">https://x.com/mattturck/status/2134043672572289445</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Zara Zhang</span>
+<span class="builder-role">Builder; tutorials on YouTube</span>
+</div>
+<p class="summary-en">Zara Zhang's single 67-character post says everyone should make their '2026 wrapped', carries one t.co link, is not a quote post, and takes 50 likes, 1 repost and 6 replies. It is the first post of this window (Pacific 12-18 04:55:47). The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Zara Zhang 唯一一条 67 字符帖说，每个人都该做一份自己的 2026 wrapped，带一条 t.co 链接，不是引用推文，50 赞、1 转发、6 回复。这是本期窗口第一条（太平洋 12-18 04:55:47）。链接页面的正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2133909089940062582" target="_blank">https://x.com/zarazhangrui/status/2133909089940062582</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Dan Shipper</span>
+<span class="builder-role">Every CEO</span>
+</div>
+<p class="summary-en">Dan Shipper posts three times. The 62-character 'a few of my predictions for AI in 2027' takes 226 likes, 9 reposts and 17 replies, and the 64-character 'read the rest from the whole every team' takes 4 likes, 0 reposts and 0 replies; both carry one t.co link and neither is a quote post. The 34-character 'very silly' is a quote post pointing at 2134113722394406930 with one t.co link, 44 likes, 3 reposts and 3 replies. Three t.co occurrences across his three posts; the feed gives no text for the three linked pages or the quoted post.</p>
+<p class="summary-zh zh">Dan Shipper 发了三条。62 字符的 a few of my predictions for AI in 2027 是 226 赞、9 转发、17 回复；64 字符的 read the rest from the whole every team 是 4 赞、0 转发、0 回复；两条各带一条 t.co 链接，都不是引用推文。34 字符的 very silly 是指向 2134113722394406930 的引用推文，带一条 t.co 链接，44 赞、3 转发、3 回复。三条合计 3 处 t.co；三个链接页面和被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2134118494547726536" target="_blank">https://x.com/danshipper/status/2134118494547726536</a>
+<a href="https://x.com/danshipper/status/2134048974940074349" target="_blank">https://x.com/danshipper/status/2134048974940074349</a>
+<a href="https://x.com/danshipper/status/2134048958423187788" target="_blank">https://x.com/danshipper/status/2134048958423187788</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Aditya Agarwal</span>
+<span class="builder-role">General Partner, SPC</span>
+</div>
+<p class="summary-en">Aditya Agarwal's 872-character post says his 10-year old decided to solve P=NP last week, that he found out when the browser kept opening a tab called 'P = NP Relay', and that the boy said he needed access to all the accounts he could, motivated by an 'Anthropic dude' solving the Riemann Hypothesis which his math teacher had told him about. He writes that this is what he wishes for his children, that AI systems can work with you to expand your ambition, and that everyone will face a choice between reveling in what is possible or being angry about what is taken away; 161 likes, 4 reposts and 17 replies, no link and no quote target. The 308-character 'Reflections on spc_india with prateekmehta42' lists world-class builders in BLR, SF or NYC, service of great founders and their ambition, and a focus on frontier technologies and markets; it is a quote post at 2133892575371346030 with two t.co links, 23 likes, 2 reposts and 1 reply. The 98-character line invites applications to join spc in early 2027 by January 10th, has one t.co link, no quote target, and takes 3 likes, 1 repost and 0 replies. Three t.co occurrences across his three posts; the feed gives no text for the linked pages or the quoted post.</p>
+<p class="summary-zh zh">Aditya Agarwal 那条 872 字符帖说，他 10 岁的孩子上周决定去解 P=NP；他发现这件事，是因为浏览器不断打开一个叫 P = NP Relay 的新标签页，追问之下孩子说自己需要 access to all the accounts he could，动机是既然那位 Anthropic dude 能解黎曼猜想（数学老师跟他讲过），为什么自己不能也解一个大问题。他写这正是自己希望孩子明白的：AI 系统可以和你一起把野心放大，未来几年每个人都会面对一个选择，是为可能之事高兴，还是为被拿走的东西生气。161 赞、4 转发、17 回复，没有链接，也不是引用推文。308 字符的 Reflections on spc_india with prateekmehta42 列了三条：想和 BLR、SF、NYC 的世界级 builder 合作，机构存在于伟大创始人及其野心之下，专注前沿技术与市场；这是指向 2133892575371346030 的引用推文，带两条 t.co 链接，23 赞、2 转发、1 回复。98 字符那条邀请在 2027 年初加入 spc，1 月 10 日前申请，带一条 t.co 链接，不是引用推文，3 赞、1 转发、0 回复。三条合计 3 处 t.co；链接页面和被引用推文的正文，feed 都没给。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2134088547909210272" target="_blank">https://x.com/adityaag/status/2134088547909210272</a>
+<a href="https://x.com/adityaag/status/2133973351345295519" target="_blank">https://x.com/adityaag/status/2133973351345295519</a>
+<a href="https://x.com/adityaag/status/2133973349369892951" target="_blank">https://x.com/adityaag/status/2133973349369892951</a>
+</div>
+</article>
+<article class="builder">
+<div class="builder-head">
+<span class="builder-name">Claude</span>
+<span class="builder-role">AI assistant built by Anthropic</span>
+</div>
+<p class="summary-en">Claude's single 245-character post says EINDER is Boris Acket's ongoing series about the pull between control and surrender, and that for this edition Boris used Claude Code to build a 3D simulation so he could sketch how the fabric might move before it was ever hung. It carries one t.co link, is not a quote post, and takes 4,293 likes, 201 reposts and 292 replies, second in all three columns. The feed gives no text for the linked page.</p>
+<p class="summary-zh zh">Claude 唯一一条 245 字符帖说，EINDER 是 Boris Acket 探讨控制与放手之间拉力的持续系列；这一期他用 Claude Code 做了 3D 模拟，好在织物真正挂起来之前先勾勒它会怎么动。带一条 t.co 链接，不是引用推文，4,293 赞、201 转发、292 回复，三项都是第二。链接页面的正文，feed 没给。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2133949120301912506" target="_blank">https://x.com/claudeai/status/2133949120301912506</a>
+</div>
+</article>
+</section>
+<!-- ============== PODCAST ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#127911;</span>
+<h2 class="section-title">Podcast</h2>
+<span class="section-meta">1 Episode &middot; New to the Series</span></div>
+<div class="podcast">
+<div class="podcast-source">Latent Space</div>
+<div class="podcast-title">Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes</div>
+<p class="summary-en">The Takeaway: the hard part of AI-native engineering is not generating more code, it is giving agents the organizational context, the review discipline and the distribution to turn that code into used software. The cold open gives the line in one sentence: 'Our line is that individuals have never achieved anything, teams achieved everything.' It also puts up an early Macintosh picture with Steve Jobs blacked out so the other people behind the machine are visible, states that the graph is now 'north of two hundred and fifty billion objects and connections', has one of two CTOs asking 'What did you do overnight?' after a few thousand dollars of overnight runs, and says 'These dark factories are just magically gonna build technology by themselves, which I think is a total bullshit idea that everyone will learn has gone really badly.' The host welcomes Atlassian CEO Mike Cannon-Brookes to the remote studio, mentions covering the IPO from the hedge fund world, and the guest recalls a decade-old listing, forty-two earnings calls, starting in 2002 with no VC, and inventing the phrase customer-funded for what was just revenues and profits put back into the business.</p>
+<p class="summary-en">The company story is built on Teams, also the stock symbol: hundreds of thousands of companies and tens of millions of people use the platform daily, software teams are about thirty percent of the audience, and roughly eighty-five to ninety percent of the Fortune five hundred are customers. The guest says the company is number one on the Nasdaq for R&amp;D spending and last in sales and marketing, having rewritten applications three, four, five times. On humans and agents, he describes the agentic multiplayer protocol AMP and at least four modalities: pairing on the same side of the table, delegation into a meeting on your behalf, back-and-forth question and answer, and autonomous agents running loops somebody set up, all in Jira, Trello, Confluence and Loom rather than only terminals. The internal phrase is moving thirty thousand people from novice to native, with no achieved AI-native end state; the technology ladder runs prompting, skills, agents, harnesses, context, loops and factories, and the analogy is that 'if someone's riding a horse, it's very hard to get him into a spaceship', so bicycles, cars and planes come first. The Story Factory is the concrete case: a brick factory producing more bricks that sit outside instead of houses, so pull requests and code are turned into programmable assets for 4K video, LinkedIn, Instagram and a forty-foot stage, with the creative teams working on the output.</p>
+<p class="summary-en">The same reasoning drives the context layer. The guest says the teamwork graph was started eight years ago before any LLM, because Confluence, Loom and Jira were always heavily linked applications, and calls links 'the shipping containers of the SaaS trade'; it is strongly typed across work items, commits, pull requests, deployments, feature flags, repositories, projects, documents and specs, grew from a five or ten-person project to about a thousand people, and is described as the memory of the organization because agents do not have memories. It now sits north of two hundred and fifty billion objects and connections, with one customer just past a hundred million, and the aim is to give an agent or harness the best fragment of the graph for the task at hand, which the guest says yields twenty, thirty, north of forty percent token savings on an equivalent task and a higher quality, faster, cheaper answer. Recent additions include agent sessions, with a preference for the Teamwork Graph CLI over the MCP server because it saves more tokens, hooks that register a session, and turning sessions into memories fed back into the next query. The pre-indexing analogy is looking for a coffee shop in New York or San Francisco with running shoes, a bicycle, a car, or an index and a map that at worst says 'Go west'.</p>
+<p class="summary-en">On productivity and slop, the conversation says the token maxing summer of leaderboards may be over, and DX is described as qualitative plus quantitative: ask a developer 'What are the three things that suck here worse than your last job?' alongside DORA metrics, pull request cycle times and AI token costs. The index draws on north of three hundred thousand individual engineers at hundreds of companies, shows spend going down and a change in the survivorship of AI code in October, with the caveat that 'One month doesn't make a trend'; CI wait time, dev environment toll and the crisis of PR reviews are named, and paying per story point is called ripe for inflation. On dark factories, the conversation prefers the term living factory and rejects both extremes: not everything needs review and nothing needs review are both wrong, and whether it is 80/20 or 20/80 is not known yet. The No Slop Manifesto is compared with the Agile Manifesto; the guest says the best AI-native people frame the problem, lists his own options of spelling out A, then B, then C, then D, telling the model 'figure it out' and reviewing a crappy first draft, or asking for a few options, and admits an overnight run that cost a few thousand dollars and got more sloppy across a thousand loops. The image for spreading skill is wizard towers: 'The best wizards share their magic', bringing it down into the town square. The closing stretch covers Dia writing a Tic-Tac-Toe game inside an entire Linux VM, analyzing seven YouTube videos, a morning brief called the first of its kind, the Windows version being out, and launches coming in the next month or two.</p>
+<p class="summary-zh zh">核心结论：AI 原生工程难的不是写出更多代码，而是给 agent 组织上下文、评审纪律和分发能力，让代码变成真正被用起来的软件。开场一句话给足立场：Our line is that individuals have never achieved anything, teams achieved everything。配套的还有把 Steve Jobs 涂黑、让做出 Macintosh 的其他人露出来的早期照片，north of two hundred and fifty billion objects and connections 的图规模，两位 CTO 之一在几千美元夜间跑批之后问 What did you do overnight?，以及 These dark factories are just magically gonna build technology by themselves, which I think is a total bullshit idea that everyone will learn has gone really badly。主持人在远程演播室欢迎 Atlassian CEO Mike Cannon-Brookes，提到自己在对冲基金行业时覆盖过这次 IPO；嘉宾回顾十多年前的上市、forty-two earnings calls、2002 年在没有 VC 的环境里起步，以及当年为了回答「你们谁投的」临时造出 customer-funded 这个词，其实不过是把收入和利润投回业务。</p>
+<p class="summary-zh zh">公司叙事仍建立在 Teams 上，这也是它的股票代码：每天有几十万家公司、数千万人使用平台，软件团队约占受众的三成，Fortune five hundred 里大约 85% 到 90% 是客户。嘉宾说公司在纳斯达克的 R&amp;D 投入排第一、销售与市场投入排末位，应用被重写过三四五次。谈人与 agent，他讲 agentic multiplayer protocol（AMP）至少四种协作形态：坐在会议桌同一侧的 pairing、替你进会议的 delegation、一问一答的来回协作、以及按别人设定的 loop 自主运行的 agent；这些都落在 Jira、Trello、Confluence、Loom 这类以人为中心的界面，而不只是终端。内部说法是把三万人从 novice to native 一路往前推，且没有所谓已达成的 AI native 终点；技术阶梯是 prompting、skills、agents、harnesses、context、loops、factories，类比是 if someone's riding a horse, it's very hard to get him into a spaceship，中间还得经过自行车、汽车、飞机。Story Factory 是具体例子：砖厂造出更多砖，却都堆在厂外、没盖成房子，于是把 pull request 和代码变成可编程素材，按 4K 视频、LinkedIn、Instagram、四十英尺大屏各出一种格式，创意团队在这些输出上继续加工。</p>
+<p class="summary-zh zh">上下文层是同一套思路。嘉宾说 teamwork graph 八年前就起步，早于任何 LLM，因为 Confluence、Loom、Jira 本来就是链接密集的应用，并把链接称作 the shipping containers of the SaaS trade；它对 work item、commit、pull request、deployment、feature flag、repository、project、document、spec 做强类型建模，从五到十人的项目长成约千人的项目，被说成组织的记忆，因为 agent 没有记忆。目前 north of two hundred and fifty billion objects and connections，有位客户刚过一亿；目标是给 agent 或 harness 递上解决问题所需的那一片图，嘉宾称在同等任务上看到 twenty, thirty, north of forty percent 的 token 节省，答案质量更高、更快也更便宜。新加的有 agent sessions：相比 MCP server 更推荐 Teamwork Graph CLI，因为省 token 更多；用 hook 自动登记 session，再把 session 变成 memories 回喂给下一次查询。关于预计算的类比是在纽约或旧金山找咖啡店，可以穿跑鞋、骑自行车、开车，或者有一张最差也会说 Go west 的索引地图。</p>
+<p class="summary-zh zh">在生产率与 slop 上，对谈认为靠排行榜鼓励烧钱的 token maxing summer 大概过去了；DX 被拆成定性与定量两面：一边问开发者 What are the three things that suck here worse than your last job?，一边看 DORA 指标、pull request cycle time 和 AI token cost。index 汇总了数百家公司、north of three hundred thousand individual engineers，显示支出在下降、AI 代码的 survivorship 在 10 月出现变化，但明确提醒 One month doesn't make a trend；被点名的痛点是 CI wait time、dev environment toll 和 PR 评审危机，按 story point 付费被说成容易 inflation。谈 dark factories 时用 living factory 这个说法，并同时否掉两端：不是每样东西都要评审，也不是什么都不用评审，究竟 80/20 还是 20/80 还不知道。No Slop Manifesto 被拿来和 Agile Manifesto 对照；嘉宾说最会用 AI 的人擅长框定问题，列出自己的三种做法，把 A、B、C、D 逐步写清楚，说一句 figure it out 后回头评审 crappy first draft，或者先要几个方案再选；他也承认有一次夜间跑批花了几千美元，loop 叠到上千次后输出越来越潦草。技能扩散的意象是 wizard towers：The best wizards share their magic，把魔法带下山、带进 town square。收尾谈 Dia 在整台 Linux VM 里写出井字棋、分析七条 YouTube 视频、被称为同类首个的 morning brief、Windows 版已发布，以及未来一两个月的上线计划。</p>
+<div class="urls">
+<a href="https://www.youtube.com/@LatentSpacePod" target="_blank">https://www.youtube.com/@LatentSpacePod</a>
+</div>
+</div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">29 Posts &middot; 1 Podcast &middot; 2026-12-19</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">One post takes all three firsts. Thibault Sottiaux's 88-character 'OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.' takes 5,505 likes, 437 reposts and 1,012 replies, first in all three and the only post above 1,000 replies. Claude's 245-character EINDER post is second in all three (4,293 / 201 / 292), Sottiaux's 167-character live video and audio post is third on likes and reposts and second on replies (4,049 / 160 / 826), and Josh Woodward's 142-character Gemini Helium announcement fourth on likes and reposts and fifth on replies (1,488 / 81 / 97); Sottiaux's 41-character 'Microsoft Windows' is fifth on likes and reposts (868 / 32) and fourth on replies (248). Across 29 posts the totals are 19,725 likes, 1,057 reposts and 2,924 replies; 4 posts clear 1,000 likes, none clears 10,000, 17 clear 100 likes, 3 clear 100 reposts and 4 clear 100 replies.</p>
+<p class="">The window mixes shipping with arguments about what 2027 does to work. Josh Woodward announces Gemini Helium and a 0.75x to 2x speaking-speed setting, Thibault Sottiaux announces live video and audio across ChatGPT paid plans and a reset landing tomorrow, Guillermo Rauch announces the $5 Vercel plan and 110,000+ vulnerabilities fixed by Vercel Security Review in 6 weeks, Claude shows Boris Acket building a 3D simulation with Claude Code, Aditya Agarwal posts an application deadline for spc, and Dan Shipper links his 2027 predictions. Peter Yang says job displacement will be very real in 2027 and that knowledge workers will face layoffs and loss of purpose, Aditya Agarwal tells the story of his 10-year old deciding to solve P=NP, Matt Turck jokes about the venture capital industry being at risk, and Amjad Masad says GPT2 could come up with more convincing AGI takeover scenarios. Swyx's 1,487-character Atlassian essay is the longest post in the issue and describes the Story Factory, Jira session tracking, Teamwork Graph context and Rovo agents.</p>
+<p class="">The podcast slot is 1 and is a new episode inside the window. Latent Space published Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes at 2026-12-18T15:00:00.000Z (Pacific 12-18 07:00:00), 2h04m13s after the first post, 15h01m36s before the last and 15h25m00s before the snapshot, and 1d08h32m40s after the previous snapshot; 1 post comes before it and 28 after. Its three dedup anchors have zero hits across 160 published pages, so this issue summarizes the 62,767-character transcript. The feed gives only the channel address, not a specific video URL. The case is that individuals do not achieve things, teams do; that four modalities of human-agent collaboration need human-centric surfaces; that a strongly typed teamwork graph cuts token spend while raising answer quality; and that a living factory still needs review, problem framing and shared lessons.</p>
+<p class="">Quote structure and coverage: 18 of the 29 posts are quote posts pointing at 18 distinct IDs, with no shared target, no target among this issue's own 29 IDs, and no hit on any of the 160 published pages, so the feed gives no text for any quoted post. 6 of the 12 accounts are on the tracked 24-person list and 6 are not. 26 t.co occurrences sit in 25 posts, 4 posts have no link, and all 16 posts of 100 characters or fewer carry exactly one link. All 29 posts fall on Pacific 12-18. One daily snapshot is missing: the previous snapshot was 2026-12-17T06:27:19.914Z and this one is 2026-12-19T06:25:00.447Z, 47h57m40s apart, so Pacific 12-17 is not covered by any issue and is not backfilled here.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">有一条帖包揽三项第一。Thibault Sottiaux 那条 88 字符的 OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra. 拿到 5,505 赞、437 转发、1,012 回复，三项都是第一，也是唯一一条回复过千。Claude 的 245 字符 EINDER 帖三项都是第二（4,293 / 201 / 292），Sottiaux 的 167 字符 live video and audio 帖赞、转发第三、回复第二（4,049 / 160 / 826），Josh Woodward 的 142 字符 Gemini Helium 公告赞、转发第四、回复第五（1,488 / 81 / 97）；Sottiaux 的 41 字符 Microsoft Windows 赞、转发第五（868 / 32），回复第四（248）。29 条合计 19,725 赞、1,057 转发、2,924 回复；4 条过千赞、0 条过万赞、17 条过百赞、3 条转发过百、4 条回复过百。</p>
+<p class="">本期窗口一边在发布，一边在争论 2027 年工作会怎样。Josh Woodward 宣布 Gemini Helium 和 0.75x 到 2x 的朗读速度设置，Thibault Sottiaux 宣布 ChatGPT 付费方案的 live video and audio 以及次日的 reset landing，Guillermo Rauch 宣布 $5 Vercel plan 和 Vercel Security Review 六周修掉 110,000+ 个漏洞，Claude 展示 Boris Acket 用 Claude Code 做的 3D 模拟，Aditya Agarwal 给出 spc 的申请截止日，Dan Shipper 贴出自己的 2027 预测。Peter Yang 说 2027 年岗位替代会非常真实、知识工作者会面对裁员和意义感流失，Aditya Agarwal 讲了自己 10 岁孩子决定解 P=NP 的事，Matt Turck 拿整个风投行业开玩笑，Amjad Masad 说 GPT2 能编出更可信的 AGI 接管剧本。Swyx 那条 1,487 字符的 Atlassian 长文是本期最长，写了 Story Factory、Jira 的 session 追踪、Teamwork Graph 上下文和 Rovo agent。</p>
+<p class="">播客这一格是 1，是落在窗口内的新一集。Latent Space 的《Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes》发布于 2026-12-18T15:00:00.000Z（太平洋 12-18 07:00:00），比本期首条晚 2h04m13s、比末条早 15h01m36s、比快照早 15h25m00s，距上一份快照晚 1d08h32m40s；1 条推文在它之前、28 条在它之后。三个判重锚点对 160 个已发布页面全部零命中，因此本期对 62,767 字符的转写作了摘要。feed 只给了频道地址，没有具体视频链接。核心主张是：成就事情的是团队不是个人，人与 agent 的四种协作形态需要以人为中心的界面，强类型的 teamwork graph 能同时省 token 和提质量，living factory 仍离不开评审、框定问题和经验分享。</p>
+<p class="">引用结构与覆盖：29 条里 18 条是引用推文，指向 18 个不同 ID，没有共用目标，没有目标属于本期 29 条，且对 160 个已发布页面全部零命中，所以本期 feed 拿不到任何被引用推文正文。12 个账号里 6 位在追踪的 24 人名单内、6 位不在。26 处 t.co 分布在 25 条，4 条没有链接，16 条 100 字符以内的短帖全部各带一条链接。29 条全部落在太平洋 12-18。这里少了一份日快照：上一份是 2026-12-17T06:27:19.914Z，这一份是 2026-12-19T06:25:00.447Z，相隔 47h57m40s，因此太平洋 12-17 没有任何一期覆盖，本期也不做补发。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">29 Zero &middot; 1 New &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> All 29 tweet IDs have zero hits across the 160 published digest pages, and all 29 tweet URLs are unique. 18 of the 29 are quote posts pointing at 18 distinct IDs: 1930431154907426839; 2117726156992753721; 2127778851895877971; 2133623523633512583; 2133892575371346030; 2133941874406859131; 2133944893689225469; 2133960979360985268; 2133976564673208482; 2134011578966216936; 2134029835479499198; 2134034244469133448; 2134045397471420545; 2134060885987471740; 2134061360308691011; 2134083941384532389; 2134086204928803310; 2134113722394406930. There is no shared target, no target among this issue's own 29 IDs, and no hit on any of the 160 pages, so today's feed gives no text for any quoted post and there is no cross-period self-quote to read back. This is a no-drop issue: all 29 URLs are rendered in the 12 builder cards.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> This slot is 1 and is a new episode inside the window. Latent Space published Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes at 2026-12-18T15:00:00.000Z (Pacific 12-18 07:00:00), 2h04m13s after the first post, 15h01m36s before the last, 15h25m00s before the snapshot, and 1d08h32m40s after the previous snapshot (2026-12-17T06:27:19.914Z); 1 post comes before it and 28 after. The three dedup anchors are the exact title, the publishedAt value and the guid 01a2890c-6139-7204-a422-e9326d03a2f4; each has zero hits across the 160 pages. The feed supplies no video ID and no specific video address, only the channel page https://www.youtube.com/@LatentSpacePod, which hits 12 pages and is therefore a topic hit rather than an anchor. A 113-item anchor list of episode-specific strings also has zero hits, item by item, each string checked against the 62,767-character transcript first: individuals have never achieved anything; teams achieved everything; we blacked out Steve Jobs; north of two hundred and fifty billion objects; What did you do overnight; riding a horse, it's very hard to get him into a spaceship; total bullshit idea; wizard towers; Here in the remote studio with Atlassian CEO; swimmingest IPOs ever; champion of the small business; forty-two earnings calls; customer-funded; the first money we put onto the corporate balance sheet; We started in two thousand and two; there was no VC; Teams, our stock symbol; hundreds of thousands of companies; tens of millions of people; thirty percent of our audience; eighty-five, ninety percent of the Fortune five hundred; number one on the Nasdaq for R&amp;D spending; last in sales and marketing spending; agentic multiplayer protocol; four modalities; pairing, where it's you and the agent; delegation is where you send your agent; human-centric surfaces; in Jira, in Trello, in Confluence, in Loom; novice to native; no AI native achieved; prompting and skills; horses to bicycles; bicycles to cars; cars to planes; thirty thousand people all around the world; story factory; brick factory; user awareness, user desire and excitement to use features; programmable assets; 4K video is the output format; forty-foot wide screen; Loom desktop client rebuilt from scratch in Swift; pixel perfect React-based; design system tokens; turn on dark mode; Sydney Opera House; twenty videos in full 4K fidelity; teamwork graph; best enterprise graph search context layer; eight years ago; shipping containers of the SaaS trade; average links per Confluence page; strongly typed; two hundred and fifty billion objects and connections; hundred million objects and connections; five, ten-person project; thousand-person odd project; the memory of your organization; twenty, thirty, north of forty percent; token savings; Teamwork Graph CLI; turn it into memories; running shoes; Go west; token maxing summer; return to sanity; developer experience engineer at Netlify; SDLC index; DORA metrics; pull request cycle times; What are the three things that suck here; developer productivity often sounds; three hundred thousand individual engineers; spend is actually going down; survivorship of AI code; one month doesn't make a trend; at a line level; CI wait time; dev environment toll; NPM updates; crisis of PR reviews; grand resurgence of the story points; paying per story point; 10X person is now a 100X person; The best wizards share their magic; town square; Cambrian explosion of choice; model blending; No Slop Manifesto; Agile Manifesto; living factory; does everything need to be reviewed; 80/20 or 20/80; RNGesus; crappy first draft; give me a few options; slowdown to speed up; go do this times a thousand; 90% or 99% accurate; sloppy, just garbage; hundreds or thousands of dollars per mistake; morning brief; Tic-Tac-Toe; entire Linux VM; Analyze these seven YouTube videos; Windows version is out; massive launches coming; programming humans; Story Factory; Teamwork Graph; RovoChat; Confluence. The 6 strings that do hit earlier pages are separate topic hits, counted with word boundaries and sorted by page count: Atlassian 10 pages; Jira 10 pages; Dia 2 pages; Browser Company 1 pages; Mike Cannon-Brookes 1 pages; agent sessions 1 pages. Mike Cannon-Brookes hits only the 12-17 issue, inside that issue's own anchor list.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage &amp; thin content</strong> Three timestamps: snapshot 2026-12-19T06:25:00.447Z (Pacific 12-18 22:25:00), first post Pacific 12-18 04:55:47 (Zara Zhang), last post Pacific 12-18 22:01:36 (Amjad Masad). The window is 17h05m49s and closes 23m24s before the snapshot; all 29 posts fall on Pacific 12-18, so there is no cross-day split. There is, however, a missing daily snapshot: the previous issue consumed 2026-12-17T06:27:19.914Z and this one consumes 2026-12-19T06:25:00.447Z, 47h57m40s apart, and the first post comes 1d07h23m33s after the previous issue's close (Pacific 12-16 21:32:14). Pacific 12-17 is therefore not covered by any published page; no backfill is issued here, since the feed exposes only the latest snapshot. 26 t.co occurrences sit in 25 posts, 4 posts have no link, and all 16 posts of 100 characters or fewer carry exactly one link; those 16 carry 16 of the occurrences and the 9 longer link-bearing posts carry 10. The longest post is Swyx's 1,487-character Atlassian essay; next are Aditya Agarwal's 872-character P=NP post and Peter Yang's 440-character post on 2027. The long-standing gap of Pacific 10-29 and 10-30 is recomputed before reuse: the 10-29 page covers Pacific 10-27, the 10-30 page covers Pacific 10-28, the 11-02 page covers Pacific 10-31, and the 10-31 and 11-01 directories do not exist.</p>
+<p style="margin-top:12px"><strong>Engagement</strong> Across all 29 posts: 19,725 likes, 1,057 reposts and 2,924 replies. Thibault Sottiaux's 88-character post sweeps all three firsts (5,505 / 437 / 1,012); Claude's 245-character EINDER post (4,293 / 201 / 292), Sottiaux's 167-character live video and audio post (4,049 / 160 / 826) and Josh Woodward's 142-character Gemini Helium post (1,488 / 81 / 97) are second, third and fourth on likes and reposts; on replies the order after the first is the 167-character post (826), Claude's post (292), the Microsoft Windows post (248) and the Gemini Helium post (97). 4 posts clear 1,000 likes, 0 clear 10,000, 17 clear 100 likes, 3 clear 100 reposts and 4 clear 100 replies. 6 of the 12 accounts are on the tracked 24-person list (Swyx, Peter Yang, Amjad Masad, Guillermo Rauch, Matt Turck, Aditya Agarwal) and 6 are not (Josh Woodward, Thibault Sottiaux, Thariq, Zara Zhang, Dan Shipper, Claude).</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> What the 26 t.co link occurrences point to, since the feed gives no page text; the text of all 18 quoted posts in today's feed (18 distinct IDs, all zero-hit); the specific video URL and video ID of the podcast, because only the channel address is given; the contents of the Gemini Helium, 2027 predictions, 2026 wrapped, $5 Vercel plan, spc application, EINDER and livestream linked pages; and the rollout details beyond what the posts themselves state. Link-bearing short posts are kept in full: Swyx 51 and 41 characters, Josh Woodward 29 characters, Thibault Sottiaux 88 and 41 characters, Peter Yang 45 characters, Amjad Masad 59 and 87 characters, Guillermo Rauch 50 and 86 characters, Matt Turck 73 characters, Zara Zhang 67 characters, Dan Shipper 34, 64 and 62 characters, Aditya Agarwal 98 characters. That sums to 16 short posts with links and 16 occurrences; 26 occurrences across 25 posts overall.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 29 个推文 ID 对 160 个已发布页面全部零命中，29 条推文地址全部唯一。29 条里 18 条是引用推文，指向 18 个不同 ID：1930431154907426839; 2117726156992753721; 2127778851895877971; 2133623523633512583; 2133892575371346030; 2133941874406859131; 2133944893689225469; 2133960979360985268; 2133976564673208482; 2134011578966216936; 2134029835479499198; 2134034244469133448; 2134045397471420545; 2134060885987471740; 2134061360308691011; 2134083941384532389; 2134086204928803310; 2134113722394406930。没有共用目标，没有目标属于本期 29 条，也没有一个命中那 160 页，因此本期 feed 拿不到任何被引用推文正文，也没有需要回读旧卡片的跨期自引。本期不删条目：29 条地址全部出现在 12 张 builder 卡里。</p>
+<p style="margin-top:12px"><strong>播客</strong> 这一格是 1，是落在窗口内的新一集。Latent Space 的《Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes》发布于 2026-12-18T15:00:00.000Z（太平洋 12-18 07:00:00），比本期首条晚 2h04m13s、比末条早 15h01m36s、比快照早 15h25m00s，比上一份快照（2026-12-17T06:27:19.914Z）晚 1d08h32m40s；1 条推文在它之前、28 条在它之后。判重锚点是完整标题、publishedAt 与 guid 01a2890c-6139-7204-a422-e9326d03a2f4，三个锚点对 160 页全部零命中。feed 没给视频 ID，也没给具体视频地址，只有频道页 https://www.youtube.com/@LatentSpacePod，它命中 12 页，属话题命中不作锚点。另有 113 项逐项实算的本集特有字符串零命中，每一项都先回 62,767 字符转写里验过存在：individuals have never achieved anything; teams achieved everything; we blacked out Steve Jobs; north of two hundred and fifty billion objects; What did you do overnight; riding a horse, it's very hard to get him into a spaceship; total bullshit idea; wizard towers; Here in the remote studio with Atlassian CEO; swimmingest IPOs ever; champion of the small business; forty-two earnings calls; customer-funded; the first money we put onto the corporate balance sheet; We started in two thousand and two; there was no VC; Teams, our stock symbol; hundreds of thousands of companies; tens of millions of people; thirty percent of our audience; eighty-five, ninety percent of the Fortune five hundred; number one on the Nasdaq for R&amp;D spending; last in sales and marketing spending; agentic multiplayer protocol; four modalities; pairing, where it's you and the agent; delegation is where you send your agent; human-centric surfaces; in Jira, in Trello, in Confluence, in Loom; novice to native; no AI native achieved; prompting and skills; horses to bicycles; bicycles to cars; cars to planes; thirty thousand people all around the world; story factory; brick factory; user awareness, user desire and excitement to use features; programmable assets; 4K video is the output format; forty-foot wide screen; Loom desktop client rebuilt from scratch in Swift; pixel perfect React-based; design system tokens; turn on dark mode; Sydney Opera House; twenty videos in full 4K fidelity; teamwork graph; best enterprise graph search context layer; eight years ago; shipping containers of the SaaS trade; average links per Confluence page; strongly typed; two hundred and fifty billion objects and connections; hundred million objects and connections; five, ten-person project; thousand-person odd project; the memory of your organization; twenty, thirty, north of forty percent; token savings; Teamwork Graph CLI; turn it into memories; running shoes; Go west; token maxing summer; return to sanity; developer experience engineer at Netlify; SDLC index; DORA metrics; pull request cycle times; What are the three things that suck here; developer productivity often sounds; three hundred thousand individual engineers; spend is actually going down; survivorship of AI code; one month doesn't make a trend; at a line level; CI wait time; dev environment toll; NPM updates; crisis of PR reviews; grand resurgence of the story points; paying per story point; 10X person is now a 100X person; The best wizards share their magic; town square; Cambrian explosion of choice; model blending; No Slop Manifesto; Agile Manifesto; living factory; does everything need to be reviewed; 80/20 or 20/80; RNGesus; crappy first draft; give me a few options; slowdown to speed up; go do this times a thousand; 90% or 99% accurate; sloppy, just garbage; hundreds or thousands of dollars per mistake; morning brief; Tic-Tac-Toe; entire Linux VM; Analyze these seven YouTube videos; Windows version is out; massive launches coming; programming humans; Story Factory; Teamwork Graph; RovoChat; Confluence。命中往期的 6 项另按词边界计数、按页数降序单列为话题命中：Atlassian 10 pages; Jira 10 pages; Dia 2 pages; Browser Company 1 pages; Mike Cannon-Brookes 1 pages; agent sessions 1 pages。Mike Cannon-Brookes 只命中 12-17 期，出现在那一期自己的锚点清单里。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖与薄内容</strong> 三个时刻：快照 2026-12-19T06:25:00.447Z（太平洋 12-18 22:25:00），首条太平洋 12-18 04:55:47（Zara Zhang），末条太平洋 12-18 22:01:36（Amjad Masad）。窗口 17h05m49s，在快照前 23m24s 收口；29 条全部落在太平洋 12-18，不必跨日分账。但这里少了一份日快照：上一期消费的是 2026-12-17T06:27:19.914Z，本期是 2026-12-19T06:25:00.447Z，相隔 47h57m40s，且首条距上一期收口（太平洋 12-16 21:32:14）1d07h23m33s。因此太平洋 12-17 没有任何已发布页面覆盖；feed 只暴露最新一份快照，本期不做补发。26 处 t.co 分布在 25 条，4 条没有链接，16 条 100 字符以内的短帖全部各带一条链接；这 16 条占 16 处，另 9 条带链接的长帖占 10 处。最长是 Swyx 的 1,487 字符 Atlassian 长文，其次 Aditya Agarwal 的 872 字符 P=NP 帖、Peter Yang 的 440 字符 2027 帖。长期缺口「太平洋 10-29、10-30」照抄前复算：10-29 页覆盖太平洋 10-27，10-30 页覆盖 10-28，11-02 页覆盖 10-31，10-31 与 11-01 目录不存在。</p>
+<p style="margin-top:12px"><strong>互动数据</strong> 29 条合计 19,725 赞、1,057 转发、2,924 回复。Thibault Sottiaux 那条 88 字符帖包揽三项第一（5,505 / 437 / 1,012）；Claude 的 245 字符 EINDER 帖（4,293 / 201 / 292）、Sottiaux 的 167 字符 live video and audio 帖（4,049 / 160 / 826）与 Josh Woodward 的 142 字符 Gemini Helium 帖（1,488 / 81 / 97）在赞与转发上是第二、第三、第四；回复上，第一之后依次是那条 167 字符帖（826）、Claude 的帖（292）、Microsoft Windows 帖（248）与 Gemini Helium 帖（97）。4 条过千赞、0 条过万赞、17 条过百赞、3 条转发过百、4 条回复过百。12 个账号里 6 位在追踪的 24 人名单内（Swyx、Peter Yang、Amjad Masad、Guillermo Rauch、Matt Turck、Aditya Agarwal），6 位不在（Josh Woodward、Thibault Sottiaux、Thariq、Zara Zhang、Dan Shipper、Claude）。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 26 处 t.co 链接指向什么（feed 不给页面正文）；本期 feed 里 18 条被引用推文的正文（18 个不同 ID，全部零命中）；播客的具体视频地址与视频 ID（只给了频道地址）；Gemini Helium、2027 预测、2026 wrapped、$5 Vercel plan、spc 申请、EINDER 和 livestream 各链接页面的内容；以及各发布帖自身所述之外的推送细节。带链接的短帖全部保留：Swyx 51 与 41 字符，Josh Woodward 29 字符，Thibault Sottiaux 88 与 41 字符，Peter Yang 45 字符，Amjad Masad 59 与 87 字符，Guillermo Rauch 50 与 86 字符，Matt Turck 73 字符，Zara Zhang 67 字符，Dan Shipper 34、64、62 字符，Aditya Agarwal 98 字符。合计 16 条带链接短帖、16 处；全期 26 处、25 条。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
