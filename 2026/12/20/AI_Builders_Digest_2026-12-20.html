@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Builders Digest &middot; 2026-12-20</title>
+<style>
+
+
+
+
+
+  :root { --bg: #faf9f6; --bg-elevated: #ffffff; --ink: #14161a; --ink-soft: #3a3d44; --ink-muted: #6b7079; --line: #e8e6df; --line-soft: #f0eee7; --accent: #c2410c; --accent-soft: #fef3c7; --accent-deep: #92400e; --green: #166534; --green-soft: #dcfce7; --max-w: 760px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .zh { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .topbar { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .brand-mark { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; transform: translateY(-1px); }
+  .header { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 48px; text-align: left; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 18px; }
+  .header h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--ink); }
+  .stats { max-width: var(--max-w); margin: 36px auto 0; padding: 0 32px; display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  .note-line { max-width: var(--max-w); margin: 16px auto 0; padding: 0 32px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; }
+  .section { max-width: var(--max-w); margin: 0 auto; padding: 56px 32px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .section-icon { font-size: 22px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .section-meta { margin-left: auto; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .builder { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px dashed var(--line); }
+  .builder:last-child { border-bottom: none; }
+  .builder-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .builder-name { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .builder-role { font-size: 13px; color: var(--ink-muted); background: var(--line-soft); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+  .summary-en { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .summary-zh { font-size: 15.5px; color: var(--ink); line-height: 1.85; background-color: #fbfaf5; border-left: 3px solid var(--accent-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-bottom: 14px; }
+  .urls { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; padding: 10px 14px; background: #f5f3ec; border-radius: 6px; }
+  .urls a { display: block; }
+  .podcast { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; margin-bottom: 24px; }
+  .podcast-source { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+  .podcast-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .takeaway { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .takeaway p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+  .takeaway p:last-child { margin-bottom: 0; }
+  .takeaway.zh p { color: var(--ink); }
+  .dedup { background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: 10px; padding: 18px 22px; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+  .dedup a { word-break: break-all; }
+  .footer { max-width: var(--max-w); margin: 80px auto 0; padding: 40px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-muted); font-size: 13px; }
+  .next-issue { display: inline-block; background: var(--green-soft); color: var(--green); padding: 6px 14px; border-radius: 16px; font-weight: 500; font-size: 13px; margin-bottom: 18px; }
+  .signature { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 14px; color: var(--ink-muted); }
+  @media (max-width: 640px) { .header { padding: 56px 24px 36px; } .section { padding: 40px 24px 0; } .header h1 { font-size: 32px; } .stats { padding: 0 24px; } .stat-num { font-size: 22px; } .note-line { padding: 0 24px; } .topbar-inner { padding: 12px 24px; }
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+<div class="topbar-inner">
+<a href="https://clean-online.github.io/ai-digest/" class="brand" style="border:none;color:var(--ink)"><span class="brand-mark"></span>Follow Builders &middot; AI Builders Digest</a>
+<span>双语 &middot; Bilingual</span>
+</div>
+</header>
+<section class="header">
+<div class="eyebrow">Daily Digest &middot; 2026-12-20</div>
+<h1>AI Builders Digest</h1>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Builders</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Tweets</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Podcast</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">Blog</div></div>
+</div>
+<p class="note-line">Feed snapshot 2026-12-19T06:25:00.447Z (Pacific 2026-12-18 22:25:00), unchanged from the 2026-12-19 issue. The prepare script was run twice, at 2026-12-20T02:02:44.000Z and 2026-12-20T02:03:00.432Z, 16.432s apart; the two payloads are identical apart from the outer generatedAt field. The feed carries 12 builders, 29 posts, 1 podcast episode and 0 blogs. All 29 post IDs, all 18 distinct quoted IDs and the episode's three dedup anchors (exact title, publishedAt, guid) hit only one of the 161 published pages, 2026-12-19. Under the dedup rule nothing here is counted or re-summarized; the already covered items are listed with their original links below. A snapshot that did not advance adds no Pacific coverage day, and the Pacific 12-17 gap declared in the 2026-12-19 issue stays as it is.</p>
+<p class="note-line zh">feed 快照 2026-12-19T06:25:00.447Z（太平洋 12-18 22:25:00），与 12-19 期相同。取数脚本在 2026-12-20T02:02:44.000Z 与 2026-12-20T02:03:00.432Z 各跑一次，相隔 16.432s，除最外层 generatedAt 外两次返回内容完全一致。feed 侧有 12 位 builder、29 条推文、1 期播客、0 篇博客。29 个推文 ID、18 个不同的被引用 ID，以及播客的三个判重锚点（完整标题、publishedAt、guid）对 161 个已发布页面都只命中同一页 12-19 期。按去重规则，本期统计与正文都不重复计入，下方只列出已收录条目及原始链接。快照没有前进，也就没有新增的太平洋覆盖日；12-19 期已声明的太平洋 12-17 缺口保持原状。</p>
+<!-- ============== ALREADY COVERED ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128257;</span>
+<h2 class="section-title">已收录 / Already Covered</h2>
+<span class="section-meta">29 Posts &middot; 1 Podcast &middot; Deduped</span></div>
+<div class="dedup">
+<p>Every item in today's feed was published in the 2026-12-19 issue. Under the dedup rule none of them is counted or summarized again. The links below are the original URLs from the feed, grouped by builder, and the issue link points back to where each item was summarized.</p>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Swyx: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2134158944625111167" target="_blank">https://x.com/swyx/status/2134158944625111167</a>
+<a href="https://x.com/swyx/status/2134034142061011122" target="_blank">https://x.com/swyx/status/2134034142061011122</a>
+<a href="https://x.com/swyx/status/2133952036786110841" target="_blank">https://x.com/swyx/status/2133952036786110841</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Josh Woodward: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2134088383207256338" target="_blank">https://x.com/joshwoodward/status/2134088383207256338</a>
+<a href="https://x.com/joshwoodward/status/2133975780048937262" target="_blank">https://x.com/joshwoodward/status/2133975780048937262</a>
+<a href="https://x.com/joshwoodward/status/2133966794465632637" target="_blank">https://x.com/joshwoodward/status/2133966794465632637</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Thibault Sottiaux: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2134162240869916889" target="_blank">https://x.com/thsottiaux/status/2134162240869916889</a>
+<a href="https://x.com/thsottiaux/status/2134161957360218387" target="_blank">https://x.com/thsottiaux/status/2134161957360218387</a>
+<a href="https://x.com/thsottiaux/status/2134009075126161575" target="_blank">https://x.com/thsottiaux/status/2134009075126161575</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Peter Yang: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2134097316382695785" target="_blank">https://x.com/petergyang/status/2134097316382695785</a>
+<a href="https://x.com/petergyang/status/2134078960518762551" target="_blank">https://x.com/petergyang/status/2134078960518762551</a>
+<a href="https://x.com/petergyang/status/2134041191406813392" target="_blank">https://x.com/petergyang/status/2134041191406813392</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Thariq: 1 post, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2134084249175404705" target="_blank">https://x.com/trq212/status/2134084249175404705</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Amjad Masad: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2134167242871042178" target="_blank">https://x.com/amasad/status/2134167242871042178</a>
+<a href="https://x.com/amasad/status/2134106173506978244" target="_blank">https://x.com/amasad/status/2134106173506978244</a>
+<a href="https://x.com/amasad/status/2134077116895658399" target="_blank">https://x.com/amasad/status/2134077116895658399</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Guillermo Rauch: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2134095581467529300" target="_blank">https://x.com/rauchg/status/2134095581467529300</a>
+<a href="https://x.com/rauchg/status/2134063735912460781" target="_blank">https://x.com/rauchg/status/2134063735912460781</a>
+<a href="https://x.com/rauchg/status/2134027907999887617" target="_blank">https://x.com/rauchg/status/2134027907999887617</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Matt Turck: 2 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2134115367664406568" target="_blank">https://x.com/mattturck/status/2134115367664406568</a>
+<a href="https://x.com/mattturck/status/2134043672572289445" target="_blank">https://x.com/mattturck/status/2134043672572289445</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Zara Zhang: 1 post, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2133909089940062582" target="_blank">https://x.com/zarazhangrui/status/2133909089940062582</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Dan Shipper: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2134118494547726536" target="_blank">https://x.com/danshipper/status/2134118494547726536</a>
+<a href="https://x.com/danshipper/status/2134048974940074349" target="_blank">https://x.com/danshipper/status/2134048974940074349</a>
+<a href="https://x.com/danshipper/status/2134048958423187788" target="_blank">https://x.com/danshipper/status/2134048958423187788</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Aditya Agarwal: 3 posts, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2134088547909210272" target="_blank">https://x.com/adityaag/status/2134088547909210272</a>
+<a href="https://x.com/adityaag/status/2133973351345295519" target="_blank">https://x.com/adityaag/status/2133973351345295519</a>
+<a href="https://x.com/adityaag/status/2133973349369892951" target="_blank">https://x.com/adityaag/status/2133973349369892951</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Claude: 1 post, covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>.</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2133949120301912506" target="_blank">https://x.com/claudeai/status/2133949120301912506</a>
+</div>
+<p style="margin-top:12px"><strong>Podcast</strong> Latent Space, Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes (publishedAt 2026-12-18T15:00:00.000Z), covered in <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>. The feed gives only the channel address.</p>
+<div class="urls">
+<a href="https://www.youtube.com/@LatentSpacePod" target="_blank">https://www.youtube.com/@LatentSpacePod</a>
+</div>
+<p style="margin-top:12px"><strong>Blogs</strong> The blogs array is empty; there is no blog item to list.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p>今日 feed 中的每一条内容都已在 2026-12-19 期发布，按去重规则不重复计入统计，也不重写摘要。下面按 builder 列出原始链接，回链指向已收录该内容的页面。</p>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Swyx：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/swyx/status/2134158944625111167" target="_blank">https://x.com/swyx/status/2134158944625111167</a>
+<a href="https://x.com/swyx/status/2134034142061011122" target="_blank">https://x.com/swyx/status/2134034142061011122</a>
+<a href="https://x.com/swyx/status/2133952036786110841" target="_blank">https://x.com/swyx/status/2133952036786110841</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Josh Woodward：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/joshwoodward/status/2134088383207256338" target="_blank">https://x.com/joshwoodward/status/2134088383207256338</a>
+<a href="https://x.com/joshwoodward/status/2133975780048937262" target="_blank">https://x.com/joshwoodward/status/2133975780048937262</a>
+<a href="https://x.com/joshwoodward/status/2133966794465632637" target="_blank">https://x.com/joshwoodward/status/2133966794465632637</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Thibault Sottiaux：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/thsottiaux/status/2134162240869916889" target="_blank">https://x.com/thsottiaux/status/2134162240869916889</a>
+<a href="https://x.com/thsottiaux/status/2134161957360218387" target="_blank">https://x.com/thsottiaux/status/2134161957360218387</a>
+<a href="https://x.com/thsottiaux/status/2134009075126161575" target="_blank">https://x.com/thsottiaux/status/2134009075126161575</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Peter Yang：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/petergyang/status/2134097316382695785" target="_blank">https://x.com/petergyang/status/2134097316382695785</a>
+<a href="https://x.com/petergyang/status/2134078960518762551" target="_blank">https://x.com/petergyang/status/2134078960518762551</a>
+<a href="https://x.com/petergyang/status/2134041191406813392" target="_blank">https://x.com/petergyang/status/2134041191406813392</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Thariq：1 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/trq212/status/2134084249175404705" target="_blank">https://x.com/trq212/status/2134084249175404705</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Amjad Masad：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/amasad/status/2134167242871042178" target="_blank">https://x.com/amasad/status/2134167242871042178</a>
+<a href="https://x.com/amasad/status/2134106173506978244" target="_blank">https://x.com/amasad/status/2134106173506978244</a>
+<a href="https://x.com/amasad/status/2134077116895658399" target="_blank">https://x.com/amasad/status/2134077116895658399</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Guillermo Rauch：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/rauchg/status/2134095581467529300" target="_blank">https://x.com/rauchg/status/2134095581467529300</a>
+<a href="https://x.com/rauchg/status/2134063735912460781" target="_blank">https://x.com/rauchg/status/2134063735912460781</a>
+<a href="https://x.com/rauchg/status/2134027907999887617" target="_blank">https://x.com/rauchg/status/2134027907999887617</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Matt Turck：2 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/mattturck/status/2134115367664406568" target="_blank">https://x.com/mattturck/status/2134115367664406568</a>
+<a href="https://x.com/mattturck/status/2134043672572289445" target="_blank">https://x.com/mattturck/status/2134043672572289445</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Zara Zhang：1 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/zarazhangrui/status/2133909089940062582" target="_blank">https://x.com/zarazhangrui/status/2133909089940062582</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Dan Shipper：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/danshipper/status/2134118494547726536" target="_blank">https://x.com/danshipper/status/2134118494547726536</a>
+<a href="https://x.com/danshipper/status/2134048974940074349" target="_blank">https://x.com/danshipper/status/2134048974940074349</a>
+<a href="https://x.com/danshipper/status/2134048958423187788" target="_blank">https://x.com/danshipper/status/2134048958423187788</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Aditya Agarwal：3 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/adityaag/status/2134088547909210272" target="_blank">https://x.com/adityaag/status/2134088547909210272</a>
+<a href="https://x.com/adityaag/status/2133973351345295519" target="_blank">https://x.com/adityaag/status/2133973351345295519</a>
+<a href="https://x.com/adityaag/status/2133973349369892951" target="_blank">https://x.com/adityaag/status/2133973349369892951</a>
+</div>
+<p style="margin-top:12px"><strong>X / Twitter</strong> Claude：1 条推文，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。</p>
+<div class="urls">
+<a href="https://x.com/claudeai/status/2133949120301912506" target="_blank">https://x.com/claudeai/status/2133949120301912506</a>
+</div>
+<p style="margin-top:12px"><strong>播客</strong> Latent Space《Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes》，publishedAt 2026-12-18T15:00:00.000Z，已收录于 <a href="https://clean-online.github.io/ai-digest/2026/12/19/AI_Builders_Digest_2026-12-19.html">2026-12-19</a>。feed 只给了频道地址。</p>
+<div class="urls">
+<a href="https://www.youtube.com/@LatentSpacePod" target="_blank">https://www.youtube.com/@LatentSpacePod</a>
+</div>
+<p style="margin-top:12px"><strong>博客</strong> blogs 数组为空，没有博客条目可列。</p>
+</div>
+</section>
+<!-- ============== TAKEAWAY ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128161;</span>
+<h2 class="section-title">The Takeaway</h2>
+<span class="section-meta">No New Content &middot; 2026-12-20</span></div>
+<div class="takeaway">
+<div class="takeaway-label">The Takeaway</div>
+<p class="">The central feed did not advance. The snapshot consumed today is 2026-12-19T06:25:00.447Z, the same one the 2026-12-19 issue used, so there is no new material to summarize. The 12 builders, 29 posts and 1 podcast episode in the feed are the ones already rendered on that page: all 29 post IDs, all 18 quoted IDs and the three podcast anchors hit that page alone out of 161 published pages.</p>
+<p class="">Coverage therefore stops at Pacific 12-18. The 2026-12-19 issue covers posts from Pacific 12-18 04:55:47 to 22:01:36, a 17h05m49s window closing 23m24s before the snapshot. Pacific 12-17 remains the gap declared in that issue, and this page does not add or backfill a coverage day. The four zeros in the stats strip come from the dedup rule, which counts newly rendered content rather than feed array lengths.</p>
+</div>
+<div class="takeaway zh">
+<div class="takeaway-label">核心结论</div>
+<p class="">中心 feed 没有前进。本期取到的快照是 2026-12-19T06:25:00.447Z，和 12-19 期用的是同一份，所以没有新内容可摘要。feed 里的 12 位 builder、29 条推文、1 期播客都在那一页渲染过：29 个推文 ID、18 个被引用 ID 和播客的三个锚点，对 161 个已发布页面都只命中 12-19 期这一页。</p>
+<p class="">覆盖因此停在太平洋 12-18。12-19 期覆盖太平洋 12-18 04:55:47 到 22:01:36 的推文，窗口 17h05m49s，在快照前 23m24s 收口。太平洋 12-17 仍是那一期已声明的缺口，本期既不新增也不补发覆盖日。统计条上的四个 0 来自去重规则：计入的是本期新渲染的内容，不是 feed 数组的长度。</p>
+</div>
+</section>
+<!-- ============== NOTES ============== -->
+<section class="section">
+<div class="section-head"><span class="section-icon">&#128221;</span>
+<h2 class="section-title">记录 / Notes &amp; Dedup</h2>
+<span class="section-meta">0 New &middot; 30 Deduped &middot; 0 Blog</span></div>
+<div class="dedup">
+<p style="margin-top:12px"><strong>Tweets</strong> 29 post IDs and 29 post URLs, all unique. Each of the 29 IDs hits exactly one of the 161 published pages (2026-12-19), and the same holds for the 18 distinct quoted IDs; 18 of the 29 posts are quote posts. No ID hits more than one page and none is new.</p>
+<p style="margin-top:12px"><strong>Podcast</strong> The three dedup anchors are the exact title, publishedAt 2026-12-18T15:00:00.000Z and guid 01a2890c-6139-7204-a422-e9326d03a2f4. Each hits exactly one page, 2026-12-19. The channel address https://www.youtube.com/@LatentSpacePod hits 13 pages and is a topical hit, not an anchor. The transcript is 62,767 characters; no transcript is summarized again today.</p>
+<p style="margin-top:12px"><strong>Blogs</strong> This slot is 0 because the blogs array is empty. This zero is an empty array, not a dedup hit.</p>
+<p style="margin-top:12px"><strong>Coverage</strong> Snapshot 2026-12-19T06:25:00.447Z (Pacific 2026-12-18 22:25:00), two prepare runs at 2026-12-20T02:02:44.000Z and 2026-12-20T02:03:00.432Z, 16.432s apart. The frozen snapshot covers Pacific 12-18 04:55:47 to 22:01:36, 17h05m49s, closing 23m24s before the snapshot; no new Pacific day is covered today and the Pacific 12-17 gap stays as declared in the 2026-12-19 issue. Feed-side engagement totals for that snapshot are 19,725 likes, 1,057 reposts and 2,924 replies. They belong to the 2026-12-19 issue and are not counted here.</p>
+<p style="margin-top:12px"><strong>Not resolved</strong> When the central feed next refreshes; the specific video URL and video ID of the podcast, because only the channel address is given; what the 26 t.co occurrences point to; the text of the 18 quoted posts. These carry over from the 2026-12-19 issue and are not listed as new items today.</p>
+</div>
+<div class="dedup zh" style="margin-top:14px">
+<p style="margin-top:12px"><strong>推文</strong> 29 个推文 ID、29 条推文地址，全部唯一。29 个 ID 对 161 个已发布页面各只命中 12-19 期一页，18 个不同的被引用 ID 也一样；29 条里 18 条是引用推文。没有任何 ID 命中多页，也没有新的 ID。</p>
+<p style="margin-top:12px"><strong>播客</strong> 三个判重锚点是完整标题、publishedAt 2026-12-18T15:00:00.000Z 与 guid 01a2890c-6139-7204-a422-e9326d03a2f4，各自恰好命中 12-19 期一页。频道地址 https://www.youtube.com/@LatentSpacePod 命中 13 页，属话题命中不作锚点。转写 62,767 字符，本期不再重复摘要。</p>
+<p style="margin-top:12px"><strong>博客</strong> 这一格是 0，因为 blogs 数组为空。这个 0 是空数组，不是判重命中。</p>
+<p style="margin-top:12px"><strong>覆盖</strong> 快照 2026-12-19T06:25:00.447Z（太平洋 12-18 22:25:00），两次取数分别在 2026-12-20T02:02:44.000Z 与 2026-12-20T02:03:00.432Z，相隔 16.432s。这份未前进的快照覆盖太平洋 12-18 04:55:47 到 22:01:36，窗口 17h05m49s，在快照前 23m24s 收口；本期没有新增太平洋覆盖日，太平洋 12-17 的缺口沿用 12-19 期的声明。该快照 feed 侧互动合计 19,725 赞、1,057 转发、2,924 回复，属于 12-19 期，本期不计入。</p>
+<p style="margin-top:12px"><strong>未解决</strong> 中心 feed 下一次何时刷新；播客的具体视频地址与视频 ID（只给了频道地址）；26 处 t.co 链接指向什么；18 条被引用推文的正文。这些沿用 12-19 期，本期不作为新条目重列。</p>
+</div>
+</section>
+<footer class="footer">
+<div class="next-issue">&#128236; 下一期：明天 10:00（北京时间）</div>
+<div class="signature"><a href="#top" style="border:none;color:var(--ink-muted)">回到顶部 / Back to top</a></div>
+<div class="signature">by chloevchen</div>
+</footer>
+</body>
+</html>
+<!-- by chloevchen -->
